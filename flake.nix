@@ -1,8 +1,8 @@
 {
   description = "PhraseCraft — learn real English phrasal verbs & vocabulary (Next.js 15, TypeScript, Tailwind CSS v4)";
 
-  # Pinned for reproducibility: Node 22 + pnpm 10 (fetchPnpmDeps fetcher v2).
-  inputs.nixpkgs.url = "github:nixos/nixpkgs/nixos-25.05";
+  # Pinned for reproducibility: Node 22 + pnpm 10 (needs fetchPnpmDeps, added after 25.05).
+  inputs.nixpkgs.url = "github:nixos/nixpkgs/nixos-25.11";
 
   outputs =
     { self, nixpkgs }:
@@ -46,10 +46,18 @@
           # After changing dependencies in the lockfile, rebuild once and copy
           # the "got:" hash from the mismatch error into the line below.
           pnpmDeps = pkgs.fetchPnpmDeps {
+            pname = "phrasecraft";
             inherit src;
             pnpm = pkgs.pnpm;
             fetcherVersion = 2;
-            hash = lib.fakeHash;
+            hash = "sha256-zEdxcnfVvbw+5F/YROJ+ZRgN9NzrH4YozjvKZxQDKjU=";
+            # Keep the fetcher's memory bounded: `pnpm install --force` holds
+            # many tarballs in memory at once and OOMs on small builders.
+            pnpmInstallFlags = [
+              "--network-concurrency=1"
+              "--fetch-retries=5"
+            ];
+            NODE_OPTIONS = "--max-old-space-size=512";
           };
         in
         {
@@ -61,7 +69,12 @@
             nativeBuildInputs = [
               pkgs.nodejs_22
               pkgs.pnpm
+              # Runs `pnpm install --offline --frozen-lockfile` from the
+              # prefetched store during the configure phase (needs `pnpmDeps`).
+              pkgs.pnpmConfigHook
             ];
+
+            pnpmDeps = pnpmDeps;
 
             # Next standalone tracing copies whatever it needs; keep native
             # binaries (SWC/sharp) untouched.
@@ -70,19 +83,9 @@
             buildPhase = ''
               runHook preBuild
 
-              export HOME=$(mktemp -d)
               export NEXT_TELEMETRY_DISABLED=1
               # next.config.ts turns this into `output: "standalone"`.
               export NEXT_OUTPUT_STANDALONE=1
-
-              if [ -d ${pnpmDeps}/node_modules ]; then
-                cp -r ${pnpmDeps}/node_modules .
-                chmod -R u+w node_modules
-              else
-                # fetcherVersion 2 produces a pnpm store instead of a ready
-                # node_modules tree; link it up offline.
-                pnpm install --offline --frozen-lockfile --store-dir=${pnpmDeps}
-              fi
 
               pnpm build
 

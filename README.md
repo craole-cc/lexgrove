@@ -29,7 +29,7 @@ See [ARCHITECTURE.md](./ARCHITECTURE.md) for why this design was chosen.
 ## Nix (flake)
 
 Everything — Node 22, pnpm, and Chromium for the Playwright suite — is provided
-by the flake, pinned by `flake.lock` (nixpkgs `nixos-25.05`). No global Node or
+by the flake, pinned by `flake.lock` (nixpkgs `nixos-25.11`). No global Node or
 pnpm installation is required.
 
 ```bash
