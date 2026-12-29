@@ -1,0 +1,15 @@
+{
+  "name": "PhraseCraft — Learn Real English",
+  "short_name": "PhraseCraft",
+  "description": "Phrasal verbs and vocabulary with spaced repetition. Short sessions, offline study.",
+  "id": "/",
+  "start_url": "/dashboard",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#faf6ef",
+  "theme_color": "#c2410c",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icon.svg", "sizes": "512x512", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
