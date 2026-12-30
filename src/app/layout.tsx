@@ -66,9 +66,17 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
   manifest: "/manifest.webmanifest",
   icons: { icon: "/icon.svg", apple: "/icon.svg" },
+  // Lexgrove ships its own light/dark themes (viewport themeColor below and
+  // the :root/.dark tokens in globals.css). This is Dark Reader's official
+  // opt-out meta: without it, the extension layers its own colour filter on
+  // top of our dark palette, corrupting colours (blue links, muddy cast).
+  other: {
+    "darkreader-lock": "",
+  },
 };
 
 export const viewport: Viewport = {
+  colorScheme: "light dark",
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#F6F1E3" },
     { media: "(prefers-color-scheme: dark)", color: "#0B1D13" },
