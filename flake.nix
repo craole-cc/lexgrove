@@ -162,7 +162,7 @@
             runHook preInstall
 
             mkdir -p $out/.next $out/bin
-            cp -r .next/standalone/* $out/
+            cp -r .next/standalone/. $out/
             cp -r .next/static $out/.next/static
             cp -r public $out/public
 
@@ -214,7 +214,7 @@
           NEXT_TELEMETRY_DISABLED = "1";
 
           shellHook = ''
-            title=$(gum style --bold --foreground 212 "Lexgrove dev environment")
+            title=$(gum style --bold --foreground 212 "${app.name} Dev Environment")
             versions=$(gum style --faint "Node $(node --version) · pnpm $(pnpm --version)")
 
             row() {
