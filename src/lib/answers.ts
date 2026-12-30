@@ -10,9 +10,19 @@ export function normalizeAnswer(input: string): string {
 }
 
 const CONTRACTIONS: Record<string, string> = {
-  dont: "do not", dontt: "do not", cant: "cannot", cantt: "cannot",
-  wont: "will not", didnt: "did not", doesnt: "does not", isnt: "is not",
-  arent: "are not", havent: "have not", im: "i am", ive: "i have", ill: "i will",
+  dont: "do not",
+  dontt: "do not",
+  cant: "cannot",
+  cantt: "cannot",
+  wont: "will not",
+  didnt: "did not",
+  doesnt: "does not",
+  isnt: "is not",
+  arent: "are not",
+  havent: "have not",
+  im: "i am",
+  ive: "i have",
+  ill: "i will",
 };
 
 export function expandContractions(normalized: string): string {
@@ -34,7 +44,8 @@ export function answersMatch(expected: string, given: string): boolean {
 export function editDistance(a: string, b: string): number {
   const aa = normalizeAnswer(a);
   const bb = normalizeAnswer(b);
-  const m = aa.length, n = bb.length;
+  const m = aa.length,
+    n = bb.length;
   if (!m) return n;
   if (!n) return m;
   let prev = Array.from({ length: n + 1 }, (_, i) => i);
@@ -42,7 +53,11 @@ export function editDistance(a: string, b: string): number {
   for (let i = 1; i <= m; i++) {
     cur[0] = i;
     for (let j = 1; j <= n; j++) {
-      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (aa[i - 1] === bb[j - 1] ? 0 : 1));
+      cur[j] = Math.min(
+        prev[j] + 1,
+        cur[j - 1] + 1,
+        prev[j - 1] + (aa[i - 1] === bb[j - 1] ? 0 : 1),
+      );
     }
     [prev, cur] = [cur, prev];
   }

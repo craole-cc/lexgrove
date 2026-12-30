@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { normalizeAnswer, answersMatch, isClose, editDistance, seededShuffle, expandContractions } from "@/lib/answers";
+import {
+  normalizeAnswer,
+  answersMatch,
+  isClose,
+  editDistance,
+  seededShuffle,
+  expandContractions,
+} from "@/lib/answers";
 
 describe("answer checking tolerance", () => {
   it("ignores case, extra spaces and trailing punctuation", () => {
@@ -8,7 +15,9 @@ describe("answer checking tolerance", () => {
   });
 
   it("accepts contractions both ways", () => {
-    expect(expandContractions(normalizeAnswer("I don't know"))).toContain("do not");
+    expect(expandContractions(normalizeAnswer("I don't know"))).toContain(
+      "do not",
+    );
     expect(answersMatch("I do not know", "I dont know")).toBe(true);
   });
 

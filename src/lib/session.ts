@@ -15,13 +15,33 @@ export function sessionSizeForMinutes(minutes: number): number {
 }
 
 /** Pick due words first, then new words near the learner's level. Deterministic given the same inputs. */
-export function buildSessionWords(words: WordEntry[], states: Record<string, UserWordState>, profileLevel: string, size: number, poolIds?: string[]): WordEntry[] {
-  const pool = poolIds?.length ? words.filter((w) => poolIds.includes(w.id)) : words;
+export function buildSessionWords(
+  words: WordEntry[],
+  states: Record<string, UserWordState>,
+  profileLevel: string,
+  size: number,
+  poolIds?: string[],
+): WordEntry[] {
+  const pool = poolIds?.length
+    ? words.filter((w) => poolIds.includes(w.id))
+    : words;
   const now = Date.now();
-  const levelRank: Record<string, number> = { A1: 0, A2: 1, B1: 2, B2: 3, C1: 4 };
+  const levelRank: Record<string, number> = {
+    A1: 0,
+    A2: 1,
+    B1: 2,
+    B2: 3,
+    C1: 4,
+  };
   const myLevel = levelRank[profileLevel] ?? 1;
-  const due = pool.filter((w) => states[w.id] && new Date(states[w.id].dueAt).getTime() <= now);
-  due.sort((a, b) => new Date(states[a.id].dueAt).getTime() - new Date(states[b.id].dueAt).getTime());
+  const due = pool.filter(
+    (w) => states[w.id] && new Date(states[w.id].dueAt).getTime() <= now,
+  );
+  due.sort(
+    (a, b) =>
+      new Date(states[a.id].dueAt).getTime() -
+      new Date(states[b.id].dueAt).getTime(),
+  );
   const fresh = pool.filter((w) => !states[w.id]);
   fresh.sort((a, b) => {
     const da = Math.abs(levelRank[a.cefr] - myLevel);
@@ -29,7 +49,12 @@ export function buildSessionWords(words: WordEntry[], states: Record<string, Use
     if (da !== db) return da - db;
     return hashString(a.id) - hashString(b.id);
   });
-  const learning = pool.filter((w) => states[w.id] && new Date(states[w.id].dueAt).getTime() > now && states[w.id].state !== "review");
+  const learning = pool.filter(
+    (w) =>
+      states[w.id] &&
+      new Date(states[w.id].dueAt).getTime() > now &&
+      states[w.id].state !== "review",
+  );
   const ordered = [...due, ...learning, ...fresh];
   // Dedupe while preserving order
   const seen = new Set<string>();
@@ -57,11 +82,17 @@ export function cardTypeFor(word: WordEntry, index: number): CardType {
 }
 
 export function buildCards(words: WordEntry[]): StudyCard[] {
-  return words.map((w, i) => ({ wordId: w.id, type: cardTypeFor(w, i), seed: hashString(w.id) + i * 7919 }));
+  return words.map((w, i) => ({
+    wordId: w.id,
+    type: cardTypeFor(w, i),
+    seed: hashString(w.id) + i * 7919,
+  }));
 }
 
 export function shortestExample(word: WordEntry): string {
-  return [...word.examples].sort((a, b) => a.length - b.length)[0] ?? word.headword;
+  return (
+    [...word.examples].sort((a, b) => a.length - b.length)[0] ?? word.headword
+  );
 }
 
 function escapeRegExp(s: string): string {
@@ -76,10 +107,26 @@ export function blankOutExample(word: WordEntry): string | null {
   const particle = parts[parts.length - 1];
   const middle = parts.slice(1, -1).join("\\s+");
   const candidates = [
-    middle ? new RegExp(`\\b${escapeRegExp(verb)}\\s+${middle}\\s+${escapeRegExp(particle)}\\b`, "i") : new RegExp(`\\b${escapeRegExp(verb)}\\s+${escapeRegExp(particle)}\\b`, "i"),
-    new RegExp(`\\b${escapeRegExp(verb)}\\s+(it|him|her|them|me|us|you)\\s+${escapeRegExp(particle)}\\b`, "i"),
+    middle
+      ? new RegExp(
+          `\\b${escapeRegExp(verb)}\\s+${middle}\\s+${escapeRegExp(particle)}\\b`,
+          "i",
+        )
+      : new RegExp(
+          `\\b${escapeRegExp(verb)}\\s+${escapeRegExp(particle)}\\b`,
+          "i",
+        ),
+    new RegExp(
+      `\\b${escapeRegExp(verb)}\\s+(it|him|her|them|me|us|you)\\s+${escapeRegExp(particle)}\\b`,
+      "i",
+    ),
     // verb + object words + particle for separable examples like "put your coat on"
-    word.separable ? new RegExp(`\\b${escapeRegExp(verb)}\\s+([a-z']+(?:\\s+[a-z']+){0,3}?)\\s+${escapeRegExp(particle)}\\b`, "i") : null,
+    word.separable
+      ? new RegExp(
+          `\\b${escapeRegExp(verb)}\\s+([a-z']+(?:\\s+[a-z']+){0,3}?)\\s+${escapeRegExp(particle)}\\b`,
+          "i",
+        )
+      : null,
   ].filter(Boolean) as RegExp[];
   for (const ex of word.examples) {
     for (const re of candidates) {
@@ -103,12 +150,28 @@ export function blankOutExample(word: WordEntry): string | null {
   return null;
 }
 
-export function distractorDefinitions(word: WordEntry, pool: WordEntry[], count = 3): string[] {
-  const sameType = pool.filter((w) => w.id !== word.id && w.type === word.type && w.definition !== word.definition);
-  const other = pool.filter((w) => w.id !== word.id && w.type !== word.type && w.definition !== word.definition);
+export function distractorDefinitions(
+  word: WordEntry,
+  pool: WordEntry[],
+  count = 3,
+): string[] {
+  const sameType = pool.filter(
+    (w) =>
+      w.id !== word.id &&
+      w.type === word.type &&
+      w.definition !== word.definition,
+  );
+  const other = pool.filter(
+    (w) =>
+      w.id !== word.id &&
+      w.type !== word.type &&
+      w.definition !== word.definition,
+  );
   const shuffledSame = seededShuffle(sameType, hashString(word.id) + 13);
   const shuffledOther = seededShuffle(other, hashString(word.id) + 29);
-  const picks = [...shuffledSame, ...shuffledOther].slice(0, count).map((w) => w.definition);
+  const picks = [...shuffledSame, ...shuffledOther]
+    .slice(0, count)
+    .map((w) => w.definition);
   return seededShuffle([word.definition, ...picks], hashString(word.id) + 7);
 }
 
@@ -126,5 +189,5 @@ export function formatInterval(days: number): string {
   if (days < 1) return `${Math.round(days * 24 * 60)}m`;
   if (days < 2) return "1d";
   if (days < 30) return `${Math.round(days)}d`;
-  return `${(Math.round(days * 10) / 10)}d`;
+  return `${Math.round(days * 10) / 10}d`;
 }

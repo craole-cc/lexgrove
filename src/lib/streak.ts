@@ -3,7 +3,10 @@
 export function dayKey(date: Date, timeZone: string): string {
   try {
     const parts = new Intl.DateTimeFormat("en-CA", {
-      timeZone, year: "numeric", month: "2-digit", day: "2-digit",
+      timeZone,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
     }).formatToParts(date);
     const get = (t: string) => parts.find((p) => p.type === t)?.value ?? "";
     return `${get("year")}-${get("month")}-${get("day")}`;
@@ -30,7 +33,10 @@ export function nextDayKey(key: string): string {
  * Current streak from a set of yyyy-mm-dd day keys (in the user's timezone).
  * Today counts if present; yesterday keeps the streak alive before today's study.
  */
-export function calculateStreak(days: Iterable<string>, todayKey: string): number {
+export function calculateStreak(
+  days: Iterable<string>,
+  todayKey: string,
+): number {
   const set = new Set(days);
   let cursor: string;
   if (set.has(todayKey)) cursor = todayKey;

@@ -135,6 +135,11 @@ export interface StoredState {
   customWords: WordEntry[];
   customDecks: Deck[];
   deletedWords: string[];
-  contactMessages: { name: string; email: string; message: string; at: string }[];
+  contactMessages: {
+    name: string;
+    email: string;
+    message: string;
+    at: string;
+  }[];
   aiUsage: number;
 }

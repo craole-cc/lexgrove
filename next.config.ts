@@ -3,10 +3,15 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   distDir: process.env.NEXT_DIST_DIR || undefined,
-  allowedDevOrigins: process.env.NEXT_DEV_ALLOWED_ORIGINS?.split(",").map((s) => s.trim()).filter(Boolean),
+  allowedDevOrigins: process.env.NEXT_DEV_ALLOWED_ORIGINS?.split(",")
+    .map((s) => s.trim())
+    .filter(Boolean),
   // Set NEXT_OUTPUT_STANDALONE=1 (the Nix package does) for a self-contained server bundle.
   output: process.env.NEXT_OUTPUT_STANDALONE === "1" ? "standalone" : undefined,
-  experimental: { optimizePackageImports: ["lucide-react"], webpackMemoryOptimizations: true },
+  experimental: {
+    optimizePackageImports: ["lucide-react"],
+    webpackMemoryOptimizations: true,
+  },
   async headers() {
     return [
       {
@@ -15,7 +20,10 @@ const nextConfig: NextConfig = {
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+          {
+            key: "Permissions-Policy",
+            value: "camera=(), microphone=(), geolocation=()",
+          },
           {
             key: "Content-Security-Policy",
             value:

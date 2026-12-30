@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { newWordState, schedule, masteryBand, retrievability, intervalForStability } from "@/lib/srs";
+import {
+  newWordState,
+  schedule,
+  masteryBand,
+  retrievability,
+  intervalForStability,
+} from "@/lib/srs";
 import type { Rating } from "@/lib/types";
 
 const at = (iso: string) => new Date(iso);
@@ -12,9 +18,15 @@ function graduate(rating: Rating = 3) {
 
 describe("FSRS scheduler", () => {
   it("Again on a new word schedules a 10-minute relearn and keeps it learning", () => {
-    const s = schedule(newWordState("w1", at("2026-01-01T08:00:00Z")), 1, at("2026-01-01T08:00:00Z"));
+    const s = schedule(
+      newWordState("w1", at("2026-01-01T08:00:00Z")),
+      1,
+      at("2026-01-01T08:00:00Z"),
+    );
     expect(s.state).toBe("learning");
-    expect(new Date(s.dueAt).getTime() - at("2026-01-01T08:00:00Z").getTime()).toBe(10 * 60_000);
+    expect(
+      new Date(s.dueAt).getTime() - at("2026-01-01T08:00:00Z").getTime(),
+    ).toBe(10 * 60_000);
     expect(s.reps).toBe(1);
   });
 

@@ -6,10 +6,17 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 export function slugify(s: string): string {
-  return s.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  return s
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
 }
 
-export function highlight(text: string, query: string): { text: string; hit: boolean }[] {
+export function highlight(
+  text: string,
+  query: string,
+): { text: string; hit: boolean }[] {
   const q = query.trim().toLowerCase();
   if (!q) return [{ text, hit: false }];
   const idx = text.toLowerCase().indexOf(q);
@@ -43,7 +50,8 @@ export function estimateMinutes(cards: number): number {
 }
 
 export function speak(text: string, rate = 0.92, pitch = 1) {
-  if (typeof window === "undefined" || !("speechSynthesis" in window)) return false;
+  if (typeof window === "undefined" || !("speechSynthesis" in window))
+    return false;
   try {
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);

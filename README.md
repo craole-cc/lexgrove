@@ -68,12 +68,12 @@ Notes:
 
 ## Seeded content
 
-| Content | Count | Notes |
-| --- | --- | --- |
-| Phrasal verbs | 225 | meaning, separability, transitivity, register, 2 examples each |
-| Core vocabulary | 312 | IPA, part of speech, definition, 2 examples, CEFR A1–C1 |
-| Idioms | 52 | meaning, origin note, 2 examples |
-| Translations | ES/PT/FR/DE for everything; AR/ZH/JA/RU for 76 core words | structured per-word, extensible |
+| Content         | Count                                                     | Notes                                                          |
+| --------------- | --------------------------------------------------------- | -------------------------------------------------------------- |
+| Phrasal verbs   | 225                                                       | meaning, separability, transitivity, register, 2 examples each |
+| Core vocabulary | 312                                                       | IPA, part of speech, definition, 2 examples, CEFR A1–C1        |
+| Idioms          | 52                                                        | meaning, origin note, 2 examples                               |
+| Translations    | ES/PT/FR/DE for everything; AR/ZH/JA/RU for 76 core words | structured per-word, extensible                                |
 
 Counts are asserted by `pnpm db:seed` and covered by a unit test.
 
@@ -85,17 +85,17 @@ Copy the template and fill in what you have — everything is optional:
 cp .env.example .env.local
 ```
 
-| Variable | Required for | Notes |
-| --- | --- | --- |
-| `NEXT_PUBLIC_APP_URL` | Correct canonical/OG URLs in production | defaults to `http://localhost:3000` — set it to your production domain in your host's env vars once you have one (Supabase redirect URLs must match it too) |
-| `NEXT_PUBLIC_SUPABASE_URL` | Hosted auth + database | enables magic links & Google OAuth |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Hosted mode (browser) | safe to expose; RLS protects data |
-| `SUPABASE_SERVICE_ROLE_KEY` | `pnpm db:seed` only | **secret** — bypasses RLS; server-side only |
-| `SUPABASE_URL` | Seed script alternative | optional alias |
-| `AI_API_KEY` | Live AI Coach responses | unset ⇒ built-in fallback answers |
-| `AI_BASE_URL` / `AI_MODEL` | Any OpenAI-compatible provider | defaults: OpenAI `gpt-4o-mini` |
-| `NEXT_PUBLIC_ENABLE_BILLING` | Pro checkout UI | off by default; pricing shows “join free” |
-| `NEXT_PUBLIC_ENABLE_AI` | Hiding the AI Coach | set `false` to disable |
+| Variable                        | Required for                            | Notes                                                                                                                                                       |
+| ------------------------------- | --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_APP_URL`           | Correct canonical/OG URLs in production | defaults to `http://localhost:3000` — set it to your production domain in your host's env vars once you have one (Supabase redirect URLs must match it too) |
+| `NEXT_PUBLIC_SUPABASE_URL`      | Hosted auth + database                  | enables magic links & Google OAuth                                                                                                                          |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Hosted mode (browser)                   | safe to expose; RLS protects data                                                                                                                           |
+| `SUPABASE_SERVICE_ROLE_KEY`     | `pnpm db:seed` only                     | **secret** — bypasses RLS; server-side only                                                                                                                 |
+| `SUPABASE_URL`                  | Seed script alternative                 | optional alias                                                                                                                                              |
+| `AI_API_KEY`                    | Live AI Coach responses                 | unset ⇒ built-in fallback answers                                                                                                                           |
+| `AI_BASE_URL` / `AI_MODEL`      | Any OpenAI-compatible provider          | defaults: OpenAI `gpt-4o-mini`                                                                                                                              |
+| `NEXT_PUBLIC_ENABLE_BILLING`    | Pro checkout UI                         | off by default; pricing shows “join free”                                                                                                                   |
+| `NEXT_PUBLIC_ENABLE_AI`         | Hiding the AI Coach                     | set `false` to disable                                                                                                                                      |
 
 ## Supabase setup (hosted mode)
 
@@ -170,7 +170,7 @@ public/                 PWA manifest, icons, service worker
 ## Deploying to Vercel
 
 1. Push the repository to GitHub.
-2. In [vercel.com](https://vercel.com) → *Add New → Project* → import the repo.
+2. In [vercel.com](https://vercel.com) → _Add New → Project_ → import the repo.
 3. Environment variables: add `NEXT_PUBLIC_APP_URL` (your production URL) and,
    for hosted mode, the Supabase + AI variables from `.env.example`.
 4. Deploy. Vercel runs `pnpm build` automatically (Framework Preset: Next.js).

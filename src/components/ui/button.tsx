@@ -7,11 +7,14 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground shadow-sm hover:brightness-110",
-        secondary: "bg-muted text-foreground hover:bg-muted/70 border border-border",
+        default:
+          "bg-primary text-primary-foreground shadow-sm hover:brightness-110",
+        secondary:
+          "bg-muted text-foreground hover:bg-muted/70 border border-border",
         outline: "border border-border bg-card hover:bg-muted",
         ghost: "hover:bg-muted",
-        accent: "bg-accent text-accent-foreground shadow-sm hover:brightness-110",
+        accent:
+          "bg-accent text-accent-foreground shadow-sm hover:brightness-110",
         destructive: "bg-destructive text-white hover:brightness-110",
         link: "text-primary underline-offset-4 hover:underline min-h-0",
       },
@@ -26,10 +29,19 @@ const buttonVariants = cva(
   },
 );
 
-export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement>, VariantProps<typeof buttonVariants> {}
+export interface ButtonProps
+  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
+    VariantProps<typeof buttonVariants> {}
 
-const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(({ className, variant, size, type = "button", ...props }, ref) => (
-  <button ref={ref} type={type} className={cn(buttonVariants({ variant, size }), className)} {...props} />
-));
+const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
+  ({ className, variant, size, type = "button", ...props }, ref) => (
+    <button
+      ref={ref}
+      type={type}
+      className={cn(buttonVariants({ variant, size }), className)}
+      {...props}
+    />
+  ),
+);
 Button.displayName = "Button";
 export { Button, buttonVariants };

@@ -8,7 +8,15 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { useState } from "react";
 import { toast } from "sonner";
 
-export function SpeakButton({ text, label, className }: { text: string; label?: string; className?: string }) {
+export function SpeakButton({
+  text,
+  label,
+  className,
+}: {
+  text: string;
+  label?: string;
+  className?: string;
+}) {
   const { state } = useStore();
   const [speaking, setSpeaking] = useState(false);
   function speakNow() {
@@ -22,7 +30,8 @@ export function SpeakButton({ text, label, className }: { text: string; label?: 
     u.rate = state.settings.voiceRate;
     u.pitch = state.settings.voicePitch;
     const voices = window.speechSynthesis.getVoices();
-    const en = voices.find((v) => v.lang?.toLowerCase().startsWith("en")) ?? voices[0];
+    const en =
+      voices.find((v) => v.lang?.toLowerCase().startsWith("en")) ?? voices[0];
     if (en) u.voice = en;
     u.onstart = () => setSpeaking(true);
     u.onend = () => setSpeaking(false);
@@ -30,7 +39,14 @@ export function SpeakButton({ text, label, className }: { text: string; label?: 
     window.speechSynthesis.speak(u);
   }
   return (
-    <Button type="button" variant="secondary" size="icon" onClick={speakNow} aria-label={label ?? `Listen to ${text}`} className={cn(className, speaking && "ring-2 ring-primary")}>
+    <Button
+      type="button"
+      variant="secondary"
+      size="icon"
+      onClick={speakNow}
+      aria-label={label ?? `Listen to ${text}`}
+      className={cn(className, speaking && "ring-2 ring-primary")}
+    >
       <Volume2 className={speaking ? "animate-pulse" : undefined} />
     </Button>
   );
@@ -40,25 +56,55 @@ export function Highlighted({ text, query }: { text: string; query: string }) {
   const parts = highlight(text, query);
   return (
     <>
-      {parts.map((p, i) => (p.hit ? <mark key={i} className="mark-hit">{p.text}</mark> : <span key={i}>{p.text}</span>))}
+      {parts.map((p, i) =>
+        p.hit ? (
+          <mark key={i} className="mark-hit">
+            {p.text}
+          </mark>
+        ) : (
+          <span key={i}>{p.text}</span>
+        ),
+      )}
     </>
   );
 }
 
-export function EmptyState({ title, description, actionLabel, actionHref }: { title: string; description: string; actionLabel?: string; actionHref?: string }) {
+export function EmptyState({
+  title,
+  description,
+  actionLabel,
+  actionHref,
+}: {
+  title: string;
+  description: string;
+  actionLabel?: string;
+  actionHref?: string;
+}) {
   return (
     <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-border bg-card px-6 py-14 text-center">
-      <div aria-hidden className="font-display text-5xl text-primary">“?”</div>
+      <div aria-hidden className="font-display text-5xl text-primary">
+        “?”
+      </div>
       <h3 className="font-display text-xl font-semibold">{title}</h3>
       <p className="max-w-md text-sm text-muted-foreground">{description}</p>
       {actionLabel && actionHref ? (
-        <Link href={actionHref} className={buttonVariants()}>{actionLabel}</Link>
+        <Link href={actionHref} className={buttonVariants()}>
+          {actionLabel}
+        </Link>
       ) : null}
     </div>
   );
 }
 
-export function Reveal({ children, delay = 0, className }: { children: React.ReactNode; delay?: number; className?: string }) {
+export function Reveal({
+  children,
+  delay = 0,
+  className,
+}: {
+  children: React.ReactNode;
+  delay?: number;
+  className?: string;
+}) {
   return (
     <motion.div
       className={className}
@@ -80,15 +126,36 @@ export function CefrBadge({ level }: { level: string }) {
     B2: "bg-orange-100 text-orange-900 dark:bg-orange-900 dark:text-orange-100",
     C1: "bg-rose-100 text-rose-900 dark:bg-rose-900 dark:text-rose-100",
   };
-  return <span className={cn("inline-flex rounded-full px-2 py-0.5 text-xs font-bold", colors[level] ?? "bg-muted")}>{level}</span>;
+  return (
+    <span
+      className={cn(
+        "inline-flex rounded-full px-2 py-0.5 text-xs font-bold",
+        colors[level] ?? "bg-muted",
+      )}
+    >
+      {level}
+    </span>
+  );
 }
 
-export function PageHeader({ title, subtitle, children }: { title: string; subtitle?: string; children?: React.ReactNode }) {
+export function PageHeader({
+  title,
+  subtitle,
+  children,
+}: {
+  title: string;
+  subtitle?: string;
+  children?: React.ReactNode;
+}) {
   return (
     <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
       <div>
-        <h1 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h1>
-        {subtitle ? <p className="mt-1.5 max-w-2xl text-muted-foreground">{subtitle}</p> : null}
+        <h1 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">
+          {title}
+        </h1>
+        {subtitle ? (
+          <p className="mt-1.5 max-w-2xl text-muted-foreground">{subtitle}</p>
+        ) : null}
       </div>
       {children}
     </div>
@@ -101,28 +168,59 @@ export function Footer() {
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-4">
         <div>
           <p className="font-display text-xl font-semibold">Lexgrove</p>
-          <p className="mt-2 text-sm text-muted-foreground">Grow your words. Short sessions, spaced repetition, vocabulary that sticks — English first, more languages growing soon.</p>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Grow your words. Short sessions, spaced repetition, vocabulary that
+            sticks — English first, more languages growing soon.
+          </p>
         </div>
         <nav aria-label="Product" className="space-y-2 text-sm">
           <p className="font-semibold">Product</p>
-          <Link className="block hover:text-primary" href="/library">Vocabulary library</Link>
-          <Link className="block hover:text-primary" href="/practice" prefetch={false}>Practice games</Link>
-          <Link className="block hover:text-primary" href="/pricing">Pricing</Link>
+          <Link className="block hover:text-primary" href="/library">
+            Vocabulary library
+          </Link>
+          <Link
+            className="block hover:text-primary"
+            href="/practice"
+            prefetch={false}
+          >
+            Practice games
+          </Link>
+          <Link className="block hover:text-primary" href="/pricing">
+            Pricing
+          </Link>
         </nav>
         <nav aria-label="Company" className="space-y-2 text-sm">
           <p className="font-semibold">Company</p>
-          <Link className="block hover:text-primary" href="/contact">Contact us</Link>
-          <Link className="block hover:text-primary" href="/privacy">Privacy policy</Link>
-          <Link className="block hover:text-primary" href="/terms">Terms of service</Link>
+          <Link className="block hover:text-primary" href="/contact">
+            Contact us
+          </Link>
+          <Link className="block hover:text-primary" href="/privacy">
+            Privacy policy
+          </Link>
+          <Link className="block hover:text-primary" href="/terms">
+            Terms of service
+          </Link>
         </nav>
         <nav aria-label="Account" className="space-y-2 text-sm">
           <p className="font-semibold">Account</p>
-          <Link className="block hover:text-primary" href="/login">Sign in</Link>
-          <Link className="block hover:text-primary" href="/dashboard" prefetch={false}>Dashboard</Link>
-          <Link className="block hover:text-primary" href="/offline">Offline study</Link>
+          <Link className="block hover:text-primary" href="/login">
+            Sign in
+          </Link>
+          <Link
+            className="block hover:text-primary"
+            href="/dashboard"
+            prefetch={false}
+          >
+            Dashboard
+          </Link>
+          <Link className="block hover:text-primary" href="/offline">
+            Offline study
+          </Link>
         </nav>
       </div>
-      <p className="border-t border-border py-4 text-center text-xs text-muted-foreground">© {new Date().getFullYear()} Lexgrove. Learn a little, every day.</p>
+      <p className="border-t border-border py-4 text-center text-xs text-muted-foreground">
+        © {new Date().getFullYear()} Lexgrove. Learn a little, every day.
+      </p>
     </footer>
   );
 }

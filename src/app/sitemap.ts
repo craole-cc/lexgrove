@@ -4,7 +4,17 @@ import { ALL_WORDS } from "@/lib/data/content";
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
   const now = new Date();
-  const staticPages = ["", "/pricing", "/library", "/practice", "/contact", "/privacy", "/terms", "/login", "/signup"].map((p) => ({
+  const staticPages = [
+    "",
+    "/pricing",
+    "/library",
+    "/practice",
+    "/contact",
+    "/privacy",
+    "/terms",
+    "/login",
+    "/signup",
+  ].map((p) => ({
     url: `${base}${p}`,
     lastModified: now,
     changeFrequency: p === "" ? ("weekly" as const) : ("monthly" as const),

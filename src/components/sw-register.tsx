@@ -4,7 +4,9 @@ import { useEffect } from "react";
 export function SwRegister() {
   useEffect(() => {
     if ("serviceWorker" in navigator && process.env.NODE_ENV === "production") {
-      navigator.serviceWorker.register("/sw.js").catch(() => { /* offline is progressive enhancement */ });
+      navigator.serviceWorker.register("/sw.js").catch(() => {
+        /* offline is progressive enhancement */
+      });
     }
   }, []);
   return null;

@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { dayKey, calculateStreak, previousDayKey, lastNDays } from "@/lib/streak";
+import {
+  dayKey,
+  calculateStreak,
+  previousDayKey,
+  lastNDays,
+} from "@/lib/streak";
 
 describe("timezone-aware streaks", () => {
   it("dayKey uses the given timezone, not UTC", () => {
@@ -30,12 +35,22 @@ describe("timezone-aware streaks", () => {
     // DST starts 2026-03-08 in US zones; local calendar days still step by one.
     expect(previousDayKey("2026-03-09")).toBe("2026-03-08");
     const keys = lastNDays("2026-03-10", 4);
-    expect(keys).toEqual(["2026-03-07", "2026-03-08", "2026-03-09", "2026-03-10"]);
+    expect(keys).toEqual([
+      "2026-03-07",
+      "2026-03-08",
+      "2026-03-09",
+      "2026-03-10",
+    ]);
     const mar8NY = dayKey(new Date("2026-03-08T12:00:00Z"), "America/New_York");
     expect(mar8NY).toBe("2026-03-08");
   });
 
   it("lastNDays crosses month and year boundaries", () => {
-    expect(lastNDays("2026-01-02", 4)).toEqual(["2025-12-30", "2025-12-31", "2026-01-01", "2026-01-02"]);
+    expect(lastNDays("2026-01-02", 4)).toEqual([
+      "2025-12-30",
+      "2025-12-31",
+      "2026-01-01",
+      "2026-01-02",
+    ]);
   });
 });

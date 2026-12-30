@@ -51,7 +51,12 @@ export function validateCsvRow(row: Record<string, string>): string[] {
   const errors: string[] = [];
   if (!row.headword?.trim()) errors.push("Missing headword");
   if (!row.definition?.trim()) errors.push("Missing definition");
-  if (row.cefr && !["A1", "A2", "B1", "B2", "C1"].includes(row.cefr.trim().toUpperCase())) errors.push("CEFR must be A1–C1");
-  if (row.example && row.example.trim().length < 3) errors.push("Example too short");
+  if (
+    row.cefr &&
+    !["A1", "A2", "B1", "B2", "C1"].includes(row.cefr.trim().toUpperCase())
+  )
+    errors.push("CEFR must be A1–C1");
+  if (row.example && row.example.trim().length < 3)
+    errors.push("Example too short");
   return errors;
 }

@@ -26,7 +26,8 @@ export function newWordState(wordId: string, now = new Date()): UserWordState {
   };
 }
 
-const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+const clamp = (v: number, lo: number, hi: number) =>
+  Math.min(hi, Math.max(lo, v));
 
 /** Retrievability after `elapsedDays` given stability S: R = (1 + FACTOR*t/S)^-DECAY */
 export function retrievability(stability: number, elapsedDays: number): number {
@@ -46,7 +47,10 @@ export function schedule(
   now = new Date(),
 ): UserWordState {
   const elapsedDays = prev.lastReview
-    ? Math.max(0, (now.getTime() - new Date(prev.lastReview).getTime()) / DAY_MS)
+    ? Math.max(
+        0,
+        (now.getTime() - new Date(prev.lastReview).getTime()) / DAY_MS,
+      )
     : 0;
   const isNew = prev.state === "new" || prev.reps === 0;
   let { stability, difficulty } = prev;
@@ -67,7 +71,10 @@ export function schedule(
   } else if (isNew || state === "learning" || state === "relearning") {
     // First successful recall: graduation steps.
     const base = rating === 2 ? 1.2 : rating === 3 ? 2.5 : 5;
-    stability = Math.max(stability, base * (rating === 2 ? 0.8 : rating === 4 ? 1.3 : 1));
+    stability = Math.max(
+      stability,
+      base * (rating === 2 ? 0.8 : rating === 4 ? 1.3 : 1),
+    );
     state = "review";
     due = new Date(now.getTime() + stability * DAY_MS);
   } else {
@@ -75,10 +82,13 @@ export function schedule(
     const r = retrievability(stability, elapsedDays);
     const hardPenalty = rating === 2 ? 0.35 : rating === 4 ? 1.6 : 1;
     const difficultyFactor = (11 - difficulty) / 6; // harder cards grow slower
-    const growth = 1 + 1.8 * Math.max(0, 1 - r + 0.12) * difficultyFactor * hardPenalty;
+    const growth =
+      1 + 1.8 * Math.max(0, 1 - r + 0.12) * difficultyFactor * hardPenalty;
     stability = clamp(stability * growth, 0.5, 3650);
     if (rating === 2) stability = Math.max(1, stability * 0.75); // hard: gentler growth
-    due = new Date(now.getTime() + Math.max(1, intervalForStability(stability)) * DAY_MS);
+    due = new Date(
+      now.getTime() + Math.max(1, intervalForStability(stability)) * DAY_MS,
+    );
   }
 
   const intervalDays = Math.max(0, (due.getTime() - now.getTime()) / DAY_MS);
@@ -103,9 +113,12 @@ export function isDue(s: UserWordState, now = new Date()): boolean {
   return new Date(s.dueAt).getTime() <= now.getTime();
 }
 
-export function masteryBand(s: UserWordState | undefined): "new" | "learning" | "review" | "mastered" {
+export function masteryBand(
+  s: UserWordState | undefined,
+): "new" | "learning" | "review" | "mastered" {
   if (!s || s.state === "new") return "new";
-  if (s.state === "learning" || s.state === "relearning" || s.reps < 3) return "learning";
+  if (s.state === "learning" || s.state === "relearning" || s.reps < 3)
+    return "learning";
   if (s.stability >= 21 && s.reps >= 5) return "mastered";
   return "review";
 }

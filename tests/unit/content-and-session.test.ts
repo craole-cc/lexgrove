@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { ALL_WORDS, CONTENT_COUNTS, DECKS, wordById } from "@/lib/data/content";
-import { blankOutExample, buildSessionWords, sessionSizeForMinutes } from "@/lib/session";
+import {
+  blankOutExample,
+  buildSessionWords,
+  sessionSizeForMinutes,
+} from "@/lib/session";
 import { estimateLevel, PLACEMENT } from "@/lib/placement";
 import { fallbackCorrect, fallbackSentence } from "@/lib/ai-fallback";
 import { newWordState } from "@/lib/srs";
@@ -41,7 +45,8 @@ describe("bundled learning content", () => {
 
   it("decks reference real words", () => {
     const ids = new Set(ALL_WORDS.map((w) => w.id));
-    for (const d of DECKS) for (const id of d.wordIds) expect(ids.has(id)).toBe(true);
+    for (const d of DECKS)
+      for (const id of d.wordIds) expect(ids.has(id)).toBe(true);
   });
 });
 
@@ -58,7 +63,14 @@ describe("session building", () => {
   it("due words come before new words, level-near new words first", () => {
     const pool = ALL_WORDS.filter((w) => w.type === "vocab").slice(0, 40);
     const dueWord = pool[5];
-    const states = { [dueWord.id]: { ...newWordState(dueWord.id), dueAt: new Date(Date.now() - 1000).toISOString(), state: "review" as const, reps: 3 } };
+    const states = {
+      [dueWord.id]: {
+        ...newWordState(dueWord.id),
+        dueAt: new Date(Date.now() - 1000).toISOString(),
+        state: "review" as const,
+        reps: 3,
+      },
+    };
     const session = buildSessionWords(pool, states, "A1", 5);
     expect(session[0].id).toBe(dueWord.id);
     expect(session.length).toBe(5);
@@ -70,8 +82,12 @@ describe("session building", () => {
   });
 
   it("daily challenge selection is deterministic for a date", () => {
-    const a = seededShuffle(ALL_WORDS, hashString("2026-12-29")).slice(0, 5).map((w) => w.id);
-    const b = seededShuffle(ALL_WORDS, hashString("2026-12-29")).slice(0, 5).map((w) => w.id);
+    const a = seededShuffle(ALL_WORDS, hashString("2026-12-29"))
+      .slice(0, 5)
+      .map((w) => w.id);
+    const b = seededShuffle(ALL_WORDS, hashString("2026-12-29"))
+      .slice(0, 5)
+      .map((w) => w.id);
     expect(a).toEqual(b);
   });
 });
@@ -86,7 +102,10 @@ describe("placement estimator", () => {
 
 describe("AI fallback behaviour", () => {
   it("corrects capitalisation, punctuation and common mistakes kindly", () => {
-    const { corrected, feedback } = fallbackCorrect("i dont like alot of coffee", "like");
+    const { corrected, feedback } = fallbackCorrect(
+      "i dont like alot of coffee",
+      "like",
+    );
     expect(corrected[0]).toBe("I");
     expect(corrected).toContain("don't");
     expect(corrected).toContain("a lot");
@@ -95,7 +114,10 @@ describe("AI fallback behaviour", () => {
   });
 
   it("flags a missing target phrase", () => {
-    const { feedback } = fallbackCorrect("I went to the shop today.", "put off");
+    const { feedback } = fallbackCorrect(
+      "I went to the shop today.",
+      "put off",
+    );
     expect(feedback).toContain("put off");
   });
 

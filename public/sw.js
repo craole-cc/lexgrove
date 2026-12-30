@@ -1,16 +1,32 @@
 /* Lexgrove service worker: app-shell + study pages cached, offline fallback. */
 const CACHE = "lexgrove-v1";
-const CORE = ["/", "/offline", "/library", "/manifest.webmanifest", "/icon.svg"];
+const CORE = [
+  "/",
+  "/offline",
+  "/library",
+  "/manifest.webmanifest",
+  "/icon.svg",
+];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE).then((cache) => cache.addAll(CORE)).then(() => self.skipWaiting())
+    caches
+      .open(CACHE)
+      .then((cache) => cache.addAll(CORE))
+      .then(() => self.skipWaiting()),
   );
 });
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(
+          keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)),
+        ),
+      )
+      .then(() => self.clients.claim()),
   );
 });
 
@@ -32,22 +48,26 @@ self.addEventListener("fetch", (event) => {
         .catch(async () => {
           const cached = await caches.match(request);
           return cached || caches.match("/offline");
-        })
+        }),
     );
     return;
   }
 
   // Static assets: cache-first.
-  if (/\.(js|css|svg|png|jpg|webp|woff2?|txt)$/.test(url.pathname) || url.pathname.startsWith("/_next/static/")) {
+  if (
+    /\.(js|css|svg|png|jpg|webp|woff2?|txt)$/.test(url.pathname) ||
+    url.pathname.startsWith("/_next/static/")
+  ) {
     event.respondWith(
-      caches.match(request).then((cached) =>
-        cached ||
-        fetch(request).then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE).then((cache) => cache.put(request, copy));
-          return res;
-        })
-      )
+      caches.match(request).then(
+        (cached) =>
+          cached ||
+          fetch(request).then((res) => {
+            const copy = res.clone();
+            caches.open(CACHE).then((cache) => cache.put(request, copy));
+            return res;
+          }),
+      ),
     );
   }
 });
