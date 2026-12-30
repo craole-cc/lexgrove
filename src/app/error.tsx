@@ -1,4 +1,5 @@
 "use client";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 
 export default function ErrorPage({
@@ -8,6 +9,7 @@ export default function ErrorPage({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  const router = useRouter();
   return (
     <main className="mx-auto max-w-xl px-4 py-20 text-center" role="alert">
       <h1 className="font-display text-3xl font-semibold">
@@ -27,7 +29,7 @@ export default function ErrorPage({
         <Button
           variant="outline"
           onClick={() => {
-            window.location.href = "/";
+            router.push("/");
           }}
         >
           Go home
