@@ -70,8 +70,11 @@ export const metadata: Metadata = {
   // the :root/.dark tokens in globals.css). This is Dark Reader's official
   // opt-out meta: without it, the extension layers its own colour filter on
   // top of our dark palette, corrupting colours (blue links, muddy cast).
+  // content must be non-empty: Next drops meta tags with empty content,
+  // which left the lock tag absent from served HTML (hydration errors
+  // from data-darkreader-inline-* attributes on Lucide icons).
   other: {
-    "darkreader-lock": "",
+    "darkreader-lock": "true",
   },
 };
 
