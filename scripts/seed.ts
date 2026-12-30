@@ -96,16 +96,14 @@ async function main() {
     const uuid = wordIdBySlug.get(w.id);
     if (!uuid) continue;
     await supabase.from("word_examples").delete().eq("word_id", uuid);
-    const { error: exErr } = await supabase
-      .from("word_examples")
-      .insert(
-        w.examples.map((sentence, idx) => ({
-          word_id: uuid,
-          sentence,
-          is_primary: idx === 0,
-          sort_order: idx,
-        })),
-      );
+    const { error: exErr } = await supabase.from("word_examples").insert(
+      w.examples.map((sentence, idx) => ({
+        word_id: uuid,
+        sentence,
+        is_primary: idx === 0,
+        sort_order: idx,
+      })),
+    );
     if (exErr) throw new Error(`examples failed for ${w.id}: ${exErr.message}`);
     exampleCount += w.examples.length;
 

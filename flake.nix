@@ -10,25 +10,41 @@
     };
   };
 
-  outputs = {self, ...} @ inputs: let
-    inherit (inputs.nixpkgs) legacyPackages lib;
+  outputs = {
+    self,
+    nixpkgs,
+    treefmt,
+    ...
+  }: let
+    pname = "lexgrove";
+    inherit (nixpkgs) legacyPackages lib;
     inherit (lib.attrsets) genAttrs;
-    inherit (lib.lists) any;
+    inherit (lib.lists) any optionals;
     inherit (lib.meta) getExe;
     inherit (lib.sources) cleanSourceWith;
-    inherit (lib.strings) hasPrefix removePrefix;
+    inherit (lib.strings) hasPrefix optionalString removePrefix;
 
-    systems = [
-      "x86_64-linux"
-      "aarch64-linux"
-      "x86_64-darwin"
-      "aarch64-darwin"
-    ];
+    # Call `fn` for every supported system. It receives all of `pkgs` plus the
+    # shared extras below, so each output names only what it uses.
+    forAllSystems = fn:
+      genAttrs [
+        "x86_64-linux"
+        "aarch64-linux"
+        "x86_64-darwin"
+        "aarch64-darwin"
+      ] (system: let
+        pkgs = legacyPackages.${system};
+      in
+        fn (pkgs
+          // {
+            fmt = (treefmt.lib.evalModule pkgs treefmtConfig).config.build;
+            inherit (pkgs.stdenv) isLinux mkDerivation;
+            inherit (pkgs) pnpm;
+            inherit pkgs system;
+            nodejs = pkgs.nodejs_22;
+          }));
 
-    # Call `f` with the package set of every supported system.
-    forAllSystems = fn: genAttrs systems (system: fn legacyPackages.${system});
-
-    # Formatter configuration for `nix fmt`, the dev shell and `nix flake check`.
+    #? Formatter configuration for `nix fmt`, the dev shell and `nix flake check`.
     treefmtConfig = {
       projectRootFile = "flake.nix";
 
@@ -44,23 +60,23 @@
         };
       };
 
-      # Generated files that should be left alone.
+      #? Generated files that should be left alone.
       settings.global.excludes = [
         "pnpm-lock.yaml"
         "next-env.d.ts"
       ];
     };
-
-    treefmtFor = pkgs: (inputs.treefmt.lib.evalModule pkgs treefmtConfig).config.build;
   in {
     packages = forAllSystems (
-      pkgs: let
-        inherit (pkgs) fetchPnpmDeps nodejs_22 pnpm pnpmConfigHook;
-        inherit (pkgs.stdenv) hostPlatform mkDerivation;
-        inherit (hostPlatform) system;
-
-        pname = "lexgrove";
-
+      {
+        fetchPnpmDeps,
+        mkDerivation,
+        nodejs,
+        pnpm,
+        pnpmConfigHook,
+        system,
+        ...
+      }: let
         # Project source without local build artefacts / state.
         src = cleanSourceWith {
           src = ./.;
@@ -104,7 +120,7 @@
           };
 
           nativeBuildInputs = [
-            nodejs_22
+            nodejs
             pnpm
             # Runs `pnpm install --offline --frozen-lockfile` from the
             # prefetched store during the configure phase (needs `pnpmDeps`).
@@ -137,7 +153,7 @@
 
             cat > $out/bin/lexgrove <<'EOF'
             #!/bin/sh
-            exec ${getExe nodejs_22} ${placeholder "out"}/server.js "$@"
+            exec ${getExe nodejs} ${placeholder "out"}/server.js "$@"
             EOF
             chmod +x $out/bin/lexgrove
 
@@ -150,44 +166,39 @@
           };
         };
 
-        default = self.packages.${system}.lexgrove;
+        default = self.packages.${system}.${pname};
       }
     );
 
-    apps = forAllSystems (
-      pkgs: let
-        inherit (pkgs.stdenv.hostPlatform) system;
-      in {
-        default = {
-          type = "app";
-          program = getExe self.packages.${system}.default;
-          meta.description = "Run the Lexgrove web app";
-        };
-      }
-    );
+    apps = forAllSystems ({system, ...}: {
+      default = {
+        type = "app";
+        program = getExe self.packages.${system}.default;
+        meta.description = "Run the Lexgrove web app";
+      };
+    });
 
     devShells = forAllSystems (
-      pkgs: let
-        inherit (pkgs.stdenv) isLinux;
-      in {
-        default = pkgs.mkShell {
+      {
+        chromium,
+        fmt,
+        gh,
+        git,
+        gum,
+        isLinux,
+        mkShell,
+        nodejs,
+        openssh,
+        pnpm,
+        ...
+      }: {
+        default = mkShell {
           packages =
-            builtins.attrValues {
-              inherit
-                (pkgs)
-                nodejs_22
-                pnpm
-                git
-                gh # GitHub CLI (deploy keys, PRs)
-                openssh # ssh, ssh-keygen, ssh-add
-                gum # styled shell output
-                ;
-            }
-            ++ [(treefmtFor pkgs).wrapper]
-            ++ lib.optionals isLinux [pkgs.chromium];
+            [gh git gum nodejs openssh pnpm fmt.wrapper]
+            ++ optionals isLinux [chromium];
 
           # Point Playwright at the Nix Chromium (linux dev shell only).
-          PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH = lib.optionalString isLinux (lib.getExe pkgs.chromium);
+          PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH = optionalString isLinux (getExe chromium);
           NEXT_TELEMETRY_DISABLED = "1";
 
           shellHook = ''
@@ -219,11 +230,11 @@
     );
 
     #? `nix fmt`
-    formatter = forAllSystems (pkgs: (treefmtFor pkgs).wrapper);
+    formatter = forAllSystems ({fmt, ...}: fmt.wrapper);
 
     #? `nix flake check` fails on unformatted files.
-    checks = forAllSystems (pkgs: {
-      formatting = (treefmtFor pkgs).check self;
+    checks = forAllSystems ({fmt, ...}: {
+      formatting = fmt.check self;
     });
   };
 }
