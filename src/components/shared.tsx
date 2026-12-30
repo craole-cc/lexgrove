@@ -5,6 +5,7 @@ import { Volume2 } from "lucide-react";
 import { useStore } from "@/lib/store";
 import { highlight, cn } from "@/lib/utils";
 import { Button, buttonVariants } from "@/components/ui/button";
+import { APP_VERSION } from "@/lib/build-info";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -162,7 +163,7 @@ export function PageHeader({
   );
 }
 
-export function Footer() {
+export function Footer({ buildRevision = "" }: { buildRevision?: string }) {
   return (
     <footer className="border-t border-border bg-card/60">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-4">
@@ -220,6 +221,10 @@ export function Footer() {
       </div>
       <p className="border-t border-border py-4 text-center text-xs text-muted-foreground">
         © {new Date().getFullYear()} Lexgrove. Learn a little, every day.
+        <span className="mt-1 block">
+          v{APP_VERSION}
+          {buildRevision ? ` · build ${buildRevision.slice(0, 7)}` : ""}
+        </span>
       </p>
     </footer>
   );
