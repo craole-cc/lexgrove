@@ -90,7 +90,7 @@
           # All pnpm dependencies, fetched hermetically from pnpm-lock.yaml.
           # After changing dependencies in the lockfile, rebuild once and copy
           # the "got:" hash from the mismatch error into the line below.
-          pnpmDeps = pkgs.fetchPnpmDeps {
+          pnpmDeps = fetchPnpmDeps {
             inherit pname src pnpm;
             fetcherVersion = 2;
             hash = "sha256-zEdxcnfVvbw+5F/YROJ+ZRgN9NzrH4YozjvKZxQDKjU=";
@@ -160,7 +160,8 @@
       in {
         default = {
           type = "app";
-          program = lib.getExe self.packages.${system}.default;
+          program = getExe self.packages.${system}.default;
+          meta.description = "Run the Lexgrove web app";
         };
       }
     );
