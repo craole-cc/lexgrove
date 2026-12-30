@@ -7,7 +7,7 @@
  * translations and decks into Postgres.
  */
 import { createClient } from "@supabase/supabase-js";
-import { ALL_WORDS, CONTENT_COUNTS, DECKS } from "../src/lib/data/content";
+import { ALL_WORDS, CONTENT_COUNTS, DECKS } from "../src/content/generated";
 
 const url = process.env.SUPABASE_URL ?? process.env.NEXT_PUBLIC_SUPABASE_URL;
 const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;

@@ -1,0 +1,55 @@
+{
+	"title": "Lexgrove word entries (source-language core only; translations live in languages/)",
+	"$defs": {
+		"entry": {
+			"type": "object",
+			"required": [
+				"id",
+				"headword",
+				"type",
+				"pos",
+				"definition",
+				"cefr",
+				"topic",
+				"isPhrasal",
+				"examples",
+				"collocations",
+				"usageNote",
+				"synonyms",
+				"published"
+			],
+			"properties": {
+				"id": { "type": "string", "minLength": 1 },
+				"headword": { "type": "string", "minLength": 1 },
+				"type": { "enum": ["phrasal", "vocab", "idiom"] },
+				"ipa": { "type": "string" },
+				"pos": { "type": "string", "minLength": 1 },
+				"definition": { "type": "string", "minLength": 1 },
+				"cefr": { "enum": ["A1", "A2", "B1", "B2", "C1"] },
+				"topic": { "type": "string", "minLength": 1 },
+				"isPhrasal": { "type": "boolean" },
+				"separable": { "type": "boolean" },
+				"transitive": { "enum": ["transitive", "intransitive", "both"] },
+				"register": { "enum": ["informal", "formal", "neutral"] },
+				"examples": {
+					"type": "array",
+					"items": { "type": "string" },
+					"minItems": 1
+				},
+				"collocations": {
+					"type": "array",
+					"items": { "type": "string" },
+					"minItems": 1
+				},
+				"usageNote": { "type": "string" },
+				"synonyms": { "type": "array", "items": { "type": "string" } },
+				"related": { "type": "array", "items": { "type": "string" } },
+				"origin": { "type": "string" },
+				"published": { "type": "boolean" }
+			},
+			"additionalProperties": false
+		}
+	},
+	"type": "array",
+	"items": { "$ref": "#/$defs/entry" }
+}

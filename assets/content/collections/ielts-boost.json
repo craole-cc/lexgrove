@@ -1,0 +1,18 @@
+{
+  "id": "ielts-boost",
+  "name": "IELTS & Exam Boost",
+  "description": "Higher-level vocabulary and phrasal verbs examiners reward.",
+  "category": "Academic words",
+  "icon": "Target",
+  "cefr": "B2",
+  "goal": "exam",
+  "order": 9,
+  "any": [
+    {
+      "cefr": [
+        "B2",
+        "C1"
+      ]
+    }
+  ]
+}

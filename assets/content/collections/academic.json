@@ -1,0 +1,22 @@
+{
+  "id": "academic",
+  "name": "Academic Words",
+  "description": "Signposting, linking and the vocabulary of essays and exams.",
+  "category": "Academic words",
+  "icon": "BookOpen",
+  "cefr": "C1",
+  "goal": "exam",
+  "order": 6,
+  "any": [
+    {
+      "cefr": "C1"
+    },
+    {
+      "topic": [
+        "academic",
+        "linking",
+        "thinking"
+      ]
+    }
+  ]
+}

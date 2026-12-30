@@ -1,0 +1,19 @@
+{
+  "id": "travel",
+  "name": "Travel English",
+  "description": "Airport, hotel and directions language for confident trips.",
+  "category": "Travel",
+  "icon": "Plane",
+  "cefr": "A2",
+  "goal": "travel",
+  "order": 5,
+  "any": [
+    {
+      "topic": [
+        "travel",
+        "transport",
+        "places"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "business",
+  "name": "Business English",
+  "description": "Meetings, deadlines and polite workplace phrases that sound professional.",
+  "category": "Business English",
+  "icon": "Briefcase",
+  "cefr": "B1",
+  "goal": "work",
+  "order": 4,
+  "any": [
+    {
+      "topic": [
+        "business",
+        "work",
+        "jobs",
+        "money",
+        "meetings",
+        "professional"
+      ]
+    }
+  ]
+}

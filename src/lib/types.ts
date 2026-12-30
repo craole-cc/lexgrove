@@ -1,42 +1,18 @@
-export type Cefr = "A1" | "A2" | "B1" | "B2" | "C1";
-export type WordType = "phrasal" | "vocab" | "idiom";
+import type { Cefr, Collection, WordEntry, WordType } from "../content/generated/types";
+
+// Content types are generated from the assets/content schemas
+// (src/content/generated/types.ts) and re-exported here during the
+// layer-separation transition, so app code keeps importing types from
+// @/lib/types. Phase 3 removes this shim.
+export type { Cefr, WordEntry, WordType };
+
+/** Pre-rename name for Collection; removed in Phase 3. */
+export type Deck = Collection;
 export type CardType = "flip" | "fill" | "match" | "listen" | "builder";
 export type Rating = 1 | 2 | 3 | 4; // Again, Hard, Good, Easy
 export type SrsState = "new" | "learning" | "review" | "relearning";
 
-export interface WordEntry {
-	id: string;
-	headword: string;
-	type: WordType;
-	ipa?: string;
-	pos: string;
-	definition: string;
-	cefr: Cefr;
-	topic: string;
-	isPhrasal: boolean;
-	separable?: boolean;
-	transitive?: "transitive" | "intransitive" | "both";
-	register?: "informal" | "formal" | "neutral";
-	examples: string[];
-	collocations: string[];
-	usageNote: string;
-	synonyms: string[];
-	related?: string[];
-	origin?: string;
-	published: boolean;
-	translations: Partial<Record<string, string>>;
-}
 
-export interface Deck {
-	id: string;
-	name: string;
-	description: string;
-	category: string;
-	cefr?: Cefr | "all";
-	goal?: string;
-	wordIds: string[];
-	icon: string;
-}
 
 export interface UserWordState {
 	wordId: string;
