@@ -31,6 +31,7 @@ export function AiClient() {
 	const [result, setResult] = useState("");
 	const [corrected, setCorrected] = useState("");
 	const [source, setSource] = useState("");
+	const [capped, setCapped] = useState(false);
 	const [loading, setLoading] = useState(false);
 	const [sentence, setSentence] = useState("");
 	const [savedMsg, setSavedMsg] = useState("");
@@ -85,6 +86,7 @@ export function AiClient() {
 			setResult(data.text ?? "");
 			setCorrected(data.corrected ?? "");
 			setSource(data.source ?? "");
+			setCapped(data.capped === true);
 			incrementAiUsage();
 		} catch (e) {
 			toast.error(
@@ -119,6 +121,8 @@ export function AiClient() {
 						<strong>
 							{source === "ai"
 								? "live AI model"
+								: capped
+								? "built-in practice mode (today's live AI allowance used — back tomorrow)"
 								: "built-in practice mode (no AI key configured — set AI_API_KEY to upgrade)"}
 						</strong>
 						.{" "}

@@ -7,7 +7,7 @@ import { FEATURES } from "@/lib/features";
 export const metadata: Metadata = {
 	title: "Pricing",
 	description:
-		"Lexgrove Free is free forever. Pro adds unlimited AI practice, advanced statistics, exports and offline downloads.",
+		"Lexgrove Free is free forever, including a daily AI Coach allowance. Pro adds unlimited AI practice, advanced statistics, exports and offline downloads.",
 };
 
 const ROWS: [string, boolean | string, boolean | string][] = [
@@ -85,7 +85,7 @@ export default function PricingPage() {
 						</span>
 					</p>
 					<p className="mt-3 text-sm text-muted-foreground">
-						For exam candidates and professionals who want the AI Coach and full
+						For exam candidates and professionals who want unlimited AI Coach practice and full
 						data.
 					</p>
 					<Link
