@@ -37,7 +37,7 @@ async function main() {
       "To seed a real Supabase project:",
       "  1. Create a project at https://supabase.com",
       "  2. Run supabase/migrations/20261229000000_init.sql (SQL editor or `supabase db push`)",
-      "  3. Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in .env.local",
+      "  3. Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in .env",
       "  4. Re-run: pnpm db:seed",
     ].join("\n"));
     return;

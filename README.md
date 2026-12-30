@@ -64,7 +64,7 @@ Notes:
 - Build on the same platform you deploy to: pnpm installs native optional
   dependencies (SWC, sharp) for the build platform only.
 - Optional hosted features are still env-driven — copy `.env.example` to
-  `.env.local` inside the shell exactly as in the non-Nix flow.
+  `.env` inside the shell exactly as in the non-Nix flow.
 
 ## Seeded content
 
@@ -82,7 +82,7 @@ Counts are asserted by `pnpm db:seed` and covered by a unit test.
 Copy the template and fill in what you have — everything is optional:
 
 ```bash
-cp .env.example .env.local
+cp .env.example .env
 ```
 
 | Variable | Required for | Notes |
@@ -105,7 +105,7 @@ cp .env.example .env.local
 3. Authentication → Providers: enable **Email** (magic link) and **Google**
    (create a Google OAuth client in Google Cloud, add its secret, and add your
    app URL + `/login` to the authorized redirect URIs).
-4. Put the project URL + anon key in `.env.local`.
+4. Put the project URL + anon key in `.env`.
 5. Seed the content (idempotent — safe to re-run):
 
    ```bash
