@@ -33,7 +33,7 @@ export function Logo() {
       <span className="grid size-9 place-items-center rounded-xl bg-primary text-primary-foreground shadow-sm">
         <Sprout className="size-5" aria-hidden />
       </span>
-      Lex<span className="text-primary">grove</span>
+      <span>Lex<span className="text-primary">grove</span></span>
     </Link>
   );
 }
