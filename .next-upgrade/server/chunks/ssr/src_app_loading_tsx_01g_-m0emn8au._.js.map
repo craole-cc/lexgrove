@@ -1,0 +1,9 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 0, "column": 38}, "map": {"version":3,"sources":["../../../../src/app/loading.tsx"],"sourcesContent":["export default function Loading() {\n\treturn (\n\t\t<main\n\t\t\tclassName=\"mx-auto max-w-6xl px-4 py-12\"\n\t\t\taria-busy=\"true\"\n\t\t\taria-label=\"Loading\"\n\t\t>\n\t\t\t<div className=\"h-10 w-64 animate-pulse rounded-xl bg-muted\" />\n\t\t\t<div className=\"mt-4 h-5 w-96 max-w-full animate-pulse rounded-lg bg-muted\" />\n\t\t\t<div className=\"mt-8 grid gap-4 sm:grid-cols-3\">\n\t\t\t\t{[0, 1, 2].map((i) => (\n\t\t\t\t\t<div key={i} className=\"h-40 animate-pulse rounded-2xl bg-muted\" />\n\t\t\t\t))}\n\t\t\t</div>\n\t\t\t<p className=\"sr-only\">Loading Lexgrove…</p>\n\t\t</main>\n\t);\n}\n"],"names":["Loading","className","map","i"],"mappings":"kCAAe,SAASA,EACvB,MACC,CAAA,EAAA,EAAA,IAAA,EAAC,OAAA,CACAC,UAAU,+BACV,YAAU,OACV,aAAW,oBAEX,CAAA,EAAA,EAAA,GAAA,EAAC,MAAA,CAAIA,UAAU,gDACf,CAAA,EAAA,EAAA,GAAA,EAAC,MAAA,CAAIA,UAAU,+DACf,CAAA,EAAA,EAAA,GAAA,EAAC,MAAA,CAAIA,UAAU,0CACb,CAAC,EAAG,EAAG,EAAE,CAACC,GAAG,CAAC,AAACC,GACf,CAAA,EAAA,EAAA,GAAA,EAAC,MAAA,CAAYF,UAAU,2CAAbE,MAGZ,CAAA,EAAA,EAAA,GAAA,EAAC,IAAA,CAAEF,UAAU,mBAAU,wBAG1B"}},
+    {"offset": {"line": 0, "column": 598}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 605}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
+    {"offset": {"line": 0, "column": 632}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
+}

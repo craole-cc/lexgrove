@@ -1,0 +1,3 @@
+module.exports=[2747,a=>{"use strict";var b=a.i(18383);a.s(["default",0,function(){return(0,b.jsxs)("main",{className:"mx-auto max-w-6xl px-4 py-12","aria-busy":"true","aria-label":"Loading",children:[(0,b.jsx)("div",{className:"h-10 w-64 animate-pulse rounded-xl bg-muted"}),(0,b.jsx)("div",{className:"mt-4 h-5 w-96 max-w-full animate-pulse rounded-lg bg-muted"}),(0,b.jsx)("div",{className:"mt-8 grid gap-4 sm:grid-cols-3",children:[0,1,2].map(a=>(0,b.jsx)("div",{className:"h-40 animate-pulse rounded-2xl bg-muted"},a))}),(0,b.jsx)("p",{className:"sr-only",children:"Loading Lexgrove…"})]})}])},25210,function(a){a.n(a.i(2747))}];
+
+//# sourceMappingURL=src_app_loading_tsx_01g_-m0emn8au._.js.map

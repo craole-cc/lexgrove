@@ -1,0 +1,3 @@
+module.exports=[67354,a=>{"use strict";var b=a.i(45011);a.n(b)},93695,(a,b,c)=>{b.exports=a.x("next/dist/shared/lib/no-fallback-error.external.js",()=>require("next/dist/shared/lib/no-fallback-error.external.js"))},45011,(a,b,c)=>{let{createClientModuleProxy:d}=a.r(13053);a.n(d("[project]/node_modules/.pnpm/next@16.5.3_@babel+core@7.29.21_@playwright+test@1.66.1_@types+node@26.6.12_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/next/dist/client/components/builtin/global-error.js"))},25327,function(a){a.n(a.i(67354))}];
+
+//# sourceMappingURL=%5Broot-of-the-server%5D__1gqchfj7nq-ax._.js.map
