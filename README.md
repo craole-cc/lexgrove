@@ -1,10 +1,13 @@
-# PhraseCraft — Learn Real English
+# Lexgrove — Grow your words.
 
-A complete, production-quality vocabulary platform for English learners (CEFR A1–C1):
-225+ phrasal verbs, 310+ core words and 52 idioms, FSRS spaced repetition, five card
-types, practice games, an AI coach with a built-in fallback, progress analytics,
-achievements, an admin area, PWA offline study — and the app runs **with zero
-configuration** in a local-first demo mode.
+Lexgrove is a vocabulary-building app: FSRS spaced repetition, five card types,
+practice games, an AI coach with a built-in fallback, progress analytics,
+achievements, an admin area and PWA offline study — running **with zero
+configuration** in a local-first demo mode. English is the current focus
+(225+ phrasal verbs, 310+ core words and 52 idioms for CEFR A1–C1 learners);
+other languages, translation, lessons and exercises are planned as the grove grows.
+
+Source: https://github.com/craole-cc/lexgrove
 
 ![Stack](https://img.shields.io/badge/Next.js-15-blue) ![TypeScript](https://img.shields.io/badge/TypeScript-strict-blue) ![Tailwind](https://img.shields.io/badge/TailwindCSS-v4-38bdf8)
 
@@ -41,7 +44,7 @@ pnpm test           # unit tests
 pnpm test:e2e       # uses the Nix Chromium via PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH
 
 # Build the production app as a Nix package (Next.js standalone output)
-nix build           # result/bin/phrasecraft  (honours PORT/HOSTNAME env vars)
+nix build           # result/bin/lexgrove  (honours PORT/HOSTNAME env vars)
 
 # Or run it directly
 nix run             # serves on http://localhost:3000
@@ -84,7 +87,7 @@ cp .env.example .env.local
 
 | Variable | Required for | Notes |
 | --- | --- | --- |
-| `NEXT_PUBLIC_APP_URL` | Correct canonical/OG URLs in production | defaults to `https://phrasecraft.app` |
+| `NEXT_PUBLIC_APP_URL` | Correct canonical/OG URLs in production | defaults to `http://localhost:3000` — set it to your production domain in your host's env vars once you have one (Supabase redirect URLs must match it too) |
 | `NEXT_PUBLIC_SUPABASE_URL` | Hosted auth + database | enables magic links & Google OAuth |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Hosted mode (browser) | safe to expose; RLS protects data |
 | `SUPABASE_SERVICE_ROLE_KEY` | `pnpm db:seed` only | **secret** — bypasses RLS; server-side only |

@@ -4,7 +4,7 @@ import { Check } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { FEATURES } from "@/lib/features";
 
-export const metadata: Metadata = { title: "Pricing", description: "PhraseCraft Free is free forever. Pro adds unlimited AI practice, advanced statistics, exports and offline downloads." };
+export const metadata: Metadata = { title: "Pricing", description: "Lexgrove Free is free forever. Pro adds unlimited AI practice, advanced statistics, exports and offline downloads." };
 
 const ROWS: [string, boolean | string, boolean | string][] = [
   ["Vocabulary library (580+ phrases)", true, true],

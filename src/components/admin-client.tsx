@@ -84,7 +84,7 @@ export function AdminClient() {
         <ShieldAlert className="mx-auto size-12 text-warning" aria-hidden />
         <h1 className="mt-3 font-display text-3xl font-semibold">Admins only</h1>
         <p className="mt-2 text-muted-foreground">The admin area is protected by role (Supabase <code>profiles.role</code> + Row Level Security in hosted mode). Your account ({profile.email}) is a learner account.</p>
-        <Button className="mt-5" onClick={() => { signInDemo("Demo Admin", "admin@phrasecraft.demo", "admin"); document.cookie = "pc-role=admin; path=/; max-age=2592000; samesite=lax"; toast.success("Signed in as demo admin for this device."); }}>Continue as demo admin</Button>
+        <Button className="mt-5" onClick={() => { signInDemo("Demo Admin", "admin@lexgrove.demo", "admin"); document.cookie = "lg-role=admin; path=/; max-age=2592000; samesite=lax"; toast.success("Signed in as demo admin for this device."); }}>Continue as demo admin</Button>
       </div>
     );
   }

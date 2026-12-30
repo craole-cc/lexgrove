@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/controls";
 import { Badge } from "@/components/ui/card";
 import { CefrBadge, EmptyState, SpeakButton } from "@/components/shared";
 import { useAllWords, useAllDecks, useStore } from "@/lib/store";
+import { LAST_SESSION_KEY } from "@/lib/storage";
 import { buildCards, buildSessionWords, sessionSizeForMinutes, blankOutExample, distractorDefinitions, builderShuffle, formatInterval, type StudyCard } from "@/lib/session";
 import { newWordState, schedule } from "@/lib/srs";
 import { answersMatch, isClose } from "@/lib/answers";
@@ -114,7 +115,7 @@ export function StudyClient() {
     setFlipped(false);
     setStartedAt(Date.now());
     setCardStartedAt(Date.now());
-    localStorage.setItem("phrasecraft-last-session", JSON.stringify({ at: new Date().toISOString(), wordIds: poolWords.map((w) => w.id) }));
+    localStorage.setItem(LAST_SESSION_KEY, JSON.stringify({ at: new Date().toISOString(), wordIds: poolWords.map((w) => w.id) }));
   }
 
   function resetCardState() {

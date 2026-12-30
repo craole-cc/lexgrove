@@ -293,13 +293,13 @@ function DailyChallenge({ pool, phrasal, todayKey, existing, onExit, recordRevie
 
   async function shareResult(text: string) {
     if (navigator.share) {
-      try { await navigator.share({ title: "PhraseCraft Daily Challenge", text }); return; } catch { /* user cancelled */ }
+      try { await navigator.share({ title: "Lexgrove Daily Challenge", text }); return; } catch { /* user cancelled */ }
     }
     copyResult(text);
   }
 
   if (existing && !started) {
-    const text = `I scored ${existing.score}/${existing.total} on the PhraseCraft Daily Challenge (${existing.date}). Can you beat it?`;
+    const text = `I scored ${existing.score}/${existing.total} on the Lexgrove Daily Challenge (${existing.date}). Can you beat it?`;
     return (
       <div className="mx-auto max-w-xl py-8">
         <Button variant="ghost" onClick={onExit}>← Practice hub</Button>
@@ -319,7 +319,7 @@ function DailyChallenge({ pool, phrasal, todayKey, existing, onExit, recordRevie
       <div className="mx-auto max-w-xl py-8 text-center">
         <span className="mx-auto grid size-16 place-items-center rounded-full bg-warning text-white"><CalendarCheck className="size-8" aria-hidden /></span>
         <h1 className="mt-4 font-display text-3xl font-semibold">Daily Challenge — {todayKey}</h1>
-        <p className="mt-2 text-muted-foreground">Five questions. Identical for every PhraseCraft learner today, so scores are honestly comparable. {existing ? "This run is practice only and will not overwrite today’s saved result." : "Your result feeds your spaced-repetition schedule too."}</p>
+        <p className="mt-2 text-muted-foreground">Five questions. Identical for every Lexgrove learner today, so scores are honestly comparable. {existing ? "This run is practice only and will not overwrite today’s saved result." : "Your result feeds your spaced-repetition schedule too."}</p>
         <Button size="lg" className="mt-5" onClick={() => setStarted(true)}><Play aria-hidden /> Start challenge</Button>
         <div className="mt-3"><Button variant="ghost" onClick={onExit}>Back</Button></div>
       </div>
@@ -327,7 +327,7 @@ function DailyChallenge({ pool, phrasal, todayKey, existing, onExit, recordRevie
   }
 
   if (finished && savedScore !== null) {
-    const text = `I scored ${savedScore}/${questions.length} on the PhraseCraft Daily Challenge (${todayKey}). Can you beat it?`;
+    const text = `I scored ${savedScore}/${questions.length} on the Lexgrove Daily Challenge (${todayKey}). Can you beat it?`;
     return (
       <div className="mx-auto max-w-xl py-8">
         <ResultCard date={todayKey} score={savedScore} total={questions.length} />
@@ -408,7 +408,7 @@ function ResultCard({ date, score, total }: { date: string; score: number; total
   const pct = total ? Math.round((score / total) * 100) : 0;
   return (
     <div className="grain relative overflow-hidden rounded-[1.75rem] bg-primary p-8 text-center text-primary-foreground shadow-[var(--shadow-soft)]" role="img" aria-label={`Daily challenge result: ${score} out of ${total} on ${date}`}>
-      <p className="relative text-xs font-bold uppercase tracking-[0.2em] opacity-80">PhraseCraft Daily Challenge</p>
+      <p className="relative text-xs font-bold uppercase tracking-[0.2em] opacity-80">Lexgrove Daily Challenge</p>
       <p className="relative mt-3 font-display text-6xl font-bold">{score}<span className="text-3xl opacity-75">/{total}</span></p>
       <div className="relative mx-auto mt-3 h-3 max-w-xs overflow-hidden rounded-full bg-white/25"><div className="h-full bg-white" style={{ width: `${pct}%` }} /></div>
       <p className="relative mt-3 text-sm opacity-90">{pct >= 80 ? "Outstanding — that is real fluency showing." : pct >= 60 ? "Solid work. A few phrases to revisit tomorrow." : "Good effort — those tricky ones are now in your review schedule."}</p>

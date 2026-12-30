@@ -11,11 +11,11 @@ import { FEATURES } from "@/lib/features";
 import { cn } from "@/lib/utils";
 
 const FAQS = [
-  ["What is spaced repetition, and why does it work?", "PhraseCraft schedules each word for review just before you are likely to forget it. This spacing effect is one of the most replicated findings in learning science: shorter, well-timed reviews beat long cramming sessions for long-term memory."],
+  ["What is spaced repetition, and why does it work?", "Lexgrove schedules each word for review just before you are likely to forget it. This spacing effect is one of the most replicated findings in learning science: shorter, well-timed reviews beat long cramming sessions for long-term memory."],
   ["Which level should I choose?", "Levels follow CEFR (A1–C1). If you are unsure, take the 2-minute placement test — it estimates your level and explains what each level means for your goals. You can change your level any time in Settings."],
-  ["Do phrasal verbs really matter for exams and work?", "Yes. Phrasal verbs are everywhere in spoken English and in IELTS/TOEFL listening and speaking. Examiners also reward natural collocations, and PhraseCraft teaches separability (put it off, not put off it) so you sound correct, not just understandable."],
-  ["Can I study offline?", "Yes. Open a deck once while online and your study session is cached. In the installed app (PWA) PhraseCraft also works fully offline, and your progress syncs when you are back online in Supabase mode."],
-  ["Is there an app for my phone?", "PhraseCraft is a Progressive Web App: open it in your phone browser and choose “Add to Home Screen”. You get a full-screen app with offline study, no app-store download needed."],
+  ["Do phrasal verbs really matter for exams and work?", "Yes. Phrasal verbs are everywhere in spoken English and in IELTS/TOEFL listening and speaking. Examiners also reward natural collocations, and Lexgrove teaches separability (put it off, not put off it) so you sound correct, not just understandable."],
+  ["Can I study offline?", "Yes. Open a deck once while online and your study session is cached. In the installed app (PWA) Lexgrove also works fully offline, and your progress syncs when you are back online in Supabase mode."],
+  ["Is there an app for my phone?", "Lexgrove is a Progressive Web App: open it in your phone browser and choose “Add to Home Screen”. You get a full-screen app with offline study, no app-store download needed."],
   ["What does Pro include, and can I cancel?", "Free covers the full library and core study system. Pro adds unlimited sessions, the AI Coach, advanced statistics and offline downloads. Billing is switched on with a feature flag; until then the Free plan is yours with no card required, and you can cancel any future subscription in two taps."],
 ];
 
@@ -41,10 +41,10 @@ export function LandingClient() {
               <Sparkles className="size-3.5" aria-hidden /> Spaced repetition · A1–C1
             </p>
             <h1 className="mt-5 font-display text-5xl font-semibold leading-[1.04] tracking-tight sm:text-6xl">
-              Real English, <span className="italic text-primary">remembered</span> for life.
+              Grow your <span className="italic text-primary">words</span>.
             </h1>
             <p className="mt-5 max-w-xl text-lg text-muted-foreground">
-              Master phrasal verbs, idioms and everyday vocabulary in 5-minute sessions that adapt to your memory.
+              Build vocabulary in five-minute sessions that adapt to your memory. English phrasal verbs, idioms and everyday words to start — more languages growing soon.
               No cramming. No forgetting everything next week.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
@@ -89,7 +89,7 @@ export function LandingClient() {
 
       {/* How it works */}
       <section aria-labelledby="how-heading" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-        <Reveal><h2 id="how-heading" className="text-center font-display text-3xl font-semibold sm:text-4xl">How PhraseCraft works</h2>
+        <Reveal><h2 id="how-heading" className="text-center font-display text-3xl font-semibold sm:text-4xl">How Lexgrove works</h2>
         <p className="mx-auto mt-3 max-w-2xl text-center text-muted-foreground">Three simple steps, repeated for a few minutes a day, move words from “I have seen that” to “I can use that”.</p></Reveal>
         <div className="mt-10 grid gap-5 md:grid-cols-3">
           {[
@@ -113,7 +113,7 @@ export function LandingClient() {
         <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-14 sm:px-6 lg:grid-cols-2">
           <Reveal>
             <h2 id="method-heading" className="font-display text-3xl font-semibold sm:text-4xl">Built on how memory actually works</h2>
-            <p className="mt-3 text-muted-foreground">PhraseCraft does not rely on motivation alone. Every review time is calculated from your personal recall pattern, and every card type is chosen to strengthen a different kind of memory — recognition, production, listening and spelling.</p>
+            <p className="mt-3 text-muted-foreground">Lexgrove does not rely on motivation alone. Every review time is calculated from your personal recall pattern, and every card type is chosen to strengthen a different kind of memory — recognition, production, listening and spelling.</p>
             <ul className="mt-5 space-y-2.5 text-sm">
               {["FSRS scheduling: stability-weighted intervals, not fixed rounds", "Immediate, specific feedback on every mistake", "Separability and register taught explicitly for phrasal verbs", "Daily goals from 5 minutes — consistency beats intensity"].map((t) => (
                 <li key={t} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />{t}</li>
@@ -148,7 +148,7 @@ export function LandingClient() {
             { icon: Timer, t: "Speed round & builder", d: "Sixty seconds, as many phrasal verbs as you can. Plus a drag-and-drop particle builder. Every game feeds your spaced-repetition schedule." },
             { icon: Bot, t: "AI Coach with a safety net", d: "Explain this word, write a sentence for my level, or get friendly correction on your own sentences. Works even without an AI key, with clear fallbacks." },
             { icon: Trophy, t: "Progress you can see", d: "Streaks, heatmaps, 30-day charts, per-deck mastery and achievement badges — proof you are improving, especially on the days motivation dips." },
-            { icon: Sparkles, t: "Offline & on any device", d: "Install PhraseCraft as an app, cache a deck, and study on the bus. Large tap targets and full keyboard support make sessions comfortable one-handed." },
+            { icon: Sparkles, t: "Offline & on any device", d: "Install Lexgrove as an app, cache a deck, and study on the bus. Large tap targets and full keyboard support make sessions comfortable one-handed." },
           ].map((f, i) => (
             <Reveal key={f.t} delay={i * 0.08}>
               <article className="h-full rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)] transition hover:-translate-y-1">

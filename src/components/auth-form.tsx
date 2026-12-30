@@ -35,8 +35,8 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
   async function finishDemo(displayName: string, mail: string, role: "user" | "admin" = "user") {
     signInDemo(displayName || mail.split("@")[0], mail, role);
     if (role === "admin") {
-      document.cookie = "pc-session=admin; path=/; max-age=2592000; samesite=lax";
-      document.cookie = "pc-role=admin; path=/; max-age=2592000; samesite=lax";
+      document.cookie = "lg-session=admin; path=/; max-age=2592000; samesite=lax";
+      document.cookie = "lg-role=admin; path=/; max-age=2592000; samesite=lax";
     }
     toast.success(role === "admin" ? "Welcome back, admin." : `Welcome${mode === "signup" ? "" : " back"}, ${displayName || mail.split("@")[0]}!`);
     // Hard navigation: a pre-sign-in prefetch of the target may have cached the
@@ -107,11 +107,11 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
         <svg aria-hidden viewBox="0 0 24 24" className="size-4"><path fill="#4285F4" d="M23.5 12.3c0-.9-.1-1.5-.3-2.2H12v4.3h6.5a5.6 5.6 0 0 1-2.4 3.7v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.9-3c-1 .7-2.4 1.2-4 1.2-3.1 0-5.7-2.1-6.6-4.9H1.3v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.4 14.4A7.2 7.2 0 0 1 5 12c0-.8.1-1.6.4-2.4V6.5H1.3a12 12 0 0 0 0 11l4.1-3.1z"/><path fill="#EA4335" d="M12 4.7c1.8 0 3 .8 3.7 1.4l2.7-2.6A11.9 11.9 0 0 0 12 0a12 12 0 0 0-10.7 6.5l4.1 3.1C6.3 6.8 8.9 4.7 12 4.7z"/></svg>
         Continue with Google
       </Button>
-      <Button type="button" variant="ghost" className="mt-2 w-full text-muted-foreground" onClick={() => finishDemo("Demo Admin", "admin@phrasecraft.demo", "admin")} disabled={busy}>
+      <Button type="button" variant="ghost" className="mt-2 w-full text-muted-foreground" onClick={() => finishDemo("Demo Admin", "admin@lexgrove.demo", "admin")} disabled={busy}>
         <ShieldCheck aria-hidden /> Continue as demo admin (explore Admin)
       </Button>
       <p className="mt-4 text-center text-sm text-muted-foreground">
-        {mode === "signup" ? <>Already have an account? <Link className="font-semibold text-primary hover:underline" href="/login">Sign in</Link></> : <>New to PhraseCraft? <Link className="font-semibold text-primary hover:underline" href="/signup">Create a free account</Link></>}
+        {mode === "signup" ? <>Already have an account? <Link className="font-semibold text-primary hover:underline" href="/login">Sign in</Link></> : <>New to Lexgrove? <Link className="font-semibold text-primary hover:underline" href="/signup">Create a free account</Link></>}
       </p>
       <p className="mt-3 text-center text-xs text-muted-foreground">By continuing you agree to our <Link className="underline" href="/terms">Terms</Link> and <Link className="underline" href="/privacy">Privacy Policy</Link>.</p>
     </div>

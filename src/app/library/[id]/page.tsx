@@ -9,7 +9,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   return {
     title: `${w.headword} — meaning, examples & audio`,
     description: `${w.headword} (${w.cefr}): ${w.definition}. ${w.examples[0] ?? ""}`.slice(0, 160),
-    openGraph: { title: `${w.headword} · PhraseCraft`, description: w.definition, type: "website" },
+    openGraph: { title: `${w.headword} · Lexgrove`, description: w.definition, type: "website" },
   };
 }
 

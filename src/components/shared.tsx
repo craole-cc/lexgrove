@@ -100,8 +100,8 @@ export function Footer() {
     <footer className="border-t border-border bg-card/60">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-4">
         <div>
-          <p className="font-display text-xl font-semibold">PhraseCraft</p>
-          <p className="mt-2 text-sm text-muted-foreground">Real English, remembered for life. Short sessions, spaced repetition, natural phrasal verbs.</p>
+          <p className="font-display text-xl font-semibold">Lexgrove</p>
+          <p className="mt-2 text-sm text-muted-foreground">Grow your words. Short sessions, spaced repetition, vocabulary that sticks — English first, more languages growing soon.</p>
         </div>
         <nav aria-label="Product" className="space-y-2 text-sm">
           <p className="font-semibold">Product</p>
@@ -122,7 +122,7 @@ export function Footer() {
           <Link className="block hover:text-primary" href="/offline">Offline study</Link>
         </nav>
       </div>
-      <p className="border-t border-border py-4 text-center text-xs text-muted-foreground">© {new Date().getFullYear()} PhraseCraft. Learn a little, every day.</p>
+      <p className="border-t border-border py-4 text-center text-xs text-muted-foreground">© {new Date().getFullYear()} Lexgrove. Learn a little, every day.</p>
     </footer>
   );
 }

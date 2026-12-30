@@ -2,16 +2,16 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { BookOpen, Bot, CalendarDays, Flame, GraduationCap, LayoutDashboard, LogOut, Menu, Play, Search, Settings as SettingsIcon, Shield, X, Zap } from "lucide-react";
+import { BookOpen, Bot, CalendarDays, Flame, GraduationCap, LayoutDashboard, LogOut, Menu, Play, Search, Settings as SettingsIcon, Shield, Sprout, X, Zap } from "lucide-react";
 import { useStore } from "@/lib/store";
 import { cn } from "@/lib/utils";
 import { Button, buttonVariants } from "@/components/ui/button";
 
 export function Logo() {
   return (
-    <Link href="/" className="flex items-center gap-2 font-display text-xl font-bold tracking-tight" aria-label="PhraseCraft home">
-      <span className="grid size-9 place-items-center rounded-xl bg-primary text-primary-foreground shadow-sm"><Zap className="size-5" aria-hidden /></span>
-      Phrase<span className="text-primary">Craft</span>
+    <Link href="/" className="flex items-center gap-2 font-display text-xl font-bold tracking-tight" aria-label="Lexgrove home">
+      <span className="grid size-9 place-items-center rounded-xl bg-primary text-primary-foreground shadow-sm"><Sprout className="size-5" aria-hidden /></span>
+      Lex<span className="text-primary">grove</span>
     </Link>
   );
 }
@@ -82,7 +82,7 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
     if (hydrated && !profile) router.replace(`/login?next=${encodeURIComponent(pathname)}`);
   }, [hydrated, profile, router, pathname]);
   if (!hydrated) {
-    return <div className="mx-auto max-w-3xl px-4 py-16" aria-busy="true"><div className="h-8 w-56 animate-pulse rounded-lg bg-muted" /><div className="mt-4 h-40 animate-pulse rounded-2xl bg-muted" /><p className="mt-3 text-sm text-muted-foreground">Loading your PhraseCraft…</p></div>;
+    return <div className="mx-auto max-w-3xl px-4 py-16" aria-busy="true"><div className="h-8 w-56 animate-pulse rounded-lg bg-muted" /><div className="mt-4 h-40 animate-pulse rounded-2xl bg-muted" /><p className="mt-3 text-sm text-muted-foreground">Loading your Lexgrove…</p></div>;
   }
   if (!profile) return null;
   return <>{children}</>;
@@ -153,7 +153,7 @@ export function OnboardingPrompt() {
   return (
     <div className="mb-6 flex flex-wrap items-center gap-3 rounded-2xl border border-primary/30 bg-primary/10 p-4" role="status">
       <GraduationCap className="size-6 text-primary" aria-hidden />
-      <p className="flex-1 text-sm"><strong>Finish setting up PhraseCraft</strong> — tell us your goal and level so your deck fits you.</p>
+      <p className="flex-1 text-sm"><strong>Finish setting up Lexgrove</strong> — tell us your goal and level so your deck fits you.</p>
       <Button size="sm" onClick={() => router.push("/onboarding")}>Set up my plan</Button>
       <Button variant="ghost" size="sm" onClick={() => router.push("/placement")}>Take placement test</Button>
     </div>

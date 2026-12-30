@@ -110,6 +110,6 @@ test("daily challenge can be completed and shows a result card", async ({ page }
     await page.waitForTimeout(1300);
   }
 
-  await expect(page.getByText(/PhraseCraft Daily Challenge/i)).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByText(/Lexgrove Daily Challenge/i)).toBeVisible({ timeout: 15_000 });
   await expect(page.getByRole("button", { name: /copy result/i })).toBeVisible();
 });

@@ -29,7 +29,7 @@ export function CommandPalette() {
 
   return (
     <div className="fixed inset-0 z-[100] flex items-start justify-center bg-black/50 p-4 pt-[10vh]" role="presentation" onClick={() => setOpen(false)}>
-      <div className="w-full max-w-xl overflow-hidden rounded-2xl border border-border bg-card shadow-2xl" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label="Search PhraseCraft">
+      <div className="w-full max-w-xl overflow-hidden rounded-2xl border border-border bg-card shadow-2xl" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label="Search Lexgrove">
         <Command label="Search">
           <div className="flex items-center border-b border-border px-4">
             <input autoFocus value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search words, decks, pages… (⌘K)" className="h-12 w-full bg-transparent text-sm outline-none" aria-label="Search words and pages" />

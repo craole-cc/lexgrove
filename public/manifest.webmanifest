@@ -1,7 +1,7 @@
 {
-  "name": "PhraseCraft — Learn Real English",
-  "short_name": "PhraseCraft",
-  "description": "Phrasal verbs and vocabulary with spaced repetition. Short sessions, offline study.",
+  "name": "Lexgrove — Grow your words.",
+  "short_name": "Lexgrove",
+  "description": "Grow your vocabulary with spaced repetition. Short sessions, offline study.",
   "id": "/",
   "start_url": "/dashboard",
   "scope": "/",

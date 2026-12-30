@@ -43,7 +43,7 @@ export function DashboardClient() {
   return (
     <div>
       <OnboardingPrompt />
-      <PageHeader title={`${greetingForHour(hour)}, ${profile.name.split(" ")[0]}`} subtitle={profile.onboarded ? `Level ${profile.level} · Goal: ${profile.goal} · ${profile.dailyMinutes} minutes a day. Small steps, every day.` : "Welcome to PhraseCraft — set up your plan to personalise your deck."}>
+      <PageHeader title={`${greetingForHour(hour)}, ${profile.name.split(" ")[0]}`} subtitle={profile.onboarded ? `Level ${profile.level} · Goal: ${profile.goal} · ${profile.dailyMinutes} minutes a day. Small steps, every day.` : "Welcome to Lexgrove — set up your plan to personalise your deck."}>
         <CefrBadge level={profile.level} />
       </PageHeader>
 

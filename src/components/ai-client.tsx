@@ -41,7 +41,7 @@ export function AiClient() {
     try {
       const res = await fetch("/api/ai", {
         method: "POST",
-        headers: { "Content-Type": "application/json", "x-phrasecraft-user": profile!.email },
+        headers: { "Content-Type": "application/json", "x-lexgrove-user": profile!.email },
         body: JSON.stringify({
           mode,
           word: selected?.headword,

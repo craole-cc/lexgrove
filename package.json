@@ -1,7 +1,9 @@
 {
-  "name": "phrasecraft",
+  "name": "lexgrove",
   "version": "1.0.0",
   "private": true,
+  "description": "Lexgrove — grow your words: vocabulary learning with spaced repetition.",
+  "repository": { "type": "git", "url": "git+https://github.com/craole-cc/lexgrove.git" },
   "engines": {
     "node": ">=20"
   },

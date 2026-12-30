@@ -7,8 +7,7 @@ import { dayKey, calculateStreak } from "./streak";
 import { ACHIEVEMENTS, newlyUnlocked } from "./achievements";
 import { toast } from "sonner";
 import { ALL_WORDS, DECKS } from "@/lib/data/content";
-
-const KEY = "phrasecraft-v1";
+import { STORAGE_KEY as KEY, SESSION_COOKIE, migrateLegacyCookies, migrateLegacyStorage } from "./storage";
 
 export const DEFAULT_SETTINGS: Settings = {
   theme: "system",
@@ -45,6 +44,7 @@ function defaultState(): StoredState {
 function load(): StoredState {
   if (typeof window === "undefined") return defaultState();
   try {
+    migrateLegacyStorage(localStorage);
     const raw = localStorage.getItem(KEY);
     if (!raw) return defaultState();
     const parsed = JSON.parse(raw) as StoredState;
@@ -107,6 +107,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   stateRef.current = state;
 
   useEffect(() => {
+    migrateLegacyCookies();
     // Merge instead of replace: a sign-in (or any mutation) can land before this
     // effect runs on a slow device, and load() must not clobber it.
     setState((prev) => {
@@ -201,9 +202,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
           timezone: tz,
         },
       }));
-      document.cookie = "pc-session=demo; path=/; max-age=2592000; samesite=lax";
+      document.cookie = `${SESSION_COOKIE}=demo; path=/; max-age=2592000; samesite=lax`;
     },
     signOut: () => {
+      document.cookie = `${SESSION_COOKIE}=; path=/; max-age=0; samesite=lax`;
       document.cookie = "pc-session=; path=/; max-age=0; samesite=lax";
       setState((prev) => ({ ...prev, profile: null }));
     },
@@ -241,6 +243,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     }),
     resetProgress: () => setState((prev) => checkAchievements({ ...defaultState(), profile: prev.profile, settings: prev.settings })),
     deleteAccountData: () => {
+      document.cookie = `${SESSION_COOKIE}=; path=/; max-age=0; samesite=lax`;
       document.cookie = "pc-session=; path=/; max-age=0; samesite=lax";
       setState(defaultState());
       try { localStorage.removeItem(KEY); } catch { /* noop */ }

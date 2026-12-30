@@ -1,5 +1,5 @@
 {
-  description = "PhraseCraft — learn real English phrasal verbs & vocabulary (Next.js 15, TypeScript, Tailwind CSS v4)";
+  description = "Lexgrove — grow your vocabulary (Next.js 15, TypeScript, Tailwind CSS v4)";
 
   # Pinned for reproducibility: Node 22 + pnpm 10 (needs fetchPnpmDeps, added after 25.05).
   inputs.nixpkgs.url = "github:nixos/nixpkgs/nixos-25.11";
@@ -46,7 +46,7 @@
           # After changing dependencies in the lockfile, rebuild once and copy
           # the "got:" hash from the mismatch error into the line below.
           pnpmDeps = pkgs.fetchPnpmDeps {
-            pname = "phrasecraft";
+            pname = "lexgrove";
             inherit src;
             pnpm = pkgs.pnpm;
             fetcherVersion = 2;
@@ -61,8 +61,8 @@
           };
         in
         {
-          phrasecraft = pkgs.stdenv.mkDerivation {
-            pname = "phrasecraft";
+          lexgrove = pkgs.stdenv.mkDerivation {
+            pname = "lexgrove";
             version = "1.0.0";
             inherit src;
 
@@ -100,22 +100,22 @@
               cp -r .next/static $out/.next/static
               cp -r public $out/public
 
-              cat > $out/bin/phrasecraft <<'EOF'
+              cat > $out/bin/lexgrove <<'EOF'
               #!/bin/sh
               exec ${lib.getExe pkgs.nodejs_22} ${builtins.placeholder "out"}/server.js "$@"
               EOF
-              chmod +x $out/bin/phrasecraft
+              chmod +x $out/bin/lexgrove
 
               runHook postInstall
             '';
 
             meta = {
-              description = "PhraseCraft — vocabulary & phrasal-verb learning web app";
-              mainProgram = "phrasecraft";
+              description = "Lexgrove — vocabulary & phrasal-verb learning web app";
+              mainProgram = "lexgrove";
             };
           };
 
-          default = self.packages.${system}.phrasecraft;
+          default = self.packages.${system}.lexgrove;
         }
       );
 
@@ -128,7 +128,7 @@
         {
           default = {
             type = "app";
-            program = lib.getExe self.packages.${system}.phrasecraft;
+            program = lib.getExe self.packages.${system}.lexgrove;
           };
         }
       );
@@ -153,7 +153,7 @@
             NEXT_TELEMETRY_DISABLED = "1";
 
             shellHook = ''
-              echo "PhraseCraft dev environment (Node $(node --version), pnpm $(pnpm --version))"
+              echo "Lexgrove dev environment (Node $(node --version), pnpm $(pnpm --version))"
               echo "  pnpm install   install JavaScript dependencies"
               echo "  pnpm dev       start the dev server on http://localhost:3000"
               echo "  pnpm test      unit tests"

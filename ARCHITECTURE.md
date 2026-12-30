@@ -1,4 +1,4 @@
-# PhraseCraft — Architecture & decisions
+# Lexgrove — Architecture & decisions
 
 ## The three most important decisions
 
@@ -6,7 +6,7 @@
 
 The brief asks for Supabase (Postgres + Auth + RLS) **and** for
 `pnpm install && pnpm dev` to run with no errors for a brand-new user. Those two
-goals conflict unless the app degrades gracefully, so PhraseCraft is built
+goals conflict unless the app degrades gracefully, so Lexgrove is built
 local-first:
 
 - All learner state (profile, word states, reviews, sessions, settings) lives in

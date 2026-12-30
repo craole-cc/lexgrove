@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-export const metadata: Metadata = { title: "Privacy Policy", description: "How PhraseCraft handles your account, learning progress and messages." };
+export const metadata: Metadata = { title: "Privacy Policy", description: "How Lexgrove handles your account, learning progress and messages." };
 export default function PrivacyPage() {
   return (
     <main className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
       <h1 className="font-display text-4xl font-semibold">Privacy Policy</h1>
       <p className="mt-2 text-sm text-muted-foreground">Last updated: 29 December 2026</p>
       <div className="prose-sm mt-6 space-y-5 leading-relaxed text-muted-foreground [&_h2]:font-display [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-foreground [&_strong]:text-foreground">
-        <p><strong>Who we are.</strong> PhraseCraft is a vocabulary-learning web app. This policy explains what data we process, why, and the choices you have. It applies to phrasecraft deployments of this codebase.</p>
+        <p><strong>Who we are.</strong> Lexgrove is a vocabulary-learning web app. This policy explains what data we process, why, and the choices you have. It applies to lexgrove deployments of this codebase.</p>
         <h2>What we collect</h2>
         <p><strong>Account data:</strong> your email address and, when you sign in with Google, the name and profile identifier returned by Google via Supabase Auth. We never store your password.</p>
         <p><strong>Learning data:</strong> your goal, level, native language, daily target, word states, review history, streaks, achievements and settings. In <em>demo mode</em> (when no Supabase project is configured) this data stays only in your browser’s local storage on this device. In hosted mode it is stored in PostgreSQL with Row Level Security so only you can read your rows.</p>
@@ -19,7 +19,7 @@ export default function PrivacyPage() {
         <h2>Security</h2>
         <p>Traffic is encrypted with HTTPS. Database access is restricted by Row Level Security policies. Server actions validate all input, AI and contact endpoints are rate-limited, and a Content Security Policy header is set on every response.</p>
         <h2>Children</h2>
-        <p>PhraseCraft is designed for adult and exam learners. It is not directed at children under 13.</p>
+        <p>Lexgrove is designed for adult and exam learners. It is not directed at children under 13.</p>
         <h2>Changes</h2>
         <p>If this policy changes materially, we will update the date above and describe the change here before it takes effect.</p>
       </div>

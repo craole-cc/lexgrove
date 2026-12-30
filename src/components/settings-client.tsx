@@ -53,8 +53,8 @@ export function SettingsClient() {
     const perm = await Notification.requestPermission();
     if (perm === "granted") {
       updateSettings({ reminderEnabled: true });
-      toast.success(`Reminders on for ${s.reminderTime}. When PhraseCraft is open or installed, we will nudge you at that time.`);
-      new Notification("PhraseCraft reminder set", { body: `We will remind you to study at ${s.reminderTime} for ${profile!.dailyMinutes} minutes.` });
+      toast.success(`Reminders on for ${s.reminderTime}. When Lexgrove is open or installed, we will nudge you at that time.`);
+      new Notification("Lexgrove reminder set", { body: `We will remind you to study at ${s.reminderTime} for ${profile!.dailyMinutes} minutes.` });
     } else {
       toast.error("Notifications were not allowed. You can still use the in-app reminder time below.");
     }
@@ -67,7 +67,7 @@ export function SettingsClient() {
     })];
     const csv = rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n");
     const url = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
-    const a = document.createElement("a"); a.href = url; a.download = "phrasecraft-progress.csv"; a.click(); URL.revokeObjectURL(url);
+    const a = document.createElement("a"); a.href = url; a.download = "lexgrove-progress.csv"; a.click(); URL.revokeObjectURL(url);
     toast.success("Progress exported as CSV.");
   }
 
@@ -168,9 +168,9 @@ export function SettingsClient() {
               Reminders on
             </label>
             <Button variant="secondary" onClick={enableNotifications}>Enable browser notifications</Button>
-            <Button variant="ghost" onClick={() => toast.success(`Reminder set for ${s.reminderTime} — see you then for ${profile.dailyMinutes} minutes of English.`)}>Test reminder</Button>
+            <Button variant="ghost" onClick={() => toast.success(`Reminder set for ${s.reminderTime} — see you then for ${profile.dailyMinutes} minutes of study.`)}>Test reminder</Button>
           </div>
-          <p className="mt-2 text-xs text-muted-foreground">Browser notifications fire while PhraseCraft is open or installed as a PWA. Your daily goal also appears on the dashboard every morning.</p>
+          <p className="mt-2 text-xs text-muted-foreground">Browser notifications fire while Lexgrove is open or installed as a PWA. Your daily goal also appears on the dashboard every morning.</p>
         </section>
 
         <section aria-labelledby="data-heading" className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)]">

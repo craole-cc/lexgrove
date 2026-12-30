@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-export const metadata: Metadata = { title: "Terms of Service", description: "The terms for using PhraseCraft." };
+export const metadata: Metadata = { title: "Terms of Service", description: "The terms for using Lexgrove." };
 export default function TermsPage() {
   return (
     <main className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
@@ -7,7 +7,7 @@ export default function TermsPage() {
       <p className="mt-2 text-sm text-muted-foreground">Last updated: 29 December 2026</p>
       <div className="mt-6 space-y-5 leading-relaxed text-muted-foreground [&_h2]:font-display [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-foreground [&_strong]:text-foreground">
         <h2>1. The service</h2>
-        <p>PhraseCraft provides vocabulary learning tools: curated word lists, spaced-repetition study, practice games, progress statistics and an optional AI coach. Content is educational material, not a guarantee of exam scores or employment outcomes.</p>
+        <p>Lexgrove provides vocabulary learning tools: curated word lists, spaced-repetition study, practice games, progress statistics and an optional AI coach. Content is educational material, not a guarantee of exam scores or employment outcomes.</p>
         <h2>2. Your account</h2>
         <p>You are responsible for keeping access to your account secure and for the accuracy of information you provide. Tell us via the contact page if you believe someone else is using your account.</p>
         <h2>3. Acceptable use</h2>
@@ -19,7 +19,7 @@ export default function TermsPage() {
         <h2>6. Availability & changes</h2>
         <p>We may change, pause or remove features, and we aim to keep your exported progress available. Study data is also stored locally in your browser in demo mode, so export regularly if it matters to you.</p>
         <h2>7. Liability</h2>
-        <p>To the maximum extent permitted by law, PhraseCraft is provided “as is” without warranties, and we are not liable for indirect losses arising from use of the service.</p>
+        <p>To the maximum extent permitted by law, Lexgrove is provided “as is” without warranties, and we are not liable for indirect losses arising from use of the service.</p>
         <h2>8. Contact</h2>
         <p>Questions about these terms: use the contact page and choose “Other”.</p>
       </div>

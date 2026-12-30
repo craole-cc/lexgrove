@@ -1,5 +1,5 @@
-/* PhraseCraft service worker: app-shell + study pages cached, offline fallback. */
-const CACHE = "phrasecraft-v1";
+/* Lexgrove service worker: app-shell + study pages cached, offline fallback. */
+const CACHE = "lexgrove-v1";
 const CORE = ["/", "/offline", "/library", "/manifest.webmanifest", "/icon.svg"];
 
 self.addEventListener("install", (event) => {

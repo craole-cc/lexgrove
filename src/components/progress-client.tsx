@@ -38,7 +38,7 @@ export function ProgressClient() {
     const csv = rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n");
     const url = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
     const a = document.createElement("a");
-    a.href = url; a.download = "phrasecraft-progress.csv"; a.click();
+    a.href = url; a.download = "lexgrove-progress.csv"; a.click();
     URL.revokeObjectURL(url);
     toast.success("Your progress CSV has downloaded.");
   }

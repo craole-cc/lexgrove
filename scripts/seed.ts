@@ -1,5 +1,5 @@
 /**
- * PhraseCraft seed script — `pnpm db:seed`
+ * Lexgrove seed script — `pnpm db:seed`
  *
  * Without Supabase credentials it validates the bundled content and reports
  * counts (demo mode). With NEXT_PUBLIC_SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY

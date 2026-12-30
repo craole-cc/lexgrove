@@ -6,7 +6,7 @@ export default function Loading() {
       <div className="mt-8 grid gap-4 sm:grid-cols-3">
         {[0, 1, 2].map((i) => <div key={i} className="h-40 animate-pulse rounded-2xl bg-muted" />)}
       </div>
-      <p className="sr-only">Loading PhraseCraft…</p>
+      <p className="sr-only">Loading Lexgrove…</p>
     </main>
   );
 }
