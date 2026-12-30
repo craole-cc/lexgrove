@@ -33,6 +33,7 @@ import type { Cefr, Settings as SettingsT } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 const ACCENTS = [
+  { name: "Grove Green", hex: "#3F7D4A" },
   { name: "Terracotta", hex: "#c2410c" },
   { name: "Forest", hex: "#15803d" },
   { name: "Ocean", hex: "#0369a1" },
