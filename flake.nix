@@ -15,7 +15,6 @@
       pname = "lexgrove";
       mainProgram = app.pname;
       bin = "$out/bin/${app.pname}";
-      programFor = system: getExe self.packages.${system}.default;
       description = "${app.name}: vocabulary & phrasal-verb learning web app";
       meta.description = "Run the ${app.name} web app";
       port = "3000";
@@ -50,6 +49,9 @@
 
         bins = {
           git = getExe pkgs.git;
+          nodejs = getExe nodejs;
+          biome = getExe treefmt.biome.link;
+          app = self.packages.${system}.default;
         };
 
         biome = let
@@ -137,7 +139,6 @@
           #> Point Playwright at the Nix Chromium (linux dev shell only).
           PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH = optionalString isLinux (getExe pkgs.chromium);
           NEXT_TELEMETRY_DISABLED = "1";
-          # BIOME_CONFIG_PATH = treefmt.biome.config;
         };
       in
         fn (pkgs
@@ -149,6 +150,7 @@
   in {
     packages = forAllSystems (
       {
+        bins,
         fetchPnpmDeps,
         mkDerivation,
         nodejs,
@@ -241,7 +243,7 @@
 
             cat > ${out} <<'EOF'
             #!/bin/sh
-            exec ${getExe nodejs} ${placeholder "out"}/server.js "$@"
+            exec ${bins.nodejs} ${placeholder "out"}/server.js "$@"
             EOF
             chmod +x ${out}
 
@@ -255,11 +257,11 @@
       }
     );
 
-    apps = forAllSystems ({system, ...}: {
+    apps = forAllSystems ({bins, ...}: {
       default = {
         type = "app";
         inherit (app) meta;
-        program = app.programFor system;
+        program = bins.app;
       };
     });
 
@@ -268,39 +270,35 @@
         env,
         mkShell,
         packages,
-        treefmt,
+        bins,
         ...
-      }: {
-        default = mkShell (env
-          // {
-            inherit packages;
-            shellHook = ''
-              ${getExe treefmt.biome.link}
-              title=$(gum style --bold --foreground 212 "${app.name} Dev Environment")
-              versions=$(gum style --faint "Node $(node --version) · pnpm $(pnpm --version)")
+      }: let
+        shellHook = ''
+          ${bins.biome}
+          title=$(gum style --bold --foreground 212 "${app.name} Dev Environment")
+          versions=$(gum style --faint "Node $(node --version) · pnpm $(pnpm --version)")
 
-              row() {
-                printf '%s  %s' \
-                  "$(gum style --bold --foreground 114 --width 14 "$1")" \
-                  "$2"
-              }
+          row() {
+            printf '%s  %s' \
+              "$(gum style --bold --foreground 114 --width 14 "$1")" \
+              "$2"
+          }
 
-              commands=$(gum join --vertical \
-                "$(row "pnpm install" "install JavaScript dependencies")" \
-                "$(row "pnpm dev" "start the dev server on http://localhost:${app.port}")" \
-                "$(row "pnpm test" "unit tests")" \
-                "$(row "pnpm test:e2e" "Playwright end-to-end tests")" \
-                "$(row "pnpm db:seed" "validate content / seed Supabase when configured")" \
-                "$(row "nix fmt" "format the whole project")")
+          commands=$(gum join --vertical \
+            "$(row "pnpm install" "install JavaScript dependencies")" \
+            "$(row "pnpm dev" "start the dev server on http://localhost:${app.port}")" \
+            "$(row "pnpm test" "unit tests")" \
+            "$(row "pnpm test:e2e" "Playwright end-to-end tests")" \
+            "$(row "pnpm db:seed" "validate content / seed Supabase when configured")" \
+            "$(row "nix fmt" "format the whole project")")
 
-              gum style --border rounded --border-foreground 212 --padding "0 2" \
-                "$title" "$versions" "" "$commands"
+          gum style --border rounded --border-foreground 212 --padding "0 2" \
+            "$title" "$versions" "" "$commands"
 
-              unset -f row
-              unset title versions commands
-            '';
-          });
-      }
+          unset -f row
+          unset title versions commands
+        '';
+      in {default = mkShell {inherit env packages shellHook;};}
     );
 
     #? `nix fmt`
