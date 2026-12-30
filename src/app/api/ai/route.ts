@@ -10,6 +10,34 @@ import type { WordEntry } from "@/lib/types";
 
 const hits = new Map<string, { count: number; resetAt: number }>();
 
+const dailyHits = new Map<string, { day: string; count: number }>();
+
+function dailyLimit(): number {
+	const raw = Number.parseInt(process.env.AI_DAILY_LIMIT ?? "", 10);
+	if (Number.isNaN(raw) || raw < 0) return 20;
+	return raw; // 0 = unlimited
+}
+
+/** True when the learner still has live-AI allowance today (consumes one). */
+function consumeDailyAllowance(key: string): boolean {
+	const limit = dailyLimit();
+	if (limit === 0) return true;
+	const day = new Date().toISOString().slice(0, 10);
+	if (dailyHits.size > 5000) {
+		for (const [k, v] of dailyHits) {
+			if (v.day !== day) dailyHits.delete(k);
+		}
+	}
+	const cur = dailyHits.get(key);
+	if (!cur || cur.day !== day) {
+		dailyHits.set(key, { day, count: 1 });
+		return true;
+	}
+	if (cur.count >= limit) return false;
+	cur.count += 1;
+	return true;
+}
+
 function rateLimited(key: string): boolean {
 	const now = Date.now();
 	const cur = hits.get(key);
@@ -129,10 +157,13 @@ export async function POST(req: NextRequest) {
 		);
 	}
 	const data = parsed.data;
-	const modelText = await callModel(
-		data.mode,
-		data as unknown as Record<string, unknown>,
+	const hasKey = Boolean(
+		process.env.AI_API_KEY ?? process.env.OPENAI_API_KEY,
 	);
+	const capped = hasKey && !consumeDailyAllowance(userKey);
+	const modelText = capped
+		? null
+		: await callModel(data.mode, data as unknown as Record<string, unknown>);
 	if (modelText) return NextResponse.json({ text: modelText, source: "ai" });
 
 	const word = fallbackWord(data);
@@ -146,6 +177,7 @@ export async function POST(req: NextRequest) {
 			corrected,
 			feedback,
 			source: "fallback",
+			...(capped ? { capped: true } : {}),
 		});
 	}
 	const level = data.level ?? word.cefr;
@@ -155,5 +187,9 @@ export async function POST(req: NextRequest) {
 			: data.mode === "extra-example"
 				? fallbackExtraExample(word)
 				: fallbackSentence(word, level);
-	return NextResponse.json({ text, source: "fallback" });
+	return NextResponse.json({
+		text,
+		source: "fallback",
+		...(capped ? { capped: true } : {}),
+	});
 }
