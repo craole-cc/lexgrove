@@ -24,6 +24,7 @@
       programFor = system: getExe self.packages.${system}.default;
       description = "${app.name}: vocabulary & phrasal-verb learning web app";
       meta.description = "Run the ${app.name} web app";
+      port = "3000";
     };
     inherit (app) pname;
     inherit (nixpkgs) legacyPackages lib;
@@ -225,7 +226,7 @@
 
             commands=$(gum join --vertical \
               "$(row "pnpm install" "install JavaScript dependencies")" \
-              "$(row "pnpm dev" "start the dev server on http://localhost:3000")" \
+              "$(row "pnpm dev" "start the dev server on http://localhost:${app.port}")" \
               "$(row "pnpm test" "unit tests")" \
               "$(row "pnpm test:e2e" "Playwright end-to-end tests")" \
               "$(row "pnpm db:seed" "validate content / seed Supabase when configured")" \
