@@ -1,9 +1,8 @@
 {
   description = "Lexgrove: grow your vocabulary (Next.js 15, TypeScript, Tailwind CSS v4)";
 
-  #? Pinned for reproducibility: Node 22 + pnpm 10 (needs fetchPnpmDeps, added after 25.05).
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-25.11";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     treefmt = {
       url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -25,6 +24,7 @@
       description = "${app.name}: vocabulary & phrasal-verb learning web app";
       meta.description = "Run the ${app.name} web app";
       port = "3000";
+      version = "0.1.0";
     };
     inherit (app) pname;
     inherit (nixpkgs) legacyPackages lib;
@@ -54,9 +54,9 @@
               exec ${getExe fmt.wrapper} --no-cache "$@"
             '';
             inherit (pkgs.stdenv) isLinux mkDerivation;
-            inherit (pkgs) pnpm;
             inherit pkgs system;
-            nodejs = pkgs.nodejs_22;
+            nodejs = pkgs.nodejs_26;
+            pnpm = pkgs.pnpm_12;
           }));
 
     #? Formatter configuration for `nix fmt`, the dev shell and `nix flake check`.
@@ -65,21 +65,26 @@
 
       programs = {
         alejandra.enable = true; # Nix
-        prettier.enable = true; # TS, JS, JSON, CSS, HTML, Markdown, YAML
+        biome.enable = true; # TS, JS, JSON, CSS, HTML, Markdown, YAML
         shellcheck.enable = true; # shell scripts, .envrc
         shfmt.enable = true; # shell scripts, .envrc
-        taplo.enable = true; # TOML
         sql-formatter = {
           enable = true; # SQL
           dialect = "postgresql"; #? for supabase
         };
+        tombi.enable = true; # TOML
       };
 
       #? Generated files that should be left alone.
-      settings.global.excludes = [
-        "pnpm-lock.yaml"
-        "next-env.d.ts"
-      ];
+      settings = {
+        global.excludes = [
+          "pnpm-lock.yaml"
+          "next-env.d.ts"
+        ];
+        formatter = {
+          shellcheck.options = ["--enable=all"]; #? strict: all optional checks
+        };
+      };
     };
   in {
     packages = forAllSystems (
@@ -114,7 +119,7 @@
         };
         #? Checkout revision embedded in the footer build tag (see
         #? src/lib/build-info.ts). shortRev is absent on dirty trees.
-        rev = if self ? shortRev then self.shortRev else if self ? rev then self.rev else "unknown";
+        rev = self.shortRev or (self.rev or "unknown");
       in {
         "${pname}" = mkDerivation {
           inherit pname src pnpm;
@@ -126,15 +131,20 @@
           # the "got:" hash from the mismatch error into the line below.
           pnpmDeps = fetchPnpmDeps {
             inherit pname src pnpm;
-            fetcherVersion = 2;
-            hash = "sha256-zEdxcnfVvbw+5F/YROJ+ZRgN9NzrH4YozjvKZxQDKjU=";
+            fetcherVersion = 5;
+            hash = "sha256-X+Iz63SvePStNsSScz4jl/qDNw7E0GWfHNWKNmQww1c=";
             # Keep the fetcher's memory bounded: `pnpm install --force` holds
             # many tarballs in memory at once and OOMs on small builders.
+            # pnpm 12 removed --fetch-retries; keep only the concurrency bound.
             pnpmInstallFlags = [
               "--network-concurrency=1"
-              "--fetch-retries=5"
             ];
             NODE_OPTIONS = "--max-old-space-size=512";
+            # pnpm 12's minimumReleaseAge policy rejects packages published
+            # within the last day, which breaks fetching a fresh lockfile.
+            # The lockfile contents are pinned by integrity hashes; trust it.
+            pnpm_config_trust_lockfile = "true";
+            pnpm_config_minimum_release_age = "0";
           };
 
           nativeBuildInputs = [
@@ -153,9 +163,10 @@
             runHook preBuild
 
             #? next.config.ts turns this into `output: "standalone"`.
-            export NEXT_OUTPUT_STANDALONE=1
-            export NEXT_TELEMETRY_DISABLED=1
-            export NEXT_PUBLIC_GIT_REV="${rev}"
+            NEXT_OUTPUT_STANDALONE=1
+            NEXT_TELEMETRY_DISABLED=1
+            NEXT_PUBLIC_GIT_REV="${rev}"
+            export NEXT_OUTPUT_STANDALONE NEXT_PUBLIC_GIT_REV NEXT_TELEMETRY_DISABLED
 
             pnpm build
             runHook postBuild
