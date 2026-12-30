@@ -33,10 +33,14 @@ import {
   migrateLegacyStorage,
 } from "./storage";
 
+// Mode-aware grove accent: when selected, --primary/--ring come from the
+// CSS palettes in globals.css (tuned per light/dark) instead of one override.
+export const GROVE_ACCENT = "#3F7D4A";
+
 export const DEFAULT_SETTINGS: Settings = {
   theme: "system",
-  accent: "#c2410c",
-  accentName: "Terracotta",
+  accent: "#3F7D4A",
+  accentName: "Grove Green",
   voiceRate: 0.92,
   voicePitch: 1,
   reminderTime: "08:00",
@@ -216,8 +220,13 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       state.settings.theme === "dark" ||
       (state.settings.theme === "system" && prefersDark);
     root.classList.toggle("dark", dark);
-    root.style.setProperty("--primary", state.settings.accent);
-    root.style.setProperty("--ring", state.settings.accent);
+    if (state.settings.accent === GROVE_ACCENT) {
+      root.style.removeProperty("--primary");
+      root.style.removeProperty("--ring");
+    } else {
+      root.style.setProperty("--primary", state.settings.accent);
+      root.style.setProperty("--ring", state.settings.accent);
+    }
     root.style.colorScheme = dark ? "dark" : "light";
   }, [state.settings, hydrated]);
 

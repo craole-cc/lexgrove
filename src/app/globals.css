@@ -28,41 +28,41 @@
 }
 
 :root {
-  --background: #faf6ef;
-  --foreground: #1c1917;
-  --card: #fffdf9;
-  --card-foreground: #1c1917;
-  --muted: #f0e9dd;
-  --muted-foreground: #6b6259;
-  --primary: #c2410c;
-  --primary-foreground: #fff7ed;
-  --accent: #0f766e;
-  --accent-foreground: #f0fdfa;
-  --border: #e3dacb;
-  --ring: #c2410c;
-  --success: #15803d;
-  --warning: #b45309;
-  --destructive: #b91c1c;
+  --background: #F6F1E3;
+  --foreground: #1E3325;
+  --card: #FFFDF6;
+  --card-foreground: #1E3325;
+  --muted: #EFE7D2;
+  --muted-foreground: #5F7261;
+  --primary: #3F7D4A;
+  --primary-foreground: #FFFFFF;
+  --accent: #EFD9A7;
+  --accent-foreground: #6E4E0E;
+  --border: rgba(30, 51, 37, 0.14);
+  --ring: #3F7D4A;
+  --success: #2E7D52;
+  --warning: #B45309;
+  --destructive: #B91C1C;
   --radius: 0.9rem;
-  --shadow-soft: 0 8px 30px rgb(28 25 23 / 0.08);
+  --shadow-soft: 0 8px 30px rgb(30 51 37 / 0.10);
   color-scheme: light;
 }
 .dark {
-  --background: #161310;
-  --foreground: #f5efe6;
-  --card: #221e1a;
-  --card-foreground: #f5efe6;
-  --muted: #2c2721;
-  --muted-foreground: #b8aa98;
-  --primary: #fb923c;
-  --primary-foreground: #1c1917;
-  --accent: #2dd4bf;
-  --accent-foreground: #042f2e;
-  --border: #3a332b;
-  --ring: #fb923c;
-  --success: #4ade80;
-  --warning: #fbbf24;
-  --destructive: #f87171;
+  --background: #0B1D13;
+  --foreground: #F1EBD8;
+  --card: #10261A;
+  --card-foreground: #F1EBD8;
+  --muted: #173324;
+  --muted-foreground: #A9C0A6;
+  --primary: #8CC084;
+  --primary-foreground: #0B1D13;
+  --accent: #E5B85C;
+  --accent-foreground: #231803;
+  --border: rgba(241, 235, 216, 0.13);
+  --ring: #8CC084;
+  --success: #6FBF73;
+  --warning: #E5B85C;
+  --destructive: #F87171;
   --shadow-soft: 0 8px 30px rgb(0 0 0 / 0.35);
   color-scheme: dark;
 }
