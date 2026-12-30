@@ -45,12 +45,12 @@ create table if not exists public.roles (
   updated_at timestamptz not null default now()
 );
 
-create trigger trg_profiles_touch before
-update on public.profiles for each row
+create trigger trg_profiles_touch
+before update on public.profiles for each row
 execute function public.touch_updated_at ();
 
-create trigger trg_roles_touch before
-update on public.roles for each row
+create trigger trg_roles_touch
+before update on public.roles for each row
 execute function public.touch_updated_at ();
 
 -- Prevent learners escalating their own role via the profiles table.
@@ -67,8 +67,8 @@ $$;
 
 drop trigger if exists trg_guard_profile_role on public.profiles;
 
-create trigger trg_guard_profile_role before
-update of role on public.profiles for each row
+create trigger trg_guard_profile_role
+before update of role on public.profiles for each row
 execute function public.guard_profile_role ();
 
 -- New sign-ups get a profile + default role automatically.
@@ -128,8 +128,8 @@ create index if not exists idx_words_type_topic on public.words (type, topic);
 
 create index if not exists idx_words_headword_trgm on public.words using gin (headword gin_trgm_ops);
 
-create trigger trg_words_touch before
-update on public.words for each row
+create trigger trg_words_touch
+before update on public.words for each row
 execute function public.touch_updated_at ();
 
 create table if not exists public.word_examples (
@@ -171,8 +171,8 @@ create table if not exists public.decks (
   updated_at timestamptz not null default now()
 );
 
-create trigger trg_decks_touch before
-update on public.decks for each row
+create trigger trg_decks_touch
+before update on public.decks for each row
 execute function public.touch_updated_at ();
 
 create table if not exists public.deck_words (
@@ -204,8 +204,8 @@ create table if not exists public.user_word_state (
 
 create index if not exists idx_uws_due on public.user_word_state (user_id, due_at);
 
-create trigger trg_uws_touch before
-update on public.user_word_state for each row
+create trigger trg_uws_touch
+before update on public.user_word_state for each row
 execute function public.touch_updated_at ();
 
 create table if not exists public.review_logs (

@@ -1,62 +1,62 @@
 import { z } from "zod";
 
 export const contactSchema = z.object({
-  name: z.string().min(2, "Please enter your name").max(80),
-  email: z.string().email("Please enter a valid email address"),
-  message: z.string().min(10, "Please write at least 10 characters").max(2000),
+	name: z.string().min(2, "Please enter your name").max(80),
+	email: z.string().email("Please enter a valid email address"),
+	message: z.string().min(10, "Please write at least 10 characters").max(2000),
 });
 
 export const aiRequestSchema = z.object({
-  mode: z.enum(["explain", "sentence", "correct", "extra-example"]),
-  word: z.string().min(1).max(80).optional(),
-  headword: z.string().min(1).max(80).optional(),
-  definition: z.string().max(500).optional(),
-  pos: z.string().max(40).optional(),
-  examples: z.array(z.string().max(300)).max(3).optional(),
-  level: z.enum(["A1", "A2", "B1", "B2", "C1"]).optional(),
-  sentence: z.string().min(1).max(500).optional(),
-  separable: z.boolean().optional(),
-  transitive: z.enum(["transitive", "intransitive", "both"]).optional(),
-  type: z.enum(["phrasal", "vocab", "idiom"]).optional(),
-  targetPhrase: z.string().max(80).optional(),
+	mode: z.enum(["explain", "sentence", "correct", "extra-example"]),
+	word: z.string().min(1).max(80).optional(),
+	headword: z.string().min(1).max(80).optional(),
+	definition: z.string().max(500).optional(),
+	pos: z.string().max(40).optional(),
+	examples: z.array(z.string().max(300)).max(3).optional(),
+	level: z.enum(["A1", "A2", "B1", "B2", "C1"]).optional(),
+	sentence: z.string().min(1).max(500).optional(),
+	separable: z.boolean().optional(),
+	transitive: z.enum(["transitive", "intransitive", "both"]).optional(),
+	type: z.enum(["phrasal", "vocab", "idiom"]).optional(),
+	targetPhrase: z.string().max(80).optional(),
 });
 
 export const onboardingSchema = z.object({
-  goal: z.enum(["exam", "work", "travel", "general"]),
-  nativeLanguage: z.string().min(2),
-  level: z.enum(["A1", "A2", "B1", "B2", "C1"]),
-  dailyMinutes: z.union([z.literal(5), z.literal(10), z.literal(20)]),
+	goal: z.enum(["exam", "work", "travel", "general"]),
+	nativeLanguage: z.string().min(2),
+	level: z.enum(["A1", "A2", "B1", "B2", "C1"]),
+	dailyMinutes: z.union([z.literal(5), z.literal(10), z.literal(20)]),
 });
 
 export const adminWordSchema = z.object({
-  headword: z.string().min(1, "Headword is required").max(80),
-  type: z.enum(["phrasal", "vocab", "idiom"]),
-  ipa: z.string().max(80).optional(),
-  pos: z.string().min(1).max(40),
-  definition: z.string().min(3, "Definition is required").max(500),
-  cefr: z.enum(["A1", "A2", "B1", "B2", "C1"]),
-  topic: z.string().min(1).max(60),
-  example: z.string().min(3).max(400),
-  published: z.boolean(),
+	headword: z.string().min(1, "Headword is required").max(80),
+	type: z.enum(["phrasal", "vocab", "idiom"]),
+	ipa: z.string().max(80).optional(),
+	pos: z.string().min(1).max(40),
+	definition: z.string().min(3, "Definition is required").max(500),
+	cefr: z.enum(["A1", "A2", "B1", "B2", "C1"]),
+	topic: z.string().min(1).max(60),
+	example: z.string().min(3).max(400),
+	published: z.boolean(),
 });
 
 export const settingsSchema = z.object({
-  dailyMinutes: z.union([z.literal(5), z.literal(10), z.literal(20)]),
-  reminderTime: z.string().regex(/^\d{2}:\d{2}$/, "Use HH:mm"),
-  nativeLanguage: z.string().min(2),
-  voiceRate: z.number().min(0.6).max(1.4),
+	dailyMinutes: z.union([z.literal(5), z.literal(10), z.literal(20)]),
+	reminderTime: z.string().regex(/^\d{2}:\d{2}$/, "Use HH:mm"),
+	nativeLanguage: z.string().min(2),
+	voiceRate: z.number().min(0.6).max(1.4),
 });
 
 export function validateCsvRow(row: Record<string, string>): string[] {
-  const errors: string[] = [];
-  if (!row.headword?.trim()) errors.push("Missing headword");
-  if (!row.definition?.trim()) errors.push("Missing definition");
-  if (
-    row.cefr &&
-    !["A1", "A2", "B1", "B2", "C1"].includes(row.cefr.trim().toUpperCase())
-  )
-    errors.push("CEFR must be A1–C1");
-  if (row.example && row.example.trim().length < 3)
-    errors.push("Example too short");
-  return errors;
+	const errors: string[] = [];
+	if (!row.headword?.trim()) errors.push("Missing headword");
+	if (!row.definition?.trim()) errors.push("Missing definition");
+	if (
+		row.cefr &&
+		!["A1", "A2", "B1", "B2", "C1"].includes(row.cefr.trim().toUpperCase())
+	)
+		errors.push("CEFR must be A1–C1");
+	if (row.example && row.example.trim().length < 3)
+		errors.push("Example too short");
+	return errors;
 }

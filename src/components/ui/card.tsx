@@ -2,75 +2,75 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 export function Card({
-  className,
-  ...props
+	className,
+	...props
 }: React.HTMLAttributes<HTMLDivElement>) {
-  return (
-    <div
-      className={cn(
-        "rounded-2xl border border-border bg-card text-card-foreground shadow-[var(--shadow-soft)]",
-        className,
-      )}
-      {...props}
-    />
-  );
+	return (
+		<div
+			className={cn(
+				"rounded-2xl border border-border bg-card text-card-foreground shadow-[var(--shadow-soft)]",
+				className,
+			)}
+			{...props}
+		/>
+	);
 }
 export function CardHeader({
-  className,
-  ...props
+	className,
+	...props
 }: React.HTMLAttributes<HTMLDivElement>) {
-  return (
-    <div
-      className={cn("flex flex-col space-y-1.5 p-6", className)}
-      {...props}
-    />
-  );
+	return (
+		<div
+			className={cn("flex flex-col space-y-1.5 p-6", className)}
+			{...props}
+		/>
+	);
 }
 export function CardTitle({
-  className,
-  ...props
+	className,
+	...props
 }: React.HTMLAttributes<HTMLHeadingElement>) {
-  return (
-    <h3
-      className={cn("text-lg font-semibold leading-tight", className)}
-      {...props}
-    />
-  );
+	return (
+		<h3
+			className={cn("text-lg font-semibold leading-tight", className)}
+			{...props}
+		/>
+	);
 }
 export function CardDescription({
-  className,
-  ...props
+	className,
+	...props
 }: React.HTMLAttributes<HTMLParagraphElement>) {
-  return (
-    <p className={cn("text-sm text-muted-foreground", className)} {...props} />
-  );
+	return (
+		<p className={cn("text-sm text-muted-foreground", className)} {...props} />
+	);
 }
 export function CardContent({
-  className,
-  ...props
+	className,
+	...props
 }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn("p-6 pt-0", className)} {...props} />;
+	return <div className={cn("p-6 pt-0", className)} {...props} />;
 }
 export function CardFooter({
-  className,
-  ...props
+	className,
+	...props
 }: React.HTMLAttributes<HTMLDivElement>) {
-  return (
-    <div className={cn("flex items-center p-6 pt-0", className)} {...props} />
-  );
+	return (
+		<div className={cn("flex items-center p-6 pt-0", className)} {...props} />
+	);
 }
 
 export function Badge({
-  className,
-  ...props
+	className,
+	...props
 }: React.HTMLAttributes<HTMLSpanElement>) {
-  return (
-    <span
-      className={cn(
-        "inline-flex items-center gap-1 rounded-full border border-border bg-muted px-2.5 py-0.5 text-xs font-medium",
-        className,
-      )}
-      {...props}
-    />
-  );
+	return (
+		<span
+			className={cn(
+				"inline-flex items-center gap-1 rounded-full border border-border bg-muted px-2.5 py-0.5 text-xs font-medium",
+				className,
+			)}
+			{...props}
+		/>
+	);
 }
