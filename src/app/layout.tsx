@@ -1,6 +1,9 @@
 import type { Metadata, Viewport } from "next";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import localFont from "next/font/local";
 import "./globals.css";
+import { shortRevision } from "@/lib/build-info";
 import { StoreProvider } from "@/lib/store";
 import { Toaster } from "sonner";
 import { CommandPalette } from "@/components/command-palette";
@@ -88,9 +91,30 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+/**
+ * Checkout revision for the footer build tag. Env wins (flake.nix sets
+ * NEXT_PUBLIC_GIT_REV from shortRev/rev; the Nix source tree has no .git);
+ * local dev falls back to reading .git/HEAD from the running checkout.
+ */
+function checkoutRevision(): string {
+  const fromEnv = shortRevision(process.env.NEXT_PUBLIC_GIT_REV);
+  if (fromEnv) return fromEnv;
+  try {
+    const gitDir = join(process.cwd(), ".git");
+    const head = readFileSync(join(gitDir, "HEAD"), "utf8").trim();
+    const sha = head.startsWith("ref:")
+      ? readFileSync(join(gitDir, head.slice(5).trim()), "utf8").trim()
+      : head;
+    return shortRevision(sha);
+  } catch {
+    return "";
+  }
+}
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const buildRevision = checkoutRevision();
   return (
     <html
       lang="en"
@@ -105,7 +129,7 @@ export default function RootLayout({
           Skip to main content
         </a>
         <StoreProvider>
-          <Chrome>
+          <Chrome buildRevision={buildRevision}>
             <div id="main">{children}</div>
           </Chrome>
           <CommandPalette />

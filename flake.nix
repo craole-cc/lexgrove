@@ -112,6 +112,9 @@
           in
             !any (name: hasPrefix "/${name}" rel) excluded;
         };
+        #? Checkout revision embedded in the footer build tag (see
+        #? src/lib/build-info.ts). shortRev is absent on dirty trees.
+        rev = if self ? shortRev then self.shortRev else if self ? rev then self.rev else "unknown";
       in {
         "${pname}" = mkDerivation {
           inherit pname src pnpm;
@@ -152,6 +155,7 @@
             #? next.config.ts turns this into `output: "standalone"`.
             export NEXT_OUTPUT_STANDALONE=1
             export NEXT_TELEMETRY_DISABLED=1
+            export NEXT_PUBLIC_GIT_REV="${rev}"
 
             pnpm build
             runHook postBuild

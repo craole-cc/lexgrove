@@ -13,7 +13,13 @@ const APP_PATHS = [
   "/admin",
 ];
 
-export function Chrome({ children }: { children: React.ReactNode }) {
+export function Chrome({
+  children,
+  buildRevision = "",
+}: {
+  children: React.ReactNode;
+  buildRevision?: string;
+}) {
   const pathname = usePathname() ?? "/";
   const isApp = APP_PATHS.some(
     (p) => pathname === p || pathname.startsWith(p + "/"),
@@ -29,7 +35,7 @@ export function Chrome({ children }: { children: React.ReactNode }) {
     <>
       <PublicNav />
       {children}
-      <Footer />
+      <Footer buildRevision={buildRevision} />
     </>
   );
 }
