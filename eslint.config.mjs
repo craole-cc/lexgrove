@@ -36,6 +36,8 @@ const eslintConfig = [
 			".arena/**",
 			"tmp/**",
 			"next-env.d.ts",
+			// Build-time generator entrypoints (tooling-only, never bundled).
+			"src/*/generate.mjs",
 		],
 	},
 ];

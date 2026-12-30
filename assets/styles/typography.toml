@@ -1,0 +1,13 @@
+# assets/styles/typography.toml
+#
+# Font stacks and radii. Font stacks reference the CSS variables that
+# next/font injects in src/app/layout.tsx (--font-inter, --font-fraunces);
+# the fallbacks after them are the system stacks.
+
+[fonts]
+sans = "var(--font-inter), ui-sans-system, system-ui, sans-serif"
+display = "var(--font-fraunces), ui-serif, Georgia, serif"
+
+[radii]
+base = "0.9rem"
+xl = "1rem"
