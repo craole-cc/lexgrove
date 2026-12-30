@@ -38,6 +38,7 @@ export function Label({
 	className,
 	...props
 }: React.LabelHTMLAttributes<HTMLLabelElement>) {
+	// biome-ignore lint/a11y/noLabelWithoutControl: Reusable label component; association handled by consumers via htmlFor or nesting
 	return <label className={cn("text-sm font-medium", className)} {...props} />;
 }
 export function Select({

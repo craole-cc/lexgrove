@@ -32,13 +32,13 @@ const clamp = (v: number, lo: number, hi: number) =>
 /** Retrievability after `elapsedDays` given stability S: R = (1 + FACTOR*t/S)^-DECAY */
 export function retrievability(stability: number, elapsedDays: number): number {
 	if (stability <= 0) return 0;
-	return Math.pow(1 + (19 / 81) * (elapsedDays / stability), -0.5);
+	return (1 + (19 / 81) * (elapsedDays / stability)) ** -0.5;
 }
 
 /** Interval (days) to reach 90% retrievability for stability S. */
 export function intervalForStability(stability: number): number {
 	if (stability <= 0) return 0;
-	return (stability / (19 / 81)) * (Math.pow(0.9, -1 / 0.5) - 1);
+	return (stability / (19 / 81)) * (0.9 ** (-1 / 0.5) - 1);
 }
 
 export function schedule(

@@ -135,10 +135,7 @@ export function PublicNav() {
 					{profile ? (
 						<>
 							{streak > 0 ? (
-								<span
-									className="inline-flex items-center gap-1 rounded-full bg-muted px-2.5 py-1 text-xs font-bold"
-									aria-label={`${streak} day streak`}
-								>
+								<span className="inline-flex items-center gap-1 rounded-full bg-muted px-2.5 py-1 text-xs font-bold">
 									<Flame className="size-3.5 text-primary" aria-hidden />
 									{streak}
 								</span>

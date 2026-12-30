@@ -303,10 +303,13 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 						timezone: tz,
 					},
 				}));
+				// biome-ignore lint/suspicious/noDocumentCookie: Setting auth cookie on sign in requires synchronous cookie API
 				document.cookie = `${SESSION_COOKIE}=demo; path=/; max-age=2592000; samesite=lax`;
 			},
 			signOut: () => {
+				// biome-ignore lint/suspicious/noDocumentCookie: Clearing auth cookie on sign out requires synchronous cookie API
 				document.cookie = `${SESSION_COOKIE}=; path=/; max-age=0; samesite=lax`;
+				// biome-ignore lint/suspicious/noDocumentCookie: Clearing legacy cookie on sign out requires synchronous cookie API
 				document.cookie = "pc-session=; path=/; max-age=0; samesite=lax";
 				setState((prev) => ({ ...prev, profile: null }));
 			},
@@ -394,7 +397,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 					}),
 				),
 			deleteAccountData: () => {
+				// biome-ignore lint/suspicious/noDocumentCookie: Clearing auth cookies on account deletion requires synchronous cookie API
 				document.cookie = `${SESSION_COOKIE}=; path=/; max-age=0; samesite=lax`;
+				// biome-ignore lint/suspicious/noDocumentCookie: Clearing auth cookies on account deletion requires synchronous cookie API
 				document.cookie = "pc-session=; path=/; max-age=0; samesite=lax";
 				setState(defaultState());
 				try {

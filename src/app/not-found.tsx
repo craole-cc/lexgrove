@@ -37,30 +37,28 @@ export default function NotFound() {
 				The page you wanted does not exist — but the word you need probably
 				does. Search the library:
 			</p>
-			<form
-				onSubmit={submit}
-				className="mx-auto mt-6 flex max-w-md gap-2"
-				role="search"
-			>
-				<label htmlFor="nf-search" className="sr-only">
-					Search words
-				</label>
-				<div className="relative flex-1">
-					<Search
-						className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
-						aria-hidden
-					/>
-					<Input
-						id="nf-search"
-						value={q}
-						onChange={(e) => setQ(e.target.value)}
-						placeholder="Search words, e.g. put off…"
-						className="pl-9"
-						autoComplete="off"
-					/>
-				</div>
-				<Button type="submit">Search</Button>
-			</form>
+			<search>
+				<form onSubmit={submit} className="mx-auto mt-6 flex max-w-md gap-2">
+					<label htmlFor="nf-search" className="sr-only">
+						Search words
+					</label>
+					<div className="relative flex-1">
+						<Search
+							className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+							aria-hidden
+						/>
+						<Input
+							id="nf-search"
+							value={q}
+							onChange={(e) => setQ(e.target.value)}
+							placeholder="Search words, e.g. put off…"
+							className="pl-9"
+							autoComplete="off"
+						/>
+					</div>
+					<Button type="submit">Search</Button>
+				</form>
+			</search>
 			{hits.length > 0 ? (
 				<ul className="mx-auto mt-4 max-w-md space-y-2 text-left">
 					{hits.map((w) => (

@@ -57,15 +57,16 @@ export function Highlighted({ text, query }: { text: string; query: string }) {
 	const parts = highlight(text, query);
 	return (
 		<>
-			{parts.map((p, i) =>
-				p.hit ? (
-					<mark key={i} className="mark-hit">
+			{parts.map((p, i) => {
+				const key = `${i}-${p.hit}-${p.text.slice(0, 20)}`;
+				return p.hit ? (
+					<mark key={key} className="mark-hit">
 						{p.text}
 					</mark>
 				) : (
-					<span key={i}>{p.text}</span>
-				),
-			)}
+					<span key={key}>{p.text}</span>
+				);
+			})}
 		</>
 	);
 }

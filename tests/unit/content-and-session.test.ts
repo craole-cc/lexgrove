@@ -52,11 +52,13 @@ describe("bundled learning content", () => {
 
 describe("session building", () => {
 	it("blank-out replaces the phrasal verb (including pronoun-split forms)", () => {
-		const putOff = wordById("put-off")!;
+		const putOff = wordById("put-off");
+		if (!putOff) throw new Error("put-off not found");
 		const blanked = blankOutExample(putOff);
 		expect(blanked).toContain("___");
 		expect(blanked?.toLowerCase()).not.toContain("put off");
-		const lookAfter = wordById("look-after")!;
+		const lookAfter = wordById("look-after");
+		if (!lookAfter) throw new Error("look-after not found");
 		expect(blankOutExample(lookAfter)).toContain("___");
 	});
 
@@ -122,7 +124,8 @@ describe("AI fallback behaviour", () => {
 	});
 
 	it("separable phrasal sentence uses pronoun-in-middle form", () => {
-		const putOff = wordById("put-off")!;
+		const putOff = wordById("put-off");
+		if (!putOff) throw new Error("put-off not found");
 		expect(fallbackSentence(putOff, "A2")).toContain("put it off");
 	});
 });

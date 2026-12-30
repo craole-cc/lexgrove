@@ -53,6 +53,7 @@ function Confetti() {
 	const pieces = useMemo(
 		() =>
 			Array.from({ length: 60 }, (_, i) => ({
+				id: `confetti-${i}`,
 				left: (i * 37.7) % 100,
 				delay: (i % 10) * 0.12,
 				duration: 2.2 + (i % 7) * 0.25,
@@ -67,9 +68,9 @@ function Confetti() {
 			aria-hidden
 			className="pointer-events-none fixed inset-0 z-50 overflow-hidden"
 		>
-			{pieces.map((p, i) => (
+			{pieces.map((p) => (
 				<motion.span
-					key={i}
+					key={p.id}
 					initial={{ y: -30, opacity: 1, rotate: 0 }}
 					animate={{ y: "110vh", opacity: [1, 1, 0.7], rotate: p.rotate + 540 }}
 					transition={{ duration: p.duration, delay: p.delay, ease: "easeIn" }}
@@ -93,6 +94,40 @@ interface AnswerRecord {
 	correct: boolean;
 	durationMs: number;
 }
+
+// Type for keyboard ref to hold latest values
+type KeyboardRef = {
+	finished: boolean;
+	current: StudyCard | undefined;
+	flipped: boolean;
+	feedback: {
+		correct: boolean;
+		rating: Rating;
+		title: string;
+		body: React.ReactNode;
+	} | null;
+	currentWord: WordEntry | undefined;
+	cardStartedAt: number;
+	index: number;
+	queue: StudyCard[];
+	records: AnswerRecord[];
+	listenText: string;
+	builderUsed: number[];
+	attempts: number;
+	startedAt: number | null;
+	applyRating: (
+		rating: Rating,
+		correct: boolean,
+		title: string,
+		body: React.ReactNode,
+	) => void;
+	advance: () => void;
+	checkListen: () => void;
+	feedbackBody: (word: WordEntry, extra?: string) => React.ReactNode;
+	ratingFor: (correct: boolean) => Rating;
+	answerMultiple: (correct: boolean, chosenLabel: string) => void;
+	checkBuilder: (sentence: string) => void;
+};
 
 export function StudyClient() {
 	const words = useAllWords();
@@ -123,6 +158,56 @@ export function StudyClient() {
 	const [attempts, setAttempts] = useState(0);
 	const [online, setOnline] = useState(true);
 	const inputRef = useRef<HTMLInputElement>(null);
+
+	// Ref to hold latest values for keyboard handler (avoids stale closures and excessive deps)
+	const keyboardRef = useRef<KeyboardRef>({
+		finished: false,
+		current: undefined,
+		flipped: false,
+		feedback: null,
+		currentWord: undefined,
+		cardStartedAt: 0,
+		index: 0,
+		queue: [],
+		records: [],
+		listenText: "",
+		builderUsed: [],
+		attempts: 0,
+		startedAt: null,
+		applyRating: () => {},
+		advance: () => {},
+		checkListen: () => {},
+		feedbackBody: () => null,
+		ratingFor: () => 3,
+		answerMultiple: () => {},
+		checkBuilder: () => {},
+	});
+
+	// Keep keyboardRef up to date on every render
+	useEffect(() => {
+		keyboardRef.current = {
+			finished,
+			current,
+			flipped,
+			feedback,
+			currentWord,
+			cardStartedAt,
+			index,
+			queue,
+			records,
+			listenText,
+			builderUsed,
+			attempts,
+			startedAt,
+			applyRating,
+			advance,
+			checkListen,
+			feedbackBody,
+			ratingFor,
+			answerMultiple,
+			checkBuilder,
+		};
+	});
 
 	useEffect(() => {
 		const on = () => setOnline(navigator.onLine);
@@ -349,6 +434,17 @@ export function StudyClient() {
 	// Keyboard: Space flips (flip cards), 1-4 rate after flip, Enter advances after feedback.
 	useEffect(() => {
 		function onKey(e: KeyboardEvent) {
+			const {
+				finished,
+				current,
+				flipped,
+				feedback,
+				currentWord,
+				applyRating,
+				advance,
+				checkListen,
+				feedbackBody,
+			} = keyboardRef.current;
 			if (finished || !current) return;
 			const target = e.target as HTMLElement;
 			const typing =
@@ -376,41 +472,31 @@ export function StudyClient() {
 				["1", "2", "3", "4"].includes(e.key)
 			) {
 				const r = Number(e.key) as Rating;
-				applyRating(
-					r,
-					r >= 3,
-					r === 1
-						? "You will see this again in 10 minutes."
-						: r === 2
-							? "Logged as Hard."
-							: r === 4
-								? "Excellent — longer interval."
-								: "Logged as Good.",
-					feedbackBody(currentWord!),
-				);
+				if (currentWord) {
+					applyRating(
+						r,
+						r >= 3,
+						r === 1
+							? "You will see this again in 10 minutes."
+							: r === 2
+								? "Logged as Hard."
+								: r === 4
+									? "Excellent — longer interval."
+									: "Logged as Good.",
+						feedbackBody(currentWord),
+					);
+				}
 			}
 			if (current.type === "listen" && e.key === "Enter" && typing)
 				checkListen();
 		}
 		window.addEventListener("keydown", onKey);
 		return () => window.removeEventListener("keydown", onKey);
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [
-		current,
-		flipped,
-		feedback,
-		finished,
-		index,
-		queue,
-		records,
-		listenText,
-		builderUsed,
-		attempts,
-	]);
+	}, []);
 
 	useEffect(() => {
 		if (current?.type === "listen") inputRef.current?.focus();
-	}, [current, index]);
+	}, [current]);
 	const builderSentence = currentWord?.examples[0] ?? "";
 	const sentenceWords = useMemo(
 		() => builderShuffle(builderSentence, current?.seed ?? 1),
@@ -768,9 +854,8 @@ export function StudyClient() {
 								</Button>
 							) : null}
 							{flipped && !feedback ? (
-								<div
+								<fieldset
 									className="mt-4"
-									role="group"
 									aria-label="How well did you know this?"
 								>
 									<p className="mb-2 text-center text-sm font-medium">
@@ -817,7 +902,7 @@ export function StudyClient() {
 											</button>
 										))}
 									</div>
-								</div>
+								</fieldset>
 							) : null}
 						</div>
 					) : null}
@@ -919,7 +1004,7 @@ export function StudyClient() {
 							<p className="mt-1 text-sm text-muted-foreground">
 								Tap words in order, then check. ({word.headword})
 							</p>
-							<div
+							<fieldset
 								className="mt-4 min-h-14 rounded-xl border-2 border-dashed border-border bg-background px-3 py-3"
 								aria-label="Your sentence so far"
 							>
@@ -928,14 +1013,14 @@ export function StudyClient() {
 										Your sentence will appear here…
 									</span>
 								) : (
-									builderUsed.map((wi, pos) => (
+									builderUsed.map((wi) => (
 										<button
-											key={`${wi}-${pos}`}
+											key={wi}
 											type="button"
 											disabled={Boolean(feedback)}
 											onClick={() =>
 												setBuilderUsed((prev) =>
-													prev.filter((_, i) => i !== pos),
+													prev.filter((_, i) => i !== wi),
 												)
 											}
 											className="mr-1.5 mt-0.5 inline-flex min-h-9 items-center rounded-lg bg-primary px-2.5 text-sm font-medium text-primary-foreground"
@@ -944,22 +1029,32 @@ export function StudyClient() {
 										</button>
 									))
 								)}
-							</div>
-							<div className="mt-3 flex flex-wrap gap-2" aria-label="Word bank">
-								{sentenceWords.map((w, wi) =>
-									builderUsed.includes(wi) ? null : (
+							</fieldset>
+							<fieldset
+								className="mt-3 flex flex-wrap gap-2"
+								aria-label="Word bank"
+							>
+								{sentenceWords
+									.map((w, wi) => ({
+										word: w,
+										index: wi,
+										used: builderUsed.includes(wi),
+									}))
+									.filter((item) => !item.used)
+									.map((item) => (
 										<button
-											key={`${w}-${wi}`}
+											key={`wb-${item.index}`}
 											type="button"
 											disabled={Boolean(feedback)}
-											onClick={() => setBuilderUsed((prev) => [...prev, wi])}
+											onClick={() =>
+												setBuilderUsed((prev) => [...prev, item.index])
+											}
 											className="min-h-11 rounded-xl border border-border bg-background px-3.5 text-sm font-medium shadow-sm transition hover:border-primary active:scale-95 disabled:opacity-50"
 										>
-											{w}
+											{item.word}
 										</button>
-									),
-								)}
-							</div>
+									))}
+							</fieldset>
 							<div className="mt-4 flex gap-2">
 								<Button
 									className="flex-1"
@@ -1098,6 +1193,7 @@ function FillCard({
 				{before}
 				<span
 					className="mx-1 inline-block min-w-20 border-b-4 border-primary px-2 text-center text-primary"
+					role="img"
 					aria-label="blank"
 				>
 					___

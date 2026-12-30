@@ -12,7 +12,10 @@ import {
 function fakeStorage(initial: Record<string, string> = {}) {
 	const map = new Map(Object.entries(initial));
 	return {
-		getItem: (k: string) => (map.has(k) ? map.get(k)! : null),
+		getItem: (k: string) => {
+			const v = map.get(k);
+			return v !== undefined ? v : null;
+		},
 		setItem: (k: string, v: string) => void map.set(k, v),
 		removeItem: (k: string) => void map.delete(k),
 		dump: () => Object.fromEntries(map),

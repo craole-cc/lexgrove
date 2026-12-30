@@ -1,3 +1,4 @@
+// biome-ignore-all lint/a11y/useSemanticElements: Custom styled radio buttons used throughout; native radio inputs would require significant visual changes
 "use client";
 import { useMemo, useState } from "react";
 import Link from "next/link";

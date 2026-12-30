@@ -302,11 +302,11 @@ export function ProgressClient() {
 						{[...state.reviews]
 							.slice(-10)
 							.reverse()
-							.map((r, i) => {
+							.map((r, _i) => {
 								const w = words.find((x) => x.id === r.wordId);
 								return (
 									<li
-										key={`${r.reviewedAt}-${i}`}
+										key={`${r.wordId}-${r.reviewedAt}-${r.rating}`}
 										className="flex flex-wrap items-center gap-2 py-2.5 text-sm"
 									>
 										<span aria-hidden>{r.correct ? "✓" : "✗"}</span>

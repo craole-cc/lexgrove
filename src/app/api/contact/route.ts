@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+import { type NextRequest, NextResponse } from "next/server";
 import { contactSchema } from "@/lib/validation";
 
 const hits = new Map<string, number[]>();

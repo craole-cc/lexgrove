@@ -43,6 +43,112 @@ function deckIcon() {
 	return <BookOpen className="size-5" aria-hidden />;
 }
 
+interface WordCardProps {
+	w: WordEntry;
+	query: string;
+	inDeck: boolean;
+	known: boolean;
+	nativeLang: string;
+	langLabel: string;
+	onToggleDeck: (wordId: string) => void;
+	onMarkKnown: (wordId: string) => void;
+	requireAuth: (next: string) => boolean;
+}
+
+function WordCard({
+	w,
+	query,
+	inDeck,
+	known,
+	nativeLang,
+	langLabel,
+	onToggleDeck,
+	onMarkKnown,
+	requireAuth,
+}: WordCardProps) {
+	return (
+		<article className="flex h-full flex-col rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-soft)] transition hover:-translate-y-0.5 hover:border-primary/50">
+			<div className="flex items-start justify-between gap-2">
+				<div>
+					<Link
+						href={`/library/${w.id}`}
+						className="font-display text-xl font-semibold hover:text-primary"
+					>
+						<Highlighted text={w.headword} query={query} />
+					</Link>
+					{w.ipa ? (
+						<p className="text-sm text-muted-foreground">{w.ipa}</p>
+					) : (
+						<p className="text-sm text-muted-foreground">{w.pos}</p>
+					)}
+				</div>
+				<div className="flex shrink-0 items-center gap-1.5">
+					<CefrBadge level={w.cefr} />
+					<SpeakButton text={w.headword} />
+				</div>
+			</div>
+			<div className="mt-2 flex flex-wrap gap-1.5">
+				<Badge>{w.pos}</Badge>
+				<Badge>{w.topic}</Badge>
+				{w.type === "phrasal" ? (
+					<Badge className="bg-primary/10 text-primary border-primary/30">
+						{w.separable ? "separable" : "inseparable"}
+					</Badge>
+				) : null}
+			</div>
+			<p className="mt-3 flex-1 text-sm leading-relaxed">
+				<Highlighted text={w.definition} query={query} />
+			</p>
+			{w.translations[nativeLang] ? (
+				<p className="mt-2 text-sm">
+					<span className="text-muted-foreground">{langLabel}: </span>
+					<strong>{w.translations[nativeLang]}</strong>
+				</p>
+			) : null}
+			<p className="mt-2 line-clamp-2 text-sm italic text-muted-foreground">
+				“{w.examples[0]}”
+			</p>
+			<div className="mt-4 flex flex-wrap gap-2">
+				<Button
+					size="sm"
+					variant={inDeck ? "accent" : "secondary"}
+					onClick={() => {
+						if (!requireAuth(`/library/${w.id}`)) return;
+						onToggleDeck(w.id);
+						toast.success(inDeck ? "Removed from My Deck" : "Added to My Deck");
+					}}
+					aria-pressed={inDeck}
+				>
+					{inDeck ? <BookmarkCheck aria-hidden /> : <Bookmark aria-hidden />}
+					{inDeck ? "In My Deck" : "Add"}
+				</Button>
+				<Button
+					size="sm"
+					variant="ghost"
+					disabled={known}
+					onClick={() => {
+						if (!requireAuth(`/library/${w.id}`)) return;
+						onMarkKnown(w.id);
+						toast.success(`“${w.headword}” marked as known.`);
+					}}
+				>
+					<Check aria-hidden />
+					{known ? "Known" : "I know this"}
+				</Button>
+				<Link
+					href={`/library/${w.id}`}
+					className={cn(
+						buttonVariants({ variant: "link", size: "sm" }),
+						"ml-auto",
+					)}
+				>
+					Details →
+				</Link>
+			</div>
+		</article>
+	);
+}
+
 export function LibraryClient({
 	initialQuery = "",
 }: {
@@ -149,94 +255,6 @@ export function LibraryClient({
 		return true;
 	}
 
-	const WordCard = ({ w }: { w: WordEntry }) => {
-		const inDeck = state.myDeck.includes(w.id);
-		const known = state.knownWords.includes(w.id);
-		return (
-			<article className="flex h-full flex-col rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-soft)] transition hover:-translate-y-0.5 hover:border-primary/50">
-				<div className="flex items-start justify-between gap-2">
-					<div>
-						<Link
-							href={`/library/${w.id}`}
-							className="font-display text-xl font-semibold hover:text-primary"
-						>
-							<Highlighted text={w.headword} query={query} />
-						</Link>
-						{w.ipa ? (
-							<p className="text-sm text-muted-foreground">{w.ipa}</p>
-						) : (
-							<p className="text-sm text-muted-foreground">{w.pos}</p>
-						)}
-					</div>
-					<div className="flex shrink-0 items-center gap-1.5">
-						<CefrBadge level={w.cefr} />
-						<SpeakButton text={w.headword} />
-					</div>
-				</div>
-				<div className="mt-2 flex flex-wrap gap-1.5">
-					<Badge>{w.pos}</Badge>
-					<Badge>{w.topic}</Badge>
-					{w.type === "phrasal" ? (
-						<Badge className="bg-primary/10 text-primary border-primary/30">
-							{w.separable ? "separable" : "inseparable"}
-						</Badge>
-					) : null}
-				</div>
-				<p className="mt-3 flex-1 text-sm leading-relaxed">
-					<Highlighted text={w.definition} query={query} />
-				</p>
-				{w.translations[nativeLang] ? (
-					<p className="mt-2 text-sm">
-						<span className="text-muted-foreground">{langLabel}: </span>
-						<strong>{w.translations[nativeLang]}</strong>
-					</p>
-				) : null}
-				<p className="mt-2 line-clamp-2 text-sm italic text-muted-foreground">
-					“{w.examples[0]}”
-				</p>
-				<div className="mt-4 flex flex-wrap gap-2">
-					<Button
-						size="sm"
-						variant={inDeck ? "accent" : "secondary"}
-						onClick={() => {
-							if (!requireAuth(`/library/${w.id}`)) return;
-							toggleMyDeck(w.id);
-							toast.success(
-								inDeck ? "Removed from My Deck" : "Added to My Deck",
-							);
-						}}
-						aria-pressed={inDeck}
-					>
-						{inDeck ? <BookmarkCheck aria-hidden /> : <Bookmark aria-hidden />}
-						{inDeck ? "In My Deck" : "Add"}
-					</Button>
-					<Button
-						size="sm"
-						variant="ghost"
-						disabled={known}
-						onClick={() => {
-							if (!requireAuth(`/library/${w.id}`)) return;
-							markKnown(w.id);
-							toast.success(`“${w.headword}” marked as known.`);
-						}}
-					>
-						<Check aria-hidden />
-						{known ? "Known" : "I know this"}
-					</Button>
-					<Link
-						href={`/library/${w.id}`}
-						className={cn(
-							buttonVariants({ variant: "link", size: "sm" }),
-							"ml-auto",
-						)}
-					>
-						Details →
-					</Link>
-				</div>
-			</article>
-		);
-	};
-
 	return (
 		<main className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
 			<PageHeader
@@ -339,9 +357,8 @@ export function LibraryClient({
 						>
 							<SlidersHorizontal aria-hidden /> Filters
 						</Button>
-						<div
+						<fieldset
 							className="flex rounded-xl border border-border p-1"
-							role="group"
 							aria-label="View mode"
 						>
 							<Button
@@ -364,10 +381,10 @@ export function LibraryClient({
 							>
 								<List />
 							</Button>
-						</div>
+						</fieldset>
 					</div>
 				</div>
-				<div
+				<nav
 					className="no-scrollbar mt-3 flex gap-2 overflow-x-auto"
 					aria-label="Categories"
 				>
@@ -390,7 +407,7 @@ export function LibraryClient({
 							{c}
 						</button>
 					))}
-				</div>
+				</nav>
 				{showFilters ? (
 					<div className="mt-4 grid gap-3 border-t border-border pt-4 sm:grid-cols-3">
 						<div>
@@ -470,7 +487,18 @@ export function LibraryClient({
 			) : view === "grid" ? (
 				<div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 					{filtered.map((w) => (
-						<WordCard key={w.id} w={w} />
+						<WordCard
+							key={w.id}
+							w={w}
+							query={query}
+							inDeck={state.myDeck.includes(w.id)}
+							known={state.knownWords.includes(w.id)}
+							nativeLang={nativeLang}
+							langLabel={langLabel}
+							onToggleDeck={toggleMyDeck}
+							onMarkKnown={markKnown}
+							requireAuth={requireAuth}
+						/>
 					))}
 				</div>
 			) : (

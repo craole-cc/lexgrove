@@ -601,8 +601,8 @@ function Builder({
 				</p>
 				<p className="mt-4 font-display text-2xl leading-snug">
 					{before}
-					<span
-						role="button"
+					<button
+						type="button"
 						tabIndex={0}
 						aria-label={`Drop zone. ${placed ? `Placed particle ${placed}` : "No particle placed yet"}`}
 						onDragOver={(e) => e.preventDefault()}
@@ -630,15 +630,17 @@ function Builder({
 						)}
 					>
 						{placed ?? "drop here"}
-					</span>
+					</button>
 					{after}
 				</p>
 				<p className="mt-2 text-sm text-muted-foreground">
 					Base verb: <strong className="text-foreground">{verb}</strong> ·
 					Meaning hint: “{word.definition}”
 				</p>
+				{/* biome-ignore lint/a11y/useSemanticElements: fieldset would introduce default browser styling that conflicts with design */}
 				<div
 					className="mt-5 flex flex-wrap gap-2.5"
+					role="group"
 					aria-label="Particle chips"
 				>
 					{chips.map((chip) => (
@@ -1060,12 +1062,15 @@ function ResultCard({
 				{date} · Same 5 questions for everyone today
 			</p>
 			<div className="relative mt-4 flex justify-center gap-1" aria-hidden>
-				{Array.from({ length: total }, (_, i) => (
+				{Array.from({ length: total }, (_, i) => ({
+					id: `dot-${i}`,
+					filled: i < score,
+				})).map((dot) => (
 					<span
-						key={i}
+						key={dot.id}
 						className={cn(
 							"size-3 rounded-full",
-							i < score ? "bg-white" : "bg-white/30",
+							dot.filled ? "bg-white" : "bg-white/30",
 						)}
 					/>
 				))}

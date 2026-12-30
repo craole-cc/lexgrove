@@ -432,9 +432,8 @@ export function LandingClient() {
 							Start free. Upgrade when you want more.
 						</p>
 					</Reveal>
-					<div
+					<fieldset
 						className="mt-6 flex items-center justify-center gap-3"
-						role="group"
 						aria-label="Billing period"
 					>
 						<button
@@ -459,7 +458,7 @@ export function LandingClient() {
 						>
 							Yearly <span className="opacity-80">−40%</span>
 						</button>
-					</div>
+					</fieldset>
 					<div className="mx-auto mt-8 grid max-w-3xl gap-5 md:grid-cols-2">
 						<article className="rounded-2xl border border-border bg-background p-6">
 							<h3 className="font-display text-xl font-semibold">Free</h3>

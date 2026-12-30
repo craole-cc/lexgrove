@@ -16,6 +16,7 @@ playwright/.cache/
 *.tsbuildinfo
 next-env.d.ts
 result-*
+result/
 .direnv/
 # Tooling / local state
 .arena/

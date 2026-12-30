@@ -85,8 +85,8 @@ export default function PricingPage() {
 						</span>
 					</p>
 					<p className="mt-3 text-sm text-muted-foreground">
-						For exam candidates and professionals who want unlimited AI Coach practice and full
-						data.
+						For exam candidates and professionals who want unlimited AI Coach
+						practice and full data.
 					</p>
 					<Link
 						href="/signup?plan=pro"

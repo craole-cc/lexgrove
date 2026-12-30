@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Command } from "cmdk";
 import {
@@ -15,6 +15,7 @@ import { useAllWords } from "@/lib/store";
 export function CommandPalette() {
 	const [open, setOpen] = useState(false);
 	const [query, setQuery] = useState("");
+	const inputRef = useRef<HTMLInputElement>(null);
 	const words = useAllWords();
 	const router = useRouter();
 
@@ -29,6 +30,10 @@ export function CommandPalette() {
 		window.addEventListener("keydown", handler);
 		return () => window.removeEventListener("keydown", handler);
 	}, []);
+
+	useEffect(() => {
+		if (open) inputRef.current?.focus();
+	}, [open]);
 
 	if (!open) return null;
 	const go = (href: string) => {
@@ -47,14 +52,16 @@ export function CommandPalette() {
 		: words.slice(0, 8);
 
 	return (
-		<div
+		<button
+			type="button"
 			className="fixed inset-0 z-[100] flex items-start justify-center bg-black/50 p-4 pt-[10vh]"
-			role="presentation"
 			onClick={() => setOpen(false)}
+			aria-label="Close search"
 		>
 			<div
 				className="w-full max-w-xl overflow-hidden rounded-2xl border border-border bg-card shadow-2xl"
 				onClick={(e) => e.stopPropagation()}
+				onKeyDown={(e) => e.stopPropagation()}
 				role="dialog"
 				aria-modal="true"
 				aria-label="Search Lexgrove"
@@ -62,7 +69,7 @@ export function CommandPalette() {
 				<Command label="Search">
 					<div className="flex items-center border-b border-border px-4">
 						<input
-							autoFocus
+							ref={inputRef}
 							value={query}
 							onChange={(e) => setQuery(e.target.value)}
 							placeholder="Search words, decks, pages… (⌘K)"
@@ -124,6 +131,6 @@ export function CommandPalette() {
 					</div>
 				</Command>
 			</div>
-		</div>
+		</button>
 	);
 }

@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+import { type NextRequest, NextResponse } from "next/server";
 import { aiRequestSchema } from "@/lib/validation";
 import {
 	fallbackExplain,
@@ -157,9 +157,7 @@ export async function POST(req: NextRequest) {
 		);
 	}
 	const data = parsed.data;
-	const hasKey = Boolean(
-		process.env.AI_API_KEY ?? process.env.OPENAI_API_KEY,
-	);
+	const hasKey = Boolean(process.env.AI_API_KEY ?? process.env.OPENAI_API_KEY);
 	const capped = hasKey && !consumeDailyAllowance(userKey);
 	const modelText = capped
 		? null

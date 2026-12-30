@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { Mail, ShieldCheck } from "lucide-react";
@@ -12,11 +12,20 @@ import { getSupabaseBrowser, isSupabaseConfigured } from "@/lib/supabase";
 export function AuthForm({ mode }: { mode: "login" | "signup" }) {
 	const search = useSearchParams();
 	const next = search.get("next") ?? "/dashboard";
-	const { signInDemo, profile, hydrated } = useStore();
+	const { signInDemo, profile } = useStore();
 	const [name, setName] = useState("");
 	const [email, setEmail] = useState("");
 	const [busy, setBusy] = useState(false);
 	const supabaseReady = isSupabaseConfigured();
+
+	// Use refs for values that are read in the effect but shouldn't trigger re-runs.
+	// The effect should only run when supabaseReady changes (on mount or when config becomes available).
+	const profileRef = useRef(profile);
+	profileRef.current = profile;
+	const signInDemoRef = useRef(signInDemo);
+	signInDemoRef.current = signInDemo;
+	const nextRef = useRef(next);
+	nextRef.current = next;
 
 	useEffect(() => {
 		if (!supabaseReady) return;
@@ -24,18 +33,19 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
 		if (!supabase) return;
 		supabase.auth.getSession().then(({ data }) => {
 			const user = data.session?.user;
-			if (user?.email && !profile) {
-				signInDemo(
+			if (user?.email && !profileRef.current) {
+				signInDemoRef.current(
 					user.user_metadata?.full_name ?? user.email.split("@")[0],
 					user.email,
 				);
 				window.location.replace(
-					next.startsWith("/") && !next.startsWith("//") ? next : "/dashboard",
+					nextRef.current.startsWith("/") && !nextRef.current.startsWith("//")
+						? nextRef.current
+						: "/dashboard",
 				);
 			}
 		});
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [supabaseReady, hydrated]);
+	}, [supabaseReady]);
 
 	async function finishDemo(
 		displayName: string,
@@ -44,8 +54,10 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
 	) {
 		signInDemo(displayName || mail.split("@")[0], mail, role);
 		if (role === "admin") {
+			// biome-ignore lint/suspicious/noDocumentCookie: Demo admin cookie setup requires synchronous cookie API; Cookie Store API not widely supported
 			document.cookie =
 				"lg-session=admin; path=/; max-age=2592000; samesite=lax";
+			// biome-ignore lint/suspicious/noDocumentCookie: Demo admin cookie setup requires synchronous cookie API; Cookie Store API not widely supported
 			document.cookie = "lg-role=admin; path=/; max-age=2592000; samesite=lax";
 		}
 		toast.success(
@@ -69,7 +81,8 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
 		setBusy(true);
 		try {
 			if (supabaseReady) {
-				const supabase = getSupabaseBrowser()!;
+				const supabase = getSupabaseBrowser();
+				if (!supabase) return;
 				const { error } = await supabase.auth.signInWithOtp({
 					email,
 					options: {
@@ -96,7 +109,8 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
 		setBusy(true);
 		try {
 			if (supabaseReady) {
-				const supabase = getSupabaseBrowser()!;
+				const supabase = getSupabaseBrowser();
+				if (!supabase) return;
 				const { error } = await supabase.auth.signInWithOAuth({
 					provider: "google",
 					options: {

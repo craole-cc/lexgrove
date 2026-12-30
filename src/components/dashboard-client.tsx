@@ -157,7 +157,7 @@ export function DashboardClient() {
 						nothing is wasted.
 					</p>
 				</div>
-				<div
+				<section
 					className="rounded-2xl border border-border bg-card p-6 text-center shadow-[var(--shadow-soft)]"
 					aria-label={`${streak} day streak`}
 				>
@@ -190,7 +190,7 @@ export function DashboardClient() {
 						Studied {studyDays.length} day{studyDays.length === 1 ? "" : "s"} in
 						total
 					</p>
-				</div>
+				</section>
 			</section>
 
 			<section
@@ -321,9 +321,9 @@ export function DashboardClient() {
 						aria-label={`Activity heatmap. ${heat.filter((d) => d.count > 0).length} active days in the last 35 days.`}
 					>
 						{heat.map((d) => (
-							<div
+							<button
+								type="button"
 								key={d.day}
-								tabIndex={0}
 								title={`${d.day}: ${d.count} reviews`}
 								aria-label={`${d.day}: ${d.count} reviews`}
 								className={cn(

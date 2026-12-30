@@ -122,8 +122,8 @@ export function AiClient() {
 							{source === "ai"
 								? "live AI model"
 								: capped
-								? "built-in practice mode (today's live AI allowance used — back tomorrow)"
-								: "built-in practice mode (no AI key configured — set AI_API_KEY to upgrade)"}
+									? "built-in practice mode (today's live AI allowance used — back tomorrow)"
+									: "built-in practice mode (no AI key configured — set AI_API_KEY to upgrade)"}
 						</strong>
 						.{" "}
 					</>
