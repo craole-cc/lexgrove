@@ -227,7 +227,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       root.style.setProperty("--primary", state.settings.accent);
       root.style.setProperty("--ring", state.settings.accent);
     }
-    root.style.colorScheme = dark ? "dark" : "light";
+    root.style.colorScheme = dark ? "only dark" : "only light";
   }, [state.settings, hydrated]);
 
   const studyDays = useMemo(() => {

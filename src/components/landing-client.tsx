@@ -161,7 +161,7 @@ export function LandingClient() {
             <div className="relative mx-auto max-w-md">
               <div
                 aria-hidden
-                className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-primary/30 via-transparent to-accent/30 blur-xl"
+                className="pointer-events-none absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-primary/30 via-transparent to-accent/30 blur-xl"
               />
               <motion.div
                 className="flip-inner relative h-80 cursor-pointer"

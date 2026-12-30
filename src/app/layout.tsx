@@ -76,6 +76,8 @@ export const metadata: Metadata = {
   // content must be non-empty: Next drops meta tags with empty content,
   // which left the lock tag absent from served HTML (hydration errors
   // from data-darkreader-inline-* attributes on Lucide icons).
+  // The <html data-darkreader-ignore> in RootLayout is the matching
+  // switch that some Dark Reader builds check instead of the meta.
   other: {
     "darkreader-lock": "true",
   },
@@ -118,8 +120,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${inter.variable}`}
+      className={`${fraunces.variable} ${inter.variable} darkreader-ignore`}
       suppressHydrationWarning
+      data-darkreader-ignore=""
     >
       <body className="min-h-screen bg-background text-foreground">
         <a

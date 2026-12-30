@@ -45,7 +45,7 @@
   --destructive: #B91C1C;
   --radius: 0.9rem;
   --shadow-soft: 0 8px 30px rgb(30 51 37 / 0.10);
-  color-scheme: light;
+  color-scheme: only light;
 }
 .dark {
   --background: #0B1D13;
@@ -64,7 +64,7 @@
   --warning: #E5B85C;
   --destructive: #F87171;
   --shadow-soft: 0 8px 30px rgb(0 0 0 / 0.35);
-  color-scheme: dark;
+  color-scheme: only dark;
 }
 
 html {
@@ -104,6 +104,7 @@ body {
   pointer-events: none;
   opacity: 0.5;
   mix-blend-mode: overlay;
+  pointer-events: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.18'/%3E%3C/svg%3E");
 }
 .flip-scene {
