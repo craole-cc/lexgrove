@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
-	normalizeAnswer,
 	answersMatch,
-	isClose,
 	editDistance,
-	seededShuffle,
 	expandContractions,
+	isClose,
+	normalizeAnswer,
+	seededShuffle,
 } from "@/lib/answers";
 
 describe("answer checking tolerance", () => {

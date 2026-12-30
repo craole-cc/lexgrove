@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { wordById } from "@/lib/data/content";
 import { WordDetailClient } from "@/components/word-detail-client";
+import { wordById } from "@/lib/data/content";
 
 export async function generateMetadata({
 	params,

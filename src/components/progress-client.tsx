@@ -1,14 +1,19 @@
 "use client";
-import Link from "next/link";
+import {
+	Award,
+	Download as DlIcon,
+	Download,
+	Lock,
+	Trophy,
+} from "lucide-react";
 import { motion } from "motion/react";
-import { Award, Download, Lock, Trophy } from "lucide-react";
+import Link from "next/link";
 import { toast } from "sonner";
-import { Button } from "@/components/ui/button";
-import { Progress } from "@/components/ui/controls";
-import { Badge } from "@/components/ui/card";
 import { ActivityChart, MasteryChart } from "@/components/charts";
 import { PageHeader } from "@/components/shared";
-import { useAllDecks, useAllWords, useStore } from "@/lib/store";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/card";
+import { Progress } from "@/components/ui/controls";
 import { ACHIEVEMENTS, achievementById } from "@/lib/achievements";
 import {
 	activitySeries,
@@ -16,7 +21,7 @@ import {
 	perDeckMastery,
 	retentionRate,
 } from "@/lib/stats";
-import { Download as DlIcon } from "lucide-react";
+import { useAllDecks, useAllWords, useStore } from "@/lib/store";
 
 function achievementIcon() {
 	return <Trophy className="size-7" aria-hidden />;

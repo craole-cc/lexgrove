@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
-	newWordState,
-	schedule,
-	masteryBand,
-	retrievability,
 	intervalForStability,
+	masteryBand,
+	newWordState,
+	retrievability,
+	schedule,
 } from "@/lib/srs";
 import type { Rating } from "@/lib/types";
 

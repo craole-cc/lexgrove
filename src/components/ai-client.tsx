@@ -1,6 +1,4 @@
 "use client";
-import { useMemo, useState } from "react";
-import Link from "next/link";
 import {
 	Bot,
 	Check,
@@ -9,14 +7,16 @@ import {
 	RefreshCw,
 	Sparkles,
 } from "lucide-react";
+import Link from "next/link";
+import { useMemo, useState } from "react";
 import { toast } from "sonner";
+import { CefrBadge, PageHeader, SpeakButton } from "@/components/shared";
 import { Button } from "@/components/ui/button";
-import { Input, Label, Textarea } from "@/components/ui/controls";
 import { Badge } from "@/components/ui/card";
-import { PageHeader, SpeakButton, CefrBadge } from "@/components/shared";
+import { Input, Label, Textarea } from "@/components/ui/controls";
 import { useAllWords, useStore } from "@/lib/store";
-import { cn } from "@/lib/utils";
 import type { WordEntry } from "@/lib/types";
+import { cn } from "@/lib/utils";
 
 type Tab = "explain" | "sentence" | "correct";
 

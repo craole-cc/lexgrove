@@ -1,13 +1,13 @@
 "use client";
-import Link from "next/link";
-import { motion } from "motion/react";
 import { Volume2 } from "lucide-react";
-import { useStore } from "@/lib/store";
-import { highlight, cn } from "@/lib/utils";
-import { Button, buttonVariants } from "@/components/ui/button";
-import { APP_VERSION } from "@/lib/build-info";
+import { motion } from "motion/react";
+import Link from "next/link";
 import { useState } from "react";
 import { toast } from "sonner";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { APP_VERSION } from "@/lib/build-info";
+import { useStore } from "@/lib/store";
+import { cn, highlight } from "@/lib/utils";
 
 export function SpeakButton({
 	text,

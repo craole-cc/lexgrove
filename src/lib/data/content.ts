@@ -1,9 +1,9 @@
 import type { Cefr, Deck, WordEntry } from "../types";
 import { slugify } from "../utils";
+import { EXTRA_TRANSLATIONS } from "./extra-translations";
+import { IDIOM_ROWS } from "./idioms-data";
 import { PHRASAL_ROWS } from "./phrasal-data";
 import { VOCAB_ROWS } from "./vocab-data";
-import { IDIOM_ROWS } from "./idioms-data";
-import { EXTRA_TRANSLATIONS } from "./extra-translations";
 
 export const LANGUAGES = [
 	{ code: "es", label: "Spanish" },

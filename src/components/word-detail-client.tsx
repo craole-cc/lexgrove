@@ -1,7 +1,4 @@
 "use client";
-import Link from "next/link";
-import { useState } from "react";
-import { useRouter } from "next/navigation";
 import {
 	ArrowLeft,
 	Bookmark,
@@ -12,11 +9,14 @@ import {
 	Play,
 	RefreshCw,
 } from "lucide-react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
 import { toast } from "sonner";
+import { CefrBadge, SpeakButton } from "@/components/shared";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Badge } from "@/components/ui/card";
 import { Label, Select } from "@/components/ui/controls";
-import { CefrBadge, SpeakButton } from "@/components/shared";
 import { LANGUAGES, RELATED } from "@/lib/data/content";
 import { useAllWords, useStore } from "@/lib/store";
 import { cn } from "@/lib/utils";

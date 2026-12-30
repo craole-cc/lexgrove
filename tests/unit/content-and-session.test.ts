@@ -1,14 +1,14 @@
 import { describe, expect, it } from "vitest";
+import { fallbackCorrect, fallbackSentence } from "@/lib/ai-fallback";
+import { hashString, seededShuffle } from "@/lib/answers";
 import { ALL_WORDS, CONTENT_COUNTS, DECKS, wordById } from "@/lib/data/content";
+import { estimateLevel, PLACEMENT } from "@/lib/placement";
 import {
 	blankOutExample,
 	buildSessionWords,
 	sessionSizeForMinutes,
 } from "@/lib/session";
-import { estimateLevel, PLACEMENT } from "@/lib/placement";
-import { fallbackCorrect, fallbackSentence } from "@/lib/ai-fallback";
 import { newWordState } from "@/lib/srs";
-import { hashString, seededShuffle } from "@/lib/answers";
 
 describe("bundled learning content", () => {
 	it("meets the minimum catalogue sizes", () => {

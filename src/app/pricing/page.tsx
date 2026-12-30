@@ -1,6 +1,6 @@
+import { Check } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Check } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { FEATURES } from "@/lib/features";
 

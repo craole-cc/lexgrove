@@ -1,15 +1,15 @@
 // biome-ignore-all lint/a11y/useSemanticElements: Custom styled radio buttons used throughout; native radio inputs would require significant visual changes
 "use client";
-import { useMemo, useState } from "react";
+import { ArrowRight, CheckCircle2, RotateCcw, XCircle } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowRight, CheckCircle2, RotateCcw, XCircle } from "lucide-react";
+import { useMemo, useState } from "react";
 import { toast } from "sonner";
+import { AuthGuard } from "@/components/nav";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/controls";
-import { AuthGuard } from "@/components/nav";
+import { estimateLevel, LEVEL_INFO, PLACEMENT } from "@/lib/placement";
 import { useStore } from "@/lib/store";
-import { PLACEMENT, estimateLevel, LEVEL_INFO } from "@/lib/placement";
 import { cn } from "@/lib/utils";
 
 function PlacementInner() {

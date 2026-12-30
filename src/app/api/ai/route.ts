@@ -1,12 +1,12 @@
 import { type NextRequest, NextResponse } from "next/server";
-import { aiRequestSchema } from "@/lib/validation";
 import {
-	fallbackExplain,
-	fallbackSentence,
 	fallbackCorrect,
+	fallbackExplain,
 	fallbackExtraExample,
+	fallbackSentence,
 } from "@/lib/ai-fallback";
 import type { WordEntry } from "@/lib/types";
+import { aiRequestSchema } from "@/lib/validation";
 
 const hits = new Map<string, { count: number; resetAt: number }>();
 

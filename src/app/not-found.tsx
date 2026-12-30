@@ -1,12 +1,12 @@
 "use client";
+import { Search } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { Search } from "lucide-react";
+import { Highlighted } from "@/components/shared";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/controls";
 import { ALL_WORDS } from "@/lib/data/content";
-import { Highlighted } from "@/components/shared";
 
 export default function NotFound() {
 	const [q, setQ] = useState("");

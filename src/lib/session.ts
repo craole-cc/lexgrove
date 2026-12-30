@@ -1,5 +1,5 @@
-import type { CardType, UserWordState, WordEntry } from "./types";
 import { hashString, seededShuffle } from "./answers";
+import type { CardType, UserWordState, WordEntry } from "./types";
 
 export interface StudyCard {
 	wordId: string;

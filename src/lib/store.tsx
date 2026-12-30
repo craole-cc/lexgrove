@@ -2,15 +2,27 @@
 
 import {
 	createContext,
+	type ReactNode,
 	useCallback,
 	useContext,
 	useEffect,
 	useMemo,
 	useRef,
 	useState,
-	type ReactNode,
 } from "react";
+import { toast } from "sonner";
+import { ALL_WORDS, DECKS } from "@/lib/data/content";
+import { ACHIEVEMENTS, newlyUnlocked } from "./achievements";
+import { newWordState, schedule } from "./srs";
+import {
+	STORAGE_KEY as KEY,
+	migrateLegacyCookies,
+	migrateLegacyStorage,
+	SESSION_COOKIE,
+} from "./storage";
+import { calculateStreak, dayKey } from "./streak";
 import type {
+	Deck,
 	Profile,
 	Rating,
 	ReviewLog,
@@ -19,19 +31,7 @@ import type {
 	StudySessionRecord,
 	UserWordState,
 	WordEntry,
-	Deck,
 } from "./types";
-import { newWordState, schedule } from "./srs";
-import { dayKey, calculateStreak } from "./streak";
-import { ACHIEVEMENTS, newlyUnlocked } from "./achievements";
-import { toast } from "sonner";
-import { ALL_WORDS, DECKS } from "@/lib/data/content";
-import {
-	STORAGE_KEY as KEY,
-	SESSION_COOKIE,
-	migrateLegacyCookies,
-	migrateLegacyStorage,
-} from "./storage";
 
 // Mode-aware grove accent: when selected, --primary/--ring come from the
 // CSS palettes in globals.css (tuned per light/dark) instead of one override.

@@ -1,6 +1,4 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
 import { Command } from "cmdk";
 import {
 	BookOpen,
@@ -10,6 +8,8 @@ import {
 	Settings as SettingsIcon,
 	Zap,
 } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import { useAllWords } from "@/lib/store";
 
 export function CommandPalette() {

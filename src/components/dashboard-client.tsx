@@ -1,6 +1,4 @@
 "use client";
-import Link from "next/link";
-import { motion, useReducedMotion } from "motion/react";
 import {
 	ArrowRight,
 	BookOpen,
@@ -12,13 +10,14 @@ import {
 	TrendingUp,
 	Zap,
 } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
+import Link from "next/link";
 import { useMemo } from "react";
+import { ActivityChart, MasteryChart } from "@/components/charts";
+import { OnboardingPrompt } from "@/components/nav";
+import { CefrBadge, PageHeader } from "@/components/shared";
 import { buttonVariants } from "@/components/ui/button";
 import { Progress } from "@/components/ui/controls";
-import { ActivityChart, MasteryChart } from "@/components/charts";
-import { CefrBadge, PageHeader } from "@/components/shared";
-import { OnboardingPrompt } from "@/components/nav";
-import { useAllDecks, useAllWords, useStore } from "@/lib/store";
 import {
 	activitySeries,
 	heatmapDays,
@@ -26,9 +25,9 @@ import {
 	recommendedDeck,
 	retentionRate,
 } from "@/lib/stats";
+import { useAllDecks, useAllWords, useStore } from "@/lib/store";
 import { greetingForHour } from "@/lib/streak";
-import { estimateMinutes } from "@/lib/utils";
-import { cn } from "@/lib/utils";
+import { cn, estimateMinutes } from "@/lib/utils";
 
 export function DashboardClient() {
 	const { profile, state, streak, studyDays } = useStore();

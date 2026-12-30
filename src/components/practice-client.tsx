@@ -1,6 +1,4 @@
 "use client";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
 import {
 	CalendarCheck,
 	Check,
@@ -14,17 +12,19 @@ import {
 	Trophy,
 	X,
 } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
+import { PageHeader, SpeakButton } from "@/components/shared";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/card";
-import { PageHeader, SpeakButton } from "@/components/shared";
-import { useAllWords, useStore } from "@/lib/store";
 import { hashString, seededShuffle } from "@/lib/answers";
-import { blankOutExample, distractorDefinitions } from "@/lib/session";
 import { verbAndParticle } from "@/lib/data/content";
+import { blankOutExample, distractorDefinitions } from "@/lib/session";
+import { useAllWords, useStore } from "@/lib/store";
 import { dayKey } from "@/lib/streak";
-import { cn } from "@/lib/utils";
 import type { WordEntry } from "@/lib/types";
+import { cn } from "@/lib/utils";
 
 type Mode = "hub" | "speed" | "builder" | "daily";
 

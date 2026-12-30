@@ -25,6 +25,7 @@
     inherit (lib.attrsets) attrValues genAttrs optionalAttrs recursiveUpdate;
     inherit (lib.lists) any optionals;
     inherit (lib.meta) getExe;
+    inherit (lib.modules) mkForce;
     inherit (lib.sources) cleanSourceWith;
     inherit (lib.strings) hasPrefix optionalString removePrefix;
     inherit (lib.trivial) importJSON pathExists;
@@ -47,20 +48,30 @@
         pnpm = pkgs.pnpm_12;
         toJSON = (pkgs.formats.json {}).generate;
 
-        treefmt = let
-          biome = let
-            path = ./biome.json;
-            file = baseNameOf path;
-            settings = recursiveUpdate {
-              css.parser.tailwindDirectives = true;
-              html.formatter.enabled = true;
-            } (optionalAttrs (pathExists path) (importJSON path));
-          in {
-            inherit settings;
-            formatCommand = "format";
-            config = toJSON file settings;
-          };
+        bins = {
+          git = getExe pkgs.git;
+        };
 
+        biome = let
+          defaults = toJSON "biome-defaults.json" {
+            css.parser.tailwindDirectives = true;
+            html.formatter.enabled = true;
+          };
+          link = writeShellScriptBin "link-biome" ''
+            root=$(${bins.git} rev-parse --show-toplevel) || exit
+            mkdir -p "$root/.direnv"
+            ln -sfn ${defaults} "$root/.direnv/biome-defaults.json"
+          '';
+          #? The checks only see tracked files, so add the link to a copy.
+          src = runCommand "lint-src" {} ''
+            cp -r ${self} $out
+            chmod -R u+w $out
+            mkdir -p $out/.direnv
+            ln -s ${defaults} $out/.direnv/biome-defaults.json
+          '';
+        in {inherit link src;};
+
+        treefmt = let
           config = {
             projectRootFile = "flake.nix";
 
@@ -68,7 +79,7 @@
               alejandra.enable = true; #? Nix
               biome = {
                 enable = true; #? TS, JS, JSON, CSS, HTML, Markdown, YAML
-                inherit (biome) settings;
+                formatCommand = "format";
               };
               shellcheck.enable = true; #? shell scripts, .envrc
               shfmt.enable = true; #? shell scripts, .envrc
@@ -86,29 +97,34 @@
                 "next-env.d.ts"
               ];
               formatter = {
-                biome.includes = ["*.html" "*.md" "*.yaml" "*.yml"];
+                biome = {
+                  includes = ["*.html" "*.md" "*.yaml" "*.yml"];
+                  options = mkForce ["format" "--write" "--no-errors-on-unmatched"];
+                };
                 shellcheck.options = ["--enable=all"];
               };
             };
           };
           eval = (inputs.treefmt.lib.evalModule pkgs config).config.build;
+          wrapper = getExe eval.wrapper;
           inherit (eval) programs;
 
           checks = {
-            formatting = eval.check self;
+            formatting = eval.check biome.src;
             lint = runCommand "biome-lint" {nativeBuildInputs = [programs.biome];} ''
-              cd ${self}    #? the copy of the repo in the store
-              BIOME_CONFIG_PATH=${biome.config} biome lint    #? lint with the merged config
-              touch $out    #? create an output, so the build counts as a success
+              cd ${biome.src}
+              biome lint
+              touch $out
             '';
           };
 
           formatter = writeShellScriptBin "treefmt" ''
+            ${getExe biome.link}
             #> Prevent risk of files getting skipped.
-            exec ${getExe eval.wrapper} --no-cache "$@"
+            exec ${wrapper} --no-cache "$@"
           '';
 
-          packages = [formatter] ++ attrValues programs;
+          packages = [eval.wrapper] ++ attrValues programs;
         in
           eval // {inherit biome checks formatter packages programs;};
 
@@ -121,7 +137,7 @@
           #> Point Playwright at the Nix Chromium (linux dev shell only).
           PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH = optionalString isLinux (getExe pkgs.chromium);
           NEXT_TELEMETRY_DISABLED = "1";
-          BIOME_CONFIG_PATH = treefmt.biome.config;
+          # BIOME_CONFIG_PATH = treefmt.biome.config;
         };
       in
         fn (pkgs
@@ -252,12 +268,14 @@
         env,
         mkShell,
         packages,
+        treefmt,
         ...
       }: {
         default = mkShell (env
           // {
             inherit packages;
             shellHook = ''
+              ${getExe treefmt.biome.link}
               title=$(gum style --bold --foreground 212 "${app.name} Dev Environment")
               versions=$(gum style --faint "Node $(node --version) · pnpm $(pnpm --version)")
 

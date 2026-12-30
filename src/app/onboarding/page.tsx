@@ -1,6 +1,4 @@
 "use client";
-import { useState } from "react";
-import { useRouter } from "next/navigation";
 import {
 	ArrowLeft,
 	ArrowRight,
@@ -12,15 +10,17 @@ import {
 	Target,
 	User,
 } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
 import { toast } from "sonner";
+import { AuthGuard } from "@/components/nav";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/controls";
-import { AuthGuard } from "@/components/nav";
-import { useStore } from "@/lib/store";
 import { LANGUAGES } from "@/lib/data/content";
-import { onboardingSchema } from "@/lib/validation";
+import { useStore } from "@/lib/store";
 import type { Cefr } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { onboardingSchema } from "@/lib/validation";
 
 const GOALS = [
 	{

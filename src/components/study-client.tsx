@@ -1,8 +1,4 @@
 "use client";
-import { useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
-import { motion, AnimatePresence } from "motion/react";
 import {
 	ArrowRight,
 	BookOpen,
@@ -18,28 +14,32 @@ import {
 	WifiOff,
 	X,
 } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
-import { Button, buttonVariants } from "@/components/ui/button";
-import { Input } from "@/components/ui/controls";
-import { Badge } from "@/components/ui/card";
 import { CefrBadge, EmptyState, SpeakButton } from "@/components/shared";
-import { useAllWords, useAllDecks, useStore } from "@/lib/store";
-import { LAST_SESSION_KEY } from "@/lib/storage";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { Badge } from "@/components/ui/card";
+import { Input } from "@/components/ui/controls";
+import { answersMatch, isClose } from "@/lib/answers";
+import { LANGUAGES } from "@/lib/data/content";
 import {
-	buildCards,
-	buildSessionWords,
-	sessionSizeForMinutes,
 	blankOutExample,
-	distractorDefinitions,
+	buildCards,
 	builderShuffle,
+	buildSessionWords,
+	distractorDefinitions,
 	formatInterval,
 	type StudyCard,
+	sessionSizeForMinutes,
 } from "@/lib/session";
 import { newWordState, schedule } from "@/lib/srs";
-import { answersMatch, isClose } from "@/lib/answers";
+import { LAST_SESSION_KEY } from "@/lib/storage";
+import { useAllDecks, useAllWords, useStore } from "@/lib/store";
 import type { Rating, WordEntry } from "@/lib/types";
 import { cn } from "@/lib/utils";
-import { LANGUAGES } from "@/lib/data/content";
 
 const ROUND_TYPES = [
 	{ id: "flip" as const, label: "Flip card" },

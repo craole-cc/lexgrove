@@ -1,14 +1,14 @@
-import type { Metadata, Viewport } from "next";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import { Toaster } from "sonner";
+import { Chrome } from "@/components/chrome";
+import { CommandPalette } from "@/components/command-palette";
+import { SwRegister } from "@/components/sw-register";
 import { shortRevision } from "@/lib/build-info";
 import { StoreProvider } from "@/lib/store";
-import { Toaster } from "sonner";
-import { CommandPalette } from "@/components/command-palette";
-import { Chrome } from "@/components/chrome";
-import { SwRegister } from "@/components/sw-register";
 
 // Self-hosted variable fonts (latin subsets, OFL-licensed) so production builds
 // never need network access to Google Fonts — required for hermetic Nix builds.

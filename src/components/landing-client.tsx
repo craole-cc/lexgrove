@@ -1,6 +1,4 @@
 "use client";
-import Link from "next/link";
-import { motion } from "motion/react";
 import {
 	ArrowRight,
 	Bot,
@@ -14,7 +12,10 @@ import {
 	Volume2,
 	Zap,
 } from "lucide-react";
+import { motion } from "motion/react";
+import Link from "next/link";
 import { useState } from "react";
+import { Reveal, SpeakButton } from "@/components/shared";
 import { Button, buttonVariants } from "@/components/ui/button";
 import {
 	Accordion,
@@ -22,7 +23,6 @@ import {
 	AccordionItem,
 	AccordionTrigger,
 } from "@/components/ui/controls";
-import { Reveal, SpeakButton } from "@/components/shared";
 import { CONTENT_COUNTS } from "@/lib/data/content";
 import { FEATURES } from "@/lib/features";
 import { cn } from "@/lib/utils";

@@ -1,6 +1,6 @@
-import type { Deck, ReviewLog, UserWordState, WordEntry } from "./types";
 import { masteryBand } from "./srs";
 import { dayKey, lastNDays } from "./streak";
+import type { Deck, ReviewLog, UserWordState, WordEntry } from "./types";
 
 export interface MasteryCounts {
 	new: number;

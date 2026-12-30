@@ -1,11 +1,8 @@
 "use client";
-import Link from "next/link";
-import { useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
 import {
-	BookOpen,
 	Bookmark,
 	BookmarkCheck,
+	BookOpen,
 	Check,
 	LayoutGrid,
 	List,
@@ -13,17 +10,20 @@ import {
 	Search,
 	SlidersHorizontal,
 } from "lucide-react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useMemo, useState } from "react";
 import { toast } from "sonner";
-import { Button, buttonVariants } from "@/components/ui/button";
-import { Input, Label, Select } from "@/components/ui/controls";
-import { Badge } from "@/components/ui/card";
 import {
 	CefrBadge,
+	EmptyState,
 	Highlighted,
 	PageHeader,
 	SpeakButton,
-	EmptyState,
 } from "@/components/shared";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { Badge } from "@/components/ui/card";
+import { Input, Label, Select } from "@/components/ui/controls";
 import { DECKS, LANGUAGES } from "@/lib/data/content";
 import { useAllWords, useStore } from "@/lib/store";
 import type { WordEntry } from "@/lib/types";

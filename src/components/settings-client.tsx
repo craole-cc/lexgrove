@@ -1,6 +1,4 @@
 "use client";
-import { useState } from "react";
-import { useRouter } from "next/navigation";
 import {
 	Bell,
 	Check,
@@ -13,24 +11,26 @@ import {
 	Trash2,
 	Volume2,
 } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
 import { toast } from "sonner";
+import { PageHeader, SpeakButton } from "@/components/shared";
 import { Button } from "@/components/ui/button";
 import {
+	Dialog,
+	DialogClose,
+	DialogContent,
+	DialogDescription,
+	DialogTitle,
 	Input,
 	Label,
 	Select,
-	Dialog,
-	DialogContent,
-	DialogTitle,
-	DialogDescription,
-	DialogClose,
 } from "@/components/ui/controls";
-import { PageHeader, SpeakButton } from "@/components/shared";
-import { useAllWords, useStore } from "@/lib/store";
 import { LANGUAGES } from "@/lib/data/content";
-import { settingsSchema } from "@/lib/validation";
+import { useAllWords, useStore } from "@/lib/store";
 import type { Cefr, Settings as SettingsT } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { settingsSchema } from "@/lib/validation";
 
 const ACCENTS = [
 	{ name: "Grove Green", hex: "#3F7D4A" },

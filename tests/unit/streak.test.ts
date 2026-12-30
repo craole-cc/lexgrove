@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
-	dayKey,
 	calculateStreak,
-	previousDayKey,
+	dayKey,
 	lastNDays,
+	previousDayKey,
 } from "@/lib/streak";
 
 describe("timezone-aware streaks", () => {

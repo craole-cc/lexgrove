@@ -1,5 +1,5 @@
-import type { WordEntry } from "./types";
 import { editDistance, normalizeAnswer } from "./answers";
+import type { WordEntry } from "./types";
 
 const UNCOUNTABLE = new Set([
 	"advice",

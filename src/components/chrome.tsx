@@ -1,6 +1,6 @@
 "use client";
 import { usePathname } from "next/navigation";
-import { PublicNav, AppShell, AuthGuard } from "./nav";
+import { AppShell, AuthGuard, PublicNav } from "./nav";
 import { Footer } from "./shared";
 
 const APP_PATHS = [

@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
+	LAST_SESSION_KEY,
 	LEGACY_LAST_SESSION_KEY,
 	LEGACY_STORAGE_KEY,
-	LAST_SESSION_KEY,
-	STORAGE_KEY,
 	migrateLegacyCookies,
 	migrateLegacyStorage,
+	STORAGE_KEY,
 } from "@/lib/storage";
 
 /** Minimal in-memory Storage stand-in (jsdom storage may be unavailable). */
