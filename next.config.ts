@@ -3,6 +3,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   distDir: process.env.NEXT_DIST_DIR || undefined,
+  allowedDevOrigins: process.env.NEXT_DEV_ALLOWED_ORIGINS?.split(",").map((s) => s.trim()).filter(Boolean),
   // Set NEXT_OUTPUT_STANDALONE=1 (the Nix package does) for a self-contained server bundle.
   output: process.env.NEXT_OUTPUT_STANDALONE === "1" ? "standalone" : undefined,
   experimental: { optimizePackageImports: ["lucide-react"], webpackMemoryOptimizations: true },
