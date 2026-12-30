@@ -7,37 +7,37 @@ import nextCoreWebVitals from "eslint-config-next/core-web-vitals";
 import nextTypescript from "eslint-config-next/typescript";
 
 const eslintConfig = [
-  ...nextCoreWebVitals,
-  ...nextTypescript,
-  {
-    // React Compiler lint rules new in eslint-config-next 16 flag
-    // pre-existing patterns: impure shuffles during render in the
-    // study/practice builders and the store's hydration-by-effect.
-    // Adopting them properly needs a careful refactor of those flows
-    // (TODO) — keep them off for now instead of blocking the upgrade.
-    rules: {
-      "react-hooks/purity": "off",
-      "react-hooks/refs": "off",
-      "react-hooks/set-state-in-effect": "off",
-      "react-hooks/preserve-manual-memoization": "off",
-    },
-  },
-  {
-    ignores: [
-      ".next/**",
-      "node_modules/**",
-      "test-results/**",
-      "playwright-report/**",
-      "coverage/**",
-      "out/**",
-      ".cache/**",
-      ".local/**",
-      ".npm/**",
-      ".arena/**",
-      "tmp/**",
-      "next-env.d.ts",
-    ],
-  },
+	...nextCoreWebVitals,
+	...nextTypescript,
+	{
+		// React Compiler lint rules new in eslint-config-next 16 flag
+		// pre-existing patterns: impure shuffles during render in the
+		// study/practice builders and the store's hydration-by-effect.
+		// Adopting them properly needs a careful refactor of those flows
+		// (TODO) — keep them off for now instead of blocking the upgrade.
+		rules: {
+			"react-hooks/purity": "off",
+			"react-hooks/refs": "off",
+			"react-hooks/set-state-in-effect": "off",
+			"react-hooks/preserve-manual-memoization": "off",
+		},
+	},
+	{
+		ignores: [
+			".next/**",
+			"node_modules/**",
+			"test-results/**",
+			"playwright-report/**",
+			"coverage/**",
+			"out/**",
+			".cache/**",
+			".local/**",
+			".npm/**",
+			".arena/**",
+			"tmp/**",
+			"next-env.d.ts",
+		],
+	},
 ];
 
 export default eslintConfig;

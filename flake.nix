@@ -53,7 +53,8 @@
             treefmtFresh = pkgs.writeShellScriptBin "treefmt" ''
               exec ${getExe fmt.wrapper} --no-cache "$@"
             '';
-            inherit (pkgs.stdenv) isLinux mkDerivation;
+            inherit (pkgs.stdenv) mkDerivation;
+            inherit (pkgs.stdenv.hostPlatform) isLinux;
             inherit pkgs system;
             nodejs = pkgs.nodejs_26;
             pnpm = pkgs.pnpm_12;
@@ -64,12 +65,19 @@
       projectRootFile = "flake.nix";
 
       programs = {
-        alejandra.enable = true; # Nix
-        biome.enable = true; # TS, JS, JSON, CSS, HTML, Markdown, YAML
-        shellcheck.enable = true; # shell scripts, .envrc
-        shfmt.enable = true; # shell scripts, .envrc
+        alejandra.enable = true; #? Nix
+        biome = {
+          enable = true; #? TS, JS, JSON, CSS, HTML, Markdown, YAML
+          formatCommand = "format";
+          settings = {
+            css.parser.tailwindDirectives = true;
+            html.formatter.enabled = true;
+          };
+        };
+        shellcheck.enable = true; #? shell scripts, .envrc
+        shfmt.enable = true; #? shell scripts, .envrc
         sql-formatter = {
-          enable = true; # SQL
+          enable = true; #? SQL
           dialect = "postgresql"; #? for supabase
         };
         tombi.enable = true; # TOML
@@ -82,6 +90,7 @@
           "next-env.d.ts"
         ];
         formatter = {
+          biome.includes = ["*.html" "*.md" "*.yaml" "*.yml"];
           shellcheck.options = ["--enable=all"]; #? strict: all optional checks
         };
       };
@@ -260,9 +269,19 @@
     #? `nix fmt`
     formatter = forAllSystems ({treefmtFresh, ...}: treefmtFresh);
 
-    #? `nix flake check` fails on unformatted files.
-    checks = forAllSystems ({fmt, ...}: {
+    #? `nix flake check` fails on unformatted files or lint errors.
+    checks = forAllSystems ({
+      biome,
+      fmt,
+      runCommand,
+      ...
+    }: {
       formatting = fmt.check self;
+      lint = runCommand "biome-lint" {nativeBuildInputs = [biome];} ''
+        cd ${self}
+        biome lint
+        touch $out
+      '';
     });
   };
 }

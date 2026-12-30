@@ -2,12 +2,12 @@
 import { ActivityChart as AC, MasteryChart as MC } from "./charts-inner";
 
 export function ActivityChart(props: {
-  data: { day: string; minutes: number; cards: number }[];
+	data: { day: string; minutes: number; cards: number }[];
 }) {
-  return <AC {...props} />;
+	return <AC {...props} />;
 }
 export function MasteryChart(props: {
-  data: { name: string; value: number }[];
+	data: { name: string; value: number }[];
 }) {
-  return <MC {...props} />;
+	return <MC {...props} />;
 }

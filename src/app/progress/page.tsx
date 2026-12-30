@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { ProgressClient } from "@/components/progress-client";
 export const metadata: Metadata = {
-  title: "Progress & Statistics",
-  description:
-    "Charts, per-deck mastery and achievements for your Lexgrove learning.",
+	title: "Progress & Statistics",
+	description:
+		"Charts, per-deck mastery and achievements for your Lexgrove learning.",
 };
 export default function ProgressPage() {
-  return <ProgressClient />;
+	return <ProgressClient />;
 }

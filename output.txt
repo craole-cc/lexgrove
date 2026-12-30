@@ -1,0 +1,2180 @@
+warning: Git tree '/home/craole/Projects/craole-cc/lexgrove' is dirty
+result/server.js:1:22 lint/style/useNodejsImportProtocol  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  i A Node.js builtin module should be imported with the node: protocol.
+  
+  > 1 │ const path = require('path')
+      │                      ^^^^^^
+    2 │ 
+    3 │ const dir = path.join(__dirname)
+  
+  i Using the node: protocol is more explicit and signals that the imported module belongs to Node.js.
+  
+  i Unsafe fix: Add the node: protocol.
+  
+     1    │ - const·path·=·require('path')
+        1 │ + const·path·=·require('node:path')
+     2  2 │   
+     3  3 │   const dir = path.join(__dirname)
+  
+
+src/components/admin-client.tsx:289:5 lint/style/useTemplate  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  i Template literals are preferred over string concatenation.
+  
+    287 │ 			const headword = r.headword.trim();
+    288 │ 			const id =
+  > 289 │ 				slugify(headword) + `-${Date.now().toString().slice(-4)}${added}`;
+        │ 				^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    290 │ 			addCustomWord({
+    291 │ 				id,
+  
+  i Template literals are easier to read than a chain of + operators and quotes, and they avoid mistakes with spaces and escaped quotes.
+  
+  i Unsafe fix: Use a template literal.
+  
+    287 287 │         const headword = r.headword.trim();
+    288 288 │         const id =
+    289     │ - → → → → slugify(headword)·+·`-${Date.now().toString().slice(-4)}${added}`;
+        289 │ + → → → → `${slugify(headword)}-${Date.now().toString().slice(-4)}${added}`;
+    290 290 │         addCustomWord({
+    291 291 │           id,
+  
+
+src/components/ai-client.tsx:336:9 lint/complexity/noUselessFragments  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  i This fragment is unnecessary.
+  
+    334 │ 								</>
+    335 │ 							) : (
+  > 336 │ 								<>
+        │ 								^^
+  > 337 │ 									<div className="mt-2 flex items-start gap-2">
+         ...
+  > 343 │ 									</div>
+  > 344 │ 								</>
+        │ 								^^^
+    345 │ 							)}
+    346 │ 							<div className="mt-3 flex flex-wrap gap-2">
+  
+  i A fragment is redundant if it contains only one child, or if it is the child of a html element, and is not a keyed fragment.
+  
+  i Unsafe fix: Remove the Fragment
+  
+    334 334 │                   </>
+    335 335 │                 ) : (
+    336     │ - → → → → → → → → <>
+    337     │ - → → → → → → → → → <div·className="mt-2·flex·items-start·gap-2">
+        336 │ + → → → → → → → → <div·className="mt-2·flex·items-start·gap-2">
+    338 337 │                       <p className="flex-1 leading-relaxed">{result}</p>
+    339 338 │                       <SpeakButton
+    ······· │ 
+    341 340 │                         label="Listen to coach response"
+    342 341 │                       />
+    343     │ - → → → → → → → → → </div>
+    344     │ - → → → → → → → → </>
+        342 │ + → → → → → → → → → </div>
+    345 343 │                 )}
+    346 344 │                 <div className="mt-3 flex flex-wrap gap-2">
+  
+
+src/components/chrome.tsx:25:48 lint/style/useTemplate  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  i Template literals are preferred over string concatenation.
+  
+    23 │ 	const pathname = usePathname() ?? "/";
+    24 │ 	const isApp = APP_PATHS.some(
+  > 25 │ 		(p) => pathname === p || pathname.startsWith(p + "/"),
+       │ 		                                             ^^^^^^^
+    26 │ 	);
+    27 │ 	if (isApp) {
+  
+  i Template literals are easier to read than a chain of + operators and quotes, and they avoid mistakes with spaces and escaped quotes.
+  
+  i Unsafe fix: Use a template literal.
+  
+    23 23 │     const pathname = usePathname() ?? "/";
+    24 24 │     const isApp = APP_PATHS.some(
+    25    │ - → → (p)·=>·pathname·===·p·||·pathname.startsWith(p·+·"/"),
+       25 │ + → → (p)·=>·pathname·===·p·||·pathname.startsWith(`${p}/`),
+    26 26 │     );
+    27 27 │     if (isApp) {
+  
+
+src/components/nav.tsx:248:44 lint/style/useTemplate  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  i Template literals are preferred over string concatenation.
+  
+    246 │ 	const router = useRouter();
+    247 │ 	const isActive = (href: string) =>
+  > 248 │ 		pathname === href || pathname.startsWith(href + "/");
+        │ 		                                         ^^^^^^^^^^
+    249 │ 	return (
+    250 │ 		<div className="min-h-screen lg:grid lg:grid-cols-[260px_1fr]">
+  
+  i Template literals are easier to read than a chain of + operators and quotes, and they avoid mistakes with spaces and escaped quotes.
+  
+  i Unsafe fix: Use a template literal.
+  
+    246 246 │     const router = useRouter();
+    247 247 │     const isActive = (href: string) =>
+    248     │ - → → pathname·===·href·||·pathname.startsWith(href·+·"/");
+        248 │ + → → pathname·===·href·||·pathname.startsWith(`${href}/`);
+    249 249 │     return (
+    250 250 │       <div className="min-h-screen lg:grid lg:grid-cols-[260px_1fr]">
+  
+
+src/lib/ai-fallback.ts:75:25 lint/style/useTemplate  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  i Template literals are preferred over string concatenation.
+  
+    73 │ 		return `She spoke ${word.headword} during the lesson.`;
+    74 │ 	const art = articleFor(word.headword);
+  > 75 │ 	return `I need ${art ? art + " " : ""}${word.headword} in my daily routine.`;
+       │ 	                       ^^^^^^^^^
+    76 │ }
+    77 │ 
+  
+  i Template literals are easier to read than a chain of + operators and quotes, and they avoid mistakes with spaces and escaped quotes.
+  
+  i Unsafe fix: Use a template literal.
+  
+     73  73 │       return `She spoke ${word.headword} during the lesson.`;
+     74  74 │     const art = articleFor(word.headword);
+     75     │ - → return·`I·need·${art·?·art·+·"·"·:·""}${word.headword}·in·my·daily·routine.`;
+         75 │ + → return·`I·need·${art·?·`${art}·`·:·""}${word.headword}·in·my·daily·routine.`;
+     76  76 │   }
+     77  77 │   
+  
+
+src/lib/srs.ts:35:9 lint/style/useExponentiationOperator  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  i Use the '**' operator instead of 'Math.pow'.
+  
+    33 │ export function retrievability(stability: number, elapsedDays: number): number {
+    34 │ 	if (stability <= 0) return 0;
+  > 35 │ 	return Math.pow(1 + (19 / 81) * (elapsedDays / stability), -0.5);
+       │ 	       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    36 │ }
+    37 │ 
+  
+  i The exponentiation operator is shorter, and it does not need a function call.
+  
+  i Safe fix: Use the '**' operator instead of 'Math.pow'.
+  
+     33  33 │   export function retrievability(stability: number, elapsedDays: number): number {
+     34  34 │     if (stability <= 0) return 0;
+     35     │ - → return·Math.pow(1·+·(19·/·81)·*·(elapsedDays·/·stability),·-0.5);
+         35 │ + → return·(1·+·(19·/·81)·*·(elapsedDays·/·stability))·**·-0.5;
+     36  36 │   }
+     37  37 │   
+  
+
+src/lib/srs.ts:41:36 lint/style/useExponentiationOperator  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  i Use the '**' operator instead of 'Math.pow'.
+  
+    39 │ export function intervalForStability(stability: number): number {
+    40 │ 	if (stability <= 0) return 0;
+  > 41 │ 	return (stability / (19 / 81)) * (Math.pow(0.9, -1 / 0.5) - 1);
+       │ 	                                  ^^^^^^^^^^^^^^^^^^^^^^^
+    42 │ }
+    43 │ 
+  
+  i The exponentiation operator is shorter, and it does not need a function call.
+  
+  i Safe fix: Use the '**' operator instead of 'Math.pow'.
+  
+     39  39 │   export function intervalForStability(stability: number): number {
+     40  40 │     if (stability <= 0) return 0;
+     41     │ - → return·(stability·/·(19·/·81))·*·(Math.pow(0.9,·-1·/·0.5)·-·1);
+         41 │ + → return·(stability·/·(19·/·81))·*·(0.9·**·(-1·/·0.5)·-·1);
+     42  42 │   }
+     43  43 │   
+  
+
+src/proxy.ts:34:48 lint/style/useTemplate  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  i Template literals are preferred over string concatenation.
+  
+    32 │ 	const { pathname } = req.nextUrl;
+    33 │ 	const isProtected = PROTECTED.some(
+  > 34 │ 		(p) => pathname === p || pathname.startsWith(p + "/"),
+       │ 		                                             ^^^^^^^
+    35 │ 	);
+    36 │ 	if (isProtected && !hasSession(req)) {
+  
+  i Template literals are easier to read than a chain of + operators and quotes, and they avoid mistakes with spaces and escaped quotes.
+  
+  i Unsafe fix: Use a template literal.
+  
+    32 32 │     const { pathname } = req.nextUrl;
+    33 33 │     const isProtected = PROTECTED.some(
+    34    │ - → → (p)·=>·pathname·===·p·||·pathname.startsWith(p·+·"/"),
+       34 │ + → → (p)·=>·pathname·===·p·||·pathname.startsWith(`${p}/`),
+    35 35 │     );
+    36 36 │     if (isProtected && !hasSession(req)) {
+  
+
+tests/e2e/core-flows.spec.ts:157:7 lint/style/useTemplate  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  i Template literals are preferred over string concatenation.
+  
+    155 │ 					b.getBoundingClientRect().height >= 40 &&
+    156 │ 					!/quit|back|listen|play audio|search/i.test(
+  > 157 │ 						(b.textContent ?? "") + " " + (b.getAttribute("aria-label") ?? ""),
+        │ 						^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    158 │ 					),
+    159 │ 			);
+  
+  i Template literals are easier to read than a chain of + operators and quotes, and they avoid mistakes with spaces and escaped quotes.
+  
+  i Unsafe fix: Use a template literal.
+  
+    155 155 │             b.getBoundingClientRect().height >= 40 &&
+    156 156 │             !/quit|back|listen|play audio|search/i.test(
+    157     │ - → → → → → → (b.textContent·??·"")·+·"·"·+·(b.getAttribute("aria-label")·??·""),
+        157 │ + → → → → → → `${b.textContent·??·""}·${b.getAttribute("aria-label")·??·""}`,
+    158 158 │             ),
+    159 159 │         );
+  
+
+src/app/api/ai/route.ts:1:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Some named imports are only used as types.
+  
+  > 1 │ import { NextRequest, NextResponse } from "next/server";
+      │        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    2 │ import { aiRequestSchema } from "@/lib/validation";
+    3 │ import {
+  
+  i This import is only used as a type.
+  
+  > 1 │ import { NextRequest, NextResponse } from "next/server";
+      │          ^^^^^^^^^^^
+    2 │ import { aiRequestSchema } from "@/lib/validation";
+    3 │ import {
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Add inline type keywords.
+  
+    1 │ import·{·type·NextRequest,·NextResponse·}·from·"next/server";
+      │          +++++                                               
+
+src/app/api/contact/route.ts:1:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Some named imports are only used as types.
+  
+  > 1 │ import { NextRequest, NextResponse } from "next/server";
+      │        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    2 │ import { contactSchema } from "@/lib/validation";
+    3 │ 
+  
+  i This import is only used as a type.
+  
+  > 1 │ import { NextRequest, NextResponse } from "next/server";
+      │          ^^^^^^^^^^^
+    2 │ import { contactSchema } from "@/lib/validation";
+    3 │ 
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Add inline type keywords.
+  
+    1 │ import·{·type·NextRequest,·NextResponse·}·from·"next/server";
+      │          +++++                                               
+
+src/app/globals.css:80:32 lint/complexity/noImportantStyles  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Avoid the use of the !important style.
+  
+    78 │   *::before,
+    79 │   *::after {
+  > 80 │     animation-duration: 0.01ms !important;
+       │                                ^^^^^^^^^^
+    81 │     transition-duration: 0.01ms !important;
+    82 │   }
+  
+  i This style reverses the cascade logic, and precedence is reversed. This could lead to having styles with higher specificity being overridden by styles with lower specificity.
+  
+  i Unsafe fix: Remove the style.
+  
+    80 │ ····animation-duration:·0.01ms·!important;
+       │                               ----------- 
+
+src/app/globals.css:81:33 lint/complexity/noImportantStyles  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Avoid the use of the !important style.
+  
+    79 │   *::after {
+    80 │     animation-duration: 0.01ms !important;
+  > 81 │     transition-duration: 0.01ms !important;
+       │                                 ^^^^^^^^^^
+    82 │   }
+    83 │ }
+  
+  i This style reverses the cascade logic, and precedence is reversed. This could lead to having styles with higher specificity being overridden by styles with lower specificity.
+  
+  i Unsafe fix: Remove the style.
+  
+    81 │ ····transition-duration:·0.01ms·!important;
+       │                                ----------- 
+
+src/components/admin-client.tsx:170:7 lint/suspicious/noDocumentCookie ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Direct assigning to document.cookie is not recommended.
+  
+    168 │ 					onClick={() => {
+    169 │ 						signInDemo("Demo Admin", "admin@lexgrove.demo", "admin");
+  > 170 │ 						document.cookie =
+        │ 						^^^^^^^^^^^^^^^^^
+  > 171 │ 							"lg-role=admin; path=/; max-age=2592000; samesite=lax";
+        │ 							^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    172 │ 						toast.success("Signed in as demo admin for this device.");
+    173 │ 					}}
+  
+  i Writing to document.cookie directly is error-prone, because the value is a string that must be built and escaped by hand. It is also a synchronous API that can slow the page down.
+  
+  i Consider using the Cookie Store API.
+  
+
+src/components/ai-client.tsx:62:25 lint/style/noNonNullAssertion  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Forbidden non-null assertion.
+  
+    60 │ 				headers: {
+    61 │ 					"Content-Type": "application/json",
+  > 62 │ 					"x-lexgrove-user": profile!.email,
+       │ 					                   ^^^^^^^^
+    63 │ 				},
+    64 │ 				body: JSON.stringify({
+  
+  i A non-null assertion tells TypeScript to ignore a possible null or undefined value. If the value is missing at runtime, the code fails with an error that the compiler could not catch.
+  
+  i Check that the value is defined before using it, for example with an if statement or optional chaining, instead of asserting it.
+  
+  i Unsafe fix: Replace with optional chain operator ?. This operator includes runtime checks, so it is safer than the compile-only non-null assertion operator
+  
+     60  60 │           headers: {
+     61  61 │             "Content-Type": "application/json",
+     62     │ - → → → → → "x-lexgrove-user":·profile!.email,
+         62 │ + → → → → → "x-lexgrove-user":·profile?.email,
+     63  63 │           },
+     64  64 │           body: JSON.stringify({
+  
+
+src/components/ai-client.tsx:71:13 lint/style/noNonNullAssertion  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Forbidden non-null assertion.
+  
+    69 │ 					pos: selected?.pos,
+    70 │ 					examples: selected?.examples,
+  > 71 │ 					level: profile!.level,
+       │ 					       ^^^^^^^^
+    72 │ 					type: selected?.type,
+    73 │ 					separable: selected?.separable,
+  
+  i A non-null assertion tells TypeScript to ignore a possible null or undefined value. If the value is missing at runtime, the code fails with an error that the compiler could not catch.
+  
+  i Check that the value is defined before using it, for example with an if statement or optional chaining, instead of asserting it.
+  
+  i Unsafe fix: Replace with optional chain operator ?. This operator includes runtime checks, so it is safer than the compile-only non-null assertion operator
+  
+     69  69 │             pos: selected?.pos,
+     70  70 │             examples: selected?.examples,
+     71     │ - → → → → → level:·profile!.level,
+         71 │ + → → → → → level:·profile?.level,
+     72  72 │             type: selected?.type,
+     73  73 │             separable: selected?.separable,
+  
+
+src/components/auth-form.tsx:72:22 lint/style/noNonNullAssertion ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Forbidden non-null assertion.
+  
+    70 │ 		try {
+    71 │ 			if (supabaseReady) {
+  > 72 │ 				const supabase = getSupabaseBrowser()!;
+       │ 				                 ^^^^^^^^^^^^^^^^^^^^^
+    73 │ 				const { error } = await supabase.auth.signInWithOtp({
+    74 │ 					email,
+  
+  i A non-null assertion tells TypeScript to ignore a possible null or undefined value. If the value is missing at runtime, the code fails with an error that the compiler could not catch.
+  
+  i Check that the value is defined before using it, for example with an if statement or optional chaining, instead of asserting it.
+  
+
+src/components/auth-form.tsx:99:22 lint/style/noNonNullAssertion ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Forbidden non-null assertion.
+  
+     97 │ 		try {
+     98 │ 			if (supabaseReady) {
+   > 99 │ 				const supabase = getSupabaseBrowser()!;
+        │ 				                 ^^^^^^^^^^^^^^^^^^^^^
+    100 │ 				const { error } = await supabase.auth.signInWithOAuth({
+    101 │ 					provider: "google",
+  
+  i A non-null assertion tells TypeScript to ignore a possible null or undefined value. If the value is missing at runtime, the code fails with an error that the compiler could not catch.
+  
+  i Check that the value is defined before using it, for example with an if statement or optional chaining, instead of asserting it.
+  
+
+src/components/auth-form.tsx:47:4 lint/suspicious/noDocumentCookie ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Direct assigning to document.cookie is not recommended.
+  
+    45 │ 		signInDemo(displayName || mail.split("@")[0], mail, role);
+    46 │ 		if (role === "admin") {
+  > 47 │ 			document.cookie =
+       │ 			^^^^^^^^^^^^^^^^^
+  > 48 │ 				"lg-session=admin; path=/; max-age=2592000; samesite=lax";
+       │ 				^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    49 │ 			document.cookie = "lg-role=admin; path=/; max-age=2592000; samesite=lax";
+    50 │ 		}
+  
+  i Writing to document.cookie directly is error-prone, because the value is a string that must be built and escaped by hand. It is also a synchronous API that can slow the page down.
+  
+  i Consider using the Cookie Store API.
+  
+
+src/components/auth-form.tsx:49:4 lint/suspicious/noDocumentCookie ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Direct assigning to document.cookie is not recommended.
+  
+    47 │ 			document.cookie =
+    48 │ 				"lg-session=admin; path=/; max-age=2592000; samesite=lax";
+  > 49 │ 			document.cookie = "lg-role=admin; path=/; max-age=2592000; samesite=lax";
+       │ 			^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    50 │ 		}
+    51 │ 		toast.success(
+  
+  i Writing to document.cookie directly is error-prone, because the value is a string that must be built and escaped by hand. It is also a synchronous API that can slow the page down.
+  
+  i Consider using the Cookie Store API.
+  
+
+src/components/settings-client.tsx:80:40 lint/style/noNonNullAssertion  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Forbidden non-null assertion.
+  
+    78 │ 	}) {
+    79 │ 		const merged = {
+  > 80 │ 			dailyMinutes: patch.dailyMinutes ?? profile!.dailyMinutes,
+       │ 			                                    ^^^^^^^^
+    81 │ 			reminderTime: patch.reminderTime ?? s.reminderTime,
+    82 │ 			nativeLanguage: patch.nativeLanguage ?? profile!.nativeLanguage,
+  
+  i A non-null assertion tells TypeScript to ignore a possible null or undefined value. If the value is missing at runtime, the code fails with an error that the compiler could not catch.
+  
+  i Check that the value is defined before using it, for example with an if statement or optional chaining, instead of asserting it.
+  
+  i Unsafe fix: Replace with optional chain operator ?. This operator includes runtime checks, so it is safer than the compile-only non-null assertion operator
+  
+     78  78 │     }) {
+     79  79 │       const merged = {
+     80     │ - → → → dailyMinutes:·patch.dailyMinutes·??·profile!.dailyMinutes,
+         80 │ + → → → dailyMinutes:·patch.dailyMinutes·??·profile?.dailyMinutes,
+     81  81 │         reminderTime: patch.reminderTime ?? s.reminderTime,
+     82  82 │         nativeLanguage: patch.nativeLanguage ?? profile!.nativeLanguage,
+  
+
+src/components/settings-client.tsx:82:44 lint/style/noNonNullAssertion  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Forbidden non-null assertion.
+  
+    80 │ 			dailyMinutes: patch.dailyMinutes ?? profile!.dailyMinutes,
+    81 │ 			reminderTime: patch.reminderTime ?? s.reminderTime,
+  > 82 │ 			nativeLanguage: patch.nativeLanguage ?? profile!.nativeLanguage,
+       │ 			                                        ^^^^^^^^
+    83 │ 			voiceRate: s.voiceRate,
+    84 │ 		};
+  
+  i A non-null assertion tells TypeScript to ignore a possible null or undefined value. If the value is missing at runtime, the code fails with an error that the compiler could not catch.
+  
+  i Check that the value is defined before using it, for example with an if statement or optional chaining, instead of asserting it.
+  
+  i Unsafe fix: Replace with optional chain operator ?. This operator includes runtime checks, so it is safer than the compile-only non-null assertion operator
+  
+     80  80 │         dailyMinutes: patch.dailyMinutes ?? profile!.dailyMinutes,
+     81  81 │         reminderTime: patch.reminderTime ?? s.reminderTime,
+     82     │ - → → → nativeLanguage:·patch.nativeLanguage·??·profile!.nativeLanguage,
+         82 │ + → → → nativeLanguage:·patch.nativeLanguage·??·profile?.nativeLanguage,
+     83  83 │         voiceRate: s.voiceRate,
+     84  84 │       };
+  
+
+src/components/settings-client.tsx:111:67 lint/style/noNonNullAssertion  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Forbidden non-null assertion.
+  
+    109 │ 			);
+    110 │ 			new Notification("Lexgrove reminder set", {
+  > 111 │ 				body: `We will remind you to study at ${s.reminderTime} for ${profile!.dailyMinutes} minutes.`,
+        │ 				                                                              ^^^^^^^^
+    112 │ 			});
+    113 │ 		} else {
+  
+  i A non-null assertion tells TypeScript to ignore a possible null or undefined value. If the value is missing at runtime, the code fails with an error that the compiler could not catch.
+  
+  i Check that the value is defined before using it, for example with an if statement or optional chaining, instead of asserting it.
+  
+  i Unsafe fix: Replace with optional chain operator ?. This operator includes runtime checks, so it is safer than the compile-only non-null assertion operator
+  
+    109 109 │         );
+    110 110 │         new Notification("Lexgrove reminder set", {
+    111     │ - → → → → body:·`We·will·remind·you·to·study·at·${s.reminderTime}·for·${profile!.dailyMinutes}·minutes.`,
+        111 │ + → → → → body:·`We·will·remind·you·to·study·at·${s.reminderTime}·for·${profile?.dailyMinutes}·minutes.`,
+    112 112 │         });
+    113 113 │       } else {
+  
+
+src/components/settings-client.tsx:152:7 lint/style/noNonNullAssertion  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Forbidden non-null assertion.
+  
+    150 │ 						st?.dueAt ?? "",
+    151 │ 						state.knownWords.includes(w.id) ? "yes" : "no",
+  > 152 │ 						profile!.level,
+        │ 						^^^^^^^^
+    153 │ 					];
+    154 │ 				}),
+  
+  i A non-null assertion tells TypeScript to ignore a possible null or undefined value. If the value is missing at runtime, the code fails with an error that the compiler could not catch.
+  
+  i Check that the value is defined before using it, for example with an if statement or optional chaining, instead of asserting it.
+  
+  i Unsafe fix: Replace with optional chain operator ?. This operator includes runtime checks, so it is safer than the compile-only non-null assertion operator
+  
+    150 150 │               st?.dueAt ?? "",
+    151 151 │               state.knownWords.includes(w.id) ? "yes" : "no",
+    152     │ - → → → → → → profile!.level,
+        152 │ + → → → → → → profile?.level,
+    153 153 │             ];
+    154 154 │           }),
+  
+
+src/components/settings-client.tsx:252:25 lint/style/noNonNullAssertion  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Forbidden non-null assertion.
+  
+    250 │ 										key={m}
+    251 │ 										type="button"
+  > 252 │ 										aria-pressed={profile!.dailyMinutes === m}
+        │ 										              ^^^^^^^^
+    253 │ 										onClick={() => {
+    254 │ 											learning({ dailyMinutes: m });
+  
+  i A non-null assertion tells TypeScript to ignore a possible null or undefined value. If the value is missing at runtime, the code fails with an error that the compiler could not catch.
+  
+  i Check that the value is defined before using it, for example with an if statement or optional chaining, instead of asserting it.
+  
+  i Unsafe fix: Replace with optional chain operator ?. This operator includes runtime checks, so it is safer than the compile-only non-null assertion operator
+  
+    250 250 │                       key={m}
+    251 251 │                       type="button"
+    252     │ - → → → → → → → → → → aria-pressed={profile!.dailyMinutes·===·m}
+        252 │ + → → → → → → → → → → aria-pressed={profile?.dailyMinutes·===·m}
+    253 253 │                       onClick={() => {
+    254 254 │                         learning({ dailyMinutes: m });
+  
+
+src/components/settings-client.tsx:259:12 lint/style/noNonNullAssertion  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Forbidden non-null assertion.
+  
+    257 │ 										className={cn(
+    258 │ 											"min-h-11 flex-1 rounded-xl border px-3 text-sm font-semibold",
+  > 259 │ 											profile!.dailyMinutes === m
+        │ 											^^^^^^^^
+    260 │ 												? "border-primary bg-primary text-primary-foreground"
+    261 │ 												: "border-border bg-background hover:border-primary",
+  
+  i A non-null assertion tells TypeScript to ignore a possible null or undefined value. If the value is missing at runtime, the code fails with an error that the compiler could not catch.
+  
+  i Check that the value is defined before using it, for example with an if statement or optional chaining, instead of asserting it.
+  
+  i Unsafe fix: Replace with optional chain operator ?. This operator includes runtime checks, so it is safer than the compile-only non-null assertion operator
+  
+    257 257 │                       className={cn(
+    258 258 │                         "min-h-11 flex-1 rounded-xl border px-3 text-sm font-semibold",
+    259     │ - → → → → → → → → → → → profile!.dailyMinutes·===·m
+        259 │ + → → → → → → → → → → → profile?.dailyMinutes·===·m
+    260 260 │                           ? "border-primary bg-primary text-primary-foreground"
+    261 261 │                           : "border-border bg-background hover:border-primary",
+  
+
+src/components/study-client.tsx:389:19 lint/style/noNonNullAssertion ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Forbidden non-null assertion.
+  
+    387 │ 								? "Excellent — longer interval."
+    388 │ 								: "Logged as Good.",
+  > 389 │ 					feedbackBody(currentWord!),
+        │ 					             ^^^^^^^^^^^^
+    390 │ 				);
+    391 │ 			}
+  
+  i A non-null assertion tells TypeScript to ignore a possible null or undefined value. If the value is missing at runtime, the code fails with an error that the compiler could not catch.
+  
+  i Check that the value is defined before using it, for example with an if statement or optional chaining, instead of asserting it.
+  
+
+src/components/ui/card.tsx:1:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! All these imports are only used as types.
+  
+  > 1 │ import * as React from "react";
+      │        ^^^^^^^^^^^^^^^^^^^^^^^
+    2 │ import { cn } from "@/lib/utils";
+    3 │ 
+  
+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
+  
+  i Safe fix: Use import type.
+  
+    1 │ import·type·*·as·React·from·"react";
+      │        +++++                        
+
+src/components/word-detail-client.tsx:81:17 lint/style/noNonNullAssertion  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Forbidden non-null assertion.
+  
+    79 │ 					level: profile?.level ?? word!.cefr,
+    80 │ 					type: word!.type,
+  > 81 │ 					separable: word!.separable,
+       │ 					           ^^^^^
+    82 │ 				}),
+    83 │ 			});
+  
+  i A non-null assertion tells TypeScript to ignore a possible null or undefined value. If the value is missing at runtime, the code fails with an error that the compiler could not catch.
+  
+  i Check that the value is defined before using it, for example with an if statement or optional chaining, instead of asserting it.
+  
+  i Unsafe fix: Replace with optional chain operator ?. This operator includes runtime checks, so it is safer than the compile-only non-null assertion operator
+  
+     79  79 │             level: profile?.level ?? word!.cefr,
+     80  80 │             type: word!.type,
+     81     │ - → → → → → separable:·word!.separable,
+         81 │ + → → → → → separable:·word?.separable,
+     82  82 │           }),
+     83  83 │         });
+  
+
+src/components/word-detail-client.tsx:80:12 lint/style/noNonNullAssertion  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Forbidden non-null assertion.
+  
+    78 │ 					examples: word!.examples,
+    79 │ 					level: profile?.level ?? word!.cefr,
+  > 80 │ 					type: word!.type,
+       │ 					      ^^^^^
+    81 │ 					separable: word!.separable,
+    82 │ 				}),
+  
+  i A non-null assertion tells TypeScript to ignore a possible null or undefined value. If the value is missing at runtime, the code fails with an error that the compiler could not catch.
+  
+  i Check that the value is defined before using it, for example with an if statement or optional chaining, instead of asserting it.
+  
+  i Unsafe fix: Replace with optional chain operator ?. This operator includes runtime checks, so it is safer than the compile-only non-null assertion operator
+  
+     78  78 │             examples: word!.examples,
+     79  79 │             level: profile?.level ?? word!.cefr,
+     80     │ - → → → → → type:·word!.type,
+         80 │ + → → → → → type:·word?.type,
+     81  81 │             separable: word!.separable,
+     82  82 │           }),
+  
+
+src/components/word-detail-client.tsx:59:62 lint/style/noNonNullAssertion  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Forbidden non-null assertion.
+  
+    57 │ 	function requireAuth() {
+    58 │ 		if (!profile) {
+  > 59 │ 			router.push(`/login?next=${encodeURIComponent(`/library/${word!.id}`)}`);
+       │ 			                                                          ^^^^^
+    60 │ 			return false;
+    61 │ 		}
+  
+  i A non-null assertion tells TypeScript to ignore a possible null or undefined value. If the value is missing at runtime, the code fails with an error that the compiler could not catch.
+  
+  i Check that the value is defined before using it, for example with an if statement or optional chaining, instead of asserting it.
+  
+  i Unsafe fix: Replace with optional chain operator ?. This operator includes runtime checks, so it is safer than the compile-only non-null assertion operator
+  
+     57  57 │     function requireAuth() {
+     58  58 │       if (!profile) {
+     59     │ - → → → router.push(`/login?next=${encodeURIComponent(`/library/${word!.id}`)}`);
+         59 │ + → → → router.push(`/login?next=${encodeURIComponent(`/library/${word?.id}`)}`);
+     60  60 │         return false;
+     61  61 │       }
+  
+
+src/components/word-detail-client.tsx:74:12 lint/style/noNonNullAssertion  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Forbidden non-null assertion.
+  
+    72 │ 				body: JSON.stringify({
+    73 │ 					mode,
+  > 74 │ 					word: word!.headword,
+       │ 					      ^^^^^
+    75 │ 					headword: word!.headword,
+    76 │ 					definition: word!.definition,
+  
+  i A non-null assertion tells TypeScript to ignore a possible null or undefined value. If the value is missing at runtime, the code fails with an error that the compiler could not catch.
+  
+  i Check that the value is defined before using it, for example with an if statement or optional chaining, instead of asserting it.
+  
+  i Unsafe fix: Replace with optional chain operator ?. This operator includes runtime checks, so it is safer than the compile-only non-null assertion operator
+  
+     72  72 │           body: JSON.stringify({
+     73  73 │             mode,
+     74     │ - → → → → → word:·word!.headword,
+         74 │ + → → → → → word:·word?.headword,
+     75  75 │             headword: word!.headword,
+     76  76 │             definition: word!.definition,
+  
+
+src/components/word-detail-client.tsx:75:16 lint/style/noNonNullAssertion  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Forbidden non-null assertion.
+  
+    73 │ 					mode,
+    74 │ 					word: word!.headword,
+  > 75 │ 					headword: word!.headword,
+       │ 					          ^^^^^
+    76 │ 					definition: word!.definition,
+    77 │ 					pos: word!.pos,
+  
+  i A non-null assertion tells TypeScript to ignore a possible null or undefined value. If the value is missing at runtime, the code fails with an error that the compiler could not catch.
+  
+  i Check that the value is defined before using it, for example with an if statement or optional chaining, instead of asserting it.
+  
+  i Unsafe fix: Replace with optional chain operator ?. This operator includes runtime checks, so it is safer than the compile-only non-null assertion operator
+  
+     73  73 │             mode,
+     74  74 │             word: word!.headword,
+     75     │ - → → → → → headword:·word!.headword,
+         75 │ + → → → → → headword:·word?.headword,
+     76  76 │             definition: word!.definition,
+     77  77 │             pos: word!.pos,
+  
+
+src/components/word-detail-client.tsx:76:18 lint/style/noNonNullAssertion  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Forbidden non-null assertion.
+  
+    74 │ 					word: word!.headword,
+    75 │ 					headword: word!.headword,
+  > 76 │ 					definition: word!.definition,
+       │ 					            ^^^^^
+    77 │ 					pos: word!.pos,
+    78 │ 					examples: word!.examples,
+  
+  i A non-null assertion tells TypeScript to ignore a possible null or undefined value. If the value is missing at runtime, the code fails with an error that the compiler could not catch.
+  
+  i Check that the value is defined before using it, for example with an if statement or optional chaining, instead of asserting it.
+  
+  i Unsafe fix: Replace with optional chain operator ?. This operator includes runtime checks, so it is safer than the compile-only non-null assertion operator
+  
+     74  74 │             word: word!.headword,
+     75  75 │             headword: word!.headword,
+     76     │ - → → → → → definition:·word!.definition,
+         76 │ + → → → → → definition:·word?.definition,
+     77  77 │             pos: word!.pos,
+     78  78 │             examples: word!.examples,
+  
+
+src/components/word-detail-client.tsx:77:11 lint/style/noNonNullAssertion  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Forbidden non-null assertion.
+  
+    75 │ 					headword: word!.headword,
+    76 │ 					definition: word!.definition,
+  > 77 │ 					pos: word!.pos,
+       │ 					     ^^^^^
+    78 │ 					examples: word!.examples,
+    79 │ 					level: profile?.level ?? word!.cefr,
+  
+  i A non-null assertion tells TypeScript to ignore a possible null or undefined value. If the value is missing at runtime, the code fails with an error that the compiler could not catch.
+  
+  i Check that the value is defined before using it, for example with an if statement or optional chaining, instead of asserting it.
+  
+  i Unsafe fix: Replace with optional chain operator ?. This operator includes runtime checks, so it is safer than the compile-only non-null assertion operator
+  
+     75  75 │             headword: word!.headword,
+     76  76 │             definition: word!.definition,
+     77     │ - → → → → → pos:·word!.pos,
+         77 │ + → → → → → pos:·word?.pos,
+     78  78 │             examples: word!.examples,
+     79  79 │             level: profile?.level ?? word!.cefr,
+  
+
+src/components/word-detail-client.tsx:78:16 lint/style/noNonNullAssertion  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Forbidden non-null assertion.
+  
+    76 │ 					definition: word!.definition,
+    77 │ 					pos: word!.pos,
+  > 78 │ 					examples: word!.examples,
+       │ 					          ^^^^^
+    79 │ 					level: profile?.level ?? word!.cefr,
+    80 │ 					type: word!.type,
+  
+  i A non-null assertion tells TypeScript to ignore a possible null or undefined value. If the value is missing at runtime, the code fails with an error that the compiler could not catch.
+  
+  i Check that the value is defined before using it, for example with an if statement or optional chaining, instead of asserting it.
+  
+  i Unsafe fix: Replace with optional chain operator ?. This operator includes runtime checks, so it is safer than the compile-only non-null assertion operator
+  
+     76  76 │             definition: word!.definition,
+     77  77 │             pos: word!.pos,
+     78     │ - → → → → → examples:·word!.examples,
+         78 │ + → → → → → examples:·word?.examples,
+     79  79 │             level: profile?.level ?? word!.cefr,
+     80  80 │             type: word!.type,
+  
+
+src/components/word-detail-client.tsx:79:31 lint/style/noNonNullAssertion  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Forbidden non-null assertion.
+  
+    77 │ 					pos: word!.pos,
+    78 │ 					examples: word!.examples,
+  > 79 │ 					level: profile?.level ?? word!.cefr,
+       │ 					                         ^^^^^
+    80 │ 					type: word!.type,
+    81 │ 					separable: word!.separable,
+  
+  i A non-null assertion tells TypeScript to ignore a possible null or undefined value. If the value is missing at runtime, the code fails with an error that the compiler could not catch.
+  
+  i Check that the value is defined before using it, for example with an if statement or optional chaining, instead of asserting it.
+  
+  i Unsafe fix: Replace with optional chain operator ?. This operator includes runtime checks, so it is safer than the compile-only non-null assertion operator
+  
+     77  77 │             pos: word!.pos,
+     78  78 │             examples: word!.examples,
+     79     │ - → → → → → level:·profile?.level·??·word!.cefr,
+         79 │ + → → → → → level:·profile?.level·??·word?.cefr,
+     80  80 │             type: word!.type,
+     81  81 │             separable: word!.separable,
+  
+
+src/lib/store.tsx:309:5 lint/suspicious/noDocumentCookie ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Direct assigning to document.cookie is not recommended.
+  
+    307 │ 			},
+    308 │ 			signOut: () => {
+  > 309 │ 				document.cookie = `${SESSION_COOKIE}=; path=/; max-age=0; samesite=lax`;
+        │ 				^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    310 │ 				document.cookie = "pc-session=; path=/; max-age=0; samesite=lax";
+    311 │ 				setState((prev) => ({ ...prev, profile: null }));
+  
+  i Writing to document.cookie directly is error-prone, because the value is a string that must be built and escaped by hand. It is also a synchronous API that can slow the page down.
+  
+  i Consider using the Cookie Store API.
+  
+
+src/lib/store.tsx:306:5 lint/suspicious/noDocumentCookie ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Direct assigning to document.cookie is not recommended.
+  
+    304 │ 					},
+    305 │ 				}));
+  > 306 │ 				document.cookie = `${SESSION_COOKIE}=demo; path=/; max-age=2592000; samesite=lax`;
+        │ 				^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    307 │ 			},
+    308 │ 			signOut: () => {
+  
+  i Writing to document.cookie directly is error-prone, because the value is a string that must be built and escaped by hand. It is also a synchronous API that can slow the page down.
+  
+  i Consider using the Cookie Store API.
+  
+
+src/lib/store.tsx:310:5 lint/suspicious/noDocumentCookie ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Direct assigning to document.cookie is not recommended.
+  
+    308 │ 			signOut: () => {
+    309 │ 				document.cookie = `${SESSION_COOKIE}=; path=/; max-age=0; samesite=lax`;
+  > 310 │ 				document.cookie = "pc-session=; path=/; max-age=0; samesite=lax";
+        │ 				^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    311 │ 				setState((prev) => ({ ...prev, profile: null }));
+    312 │ 			},
+  
+  i Writing to document.cookie directly is error-prone, because the value is a string that must be built and escaped by hand. It is also a synchronous API that can slow the page down.
+  
+  i Consider using the Cookie Store API.
+  
+
+src/lib/store.tsx:397:5 lint/suspicious/noDocumentCookie ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Direct assigning to document.cookie is not recommended.
+  
+    395 │ 				),
+    396 │ 			deleteAccountData: () => {
+  > 397 │ 				document.cookie = `${SESSION_COOKIE}=; path=/; max-age=0; samesite=lax`;
+        │ 				^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    398 │ 				document.cookie = "pc-session=; path=/; max-age=0; samesite=lax";
+    399 │ 				setState(defaultState());
+  
+  i Writing to document.cookie directly is error-prone, because the value is a string that must be built and escaped by hand. It is also a synchronous API that can slow the page down.
+  
+  i Consider using the Cookie Store API.
+  
+
+src/lib/store.tsx:398:5 lint/suspicious/noDocumentCookie ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Direct assigning to document.cookie is not recommended.
+  
+    396 │ 			deleteAccountData: () => {
+    397 │ 				document.cookie = `${SESSION_COOKIE}=; path=/; max-age=0; samesite=lax`;
+  > 398 │ 				document.cookie = "pc-session=; path=/; max-age=0; samesite=lax";
+        │ 				^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    399 │ 				setState(defaultState());
+    400 │ 				try {
+  
+  i Writing to document.cookie directly is error-prone, because the value is a string that must be built and escaped by hand. It is also a synchronous API that can slow the page down.
+  
+  i Consider using the Cookie Store API.
+  
+
+src/lib/supabase.ts:18:4 lint/style/noNonNullAssertion ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Forbidden non-null assertion.
+  
+    16 │ 		browserClient = createClient(
+    17 │ 			process.env.NEXT_PUBLIC_SUPABASE_URL!,
+  > 18 │ 			process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+       │ 			^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    19 │ 		);
+    20 │ 	}
+  
+  i A non-null assertion tells TypeScript to ignore a possible null or undefined value. If the value is missing at runtime, the code fails with an error that the compiler could not catch.
+  
+  i Check that the value is defined before using it, for example with an if statement or optional chaining, instead of asserting it.
+  
+
+src/lib/supabase.ts:17:4 lint/style/noNonNullAssertion ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Forbidden non-null assertion.
+  
+    15 │ 	if (!browserClient) {
+    16 │ 		browserClient = createClient(
+  > 17 │ 			process.env.NEXT_PUBLIC_SUPABASE_URL!,
+       │ 			^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    18 │ 			process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    19 │ 		);
+  
+  i A non-null assertion tells TypeScript to ignore a possible null or undefined value. If the value is missing at runtime, the code fails with an error that the compiler could not catch.
+  
+  i Check that the value is defined before using it, for example with an if statement or optional chaining, instead of asserting it.
+  
+
+tests/unit/content-and-session.test.ts:59:21 lint/style/noNonNullAssertion ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Forbidden non-null assertion.
+  
+    57 │ 		expect(blanked).toContain("___");
+    58 │ 		expect(blanked?.toLowerCase()).not.toContain("put off");
+  > 59 │ 		const lookAfter = wordById("look-after")!;
+       │ 		                  ^^^^^^^^^^^^^^^^^^^^^^^
+    60 │ 		expect(blankOutExample(lookAfter)).toContain("___");
+    61 │ 	});
+  
+  i A non-null assertion tells TypeScript to ignore a possible null or undefined value. If the value is missing at runtime, the code fails with an error that the compiler could not catch.
+  
+  i Check that the value is defined before using it, for example with an if statement or optional chaining, instead of asserting it.
+  
+
+tests/unit/content-and-session.test.ts:125:18 lint/style/noNonNullAssertion ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Forbidden non-null assertion.
+  
+    124 │ 	it("separable phrasal sentence uses pronoun-in-middle form", () => {
+  > 125 │ 		const putOff = wordById("put-off")!;
+        │ 		               ^^^^^^^^^^^^^^^^^^^^
+    126 │ 		expect(fallbackSentence(putOff, "A2")).toContain("put it off");
+    127 │ 	});
+  
+  i A non-null assertion tells TypeScript to ignore a possible null or undefined value. If the value is missing at runtime, the code fails with an error that the compiler could not catch.
+  
+  i Check that the value is defined before using it, for example with an if statement or optional chaining, instead of asserting it.
+  
+
+tests/unit/content-and-session.test.ts:55:18 lint/style/noNonNullAssertion ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Forbidden non-null assertion.
+  
+    53 │ describe("session building", () => {
+    54 │ 	it("blank-out replaces the phrasal verb (including pronoun-split forms)", () => {
+  > 55 │ 		const putOff = wordById("put-off")!;
+       │ 		               ^^^^^^^^^^^^^^^^^^^^
+    56 │ 		const blanked = blankOutExample(putOff);
+    57 │ 		expect(blanked).toContain("___");
+  
+  i A non-null assertion tells TypeScript to ignore a possible null or undefined value. If the value is missing at runtime, the code fails with an error that the compiler could not catch.
+  
+  i Check that the value is defined before using it, for example with an if statement or optional chaining, instead of asserting it.
+  
+
+tests/unit/storage-migration.test.ts:15:41 lint/style/noNonNullAssertion ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Forbidden non-null assertion.
+  
+    13 │ 	const map = new Map(Object.entries(initial));
+    14 │ 	return {
+  > 15 │ 		getItem: (k: string) => (map.has(k) ? map.get(k)! : null),
+       │ 		                                      ^^^^^^^^^^^
+    16 │ 		setItem: (k: string, v: string) => void map.set(k, v),
+    17 │ 		removeItem: (k: string) => void map.delete(k),
+  
+  i A non-null assertion tells TypeScript to ignore a possible null or undefined value. If the value is missing at runtime, the code fails with an error that the compiler could not catch.
+  
+  i Check that the value is defined before using it, for example with an if statement or optional chaining, instead of asserting it.
+  
+
+public/icon.svg:1:1 lint/a11y/noSvgWithoutTitle ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Alternative text title element cannot be empty
+  
+  > 1 │ <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#3F7D4A"/><g fill="none" stroke="#fff7ed" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"><path d="M256 418V292"/><path d="M256 292c-2-66-48-110-134-116 4 72 50 116 134 116Z"/><path d="M256 262c2-66 48-110 134-116-4 72-50 116-134 116Z"/><path d="M150 418h212"/></g></svg>
+      │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    2 │ 
+  
+  i For accessibility purposes, SVGs should have an alternative text, provided via title element. If the svg element has role="img", you should add the aria-label or aria-labelledby attribute.
+  
+
+result/public/icon.svg:1:1 lint/a11y/noSvgWithoutTitle ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Alternative text title element cannot be empty
+  
+  > 1 │ <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#c2410c"/><g fill="none" stroke="#fff7ed" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"><path d="M256 418V292"/><path d="M256 292c-2-66-48-110-134-116 4 72 50 116 134 116Z"/><path d="M256 262c2-66 48-110 134-116-4 72-50 116-134 116Z"/><path d="M150 418h212"/></g></svg>
+      │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    2 │ 
+  
+  i For accessibility purposes, SVGs should have an alternative text, provided via title element. If the svg element has role="img", you should add the aria-label or aria-labelledby attribute.
+  
+
+src/app/globals.css:107:3 lint/suspicious/noDuplicateProperties ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Duplicate properties can lead to unexpected behavior and may override previous declarations unintentionally.
+  
+    105 │   opacity: 0.5;
+    106 │   mix-blend-mode: overlay;
+  > 107 │   pointer-events: none;
+        │   ^^^^^^^^^^^^^^
+    108 │   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.18'/%3E%3C/svg%3E");
+    109 │ }
+  
+  i pointer-events is already defined here.
+  
+    102 │   position: absolute;
+    103 │   inset: 0;
+  > 104 │   pointer-events: none;
+        │   ^^^^^^^^^^^^^^
+    105 │   opacity: 0.5;
+    106 │   mix-blend-mode: overlay;
+  
+  i Remove or rename the duplicate property to ensure consistent styling.
+  
+
+src/app/not-found.tsx:43:5 lint/a11y/useSemanticElements ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × The elements with this role can be changed to the following elements:
+    <search>
+  
+    41 │ 				onSubmit={submit}
+    42 │ 				className="mx-auto mt-6 flex max-w-md gap-2"
+  > 43 │ 				role="search"
+       │ 				^^^^^^^^^^^^^
+    44 │ 			>
+    45 │ 				<label htmlFor="nf-search" className="sr-only">
+  
+  i For examples and more information, see WAI-ARIA Roles
+  
+  i Replace with one of these elements:
+  
+  - <search>
+  
+
+src/app/placement/page.tsx:145:12 lint/a11y/useSemanticElements ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × The elements with this role can be changed to the following elements:
+    <input type="radio">
+  
+    143 │ 											key={opt}
+    144 │ 											type="button"
+  > 145 │ 											role="radio"
+        │ 											^^^^^^^^^^^^
+    146 │ 											aria-checked={selected}
+    147 │ 											disabled={submitted}
+  
+  i For examples and more information, see WAI-ARIA Roles
+  
+  i Replace with one of these elements:
+  
+  - <input type="radio">
+  
+
+src/components/auth-form.tsx:21:2 lint/correctness/useExhaustiveDependencies  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × This hook does not specify its dependency on profile.
+  
+    19 │ 	const supabaseReady = isSupabaseConfigured();
+    20 │ 
+  > 21 │ 	useEffect(() => {
+       │ 	^^^^^^^^^
+    22 │ 		if (!supabaseReady) return;
+    23 │ 		const supabase = getSupabaseBrowser();
+  
+  i This dependency is being used here, but is not specified in the hook dependency list.
+  
+    25 │ 		supabase.auth.getSession().then(({ data }) => {
+    26 │ 			const user = data.session?.user;
+  > 27 │ 			if (user?.email && !profile) {
+       │ 			                    ^^^^^^^
+    28 │ 				signInDemo(
+    29 │ 					user.user_metadata?.full_name ?? user.email.split("@")[0],
+  
+  i React relies on hook dependencies to determine when to re-compute Effects.
+    Failing to specify dependencies can result in Effects not updating correctly when state changes.
+    These "stale closures" are a common source of surprising bugs.
+  
+  i Unsafe fix: Add the missing dependency profile to the list.
+  
+    38 │ → },·[supabaseReady,·hydrated,·profile]);
+       │                              +++++++++   
+
+src/components/auth-form.tsx:21:2 lint/correctness/useExhaustiveDependencies  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × This hook does not specify its dependency on next.
+  
+    19 │ 	const supabaseReady = isSupabaseConfigured();
+    20 │ 
+  > 21 │ 	useEffect(() => {
+       │ 	^^^^^^^^^
+    22 │ 		if (!supabaseReady) return;
+    23 │ 		const supabase = getSupabaseBrowser();
+  
+  i This dependency is being used here, but is not specified in the hook dependency list.
+  
+    31 │ 				);
+    32 │ 				window.location.replace(
+  > 33 │ 					next.startsWith("/") && !next.startsWith("//") ? next : "/dashboard",
+       │ 					                                                 ^^^^
+    34 │ 				);
+    35 │ 			}
+  
+  i React relies on hook dependencies to determine when to re-compute Effects.
+    Failing to specify dependencies can result in Effects not updating correctly when state changes.
+    These "stale closures" are a common source of surprising bugs.
+  
+  i Unsafe fix: Add the missing dependency next to the list.
+  
+    38 │ → },·[supabaseReady,·hydrated,·next]);
+       │                              ++++++   
+
+src/components/auth-form.tsx:21:2 lint/correctness/useExhaustiveDependencies  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × This hook specifies more dependencies than necessary: hydrated.
+  
+    19 │ 	const supabaseReady = isSupabaseConfigured();
+    20 │ 
+  > 21 │ 	useEffect(() => {
+       │ 	^^^^^^^^^
+    22 │ 		if (!supabaseReady) return;
+    23 │ 		const supabase = getSupabaseBrowser();
+  
+  i This dependency can be removed from the list.
+  
+    36 │ 		});
+    37 │ 		// eslint-disable-next-line react-hooks/exhaustive-deps
+  > 38 │ 	}, [supabaseReady, hydrated]);
+       │ 	                   ^^^^^^^^
+    39 │ 
+    40 │ 	async function finishDemo(
+  
+  i React relies on hook dependencies to determine when to re-compute Effects.
+    Specifying more dependencies than required can lead to unnecessary re-rendering
+    and degraded performance.
+  
+  i Unsafe fix: Remove the extra dependencies from the list.
+  
+    38 │ → },·[supabaseReady,·hydrated]);
+       │                    ----------   
+
+src/components/auth-form.tsx:21:2 lint/correctness/useExhaustiveDependencies  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × This hook does not specify its dependency on next.startsWith.
+  
+    19 │ 	const supabaseReady = isSupabaseConfigured();
+    20 │ 
+  > 21 │ 	useEffect(() => {
+       │ 	^^^^^^^^^
+    22 │ 		if (!supabaseReady) return;
+    23 │ 		const supabase = getSupabaseBrowser();
+  
+  i This dependency is being used here, but is not specified in the hook dependency list.
+  
+    31 │ 				);
+    32 │ 				window.location.replace(
+  > 33 │ 					next.startsWith("/") && !next.startsWith("//") ? next : "/dashboard",
+       │ 					                         ^^^^^^^^^^^^^^^
+    34 │ 				);
+    35 │ 			}
+  
+  i This dependency is being used here, but is not specified in the hook dependency list.
+  
+    31 │ 				);
+    32 │ 				window.location.replace(
+  > 33 │ 					next.startsWith("/") && !next.startsWith("//") ? next : "/dashboard",
+       │ 					^^^^^^^^^^^^^^^
+    34 │ 				);
+    35 │ 			}
+  
+  i React relies on hook dependencies to determine when to re-compute Effects.
+    Failing to specify dependencies can result in Effects not updating correctly when state changes.
+    These "stale closures" are a common source of surprising bugs.
+  
+  i Unsafe fix: Add the missing dependency next.startsWith to the list.
+  
+    38 │ → },·[supabaseReady,·hydrated,·next.startsWith]);
+       │                              +++++++++++++++++   
+
+src/components/auth-form.tsx:21:2 lint/correctness/useExhaustiveDependencies  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × This hook does not specify its dependency on signInDemo.
+  
+    19 │ 	const supabaseReady = isSupabaseConfigured();
+    20 │ 
+  > 21 │ 	useEffect(() => {
+       │ 	^^^^^^^^^
+    22 │ 		if (!supabaseReady) return;
+    23 │ 		const supabase = getSupabaseBrowser();
+  
+  i This dependency is being used here, but is not specified in the hook dependency list.
+  
+    26 │ 			const user = data.session?.user;
+    27 │ 			if (user?.email && !profile) {
+  > 28 │ 				signInDemo(
+       │ 				^^^^^^^^^^
+    29 │ 					user.user_metadata?.full_name ?? user.email.split("@")[0],
+    30 │ 					user.email,
+  
+  i React relies on hook dependencies to determine when to re-compute Effects.
+    Failing to specify dependencies can result in Effects not updating correctly when state changes.
+    These "stale closures" are a common source of surprising bugs.
+  
+  i Unsafe fix: Add the missing dependency signInDemo to the list.
+  
+    38 │ → },·[supabaseReady,·hydrated,·signInDemo]);
+       │                              ++++++++++++   
+
+src/components/command-palette.tsx:50:3 lint/a11y/noStaticElementInteractions ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Unexpected event handler on static element.
+  
+    49 │ 	return (
+  > 50 │ 		<div
+       │ 		^^^^
+  > 51 │ 			className="fixed inset-0 z-[100] flex items-start justify-center bg-black/50 p-4 pt-[10vh]"
+  > 52 │ 			role="presentation"
+  > 53 │ 			onClick={() => setOpen(false)}
+  > 54 │ 		>
+       │ 		^
+    55 │ 			<div
+    56 │ 				className="w-full max-w-xl overflow-hidden rounded-2xl border border-border bg-card shadow-2xl"
+  
+  i Static elements should not be interactive. To add interactivity such as a mouse or key event listener to a static element, give the element an appropriate role value.
+  
+
+src/components/command-palette.tsx:55:4 lint/a11y/useKeyWithClickEvents ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Enforce to have the onClick mouse event with the onKeyUp, the onKeyDown, or the onKeyPress keyboard event.
+  
+    53 │ 			onClick={() => setOpen(false)}
+    54 │ 		>
+  > 55 │ 			<div
+       │ 			^^^^
+  > 56 │ 				className="w-full max-w-xl overflow-hidden rounded-2xl border border-border bg-card shadow-2xl"
+        ...
+  > 60 │ 				aria-label="Search Lexgrove"
+  > 61 │ 			>
+       │ 			^
+    62 │ 				<Command label="Search">
+    63 │ 					<div className="flex items-center border-b border-border px-4">
+  
+  i Actions triggered using mouse events should have corresponding keyboard events to account for keyboard-only navigation.
+  
+
+src/components/command-palette.tsx:65:8 lint/a11y/noAutofocus  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Avoid the autoFocus attribute.
+  
+    63 │ 					<div className="flex items-center border-b border-border px-4">
+    64 │ 						<input
+  > 65 │ 							autoFocus
+       │ 							^^^^^^^^^
+    66 │ 							value={query}
+    67 │ 							onChange={(e) => setQuery(e.target.value)}
+  
+  i Autofocus moves keyboard focus without the user asking for it. This can disorient screen reader users and people who navigate with a keyboard.
+  
+  i Unsafe fix: Remove the autoFocus attribute.
+  
+     63  63 │             <div className="flex items-center border-b border-border px-4">
+     64  64 │               <input
+     65     │ - → → → → → → → autoFocus
+     66  65 │                 value={query}
+     67  66 │                 onChange={(e) => setQuery(e.target.value)}
+  
+
+src/components/dashboard-client.tsx:160:5 lint/a11y/useAriaPropsSupportedByRole ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × The ARIA attribute 'aria-label' is not supported by this element.
+  
+    158 │ 					</p>
+    159 │ 				</div>
+  > 160 │ 				<div
+        │ 				^^^^
+  > 161 │ 					className="rounded-2xl border border-border bg-card p-6 text-center shadow-[var(--shadow-soft)]"
+  > 162 │ 					aria-label={`${streak} day streak`}
+  > 163 │ 				>
+        │ 				^
+    164 │ 					<motion.div
+    165 │ 						animate={
+  
+  i Assistive technologies may ignore an ARIA attribute that the role of the element does not support, or report incorrect information to the user.
+  
+  i Remove the attribute, or use a role that supports it.
+  
+
+src/components/dashboard-client.tsx:324:8 lint/a11y/useAriaPropsSupportedByRole ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × The ARIA attribute 'aria-label' is not supported by this element.
+  
+    322 │ 					>
+    323 │ 						{heat.map((d) => (
+  > 324 │ 							<div
+        │ 							^^^^
+  > 325 │ 								key={d.day}
+         ...
+  > 332 │ 								)}
+  > 333 │ 							/>
+        │ 							^^
+    334 │ 						))}
+    335 │ 					</div>
+  
+  i Assistive technologies may ignore an ARIA attribute that the role of the element does not support, or report incorrect information to the user.
+  
+  i Remove the attribute, or use a role that supports it.
+  
+
+src/components/dashboard-client.tsx:326:9 lint/a11y/noNoninteractiveTabindex  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × The HTML element div is non-interactive. Do not use tabIndex.
+  
+    324 │ 							<div
+    325 │ 								key={d.day}
+  > 326 │ 								tabIndex={0}
+        │ 								^^^^^^^^^^^^
+    327 │ 								title={`${d.day}: ${d.count} reviews`}
+    328 │ 								aria-label={`${d.day}: ${d.count} reviews`}
+  
+  i Adding non-interactive elements to the keyboard navigation flow can confuse users.
+  
+  i Unsafe fix: Remove the tabIndex attribute.
+  
+    324 324 │                 <div
+    325 325 │                   key={d.day}
+    326     │ - → → → → → → → → tabIndex={0}
+    327 326 │                   title={`${d.day}: ${d.count} reviews`}
+    328 327 │                   aria-label={`${d.day}: ${d.count} reviews`}
+  
+
+src/components/landing-client.tsx:437:7 lint/a11y/useSemanticElements ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × The elements with this role can be changed to the following elements:
+    <fieldset>
+  
+    435 │ 					<div
+    436 │ 						className="mt-6 flex items-center justify-center gap-3"
+  > 437 │ 						role="group"
+        │ 						^^^^^^^^^^^^
+    438 │ 						aria-label="Billing period"
+    439 │ 					>
+  
+  i For examples and more information, see WAI-ARIA Roles
+  
+  i Replace with one of these elements:
+  
+  - <fieldset>
+  
+
+src/components/library-client.tsx:152:8 lint/correctness/noComponentHookFactories ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Do not define component WordCard inside a function.
+  
+    150 │ 	}
+    151 │ 
+  > 152 │ 	const WordCard = ({ w }: { w: WordEntry }) => {
+        │ 	      ^^^^^^^^
+    153 │ 		const inDeck = state.myDeck.includes(w.id);
+    154 │ 		const known = state.knownWords.includes(w.id);
+  
+  i React treats components defined inside functions as completely different on each call, destroying the entire subtree and losing all state. Move it to the module level.
+  
+
+src/components/library-client.tsx:344:8 lint/a11y/useSemanticElements ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × The elements with this role can be changed to the following elements:
+    <fieldset>
+  
+    342 │ 						<div
+    343 │ 							className="flex rounded-xl border border-border p-1"
+  > 344 │ 							role="group"
+        │ 							^^^^^^^^^^^^
+    345 │ 							aria-label="View mode"
+    346 │ 						>
+  
+  i For examples and more information, see WAI-ARIA Roles
+  
+  i Replace with one of these elements:
+  
+  - <fieldset>
+  
+
+src/components/library-client.tsx:370:5 lint/a11y/useAriaPropsSupportedByRole ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × The ARIA attribute 'aria-label' is not supported by this element.
+  
+    368 │ 					</div>
+    369 │ 				</div>
+  > 370 │ 				<div
+        │ 				^^^^
+  > 371 │ 					className="no-scrollbar mt-3 flex gap-2 overflow-x-auto"
+  > 372 │ 					aria-label="Categories"
+  > 373 │ 				>
+        │ 				^
+    374 │ 					{CATEGORIES.map((c) => (
+    375 │ 						<button
+  
+  i Assistive technologies may ignore an ARIA attribute that the role of the element does not support, or report incorrect information to the user.
+  
+  i Remove the attribute, or use a role that supports it.
+  
+
+src/components/nav.tsx:138:9 lint/a11y/useAriaPropsSupportedByRole ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × The ARIA attribute 'aria-label' is not supported by this element.
+  
+    136 │ 						<>
+    137 │ 							{streak > 0 ? (
+  > 138 │ 								<span
+        │ 								^^^^^
+  > 139 │ 									className="inline-flex items-center gap-1 rounded-full bg-muted px-2.5 py-1 text-xs font-bold"
+  > 140 │ 									aria-label={`${streak} day streak`}
+  > 141 │ 								>
+        │ 								^
+    142 │ 									<Flame className="size-3.5 text-primary" aria-hidden />
+    143 │ 									{streak}
+  
+  i Assistive technologies may ignore an ARIA attribute that the role of the element does not support, or report incorrect information to the user.
+  
+  i Remove the attribute, or use a role that supports it.
+  
+
+src/components/practice-client.tsx:605:7 lint/a11y/useSemanticElements ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × The elements with this role can be changed to the following elements:
+    <button>
+  
+    603 │ 					{before}
+    604 │ 					<span
+  > 605 │ 						role="button"
+        │ 						^^^^^^^^^^^^^
+    606 │ 						tabIndex={0}
+    607 │ 						aria-label={`Drop zone. ${placed ? `Placed particle ${placed}` : "No particle placed yet"}`}
+  
+  i For examples and more information, see WAI-ARIA Roles
+  
+  i Replace with one of these elements:
+  
+  - <button>
+  
+
+src/components/practice-client.tsx:640:5 lint/a11y/useAriaPropsSupportedByRole ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × The ARIA attribute 'aria-label' is not supported by this element.
+  
+    638 │ 					Meaning hint: “{word.definition}”
+    639 │ 				</p>
+  > 640 │ 				<div
+        │ 				^^^^
+  > 641 │ 					className="mt-5 flex flex-wrap gap-2.5"
+  > 642 │ 					aria-label="Particle chips"
+  > 643 │ 				>
+        │ 				^
+    644 │ 					{chips.map((chip) => (
+    645 │ 						<button
+  
+  i Assistive technologies may ignore an ARIA attribute that the role of the element does not support, or report incorrect information to the user.
+  
+  i Remove the attribute, or use a role that supports it.
+  
+
+src/components/practice-client.tsx:1065:12 lint/suspicious/noArrayIndexKey ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Avoid using the index of an array as key property in an element.
+  
+    1063 │ 				{Array.from({ length: total }, (_, i) => (
+    1064 │ 					<span
+  > 1065 │ 						key={i}
+         │ 						     ^
+    1066 │ 						className={cn(
+    1067 │ 							"size-3 rounded-full",
+  
+  i This is the source of the key value.
+  
+    1061 │ 			</p>
+    1062 │ 			<div className="relative mt-4 flex justify-center gap-1" aria-hidden>
+  > 1063 │ 				{Array.from({ length: total }, (_, i) => (
+         │ 				                                   ^
+    1064 │ 					<span
+    1065 │ 						key={i}
+  
+  i The order of the items may change, and this also affects performances and component state.
+  
+  i Check the React documentation. 
+  
+
+src/components/progress-client.tsx:309:35 lint/suspicious/noArrayIndexKey ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Avoid using the index of an array as key property in an element.
+  
+    307 │ 								return (
+    308 │ 									<li
+  > 309 │ 										key={`${r.reviewedAt}-${i}`}
+        │ 										                        ^
+    310 │ 										className="flex flex-wrap items-center gap-2 py-2.5 text-sm"
+    311 │ 									>
+  
+  i This is the source of the key value.
+  
+    303 │ 							.slice(-10)
+    304 │ 							.reverse()
+  > 305 │ 							.map((r, i) => {
+        │ 							         ^
+    306 │ 								const w = words.find((x) => x.id === r.wordId);
+    307 │ 								return (
+  
+  i The order of the items may change, and this also affects performances and component state.
+  
+  i Check the React documentation. 
+  
+
+src/components/shared.tsx:62:17 lint/suspicious/noArrayIndexKey ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Avoid using the index of an array as key property in an element.
+  
+    60 │ 			{parts.map((p, i) =>
+    61 │ 				p.hit ? (
+  > 62 │ 					<mark key={i} className="mark-hit">
+       │ 					           ^
+    63 │ 						{p.text}
+    64 │ 					</mark>
+  
+  i This is the source of the key value.
+  
+    58 │ 	return (
+    59 │ 		<>
+  > 60 │ 			{parts.map((p, i) =>
+       │ 			               ^
+    61 │ 				p.hit ? (
+    62 │ 					<mark key={i} className="mark-hit">
+  
+  i The order of the items may change, and this also affects performances and component state.
+  
+  i Check the React documentation. 
+  
+
+src/components/shared.tsx:66:17 lint/suspicious/noArrayIndexKey ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Avoid using the index of an array as key property in an element.
+  
+    64 │ 					</mark>
+    65 │ 				) : (
+  > 66 │ 					<span key={i}>{p.text}</span>
+       │ 					           ^
+    67 │ 				),
+    68 │ 			)}
+  
+  i This is the source of the key value.
+  
+    58 │ 	return (
+    59 │ 		<>
+  > 60 │ 			{parts.map((p, i) =>
+       │ 			               ^
+    61 │ 				p.hit ? (
+    62 │ 					<mark key={i} className="mark-hit">
+  
+  i The order of the items may change, and this also affects performances and component state.
+  
+  i Check the React documentation. 
+  
+
+src/components/study-client.tsx:350:2 lint/correctness/useExhaustiveDependencies  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × This hook does not specify its dependency on feedbackBody.
+  
+    349 │ 	// Keyboard: Space flips (flip cards), 1-4 rate after flip, Enter advances after feedback.
+  > 350 │ 	useEffect(() => {
+        │ 	^^^^^^^^^
+    351 │ 		function onKey(e: KeyboardEvent) {
+    352 │ 			if (finished || !current) return;
+  
+  i This dependency is being used here, but is not specified in the hook dependency list.
+  
+    387 │ 								? "Excellent — longer interval."
+    388 │ 								: "Logged as Good.",
+  > 389 │ 					feedbackBody(currentWord!),
+        │ 					^^^^^^^^^^^^
+    390 │ 				);
+    391 │ 			}
+  
+  i React relies on hook dependencies to determine when to re-compute Effects.
+    Failing to specify dependencies can result in Effects not updating correctly when state changes.
+    These "stale closures" are a common source of surprising bugs.
+  
+  i Unsafe fix: Add the missing dependency feedbackBody to the list.
+  
+     397  397 │       // eslint-disable-next-line react-hooks/exhaustive-deps
+     398  398 │     }, [
+     399      │ - → → current,
+     400      │ - → → flipped,
+     401      │ - → → feedback,
+     402      │ - → → finished,
+     403      │ - → → index,
+     404      │ - → → queue,
+     405      │ - → → records,
+     406      │ - → → listenText,
+     407      │ - → → builderUsed,
+     408      │ - → → attempts,
+          399 │ + → → current,·
+          400 │ + → → flipped,·
+          401 │ + → → feedback,·
+          402 │ + → → finished,·
+          403 │ + → → index,·
+          404 │ + → → queue,·
+          405 │ + → → records,·
+          406 │ + → → listenText,·
+          407 │ + → → builderUsed,·
+          408 │ + → → attempts,·feedbackBody
+     409  409 │     ]);
+     410  410 │   
+  
+
+src/components/study-client.tsx:350:2 lint/correctness/useExhaustiveDependencies  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × This hook does not specify its dependency on applyRating.
+  
+    349 │ 	// Keyboard: Space flips (flip cards), 1-4 rate after flip, Enter advances after feedback.
+  > 350 │ 	useEffect(() => {
+        │ 	^^^^^^^^^
+    351 │ 		function onKey(e: KeyboardEvent) {
+    352 │ 			if (finished || !current) return;
+  
+  i This dependency is being used here, but is not specified in the hook dependency list.
+  
+    377 │ 			) {
+    378 │ 				const r = Number(e.key) as Rating;
+  > 379 │ 				applyRating(
+        │ 				^^^^^^^^^^^
+    380 │ 					r,
+    381 │ 					r >= 3,
+  
+  i React relies on hook dependencies to determine when to re-compute Effects.
+    Failing to specify dependencies can result in Effects not updating correctly when state changes.
+    These "stale closures" are a common source of surprising bugs.
+  
+  i Unsafe fix: Add the missing dependency applyRating to the list.
+  
+     397  397 │       // eslint-disable-next-line react-hooks/exhaustive-deps
+     398  398 │     }, [
+     399      │ - → → current,
+     400      │ - → → flipped,
+     401      │ - → → feedback,
+     402      │ - → → finished,
+     403      │ - → → index,
+     404      │ - → → queue,
+     405      │ - → → records,
+     406      │ - → → listenText,
+     407      │ - → → builderUsed,
+     408      │ - → → attempts,
+          399 │ + → → current,·
+          400 │ + → → flipped,·
+          401 │ + → → feedback,·
+          402 │ + → → finished,·
+          403 │ + → → index,·
+          404 │ + → → queue,·
+          405 │ + → → records,·
+          406 │ + → → listenText,·
+          407 │ + → → builderUsed,·
+          408 │ + → → attempts,·applyRating
+     409  409 │     ]);
+     410  410 │   
+  
+
+src/components/study-client.tsx:350:2 lint/correctness/useExhaustiveDependencies  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × This hook does not specify its dependency on currentWord.
+  
+    349 │ 	// Keyboard: Space flips (flip cards), 1-4 rate after flip, Enter advances after feedback.
+  > 350 │ 	useEffect(() => {
+        │ 	^^^^^^^^^
+    351 │ 		function onKey(e: KeyboardEvent) {
+    352 │ 			if (finished || !current) return;
+  
+  i This dependency is being used here, but is not specified in the hook dependency list.
+  
+    387 │ 								? "Excellent — longer interval."
+    388 │ 								: "Logged as Good.",
+  > 389 │ 					feedbackBody(currentWord!),
+        │ 					             ^^^^^^^^^^^
+    390 │ 				);
+    391 │ 			}
+  
+  i React relies on hook dependencies to determine when to re-compute Effects.
+    Failing to specify dependencies can result in Effects not updating correctly when state changes.
+    These "stale closures" are a common source of surprising bugs.
+  
+  i Unsafe fix: Add the missing dependency currentWord to the list.
+  
+     397  397 │       // eslint-disable-next-line react-hooks/exhaustive-deps
+     398  398 │     }, [
+     399      │ - → → current,
+     400      │ - → → flipped,
+     401      │ - → → feedback,
+     402      │ - → → finished,
+     403      │ - → → index,
+     404      │ - → → queue,
+     405      │ - → → records,
+     406      │ - → → listenText,
+     407      │ - → → builderUsed,
+     408      │ - → → attempts,
+          399 │ + → → current,·
+          400 │ + → → flipped,·
+          401 │ + → → feedback,·
+          402 │ + → → finished,·
+          403 │ + → → index,·
+          404 │ + → → queue,·
+          405 │ + → → records,·
+          406 │ + → → listenText,·
+          407 │ + → → builderUsed,·
+          408 │ + → → attempts,·currentWord
+     409  409 │     ]);
+     410  410 │   
+  
+
+src/components/study-client.tsx:411:2 lint/correctness/useExhaustiveDependencies  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × This hook specifies more dependencies than necessary: index.
+  
+    409 │ 	]);
+    410 │ 
+  > 411 │ 	useEffect(() => {
+        │ 	^^^^^^^^^
+    412 │ 		if (current?.type === "listen") inputRef.current?.focus();
+    413 │ 	}, [current, index]);
+  
+  i This dependency can be removed from the list.
+  
+    411 │ 	useEffect(() => {
+    412 │ 		if (current?.type === "listen") inputRef.current?.focus();
+  > 413 │ 	}, [current, index]);
+        │ 	             ^^^^^
+    414 │ 	const builderSentence = currentWord?.examples[0] ?? "";
+    415 │ 	const sentenceWords = useMemo(
+  
+  i React relies on hook dependencies to determine when to re-compute Effects.
+    Specifying more dependencies than required can lead to unnecessary re-rendering
+    and degraded performance.
+  
+  i Unsafe fix: Remove the extra dependencies from the list.
+  
+    413 │ → },·[current,·index]);
+        │              -------   
+
+src/components/study-client.tsx:933:26 lint/suspicious/noArrayIndexKey ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Avoid using the index of an array as key property in an element.
+  
+    931 │ 									builderUsed.map((wi, pos) => (
+    932 │ 										<button
+  > 933 │ 											key={`${wi}-${pos}`}
+        │ 											              ^^^
+    934 │ 											type="button"
+    935 │ 											disabled={Boolean(feedback)}
+  
+  i This is the source of the key value.
+  
+    929 │ 									</span>
+    930 │ 								) : (
+  > 931 │ 									builderUsed.map((wi, pos) => (
+        │ 									                     ^^^
+    932 │ 										<button
+    933 │ 											key={`${wi}-${pos}`}
+  
+  i The order of the items may change, and this also affects performances and component state.
+  
+  i Check the React documentation. 
+  
+
+src/components/study-client.tsx:952:25 lint/suspicious/noArrayIndexKey ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Avoid using the index of an array as key property in an element.
+  
+    950 │ 									builderUsed.includes(wi) ? null : (
+    951 │ 										<button
+  > 952 │ 											key={`${w}-${wi}`}
+        │ 											             ^^
+    953 │ 											type="button"
+    954 │ 											disabled={Boolean(feedback)}
+  
+  i This is the source of the key value.
+  
+    947 │ 							</div>
+    948 │ 							<div className="mt-3 flex flex-wrap gap-2" aria-label="Word bank">
+  > 949 │ 								{sentenceWords.map((w, wi) =>
+        │ 								                       ^^
+    950 │ 									builderUsed.includes(wi) ? null : (
+    951 │ 										<button
+  
+  i The order of the items may change, and this also affects performances and component state.
+  
+  i Check the React documentation. 
+  
+
+src/components/study-client.tsx:773:10 lint/a11y/useSemanticElements ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × The elements with this role can be changed to the following elements:
+    <fieldset>
+  
+    771 │ 								<div
+    772 │ 									className="mt-4"
+  > 773 │ 									role="group"
+        │ 									^^^^^^^^^^^^
+    774 │ 									aria-label="How well did you know this?"
+    775 │ 								>
+  
+  i For examples and more information, see WAI-ARIA Roles
+  
+  i Replace with one of these elements:
+  
+  - <fieldset>
+  
+
+src/components/study-client.tsx:922:8 lint/a11y/useAriaPropsSupportedByRole ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × The ARIA attribute 'aria-label' is not supported by this element.
+  
+    920 │ 								Tap words in order, then check. ({word.headword})
+    921 │ 							</p>
+  > 922 │ 							<div
+        │ 							^^^^
+  > 923 │ 								className="mt-4 min-h-14 rounded-xl border-2 border-dashed border-border bg-background px-3 py-3"
+  > 924 │ 								aria-label="Your sentence so far"
+  > 925 │ 							>
+        │ 							^
+    926 │ 								{builderUsed.length === 0 ? (
+    927 │ 									<span className="text-sm text-muted-foreground">
+  
+  i Assistive technologies may ignore an ARIA attribute that the role of the element does not support, or report incorrect information to the user.
+  
+  i Remove the attribute, or use a role that supports it.
+  
+
+src/components/study-client.tsx:948:8 lint/a11y/useAriaPropsSupportedByRole ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × The ARIA attribute 'aria-label' is not supported by this element.
+  
+    946 │ 								)}
+    947 │ 							</div>
+  > 948 │ 							<div className="mt-3 flex flex-wrap gap-2" aria-label="Word bank">
+        │ 							^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    949 │ 								{sentenceWords.map((w, wi) =>
+    950 │ 									builderUsed.includes(wi) ? null : (
+  
+  i Assistive technologies may ignore an ARIA attribute that the role of the element does not support, or report incorrect information to the user.
+  
+  i Remove the attribute, or use a role that supports it.
+  
+
+src/components/study-client.tsx:1099:5 lint/a11y/useAriaPropsSupportedByRole ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × The ARIA attribute 'aria-label' is not supported by this element.
+  
+    1097 │ 			<p className="mt-4 font-display text-2xl leading-snug">
+    1098 │ 				{before}
+  > 1099 │ 				<span
+         │ 				^^^^^
+  > 1100 │ 					className="mx-1 inline-block min-w-20 border-b-4 border-primary px-2 text-center text-primary"
+  > 1101 │ 					aria-label="blank"
+  > 1102 │ 				>
+         │ 				^
+    1103 │ 					___
+    1104 │ 				</span>
+  
+  i Assistive technologies may ignore an ARIA attribute that the role of the element does not support, or report incorrect information to the user.
+  
+  i Remove the attribute, or use a role that supports it.
+  
+
+src/components/study-client.tsx:72:11 lint/suspicious/noArrayIndexKey ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Avoid using the index of an array as key property in an element.
+  
+    70 │ 			{pieces.map((p, i) => (
+    71 │ 				<motion.span
+  > 72 │ 					key={i}
+       │ 					     ^
+    73 │ 					initial={{ y: -30, opacity: 1, rotate: 0 }}
+    74 │ 					animate={{ y: "110vh", opacity: [1, 1, 0.7], rotate: p.rotate + 540 }}
+  
+  i This is the source of the key value.
+  
+    68 │ 			className="pointer-events-none fixed inset-0 z-50 overflow-hidden"
+    69 │ 		>
+  > 70 │ 			{pieces.map((p, i) => (
+       │ 			                ^
+    71 │ 				<motion.span
+    72 │ 					key={i}
+  
+  i The order of the items may change, and this also affects performances and component state.
+  
+  i Check the React documentation. 
+  
+
+src/components/study-client.tsx:350:2 lint/correctness/useExhaustiveDependencies  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × This hook does not specify its dependency on advance.
+  
+    349 │ 	// Keyboard: Space flips (flip cards), 1-4 rate after flip, Enter advances after feedback.
+  > 350 │ 	useEffect(() => {
+        │ 	^^^^^^^^^
+    351 │ 		function onKey(e: KeyboardEvent) {
+    352 │ 			if (finished || !current) return;
+  
+  i This dependency is being used here, but is not specified in the hook dependency list.
+  
+    367 │ 				if (e.key === "Enter" && !typing) {
+    368 │ 					e.preventDefault();
+  > 369 │ 					advance();
+        │ 					^^^^^^^
+    370 │ 				}
+    371 │ 				return;
+  
+  i React relies on hook dependencies to determine when to re-compute Effects.
+    Failing to specify dependencies can result in Effects not updating correctly when state changes.
+    These "stale closures" are a common source of surprising bugs.
+  
+  i Unsafe fix: Add the missing dependency advance to the list.
+  
+     397  397 │       // eslint-disable-next-line react-hooks/exhaustive-deps
+     398  398 │     }, [
+     399      │ - → → current,
+     400      │ - → → flipped,
+     401      │ - → → feedback,
+     402      │ - → → finished,
+     403      │ - → → index,
+     404      │ - → → queue,
+     405      │ - → → records,
+     406      │ - → → listenText,
+     407      │ - → → builderUsed,
+     408      │ - → → attempts,
+          399 │ + → → current,·
+          400 │ + → → flipped,·
+          401 │ + → → feedback,·
+          402 │ + → → finished,·
+          403 │ + → → index,·
+          404 │ + → → queue,·
+          405 │ + → → records,·
+          406 │ + → → listenText,·
+          407 │ + → → builderUsed,·
+          408 │ + → → attempts,·advance
+     409  409 │     ]);
+     410  410 │   
+  
+
+src/components/study-client.tsx:350:2 lint/correctness/useExhaustiveDependencies  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × This hook does not specify its dependency on checkListen.
+  
+    349 │ 	// Keyboard: Space flips (flip cards), 1-4 rate after flip, Enter advances after feedback.
+  > 350 │ 	useEffect(() => {
+        │ 	^^^^^^^^^
+    351 │ 		function onKey(e: KeyboardEvent) {
+    352 │ 			if (finished || !current) return;
+  
+  i This dependency is being used here, but is not specified in the hook dependency list.
+  
+    391 │ 			}
+    392 │ 			if (current.type === "listen" && e.key === "Enter" && typing)
+  > 393 │ 				checkListen();
+        │ 				^^^^^^^^^^^
+    394 │ 		}
+    395 │ 		window.addEventListener("keydown", onKey);
+  
+  i React relies on hook dependencies to determine when to re-compute Effects.
+    Failing to specify dependencies can result in Effects not updating correctly when state changes.
+    These "stale closures" are a common source of surprising bugs.
+  
+  i Unsafe fix: Add the missing dependency checkListen to the list.
+  
+     397  397 │       // eslint-disable-next-line react-hooks/exhaustive-deps
+     398  398 │     }, [
+     399      │ - → → current,
+     400      │ - → → flipped,
+     401      │ - → → feedback,
+     402      │ - → → finished,
+     403      │ - → → index,
+     404      │ - → → queue,
+     405      │ - → → records,
+     406      │ - → → listenText,
+     407      │ - → → builderUsed,
+     408      │ - → → attempts,
+          399 │ + → → current,·
+          400 │ + → → flipped,·
+          401 │ + → → feedback,·
+          402 │ + → → finished,·
+          403 │ + → → index,·
+          404 │ + → → queue,·
+          405 │ + → → records,·
+          406 │ + → → listenText,·
+          407 │ + → → builderUsed,·
+          408 │ + → → attempts,·checkListen
+     409  409 │     ]);
+     410  410 │   
+  
+
+src/components/study-client.tsx:350:2 lint/correctness/useExhaustiveDependencies  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × This hook specifies more dependencies than necessary: index, queue, records, listenText, builderUsed, attempts.
+  
+    349 │ 	// Keyboard: Space flips (flip cards), 1-4 rate after flip, Enter advances after feedback.
+  > 350 │ 	useEffect(() => {
+        │ 	^^^^^^^^^
+    351 │ 		function onKey(e: KeyboardEvent) {
+    352 │ 			if (finished || !current) return;
+  
+  i This dependency can be removed from the list.
+  
+    401 │ 		feedback,
+    402 │ 		finished,
+  > 403 │ 		index,
+        │ 		^^^^^
+    404 │ 		queue,
+    405 │ 		records,
+  
+  i This dependency can be removed from the list.
+  
+    402 │ 		finished,
+    403 │ 		index,
+  > 404 │ 		queue,
+        │ 		^^^^^
+    405 │ 		records,
+    406 │ 		listenText,
+  
+  i This dependency can be removed from the list.
+  
+    403 │ 		index,
+    404 │ 		queue,
+  > 405 │ 		records,
+        │ 		^^^^^^^
+    406 │ 		listenText,
+    407 │ 		builderUsed,
+  
+  i This dependency can be removed from the list.
+  
+    404 │ 		queue,
+    405 │ 		records,
+  > 406 │ 		listenText,
+        │ 		^^^^^^^^^^
+    407 │ 		builderUsed,
+    408 │ 		attempts,
+  
+  i This dependency can be removed from the list.
+  
+    405 │ 		records,
+    406 │ 		listenText,
+  > 407 │ 		builderUsed,
+        │ 		^^^^^^^^^^^
+    408 │ 		attempts,
+    409 │ 	]);
+  
+  i This dependency can be removed from the list.
+  
+    406 │ 		listenText,
+    407 │ 		builderUsed,
+  > 408 │ 		attempts,
+        │ 		^^^^^^^^
+    409 │ 	]);
+    410 │ 
+  
+  i React relies on hook dependencies to determine when to re-compute Effects.
+    Specifying more dependencies than required can lead to unnecessary re-rendering
+    and degraded performance.
+  
+  i Unsafe fix: Remove the extra dependencies from the list.
+  
+     397  397 │       // eslint-disable-next-line react-hooks/exhaustive-deps
+     398  398 │     }, [
+     399      │ - → → current,
+     400      │ - → → flipped,
+     401      │ - → → feedback,
+     402      │ - → → finished,
+     403      │ - → → index,
+     404      │ - → → queue,
+     405      │ - → → records,
+     406      │ - → → listenText,
+     407      │ - → → builderUsed,
+     408      │ - → → attempts,
+          399 │ + → → current,·
+          400 │ + → → flipped,·
+          401 │ + → → feedback,·
+          402 │ + → → finished
+     409  403 │     ]);
+     410  404 │   
+  
+
+src/components/ui/controls.tsx:41:9 lint/a11y/noLabelWithoutControl ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × A form label must be associated with an input.
+  
+    39 │ 	...props
+    40 │ }: React.LabelHTMLAttributes<HTMLLabelElement>) {
+  > 41 │ 	return <label className={cn("text-sm font-medium", className)} {...props} />;
+       │ 	       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    42 │ }
+    43 │ export function Select({
+  
+  i Assistive technologies rely on a label being associated with a control to announce it. Without the association, screen reader users cannot tell what the control is for.
+  
+  i Consider adding an accessible text content to the label element.
+  
+  i Consider adding a "for" or "htmlFor" attribute to the label element or moving the input element to inside the label element.
+  
+
+Checked 101 files in 403ms. No fixes applied.
+Found 42 errors.
+Found 39 warnings.
+Found 10 infos.
+lint ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Some errors were emitted while running checks.
+  
+

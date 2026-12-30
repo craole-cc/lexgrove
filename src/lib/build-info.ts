@@ -5,6 +5,6 @@ export const APP_VERSION: string = pkg.version;
 
 /** Trim a full SHA / rev string down to its short display form. */
 export function shortRevision(rev: string | undefined | null): string {
-  const clean = (rev ?? "").trim();
-  return clean ? clean.slice(0, 7) : "";
+	const clean = (rev ?? "").trim();
+	return clean ? clean.slice(0, 7) : "";
 }
