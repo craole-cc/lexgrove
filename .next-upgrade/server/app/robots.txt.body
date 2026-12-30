@@ -1,9 +1,0 @@
-User-Agent: *
-Allow: /
-Disallow: /admin
-Disallow: /api/
-Disallow: /dashboard
-Disallow: /ai
-
-Host: http://localhost:3000
-Sitemap: http://localhost:3000/sitemap.xml

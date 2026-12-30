@@ -50,7 +50,7 @@ const FAQS = [
 	],
 	[
 		"What does Pro include, and can I cancel?",
-		"Free covers the full library and core study system. Pro adds unlimited sessions, the AI Coach, advanced statistics and offline downloads. Billing is switched on with a feature flag; until then the Free plan is yours with no card required, and you can cancel any future subscription in two taps.",
+		"Free covers the full library and core study system. Pro adds unlimited sessions, unlimited AI Coach practice (Free includes a daily AI allowance), advanced statistics and offline downloads. Billing is switched on with a feature flag; until then the Free plan is yours with no card required, and you can cancel any future subscription in two taps.",
 	],
 ];
 
