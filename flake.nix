@@ -16,7 +16,16 @@
     treefmt,
     ...
   }: let
-    pname = "lexgrove";
+    app = {
+      name = "Lexgrove";
+      pname = "lexgrove";
+      mainProgram = app.pname;
+      bin = "$out/bin/${app.pname}";
+      programFor = system: getExe self.packages.${system}.default;
+      description = "${app.name}: vocabulary & phrasal-verb learning web app";
+      meta.description = "Run the ${app.name} web app";
+    };
+    inherit (app) pname;
     inherit (nixpkgs) legacyPackages lib;
     inherit (lib.attrsets) genAttrs;
     inherit (lib.lists) any optionals;
@@ -34,10 +43,15 @@
         "aarch64-darwin"
       ] (system: let
         pkgs = legacyPackages.${system};
+        fmt = (treefmt.lib.evalModule pkgs treefmtConfig).config.build;
       in
         fn (pkgs
           // {
-            fmt = (treefmt.lib.evalModule pkgs treefmtConfig).config.build;
+            inherit fmt;
+            # treefmt without its cache, which can skip files that need formatting.
+            treefmtFresh = pkgs.writeShellScriptBin "treefmt" ''
+              exec ${getExe fmt.wrapper} --no-cache "$@"
+            '';
             inherit (pkgs.stdenv) isLinux mkDerivation;
             inherit (pkgs) pnpm;
             inherit pkgs system;
@@ -122,8 +136,8 @@
           nativeBuildInputs = [
             nodejs
             pnpm
-            # Runs `pnpm install --offline --frozen-lockfile` from the
-            # prefetched store during the configure phase (needs `pnpmDeps`).
+            #? Runs `pnpm install --offline --frozen-lockfile` from the
+            #? prefetched store during the configure phase (needs `pnpmDeps`).
             pnpmConfigHook
           ];
 
@@ -134,16 +148,17 @@
           buildPhase = ''
             runHook preBuild
 
-            export NEXT_TELEMETRY_DISABLED=1
-            # next.config.ts turns this into `output: "standalone"`.
+            #? next.config.ts turns this into `output: "standalone"`.
             export NEXT_OUTPUT_STANDALONE=1
+            export NEXT_TELEMETRY_DISABLED=1
 
             pnpm build
-
             runHook postBuild
           '';
 
-          installPhase = ''
+          installPhase = let
+            out = "$out/bin/${pname}";
+          in ''
             runHook preInstall
 
             mkdir -p $out/.next $out/bin
@@ -151,19 +166,16 @@
             cp -r .next/static $out/.next/static
             cp -r public $out/public
 
-            cat > $out/bin/lexgrove <<'EOF'
+            cat > ${out} <<'EOF'
             #!/bin/sh
             exec ${getExe nodejs} ${placeholder "out"}/server.js "$@"
             EOF
-            chmod +x $out/bin/lexgrove
+            chmod +x ${out}
 
             runHook postInstall
           '';
 
-          meta = {
-            description = "Lexgrove: vocabulary & phrasal-verb learning web app";
-            mainProgram = pname;
-          };
+          meta = {inherit (app) description mainProgram;};
         };
 
         default = self.packages.${system}.${pname};
@@ -173,15 +185,14 @@
     apps = forAllSystems ({system, ...}: {
       default = {
         type = "app";
-        program = getExe self.packages.${system}.default;
-        meta.description = "Run the Lexgrove web app";
+        inherit (app) meta;
+        program = app.programFor system;
       };
     });
 
     devShells = forAllSystems (
       {
         chromium,
-        fmt,
         gh,
         git,
         gum,
@@ -190,11 +201,12 @@
         nodejs,
         openssh,
         pnpm,
+        treefmtFresh,
         ...
       }: {
         default = mkShell {
           packages =
-            [gh git gum nodejs openssh pnpm fmt.wrapper]
+            [gh git gum nodejs openssh pnpm treefmtFresh]
             ++ optionals isLinux [chromium];
 
           # Point Playwright at the Nix Chromium (linux dev shell only).
@@ -230,7 +242,7 @@
     );
 
     #? `nix fmt`
-    formatter = forAllSystems ({fmt, ...}: fmt.wrapper);
+    formatter = forAllSystems ({treefmtFresh, ...}: treefmtFresh);
 
     #? `nix flake check` fails on unformatted files.
     checks = forAllSystems ({fmt, ...}: {
