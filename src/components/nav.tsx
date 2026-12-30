@@ -11,11 +11,13 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
+  Moon,
   Play,
   Search,
   Settings as SettingsIcon,
   Shield,
   Sprout,
+  Sun,
   X,
   Zap,
 } from "lucide-react";
@@ -35,6 +37,52 @@ export function Logo() {
       </span>
       <span>Lex<span className="text-primary">grove</span></span>
     </Link>
+  );
+}
+
+export function ThemeToggle({
+  variant = "ghost",
+  className,
+  showLabel = false,
+}: {
+  variant?:
+    | "default"
+    | "secondary"
+    | "outline"
+    | "ghost"
+    | "accent"
+    | "destructive"
+    | "link";
+  className?: string;
+  showLabel?: boolean;
+}) {
+  const { state, updateSettings } = useStore();
+  const settings = state.settings;
+  const [systemDark, setSystemDark] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    const sync = () => setSystemDark(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+  const isDark =
+    settings.theme === "dark" || (settings.theme === "system" && systemDark);
+  const label = isDark ? "Switch to light theme" : "Switch to dark theme";
+  return (
+    <Button
+      type="button"
+      variant={variant}
+      size={showLabel ? "default" : "icon"}
+      className={className}
+      onClick={() => updateSettings({ theme: isDark ? "light" : "dark" })}
+      aria-label={label}
+      aria-pressed={isDark}
+      title={label}
+    >
+      {isDark ? <Sun aria-hidden /> : <Moon aria-hidden />}
+      {showLabel ? <span>{isDark ? "Light theme" : "Dark theme"}</span> : null}
+    </Button>
   );
 }
 
@@ -81,6 +129,7 @@ export function PublicNav() {
           </Link>
         </nav>
         <div className="hidden items-center gap-2 md:flex">
+          <ThemeToggle className="rounded-full" />
           {profile ? (
             <>
               {streak > 0 ? (
@@ -114,16 +163,18 @@ export function PublicNav() {
             </>
           )}
         </div>
-        <Button
-          variant="ghost"
-          size="icon"
-          className="md:hidden"
-          onClick={() => setOpen((v) => !v)}
-          aria-expanded={open}
-          aria-label={open ? "Close menu" : "Open menu"}
-        >
-          {open ? <X /> : <Menu />}
-        </Button>
+        <div className="flex items-center gap-1 md:hidden">
+          <ThemeToggle className="rounded-full" />
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-label={open ? "Close menu" : "Open menu"}
+          >
+            {open ? <X /> : <Menu />}
+          </Button>
+        </div>
       </div>
       {open ? (
         <nav
@@ -255,6 +306,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               {profile?.email} · {profile?.level}
             </p>
           </div>
+          <ThemeToggle
+            variant="outline"
+            showLabel
+            className="w-full justify-start"
+          />
           <Button
             variant="outline"
             className="w-full justify-start"
@@ -271,10 +327,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <div className="min-w-0">
         <header className="sticky top-0 z-30 flex items-center justify-between border-b border-border bg-[var(--background)]/85 px-4 py-3 backdrop-blur lg:hidden">
           <Logo />
-          <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2.5 py-1 text-xs font-bold">
-            <Flame className="size-3.5 text-primary" aria-hidden />
-            {streak}
-          </span>
+          <div className="flex items-center gap-2">
+            <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2.5 py-1 text-xs font-bold">
+              <Flame className="size-3.5 text-primary" aria-hidden />
+              {streak}
+            </span>
+            <ThemeToggle className="rounded-full" />
+          </div>
         </header>
         <main className="mx-auto w-full max-w-6xl px-4 pb-28 pt-6 sm:px-6 lg:pb-10">
           {children}
