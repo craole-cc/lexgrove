@@ -100,7 +100,7 @@ cp .env.example .env.local
 ## Supabase setup (hosted mode)
 
 1. Create a free project at [supabase.com](https://supabase.com).
-2. SQL Editor → paste and run `supabase/migrations/20261229000000_init.sql`
+2. SQL Editor → paste and run `database/schema.sql`
    (or `supabase db push` with the Supabase CLI).
 3. Authentication → Providers: enable **Email** (magic link) and **Google**
    (create a Google OAuth client in Google Cloud, add its secret, and add your
@@ -161,8 +161,8 @@ src/
     stats.ts            mastery, retention, activity series, deck mastery
     supabase.ts         optional Supabase clients (null in demo mode)
     validation.ts       Zod schemas shared by client + server
-supabase/migrations/    Postgres schema + RLS
-scripts/seed.ts         idempotent content seeder
+database/               Postgres schema (schema.sql) + content seeder (seed.ts);
+                          apply instructions in database/README.md
 tests/                  Vitest unit tests + Playwright e2e specs
 public/                 PWA manifest, icons, service worker
 ```

@@ -20,7 +20,14 @@ touching the owned layers. This file records where the coupling lives.
   - `generate.mjs` validates the JSON assets against their schemas and
     emits `generated/{types,collections,index}.ts`; `fallback.ts` holds
     the deterministic AI-coach fallback copy.
-- **`src/app/`, `src/components/` — framework/UI layer** (Next.js today).
+- **`database/` — owned schema + seeder**
+  - `schema.sql` is the canonical Postgres DDL (tables mirror the local
+    state shape; RLS policies assume Supabase-style `auth.users`/`auth.uid()`).
+  - `seed.ts` upserts the generated catalogue (service role). Transport is
+    supabase-js REST today — the one documented swap point.
+- **`src/app/`, `src/components/` — framework/UI layer** (the Next.js
+  implementation; a future Rust implementation would live in a top-level
+  `rust/` crate and consume `assets/` + `database/`).
 - **`src/lib/` — slim shared services** (store, srs, stats, storage,
   validation…). No content data, no style values.
 
@@ -40,8 +47,9 @@ touching the owned layers. This file records where the coupling lives.
 - `src/styles/theme.ts` touches `document` directly; a non-DOM target
   (React Native, SSR-only) would need an adapter behind the same
   `applyThemeMode` / `applyAccent` interface.
-- Supabase access is confined to `scripts/seed.ts` (plus env config);
-  the app itself reads bundled generated content.
+- Database access: `database/seed.ts` (service role, tooling only) and
+  `src/lib/supabase.ts` (Next-side client factory used by auth + the
+  contact route). The app otherwise reads bundled generated content.
 
 ## Rules that keep the swap cheap
 

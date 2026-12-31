@@ -13,10 +13,10 @@ local-first:
   a single typed store (`src/lib/store.tsx`) persisted to `localStorage`.
 - When `NEXT_PUBLIC_SUPABASE_URL` + anon key are present, magic-link and Google
   OAuth run through Supabase Auth; the Postgres schema in
-  `supabase/migrations/` mirrors the local state shape **exactly**
+  `database/schema.sql` mirrors the local state shape **exactly**
   (`profiles`, `user_word_state`, `review_logs`, …), so moving a learner to
   hosted mode is a data migration, not a rewrite.
-- The seed script (`scripts/seed.ts`) is the bridge: with service-role
+- The seed script (`database/seed.ts`) is the bridge: with service-role
   credentials it upserts the bundled catalogue into Postgres idempotently;
   without them it validates content and exits 0.
 
