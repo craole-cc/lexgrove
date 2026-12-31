@@ -294,7 +294,7 @@
         ...
       }: let
         #? Each command gets a `.<alias>` shortcut and a row under its domain.
-        groups = [
+        tooling = [
           {
             domain = "App";
             commands = [
@@ -345,12 +345,14 @@
             commands = [
               {
                 alias = "stage";
-                cmd = "cargo xtask stage";
+                cmd = "sync staging + serve app";
+                scriptFile = "scripts/stage.sh";
                 help = "switch to staging, fast-forward, and serve the default app (--no-serve to skip)";
               }
               {
                 alias = "deploy";
-                cmd = "cargo xtask deploy";
+                cmd = "promote staging → main";
+                scriptFile = "scripts/deploy.sh";
                 help = "gate staging, then fast-forward main to it (CI deploys main)";
               }
             ];
@@ -365,7 +367,7 @@
               }
               {
                 alias = "info";
-                cmd = "onefetch; tokei";
+                cmd = "onefetch --config onefetch.jsonc; tokei";
                 help = "show repository and code stats";
               }
               {
@@ -378,27 +380,41 @@
                 cmd = "direnv reload";
                 help = "reload the flake";
               }
+              {
+                alias = "status";
+                cmd = "git fetch origin; git status --short";
+                help = "pull in remote changes";
+              }
             ];
           }
         ];
 
         #? Flat list, for the aliases and column width.
-        commands = concatMap (group: group.commands) groups;
+        commands = concatMap (kit: kit.commands) tooling;
 
+        #? The derivation name stays fixed, since `:` isn't valid in store names.
         aliases = let
-          #? The derivation name stays fixed, since `:` isn't valid in store names.
           mkAlias = {
             alias,
             cmd,
+            scriptFile ? null,
             ...
-          }:
+          }: let
+            body =
+              if scriptFile == null
+              then "${cmd} \"$@\""
+              else ''
+                root=$(${bins.git} rev-parse --show-toplevel) || exit 1
+                exec ${runtimeShell} "$root/${scriptFile}" "$@"
+              '';
+          in
             writeTextFile {
               name = "dev-alias";
               destination = "/bin/.${alias}";
               executable = true;
               text = ''
                 #!${runtimeShell}
-                ${cmd} "$@"
+                ${body}
               '';
             };
         in
@@ -456,7 +472,7 @@
                 (print.h1 "${app.name} Dev Environment")
                 (print.faint "" "node $(node --version) · pnpm $(pnpm --version)")
               ]
-              ++ concatMap print.section groups)}'';
+              ++ concatMap print.section tooling)}'';
         };
       in {inherit default;}
     );
