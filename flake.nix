@@ -12,11 +12,12 @@
   outputs = {self, ...} @ inputs: let
     inherit (inputs.nixpkgs) legacyPackages lib;
     inherit (lib.attrsets) attrValues genAttrs;
-    inherit (lib.lists) any optionals;
+    inherit (lib.lists) any foldl' optionals;
     inherit (lib.meta) getExe;
     inherit (lib.modules) mkForce;
     inherit (lib.sources) cleanSourceWith;
-    inherit (lib.strings) concatStringsSep hasPrefix optionalString removePrefix;
+    inherit (lib.strings) concatStringsSep hasPrefix optionalString removePrefix stringLength;
+    inherit (lib.trivial) max;
 
     app = {
       name = "Lexgrove";
@@ -345,45 +346,68 @@
           }
         ];
 
-        #? The derivation name stays fixed, since `:` isn't valid in store names.
-        mkAlias = {
-          alias,
-          cmd,
-          ...
-        }:
-          writeTextFile {
-            name = "dev-alias";
-            destination = "/bin/.${alias}";
-            executable = true;
-            text = ''
-              #!${runtimeShell}
-              ${cmd} "$@"
-            '';
-          };
+        aliases = let
+          #? The derivation name stays fixed, since `:` isn't valid in store names.
+          mkAlias = {
+            alias,
+            cmd,
+            ...
+          }:
+            writeTextFile {
+              name = "dev-alias";
+              destination = "/bin/.${alias}";
+              executable = true;
+              text = ''
+                #!${runtimeShell}
+                ${cmd} "$@"
+              '';
+            };
+        in
+          map mkAlias commands;
 
         #? Terminal helpers that generate gum shell code.
-        tty = rec {
+        print = rec {
+          #? Forces colour, which gum otherwise drops inside `$(...)`.
+          gum = args: "CLICOLOR_FORCE=1 gum ${args}";
+
           blank = ''""'';
-          style = flags: text: ''"$(gum style ${flags} "${text}")"'';
-          faint = style "--faint";
+          style = flags: text: ''"$(${gum ''style ${flags} "${text}"''})"'';
+          faint = flags: style "--foreground 244 ${flags}";
           bold = flags: style "--bold --foreground ${flags}";
-          join = items: ''"$(gum join --vertical ${concatStringsSep " " items})"'';
-          box = items: ''gum style --border rounded --border-foreground 212 --padding "0 2" ${concatStringsSep " " items}'';
+          join = items: ''"$(${gum "join --vertical ${concatStringsSep " " items}"})"'';
+          box = items:
+            gum ''
+              style \
+              --border rounded \
+              --border-foreground 212 \
+              --padding "0 2" \
+              ${concatStringsSep " " items}
+            '';
+
+          #? Longest alias + command pair, used to line up the descriptions.
+          widest = foldl' max 0 (
+            map (ctx: stringLength "${ctx.alias}${ctx.cmd}") commands
+          );
           row = {
             cmd,
             alias,
             help,
-          }: ''"$(printf '%s  %s' ${bold "114 --width 28" "${cmd} (.${alias})"} "${help}")"'';
+          }: ''
+            "$(printf '%s %s %s' ${
+              bold "114" ".${alias}"
+            } ${
+              faint "--width ${toString (widest - stringLength alias + 2)}" "(${cmd})"
+            } "${help}")"'';
         };
 
         default = mkShell {
           inherit env;
-          packages = packages ++ map mkAlias commands;
-          shellHook = ''${bins.biome}; ${tty.box [
-              (tty.bold "212" "${app.name} Dev Environment")
-              (tty.faint "node $(node --version) · pnpm $(pnpm --version)")
-              tty.blank
-              (tty.join (map tty.row commands))
+          packages = packages ++ aliases;
+          shellHook = ''${bins.biome}; ${print.box [
+              (print.bold "212" "${app.name} Dev Environment")
+              (print.faint "" "node $(node --version) · pnpm $(pnpm --version)")
+              print.blank
+              (print.join (map print.row commands))
             ]}'';
         };
       in {inherit default;}
