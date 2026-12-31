@@ -40,6 +40,6 @@
       slug = "lexgrove"
 
     [workspace.metadata.toolchain]
-      channel = "nightly-2026-11-25"
+      channel = "nightly-2026-12-31"
       components = ["rust-src", "rust-analyzer", "clippy", "rustfmt"]
       targets = []
