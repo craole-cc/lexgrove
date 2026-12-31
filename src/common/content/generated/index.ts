@@ -2,18 +2,18 @@
 
 import type { CoreWordEntry, LanguageCode, WordEntry } from "./types";
 import { COLLECTIONS } from "./collections";
-import phrasalJson from "../../../../assets/content/words/phrasal.json";
-import vocabJson from "../../../../assets/content/words/vocab.json";
-import idiomsJson from "../../../../assets/content/words/idioms.json";
-import registryJson from "../../../../assets/content/languages/registry.json";
-import esJson from "../../../../assets/content/languages/es.json";
-import ptJson from "../../../../assets/content/languages/pt.json";
-import frJson from "../../../../assets/content/languages/fr.json";
-import deJson from "../../../../assets/content/languages/de.json";
-import arJson from "../../../../assets/content/languages/ar.json";
-import zhJson from "../../../../assets/content/languages/zh.json";
-import jaJson from "../../../../assets/content/languages/ja.json";
-import ruJson from "../../../../assets/content/languages/ru.json";
+import phrasalJson from "#assets/content/words/phrasal.json";
+import vocabJson from "#assets/content/words/vocab.json";
+import idiomsJson from "#assets/content/words/idioms.json";
+import registryJson from "#assets/content/languages/registry.json";
+import esJson from "#assets/content/languages/es.json";
+import ptJson from "#assets/content/languages/pt.json";
+import frJson from "#assets/content/languages/fr.json";
+import deJson from "#assets/content/languages/de.json";
+import arJson from "#assets/content/languages/ar.json";
+import zhJson from "#assets/content/languages/zh.json";
+import jaJson from "#assets/content/languages/ja.json";
+import ruJson from "#assets/content/languages/ru.json";
 
 export { COLLECTIONS };
 
