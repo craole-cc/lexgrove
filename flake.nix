@@ -282,8 +282,72 @@
         mkShell,
         packages,
         bins,
+        runtimeShell,
+        writeTextFile,
         ...
       }: let
+        #? Each entry gets a `.<alias>` shortcut and a row in the banner.
+        commands = [
+          {
+            alias = "install";
+            cmd = "pnpm install";
+            help = "install JavaScript dependencies";
+          }
+          {
+            alias = "dev";
+            cmd = "pnpm dev";
+            help = "start the dev server on ${app.url}";
+          }
+          {
+            alias = "test";
+            cmd = "pnpm test";
+            help = "unit tests";
+          }
+          {
+            alias = "e2e";
+            cmd = "pnpm test:e2e";
+            help = "Playwright end-to-end tests";
+          }
+          {
+            alias = "seed";
+            cmd = "pnpm db:seed";
+            help = "validate & seed the database when configured";
+          }
+          {
+            alias = "fmt";
+            cmd = "nix fmt";
+            help = "format the whole project";
+          }
+          {
+            alias = "lint";
+            cmd = "nix flake check";
+            help = "lint the whole project";
+          }
+        ];
+
+        #? The derivation name stays fixed, since `:` isn't valid in store names.
+        mkAlias = {
+          alias,
+          cmd,
+          ...
+        }:
+          writeTextFile {
+            name = "dev-alias";
+            destination = "/bin/.${alias}";
+            executable = true;
+            text = ''
+              #!${runtimeShell}
+              exec ${cmd} "$@"
+            '';
+          };
+
+        rows = concatStringsSep " " (
+          map (command: let
+            inherit (command) cmd alias help;
+          in ''"$(row "${cmd} (.${alias})" "${help}")"'')
+          commands
+        );
+
         shellHook = ''
           ${bins.biome}
           title=$(gum style --bold --foreground 212 "${app.name} Dev Environment")
@@ -291,17 +355,11 @@
 
           row() {
             printf '%s  %s' \
-              "$(gum style --bold --foreground 114 --width 14 "$1")" \
+              "$(gum style --bold --foreground 114 --width 28 "$1")" \
               "$2"
           }
 
-          commands=$(gum join --vertical \
-            "$(row "pnpm install" "install JavaScript dependencies")" \
-            "$(row "pnpm dev" "start the dev server on ${app.url}")" \
-            "$(row "pnpm test" "unit tests")" \
-            "$(row "pnpm test:e2e" "Playwright end-to-end tests")" \
-            "$(row "pnpm db:seed" "validate content / seed Supabase when configured")" \
-            "$(row "nix fmt" "format the whole project")")
+          commands=$(gum join --vertical ${rows})
 
           gum style --border rounded --border-foreground 212 --padding "0 2" \
             "$title" "$versions" "" "$commands"
@@ -309,7 +367,12 @@
           unset -f row
           unset title versions commands
         '';
-      in {default = mkShell {inherit env packages shellHook;};}
+      in {
+        default = mkShell {
+          inherit env shellHook;
+          packages = packages ++ map mkAlias commands;
+        };
+      }
     );
 
     #? `nix fmt`
