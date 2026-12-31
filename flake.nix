@@ -21,13 +21,12 @@
       version = "0.1.0";
     };
     inherit (inputs.nixpkgs) legacyPackages lib;
-    inherit (lib.attrsets) attrValues genAttrs optionalAttrs recursiveUpdate;
+    inherit (lib.attrsets) attrValues genAttrs;
     inherit (lib.lists) any optionals;
     inherit (lib.meta) getExe;
     inherit (lib.modules) mkForce;
     inherit (lib.sources) cleanSourceWith;
     inherit (lib.strings) hasPrefix optionalString removePrefix;
-    inherit (lib.trivial) importJSON pathExists;
 
     # Call `fn` for every supported system. It receives all of `pkgs` plus the
     # shared extras below, so each output names only what it uses.
