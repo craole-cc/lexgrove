@@ -4,7 +4,7 @@ import {
 	fallbackExplain,
 	fallbackExtraExample,
 	fallbackSentence,
-} from "@/lib/ai-fallback";
+} from "@/content/fallback";
 import type { WordEntry } from "@/lib/types";
 import { aiRequestSchema } from "@/lib/validation";
 

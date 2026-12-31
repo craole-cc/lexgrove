@@ -16,7 +16,7 @@ import { toast } from "sonner";
 import { AuthGuard } from "@/components/nav";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/controls";
-import { LANGUAGES } from "@/lib/data/content";
+import { LANGUAGES } from "@/content/generated";
 import { useStore } from "@/lib/store";
 import type { Cefr } from "@/lib/types";
 import { cn } from "@/lib/utils";

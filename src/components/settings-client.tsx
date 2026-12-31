@@ -26,7 +26,7 @@ import {
 	Label,
 	Select,
 } from "@/components/ui/controls";
-import { LANGUAGES } from "@/lib/data/content";
+import { LANGUAGES } from "@/content/generated";
 import { useAllWords, useStore } from "@/lib/store";
 import type { Cefr, Settings as SettingsT } from "@/lib/types";
 import { cn } from "@/lib/utils";

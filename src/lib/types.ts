@@ -1,4 +1,9 @@
-import type { Cefr, Collection, WordEntry, WordType } from "../content/generated/types";
+import type {
+	Cefr,
+	Collection,
+	WordEntry,
+	WordType,
+} from "../content/generated/types";
 
 // Content types are generated from the assets/content schemas
 // (src/content/generated/types.ts) and re-exported here during the
@@ -11,8 +16,6 @@ export type Deck = Collection;
 export type CardType = "flip" | "fill" | "match" | "listen" | "builder";
 export type Rating = 1 | 2 | 3 | 4; // Again, Hard, Good, Easy
 export type SrsState = "new" | "learning" | "review" | "relearning";
-
-
 
 export interface UserWordState {
 	wordId: string;

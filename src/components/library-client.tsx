@@ -24,7 +24,8 @@ import {
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Badge } from "@/components/ui/card";
 import { Input, Label, Select } from "@/components/ui/controls";
-import { DECKS, LANGUAGES } from "@/lib/data/content";
+import { DECKS, LANGUAGES } from "@/content/generated";
+import type { LanguageCode } from "@/content/generated/types";
 import { useAllWords, useStore } from "@/lib/store";
 import type { WordEntry } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -99,10 +100,10 @@ function WordCard({
 			<p className="mt-3 flex-1 text-sm leading-relaxed">
 				<Highlighted text={w.definition} query={query} />
 			</p>
-			{w.translations[nativeLang] ? (
+			{w.translations[nativeLang as LanguageCode] ? (
 				<p className="mt-2 text-sm">
 					<span className="text-muted-foreground">{langLabel}: </span>
-					<strong>{w.translations[nativeLang]}</strong>
+					<strong>{w.translations[nativeLang as LanguageCode]}</strong>
 				</p>
 			) : null}
 			<p className="mt-2 line-clamp-2 text-sm italic text-muted-foreground">
@@ -517,8 +518,8 @@ export function LibraryClient({
 								</Link>
 								<p className="truncate text-sm text-muted-foreground">
 									<Highlighted text={w.definition} query={query} />
-									{w.translations[nativeLang]
-										? ` · ${langLabel}: ${w.translations[nativeLang]}`
+									{w.translations[nativeLang as LanguageCode]
+										? ` · ${langLabel}: ${w.translations[nativeLang as LanguageCode]}`
 										: ""}
 								</p>
 							</div>

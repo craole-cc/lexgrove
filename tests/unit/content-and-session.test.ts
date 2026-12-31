@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { fallbackCorrect, fallbackSentence } from "@/lib/ai-fallback";
+import { fallbackCorrect, fallbackSentence } from "@/content/fallback";
 import { hashString, seededShuffle } from "@/lib/answers";
-import { ALL_WORDS, CONTENT_COUNTS, DECKS, wordById } from "@/lib/data/content";
+import {
+	ALL_WORDS,
+	CONTENT_COUNTS,
+	DECKS,
+	wordById,
+} from "@/content/generated";
 import { estimateLevel, PLACEMENT } from "@/lib/placement";
 import {
 	blankOutExample,

@@ -6,7 +6,7 @@ import { useState } from "react";
 import { Highlighted } from "@/components/shared";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/controls";
-import { ALL_WORDS } from "@/lib/data/content";
+import { ALL_WORDS } from "@/content/generated";
 
 export default function NotFound() {
 	const [q, setQ] = useState("");

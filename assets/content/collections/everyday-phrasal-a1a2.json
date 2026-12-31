@@ -1,18 +1,15 @@
 {
-  "id": "everyday-phrasal-a1a2",
-  "name": "Essential Everyday Phrasal Verbs",
-  "description": "The particles you will hear every day: get up, look after, find out.",
-  "category": "Phrasal verbs",
-  "icon": "Sparkles",
-  "cefr": "A2",
-  "order": 1,
-  "any": [
-    {
-      "type": "phrasal",
-      "cefr": [
-        "A1",
-        "A2"
-      ]
-    }
-  ]
+	"id": "everyday-phrasal-a1a2",
+	"name": "Essential Everyday Phrasal Verbs",
+	"description": "The particles you will hear every day: get up, look after, find out.",
+	"category": "Phrasal verbs",
+	"icon": "Sparkles",
+	"cefr": "A2",
+	"order": 1,
+	"any": [
+		{
+			"type": "phrasal",
+			"cefr": ["A1", "A2"]
+		}
+	]
 }

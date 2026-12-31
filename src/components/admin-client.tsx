@@ -25,7 +25,7 @@ import {
 	Select,
 	Textarea,
 } from "@/components/ui/controls";
-import { ALL_WORDS } from "@/lib/data/content";
+import { ALL_WORDS } from "@/content/generated";
 import { useStore } from "@/lib/store";
 import type { Cefr, WordEntry } from "@/lib/types";
 import { cn, slugify } from "@/lib/utils";

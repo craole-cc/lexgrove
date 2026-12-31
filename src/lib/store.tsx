@@ -11,7 +11,7 @@ import {
 	useState,
 } from "react";
 import { toast } from "sonner";
-import { ALL_WORDS, DECKS } from "@/lib/data/content";
+import { ALL_WORDS, DECKS } from "@/content/generated";
 import { ACHIEVEMENTS, newlyUnlocked } from "./achievements";
 import { newWordState, schedule } from "./srs";
 import {

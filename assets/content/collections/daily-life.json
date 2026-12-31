@@ -1,24 +1,18 @@
 {
-  "id": "daily-life",
-  "name": "Everyday Collocations & Daily Life",
-  "description": "Routines, home and food words you will use from day one.",
-  "category": "Everyday collocations",
-  "icon": "Home",
-  "cefr": "A1",
-  "goal": "general",
-  "order": 8,
-  "any": [
-    {
-      "topic": [
-        "daily life",
-        "home",
-        "daily routine",
-        "food & drink",
-        "family"
-      ]
-    },
-    {
-      "cefr": "A1"
-    }
-  ]
+	"id": "daily-life",
+	"name": "Everyday Collocations & Daily Life",
+	"description": "Routines, home and food words you will use from day one.",
+	"category": "Everyday collocations",
+	"icon": "Home",
+	"cefr": "A1",
+	"goal": "general",
+	"order": 8,
+	"any": [
+		{
+			"topic": ["daily life", "home", "daily routine", "food & drink", "family"]
+		},
+		{
+			"cefr": "A1"
+		}
+	]
 }

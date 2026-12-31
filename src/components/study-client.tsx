@@ -24,7 +24,8 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { Badge } from "@/components/ui/card";
 import { Input } from "@/components/ui/controls";
 import { answersMatch, isClose } from "@/lib/answers";
-import { LANGUAGES } from "@/lib/data/content";
+import { LANGUAGES } from "@/content/generated";
+import type { LanguageCode } from "@/content/generated/types";
 import {
 	blankOutExample,
 	buildCards,
@@ -828,9 +829,16 @@ export function StudyClient() {
 											{word.definition}
 										</p>
 										<p className="mt-3 max-w-md italic">“{word.examples[0]}”</p>
-										{word.translations[profile.nativeLanguage] ? (
+										{word.translations[
+											profile.nativeLanguage as LanguageCode
+										] ? (
 											<p className="mt-2 text-sm opacity-90">
-												{langLabel}: {word.translations[profile.nativeLanguage]}
+												{langLabel}:{" "}
+												{
+													word.translations[
+														profile.nativeLanguage as LanguageCode
+													]
+												}
 											</p>
 										) : null}
 										<p className="mt-3 max-w-md text-xs opacity-80">

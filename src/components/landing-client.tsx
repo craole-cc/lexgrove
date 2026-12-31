@@ -23,7 +23,7 @@ import {
 	AccordionItem,
 	AccordionTrigger,
 } from "@/components/ui/controls";
-import { CONTENT_COUNTS } from "@/lib/data/content";
+import { CONTENT_COUNTS } from "@/content/generated";
 import { FEATURES } from "@/lib/features";
 import { cn } from "@/lib/utils";
 

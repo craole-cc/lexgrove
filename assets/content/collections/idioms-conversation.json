@@ -1,14 +1,14 @@
 {
-  "id": "idioms-conversation",
-  "name": "Idioms for Conversation",
-  "description": "Sound natural with 50+ expressions native speakers actually use.",
-  "category": "Idioms",
-  "icon": "MessageCircle",
-  "cefr": "B2",
-  "order": 7,
-  "any": [
-    {
-      "type": "idiom"
-    }
-  ]
+	"id": "idioms-conversation",
+	"name": "Idioms for Conversation",
+	"description": "Sound natural with 50+ expressions native speakers actually use.",
+	"category": "Idioms",
+	"icon": "MessageCircle",
+	"cefr": "B2",
+	"order": 7,
+	"any": [
+		{
+			"type": "idiom"
+		}
+	]
 }

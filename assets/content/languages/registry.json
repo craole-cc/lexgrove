@@ -1,34 +1,34 @@
 [
-  {
-    "code": "es",
-    "label": "Spanish"
-  },
-  {
-    "code": "pt",
-    "label": "Portuguese"
-  },
-  {
-    "code": "fr",
-    "label": "French"
-  },
-  {
-    "code": "de",
-    "label": "German"
-  },
-  {
-    "code": "ar",
-    "label": "Arabic"
-  },
-  {
-    "code": "zh",
-    "label": "Chinese (Simplified)"
-  },
-  {
-    "code": "ja",
-    "label": "Japanese"
-  },
-  {
-    "code": "ru",
-    "label": "Russian"
-  }
+	{
+		"code": "es",
+		"label": "Spanish"
+	},
+	{
+		"code": "pt",
+		"label": "Portuguese"
+	},
+	{
+		"code": "fr",
+		"label": "French"
+	},
+	{
+		"code": "de",
+		"label": "German"
+	},
+	{
+		"code": "ar",
+		"label": "Arabic"
+	},
+	{
+		"code": "zh",
+		"label": "Chinese (Simplified)"
+	},
+	{
+		"code": "ja",
+		"label": "Japanese"
+	},
+	{
+		"code": "ru",
+		"label": "Russian"
+	}
 ]

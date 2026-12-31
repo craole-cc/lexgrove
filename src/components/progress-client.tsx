@@ -307,7 +307,7 @@ export function ProgressClient() {
 						{[...state.reviews]
 							.slice(-10)
 							.reverse()
-							.map((r, _i) => {
+							.map((r) => {
 								const w = words.find((x) => x.id === r.wordId);
 								return (
 									<li

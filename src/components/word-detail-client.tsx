@@ -17,7 +17,8 @@ import { CefrBadge, SpeakButton } from "@/components/shared";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Badge } from "@/components/ui/card";
 import { Label, Select } from "@/components/ui/controls";
-import { LANGUAGES, RELATED } from "@/lib/data/content";
+import { LANGUAGES, RELATED } from "@/content/generated";
+import type { LanguageCode } from "@/content/generated/types";
 import { useAllWords, useStore } from "@/lib/store";
 import { cn } from "@/lib/utils";
 
@@ -171,9 +172,9 @@ export function WordDetailClient({ id }: { id: string }) {
 							</option>
 						))}
 					</Select>
-					{word.translations[lang] ? (
+					{word.translations[lang as LanguageCode] ? (
 						<p className="mt-2 text-lg">
-							<strong>{word.translations[lang]}</strong>{" "}
+							<strong>{word.translations[lang as LanguageCode]}</strong>{" "}
 							<span className="text-sm text-muted-foreground">
 								({langMeta?.label})
 							</span>
