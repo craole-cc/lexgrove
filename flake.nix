@@ -141,7 +141,7 @@
           eval // {inherit biome checks formatter packages programs;};
 
         packages =
-          (with pkgs; [gh git gum nodejs openssh pnpm])
+          (with pkgs; [gh git gitui gum nodejs onefetch openssh pnpm tokei])
           ++ treefmt.packages
           ++ optionals isLinux [pkgs.chromium];
 
@@ -323,6 +323,26 @@
             cmd = "nix flake check";
             help = "lint the whole project";
           }
+          {
+            alias = "pull";
+            cmd = "git pull --ff-only";
+            help = "pull in remote changes";
+          }
+          {
+            alias = "git";
+            cmd = "gitui";
+            help = "push in local changes";
+          }
+          {
+            alias = "info";
+            cmd = "onefetch; tokei";
+            help = "show repository and code stats";
+          }
+          {
+            alias = "reload";
+            cmd = "direnv reload";
+            help = "reload the flake";
+          }
         ];
 
         #? The derivation name stays fixed, since `:` isn't valid in store names.
@@ -337,7 +357,7 @@
             executable = true;
             text = ''
               #!${runtimeShell}
-              exec ${cmd} "$@"
+              ${cmd} "$@"
             '';
           };
 
