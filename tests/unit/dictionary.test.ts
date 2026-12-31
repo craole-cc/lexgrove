@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { WordEntry } from "@/common/content/generated/types";
 import {
+	blankHeadwordExample,
 	findLocalEntry,
 	highlightHeadword,
 	liveAntonyms,
@@ -128,6 +129,37 @@ describe("highlightHeadword", () => {
 		expect(segs).toEqual([
 			{ text: "Nothing to see here.", hit: false, start: 0 },
 		]);
+	});
+});
+
+describe("blankHeadwordExample", () => {
+	it("splits an example around an inflected phrasal verb", () => {
+		expect(
+			blankHeadwordExample(
+				"My grandmother looks after the children.",
+				"look after",
+			),
+		).toEqual({
+			before: "My grandmother ",
+			answer: "looks after",
+			after: " the children.",
+		});
+	});
+
+	it("splits an example around a single word", () => {
+		expect(
+			blankHeadwordExample("Children can be very resilient.", "resilient"),
+		).toEqual({
+			before: "Children can be very ",
+			answer: "resilient",
+			after: ".",
+		});
+	});
+
+	it("returns null when the example does not contain the headword", () => {
+		expect(
+			blankHeadwordExample("Nothing to see here.", "look after"),
+		).toBeNull();
 	});
 });
 

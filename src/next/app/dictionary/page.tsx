@@ -4,15 +4,24 @@ import { DictionaryClient } from "@/next/components/dictionary-client";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-	title: "Dictionary — Definitions, Thesaurus & Real Examples",
+	title: "Dictionary — Give a word a little time",
 	description:
-		"Look up any English word: its definition, related words and synonyms, example sentences with audio, and real-speaker video clips. Starts with Lexgrove's own entries and falls back to that_word.",
+		"Start with a word and leave with a scene in your mind, its sound in your ear, and sentences of your own. Look up any English word in Lexgrove, with live that_word fallback.",
 };
 
-type TabParam = "definition" | "related" | "examples";
+type TabParam = "plant" | "grow" | "reap";
+
+const TAB_ALIASES: Record<string, TabParam> = {
+	definition: "plant",
+	plant: "plant",
+	related: "grow",
+	grow: "grow",
+	examples: "reap",
+	reap: "reap",
+};
 
 function isTabParam(v: string | undefined): v is TabParam {
-	return v === "definition" || v === "related" || v === "examples";
+	return v === "plant" || v === "grow" || v === "reap";
 }
 
 export default async function DictionaryPage({
@@ -22,6 +31,8 @@ export default async function DictionaryPage({
 }) {
 	const params = await searchParams;
 	const q = (params.q ?? "").slice(0, 64);
-	const tab = isTabParam(params.tab) ? params.tab : "definition";
+	const tab = isTabParam(params.tab)
+		? params.tab
+		: (TAB_ALIASES[params.tab ?? ""] ?? "plant");
 	return <DictionaryClient key={q} initialQuery={q} initialTab={tab} />;
 }

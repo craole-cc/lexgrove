@@ -237,6 +237,54 @@ export function highlightHeadword(
 	return out.length > 0 ? out : [{ text, hit: false, start: 0 }];
 }
 
+export interface HeadwordBlank {
+	before: string;
+	answer: string;
+	after: string;
+}
+
+/**
+ * Split an example around the first highlighted headword form. Returns null
+ * when the example does not contain the headword (or a common inflection),
+ * so callers can fall back to showing the sentence intact.
+ */
+export function blankHeadwordExample(
+	text: string,
+	headword: string,
+): HeadwordBlank | null {
+	const segments = highlightHeadword(text, headword);
+	const index = segments.findIndex((segment) => segment.hit);
+	if (index < 0) return null;
+	const hit = segments[index];
+	if (!hit) return null;
+	return {
+		before: segments
+			.slice(0, index)
+			.map((segment) => segment.text)
+			.join(""),
+		answer: hit.text,
+		after: segments
+			.slice(index + 1)
+			.map((segment) => segment.text)
+			.join(""),
+	};
+}
+
+export type BranchKind = "near" | "contrast" | "travels" | "family";
+
+export interface BranchNode {
+	term: string;
+	kind: BranchKind;
+	note?: string;
+	example?: string;
+}
+
+export interface RootNode {
+	term: string;
+	note: string;
+	example?: string;
+}
+
 /** YouGlish real-speaker video page for a word/phrase. */
 export function youglishUrl(word: string): string {
 	return `https://youglish.com/pronounce/${encodeURIComponent(word.trim())}/english`;
