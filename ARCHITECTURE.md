@@ -101,3 +101,55 @@ Service worker ──► cache-first assets, network-first navigations, /offline
   acceptable for this catalogue size; hosted mode would paginate from Postgres.
 - Browser TTS quality varies by OS; the (optional) ElevenLabs/OpenAI adapter
   would slot in behind `SpeakButton`'s existing interface.
+
+## Layer layout & framework swapping
+
+The repo is layered so the framework can be replaced without touching
+the owned layers (this section folds the former `FRAMEWORK_SWAP.md`):
+
+```
+assets/            owned sources (framework-agnostic)
+  styles/**/*.toml, content/**/*.json
+database/          schema.sql (canonical Postgres DDL) + seed.ts
+src/
+  common/          shared web domains (consumed by every web impl)
+    styles/        generate.mjs -> generated.css / accents / theme colors; theme.ts
+    content/       generate.mjs -> generated TS modules; fallback.ts
+  next/            the Next.js implementation (app/, components/, lib/,
+                   proxy.ts, next.config.ts, public/)
+  rust/            reserved for a future Rust implementation (not created yet)
+```
+
+- **`assets/`** — the only place visual values and content are authored
+  (TOML styles; JSON content with per-group schemas).
+- **`database/`** — canonical Postgres DDL + content seeder. See
+  decision #1 for the local-first rationale; apply methods and the
+  `auth.users`/`auth.uid()` assumption live in `database/README.md`.
+  The seeder's supabase-js REST transport is the one documented swap point.
+- **`src/common/`** — plain-Node generators plus the artifacts every web
+  implementation consumes (`generated.css` can be served verbatim by any
+  framework).
+- **`src/next/`** — the Next.js implementation (`next <cmd> src/next`;
+  root `.env` is loaded from `next.config.ts`). Imports are spelled
+  `@/next/...` and `@/common/...` under one `@ -> src/` alias.
+  `src/next/lib/supabase.ts` is the Next-side database adapter (auth +
+  contact route); the app otherwise reads bundled generated content.
+
+Coupling inventory (where a swap still touches): `next` imports in
+~40 files; `lucide-react` ~20; `motion`/`framer-motion` ~6. A Rust
+implementation would live in `src/rust/` (Leptos, Dioxus, Topcoat —
+the framework choice stays behind this layering) and consume
+`assets/`, `database/`, and the `src/common` artifacts. `theme.ts`
+touches `document` directly, so a non-DOM target needs an adapter
+behind the same `applyThemeMode`/`applyAccent` interface.
+
+Rules that keep swapping cheap:
+
+- No hex/rgb literals in components — colors come from CSS variables
+  generated from `assets/styles` (the Google "G" logo brand fills in
+  `src/next/components/auth-form.tsx` are the one deliberate exception).
+- No content data outside `assets/content` + `src/common/content/generated`.
+- No database access outside `database/` + the `src/next/lib/supabase.ts`
+  adapter.
+- Persisted state keys (`lexgrove-v1`, ...) are stable; shape changes go
+  through migrations in `src/next/lib/store.tsx` `load()`.
