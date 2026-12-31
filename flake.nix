@@ -12,7 +12,7 @@
   outputs = {self, ...} @ inputs: let
     inherit (inputs.nixpkgs) legacyPackages lib;
     inherit (lib.attrsets) attrValues genAttrs;
-    inherit (lib.lists) any foldl' optionals;
+    inherit (lib.lists) any concatMap foldl' optionals;
     inherit (lib.meta) getExe;
     inherit (lib.modules) mkForce;
     inherit (lib.sources) cleanSourceWith;
@@ -287,64 +287,82 @@
         writeTextFile,
         ...
       }: let
-        #? Each entry gets a `.<alias>` shortcut and a row in the banner.
-        commands = [
+        #? Each command gets a `.<alias>` shortcut and a row under its domain.
+        groups = [
           {
-            alias = "install";
-            cmd = "pnpm install";
-            help = "install JavaScript dependencies";
+            domain = "App";
+            commands = [
+              {
+                alias = "dev";
+                cmd = "pnpm dev";
+                help = "start the Next.js dev server on ${app.url}";
+              }
+              {
+                alias = "install";
+                cmd = "pnpm install";
+                help = "install JavaScript dependencies";
+              }
+              {
+                alias = "seed";
+                cmd = "pnpm db:seed";
+                help = "validate & seed the database when configured";
+              }
+            ];
           }
           {
-            alias = "dev";
-            cmd = "pnpm dev";
-            help = "start the dev server on ${app.url}";
+            domain = "Quality";
+            commands = [
+              {
+                alias = "fmt";
+                cmd = "nix fmt";
+                help = "format the project tree";
+              }
+              {
+                alias = "lint";
+                cmd = "nix flake check";
+                help = "check formatting and lint errors";
+              }
+              {
+                alias = "test";
+                cmd = "pnpm test";
+                help = "test the Next.js workspace";
+              }
+              {
+                alias = "e2e";
+                cmd = "pnpm test:e2e";
+                help = "test end-to-end with Playwright";
+              }
+            ];
           }
           {
-            alias = "test";
-            cmd = "pnpm test";
-            help = "unit tests";
-          }
-          {
-            alias = "e2e";
-            cmd = "pnpm test:e2e";
-            help = "Playwright end-to-end tests";
-          }
-          {
-            alias = "seed";
-            cmd = "pnpm db:seed";
-            help = "validate & seed the database when configured";
-          }
-          {
-            alias = "fmt";
-            cmd = "nix fmt";
-            help = "format the whole project";
-          }
-          {
-            alias = "lint";
-            cmd = "nix flake check";
-            help = "lint the whole project";
-          }
-          {
-            alias = "pull";
-            cmd = "git pull --ff-only";
-            help = "pull in remote changes";
-          }
-          {
-            alias = "git";
-            cmd = "gitui";
-            help = "push in local changes";
-          }
-          {
-            alias = "info";
-            cmd = "onefetch; tokei";
-            help = "show repository and code stats";
-          }
-          {
-            alias = "reload";
-            cmd = "direnv reload";
-            help = "reload the flake";
+            domain = "Environment";
+            commands = [
+              {
+                alias = "git";
+                cmd = "gitui";
+                help = "open gitui to commit and push";
+              }
+              {
+                alias = "info";
+                cmd = "onefetch; tokei";
+                help = "show repository and code stats";
+              }
+              {
+                alias = "pull";
+                cmd = "git pull --ff-only";
+                help = "pull in remote changes";
+              }
+              {
+                alias = "reload";
+                cmd = "direnv reload";
+                help = "reload the flake";
+              }
+            ];
           }
         ];
+
+        #? Flat list, for the aliases and column width.
+        commands = concatMap (group: group.commands) groups;
 
         aliases = let
           #? The derivation name stays fixed, since `:` isn't valid in store names.
@@ -374,7 +392,10 @@
           style = flags: text: ''"$(${gum ''style ${flags} "${text}"''})"'';
           faint = flags: style "--foreground 244 ${flags}";
           bold = flags: style "--bold --foreground ${flags}";
+          h1 = bold ''16 --background 212 --padding "0 1"'';
+          h2 = bold "75 --underline";
           join = items: ''"$(${gum "join --vertical ${concatStringsSep " " items}"})"'';
+
           box = items:
             gum ''
               style \
@@ -383,6 +404,12 @@
               --padding "0 2" \
               ${concatStringsSep " " items}
             '';
+
+          section = {
+            domain,
+            commands,
+          }:
+            [blank (h2 domain)] ++ map row commands;
 
           #? Longest alias + command pair, used to line up the descriptions.
           widest = foldl' max 0 (
@@ -403,12 +430,11 @@
         default = mkShell {
           inherit env;
           packages = packages ++ aliases;
-          shellHook = ''${bins.biome}; ${print.box [
-              (print.bold "212" "${app.name} Dev Environment")
-              (print.faint "" "node $(node --version) · pnpm $(pnpm --version)")
-              print.blank
-              (print.join (map print.row commands))
-            ]}'';
+          shellHook = ''${bins.biome}; ${print.box ([
+                (print.h1 "${app.name} Dev Environment")
+                (print.faint "" "node $(node --version) · pnpm $(pnpm --version)")
+              ]
+              ++ concatMap print.section groups)}'';
         };
       in {inherit default;}
     );
