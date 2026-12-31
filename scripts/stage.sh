@@ -3,19 +3,31 @@ set -euo pipefail
 
 usage() {
 	cat <<'EOF'
-.stage — sync the local staging branch and show the workflow
+.stage — sync staging, then serve the selected app
 
-Usage: .stage [--help]
+Usage: .stage [--serve|--no-serve] [--next|--rust|--app NAME] [--help] [-- SERVER_ARGS...]
 
-Switches to `staging`, fast-forwards it to origin/staging, and prints
-where staging sits relative to origin/main.
+Switches to `staging`, fast-forwards it to origin/staging, shows where
+staging sits relative to origin/main, then (by default) starts the dev
+server for the selected app target.
+
+App target resolution, highest precedence first:
+  1. --next / --rust / --app NAME
+  2. $LEXGROVE_APP
+  3. built-in default: next
+
+`--serve` is the default; `--no-serve` only syncs (use this in scripts
+and deploy gates). When both appear, the last one wins. Everything
+after `--` is passed through to the app server command.
+
+Known app targets: next (pnpm dev), rust (reserved; not configured yet).
 
 Workflow:
-  .stage                                      # sync staging (you are here)
+  .stage                                      # sync staging + serve (you are here)
   git switch -c agent/<topic> staging         # branch from staging
-  ... commit, verify with .lint/.test/.e2e, preview with .dev ...
+  ... commit, verify with .lint/.test/.e2e, preview branches with .dev ...
   PR agent/<topic> -> staging                 # auto-merge when complete
-  .stage                                      # back on staging, synced
+  .stage --no-serve                           # back on staging, synced, no server
   .deploy                                     # fast-forward main to staging
 
 `main` mirrors `staging`; pushes to main trigger CI deploy. Staging is
@@ -28,13 +40,74 @@ die() {
 	exit 1
 }
 
-if [[ ${1:-} == "-h" || ${1:-} == "--help" ]]; then
-	usage
-	exit 0
-fi
-if [[ $# -gt 0 ]]; then
-	die "unknown argument: ${1} (try .stage --help)"
-fi
+serve=1
+app="${LEXGROVE_APP:-next}"
+server_args=()
+
+while [[ $# -gt 0 ]]; do
+	case "${1}" in
+	-h | --help)
+		usage
+		exit 0
+		;;
+	--serve)
+		serve=1
+		shift
+		;;
+	--no-serve)
+		serve=0
+		shift
+		;;
+	--next)
+		app="next"
+		shift
+		;;
+	--rust)
+		app="rust"
+		shift
+		;;
+	--app)
+		if [[ $# -lt 2 ]]; then
+			die "--app needs a value (next|rust)"
+		fi
+		app="${2}"
+		shift 2
+		;;
+	--app=*)
+		app="${1#--app=}"
+		shift
+		;;
+	--)
+		shift
+		server_args=("$@")
+		break
+		;;
+	*)
+		die "unknown argument: ${1} (try .stage --help)"
+		;;
+	esac
+done
+
+case "${app}" in
+next | rust) ;;
+"") die "--app needs a value (next|rust)" ;;
+*) die "unknown app target: ${app} (known: next, rust)" ;;
+esac
+
+serve_app() {
+	case "${app}" in
+	next)
+		printf '\nServing app target "next" (pnpm dev)...\n'
+		exec pnpm dev "${server_args[@]}"
+		;;
+	rust)
+		die "app target \"rust\" is not configured yet (reserved for the Next-vs-Rust comparison); use --next"
+		;;
+	*)
+		die "unknown app target: ${app} (known: next, rust)"
+		;;
+	esac
+}
 
 root=$(git rev-parse --show-toplevel) || die "not inside a git checkout"
 cd "${root}"
@@ -81,12 +154,16 @@ git log --oneline --decorate -5
 cat <<'EOF'
 
 Workflow:
-  .stage                                      # sync staging (you are here)
+  .stage                                      # sync staging + serve (you are here)
   git switch -c agent/<topic> staging         # branch from staging
-  ... commit, verify with .lint/.test/.e2e, preview with .dev ...
+  ... commit, verify with .lint/.test/.e2e, preview branches with .dev ...
   PR agent/<topic> -> staging                 # auto-merge when complete
-  .stage                                      # back on staging, synced
+  .stage --no-serve                           # back on staging, synced, no server
   .deploy                                     # fast-forward main to staging
 
-Local preview: .dev for the dev server, or build + `next start` on :3107.
+Local preview: .stage serves staging; .dev previews the current (feature) branch.
 EOF
+
+if [[ ${serve} -eq 1 ]]; then
+	serve_app
+fi

@@ -341,9 +341,9 @@
             commands = [
               {
                 alias = "stage";
-                cmd = "sync + show staging";
+                cmd = "sync staging + serve app";
                 scriptFile = "scripts/stage.sh";
-                help = "switch to staging, fast-forward, and show the branch workflow";
+                help = "switch to staging, fast-forward, and serve the default app (--no-serve to skip)";
               }
               {
                 alias = "deploy";

@@ -7,7 +7,7 @@ usage() {
 
 Usage: .deploy [--dry-run|--help]
 
-Run .stage first. This script:
+Run .stage --no-serve first. This script:
   1. fetches and verifies origin/main is an ancestor of origin/staging
   2. requires a clean tracked tree on local staging at origin/staging
   3. runs the gates: nix flake check, pnpm typecheck, pnpm lint, pnpm test, pnpm build
