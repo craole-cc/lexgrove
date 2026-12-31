@@ -86,6 +86,7 @@
                 enable = true; #? TS, JS, JSON, CSS, HTML, Markdown, YAML
                 formatCommand = "format";
               };
+              rustfmt.enable = true; #? Rust (xtask)
               shellcheck.enable = true; #? shell scripts, .envrc
               shfmt.enable = true; #? shell scripts, .envrc
               sql-formatter = {
@@ -99,6 +100,8 @@
             settings = {
               global.excludes = [
                 "pnpm-lock.yaml"
+                "*.lock"
+                "target/**"
                 "next-env.d.ts"
                 #? Layer-separation generated artifacts are byte-compared
                 #? by generator --check freshness; never format-write them.
@@ -144,7 +147,7 @@
           eval // {inherit biome checks formatter packages programs;};
 
         packages =
-          (with pkgs; [gh git gitui gum nodejs onefetch openssh pnpm tokei])
+          (with pkgs; [cargo clippy gh git gitui gum nodejs onefetch openssh pnpm rust-analyzer rustc tokei])
           ++ treefmt.packages
           ++ optionals isLinux [pkgs.chromium];
 
@@ -342,14 +345,12 @@
             commands = [
               {
                 alias = "stage";
-                cmd = "sync staging + serve app";
-                scriptFile = "scripts/stage.sh";
+                cmd = "cargo xtask stage";
                 help = "switch to staging, fast-forward, and serve the default app (--no-serve to skip)";
               }
               {
                 alias = "deploy";
-                cmd = "promote staging → main";
-                scriptFile = "scripts/deploy.sh";
+                cmd = "cargo xtask deploy";
                 help = "gate staging, then fast-forward main to it (CI deploys main)";
               }
             ];

@@ -10,10 +10,7 @@ mod error;
 mod git;
 mod stage;
 
-use clap::{
-  Parser,
-  Subcommand,
-};
+use clap::{Parser, Subcommand};
 
 /// Lexgrove workspace automation.
 #[derive(Debug, Parser)]
