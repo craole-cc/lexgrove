@@ -489,10 +489,11 @@ function buildSeedSql() {
 	}
 	const allSlugs = entries.map((e) => sqlString(e.id)).join(", ");
 	const exRows = [];
-	for (const e of entries)
-		e.examples.forEach((sentence, idx) =>
-			exRows.push(sqlRow([e.id, sentence, idx === 0, idx])),
-		);
+	for (const e of entries) {
+		e.examples.forEach((sentence, idx) => {
+			exRows.push(sqlRow([e.id, sentence, idx === 0, idx]));
+		});
+	}
 	lines.push(
 		`-- examples (${exRows.length}): replace per word`,
 		`delete from public.word_examples e using public.words w where e.word_id = w.id and w.slug in (${allSlugs});`,
@@ -543,8 +544,11 @@ function buildSeedSql() {
 		"",
 	);
 	const memRows = [];
-	for (const c of collections)
-		c.wordIds.forEach((slug, idx) => memRows.push(sqlRow([c.id, slug, idx])));
+	for (const c of collections) {
+		c.wordIds.forEach((slug, idx) => {
+			memRows.push(sqlRow([c.id, slug, idx]));
+		});
+	}
 	const deckSlugs = collections.map((c) => sqlString(c.id)).join(", ");
 	lines.push(
 		`-- membership (${memRows.length}): replace per collection`,
