@@ -101,12 +101,12 @@
                 "next-env.d.ts"
                 #? Layer-separation generated artifacts are byte-compared
                 #? by generator --check freshness; never format-write them.
-                "src/styles/generated.css"
-                "src/content/generated/types.ts"
-                "src/content/generated/collections.ts"
-                "src/content/generated/index.ts"
-                "src/styles/generated-accents.ts"
-                "src/styles/generated-colors.ts"
+                "src/common/styles/generated.css"
+                "src/common/content/generated/types.ts"
+                "src/common/content/generated/collections.ts"
+                "src/common/content/generated/index.ts"
+                "src/common/styles/generated-accents.ts"
+                "src/common/styles/generated-colors.ts"
               ];
               formatter = {
                 biome = {
@@ -177,6 +177,7 @@
             excluded = [
               "node_modules"
               ".next"
+              "src/next/.next"
               ".git"
               "test-results"
               "playwright-report"
@@ -246,14 +247,14 @@
           in ''
             runHook preInstall
 
-            mkdir -p $out/.next $out/bin
-            cp -r .next/standalone/. $out/
-            cp -r .next/static $out/.next/static
-            cp -r public $out/public
+            mkdir -p $out/bin
+            cp -r src/next/.next/standalone/. $out/
+            cp -r src/next/.next/static $out/src/next/.next/static
+            cp -r src/next/public $out/src/next/public
 
             cat > ${out} <<'EOF'
             #!/bin/sh
-            exec ${bins.nodejs} ${placeholder "out"}/server.js "$@"
+            exec ${bins.nodejs} ${placeholder "out"}/src/next/server.js "$@"
             EOF
             chmod +x ${out}
 

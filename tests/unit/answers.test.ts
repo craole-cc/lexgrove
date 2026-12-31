@@ -6,7 +6,7 @@ import {
 	isClose,
 	normalizeAnswer,
 	seededShuffle,
-} from "@/lib/answers";
+} from "@/common/content/answers";
 
 describe("answer checking tolerance", () => {
 	it("ignores case, extra spaces and trailing punctuation", () => {

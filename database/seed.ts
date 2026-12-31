@@ -11,7 +11,7 @@ import {
 	ALL_WORDS,
 	COLLECTIONS,
 	CONTENT_COUNTS,
-} from "../src/content/generated";
+} from "../src/common/content/generated";
 
 const url = process.env.SUPABASE_URL ?? process.env.NEXT_PUBLIC_SUPABASE_URL;
 const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;

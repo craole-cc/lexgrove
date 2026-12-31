@@ -24,13 +24,13 @@
 		}
 	},
 	"include": [
-		"next-env.d.ts",
+		"src/next/next-env.d.ts",
 		"**/*.ts",
 		"**/*.tsx",
-		".next/types/**/*.ts",
-		".next/dev/types/**/*.ts",
-		".next-upgrade/types/**/*.ts",
-		".next-upgrade/dev/types/**/*.ts"
+		"src/next/.next/types/**/*.ts",
+		"src/next/.next/dev/types/**/*.ts",
+		"src/next/.next-upgrade/types/**/*.ts",
+		"src/next/.next-upgrade/dev/types/**/*.ts"
 	],
 	"exclude": ["node_modules", "tests/e2e"]
 }

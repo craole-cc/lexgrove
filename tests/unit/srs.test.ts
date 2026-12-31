@@ -5,8 +5,8 @@ import {
 	newWordState,
 	retrievability,
 	schedule,
-} from "@/lib/srs";
-import type { Rating } from "@/lib/types";
+} from "@/next/lib/srs";
+import type { Rating } from "@/next/lib/types";
 
 const at = (iso: string) => new Date(iso);
 

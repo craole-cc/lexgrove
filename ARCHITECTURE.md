@@ -10,7 +10,7 @@ goals conflict unless the app degrades gracefully, so Lexgrove is built
 local-first:
 
 - All learner state (profile, word states, reviews, sessions, settings) lives in
-  a single typed store (`src/lib/store.tsx`) persisted to `localStorage`.
+  a single typed store (`src/next/lib/store.tsx`) persisted to `localStorage`.
 - When `NEXT_PUBLIC_SUPABASE_URL` + anon key are present, magic-link and Google
   OAuth run through Supabase Auth; the Postgres schema in
   `database/schema.sql` mirrors the local state shape **exactly**
@@ -27,7 +27,7 @@ RLS-protected tables.
 
 ### 2. A pure, unit-tested FSRS-inspired scheduler
 
-We implement the core of FSRS as a **pure function** (`src/lib/srs.ts`):
+We implement the core of FSRS as a **pure function** (`src/next/lib/srs.ts`):
 stability, difficulty (1–10), retrievability `R = (1 + 19/81 · t/S)^-0.5`,
 90%-retention intervals, lapse collapse on “Again”, and super-linear growth on
 “Easy”. Why FSRS over SM-2? FSRS models memory with two per-item variables
@@ -43,7 +43,7 @@ Hard → difficulty +1, gentler growth; Good → standard growth; Easy → diffi
 
 ### 3. One content source of truth
 
-`src/lib/data/*.ts` (compact, reviewable tuple tables) is compiled by
+`src/next/lib/data/*.ts` (compact, reviewable tuple tables) is compiled by
 `content.ts` into `WordEntry[]` + decks. The app, the placement/daily-challenge
 generators, the sitemap, and `pnpm db:seed` all read the same objects — there is
 no second copy to drift. Translations are a per-word record
