@@ -22,6 +22,11 @@
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-destructive: var(--destructive);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
   --shadow-soft: var(--shadow-soft);
 }
 
@@ -41,6 +46,11 @@
   --success: #2E7D52;
   --warning: #B45309;
   --destructive: #B91C1C;
+  --chart-1: #a8a29e;
+  --chart-2: #f59e0b;
+  --chart-3: #0f766e;
+  --chart-4: #c2410c;
+  --chart-5: #15803d;
   --radius: 0.9rem;
   --shadow-soft: 0 8px 30px rgb(30 51 37 / 0.10);
   color-scheme: only light;
@@ -62,6 +72,11 @@
   --success: #6FBF73;
   --warning: #E5B85C;
   --destructive: #F87171;
+  --chart-1: #a8a29e;
+  --chart-2: #f59e0b;
+  --chart-3: #0f766e;
+  --chart-4: #c2410c;
+  --chart-5: #15803d;
   --shadow-soft: 0 8px 30px rgb(0 0 0 / 0.35);
   color-scheme: only dark;
 }

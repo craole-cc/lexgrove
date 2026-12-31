@@ -17,8 +17,6 @@ import ruJson from "../../../assets/content/languages/ru.json";
 
 export { COLLECTIONS };
 
-/** Phase 2 compat alias for the pre-rename name; removed in Phase 3. */
-export const DECKS = COLLECTIONS;
 
 export const LANGUAGES = registryJson as unknown as readonly {
 	code: LanguageCode;

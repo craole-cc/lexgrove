@@ -4,10 +4,14 @@
  * Without Supabase credentials it validates the bundled content and reports
  * counts (demo mode). With NEXT_PUBLIC_SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY
  * (or a plain SUPABASE_URL) it idempotently upserts all words, examples,
- * translations and decks into Postgres.
+ * translations and collections into Postgres.
  */
 import { createClient } from "@supabase/supabase-js";
-import { ALL_WORDS, CONTENT_COUNTS, DECKS } from "../src/content/generated";
+import {
+	ALL_WORDS,
+	COLLECTIONS,
+	CONTENT_COUNTS,
+} from "../src/content/generated";
 
 const url = process.env.SUPABASE_URL ?? process.env.NEXT_PUBLIC_SUPABASE_URL;
 const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -33,7 +37,7 @@ function assertCounts() {
 async function main() {
 	assertCounts();
 	console.log(
-		`Content OK: ${CONTENT_COUNTS.phrasal} phrasal verbs, ${CONTENT_COUNTS.vocab} vocabulary words, ${CONTENT_COUNTS.idioms} idioms (${CONTENT_COUNTS.total} total), ${DECKS.length} decks.`,
+		`Content OK: ${CONTENT_COUNTS.phrasal} phrasal verbs, ${CONTENT_COUNTS.vocab} vocabulary words, ${CONTENT_COUNTS.idioms} idioms (${CONTENT_COUNTS.total} total), ${COLLECTIONS.length} collections.`,
 	);
 
 	if (!url || !serviceKey) {
@@ -124,21 +128,24 @@ async function main() {
 	}
 	console.log(`examples: ${exampleCount}, translations: ${translationCount}`);
 
-	// Decks + membership
-	for (const deck of DECKS) {
+	// Collections + membership
+	for (const collection of COLLECTIONS) {
 		const { data, error } = await supabase
 			.from("decks")
 			.upsert(
 				{
-					slug: deck.id,
-					name: deck.name,
-					description: deck.description,
-					category: deck.category,
-					cefr_level: deck.cefr && deck.cefr !== "all" ? deck.cefr : null,
+					slug: collection.id,
+					name: collection.name,
+					description: collection.description,
+					category: collection.category,
+					cefr_level:
+						collection.cefr && collection.cefr !== "all"
+							? collection.cefr
+							: null,
 					goal:
-						deck.goal &&
-						["exam", "work", "travel", "general"].includes(deck.goal)
-							? deck.goal
+						collection.goal &&
+						["exam", "work", "travel", "general"].includes(collection.goal)
+							? collection.goal
 							: null,
 					published: true,
 				},
@@ -147,9 +154,9 @@ async function main() {
 			.select("id")
 			.single();
 		if (error || !data)
-			throw new Error(`deck ${deck.id} failed: ${error?.message}`);
+			throw new Error(`collection ${collection.id} failed: ${error?.message}`);
 		await supabase.from("deck_words").delete().eq("deck_id", data.id);
-		const rows = deck.wordIds
+		const rows = collection.wordIds
 			.map((slug, idx) => ({
 				deck_id: data.id,
 				word_id: wordIdBySlug.get(slug),
@@ -159,10 +166,12 @@ async function main() {
 		if (rows.length) {
 			const { error: dwErr } = await supabase.from("deck_words").insert(rows);
 			if (dwErr)
-				throw new Error(`deck_words ${deck.id} failed: ${dwErr.message}`);
+				throw new Error(
+					`collection_words ${collection.id} failed: ${dwErr.message}`,
+				);
 		}
 	}
-	console.log(`decks: ${DECKS.length} seeded. Done.`);
+	console.log(`collections: ${COLLECTIONS.length} seeded. Done.`);
 }
 
 main().catch((err) => {

@@ -100,7 +100,12 @@ export function ActivityChart({
 	);
 }
 
-const COLORS = ["#a8a29e", "#f59e0b", "#0f766e", "#c2410c"];
+const COLORS = [
+	"var(--chart-1)",
+	"var(--chart-2)",
+	"var(--chart-3)",
+	"var(--chart-4)",
+];
 
 export function MasteryChart({
 	data,

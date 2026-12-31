@@ -42,7 +42,9 @@ function PlacementInner() {
 			placementDone: true,
 			onboarded: profile?.onboarded ?? false,
 		});
-		toast.success(`Level saved: ${result.level}. Your deck has been adjusted.`);
+		toast.success(
+			`Level saved: ${result.level}. Your collection has been adjusted.`,
+		);
 		router.push(profile?.onboarded ? "/dashboard" : "/onboarding");
 	}
 
@@ -53,8 +55,8 @@ function PlacementInner() {
 			</h1>
 			<p className="mt-2 text-muted-foreground">
 				10 questions from A1 to C1 — about two minutes. Answer honestly;
-				guessing high only makes your deck too hard. There are no penalties
-				here.
+				guessing high only makes your collection too hard. There are no
+				penalties here.
 			</p>
 			<Progress
 				value={(doneCount / PLACEMENT.length) * 100}
@@ -109,8 +111,8 @@ function PlacementInner() {
 						</Button>
 					</div>
 					<p className="mt-3 text-sm text-muted-foreground">
-						Your deck will now focus on {result.level} and just below — the zone
-						where learning is fastest.
+						Your collection will now focus on {result.level} and just below —
+						the zone where learning is fastest.
 					</p>
 				</section>
 			) : null}

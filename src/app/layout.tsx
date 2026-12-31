@@ -9,6 +9,7 @@ import { CommandPalette } from "@/components/command-palette";
 import { SwRegister } from "@/components/sw-register";
 import { shortRevision } from "@/lib/build-info";
 import { StoreProvider } from "@/lib/store";
+import { THEME_BACKGROUNDS } from "@/styles/generated-colors";
 
 // Self-hosted variable fonts (latin subsets, OFL-licensed) so production builds
 // never need network access to Google Fonts — required for hermetic Nix builds.
@@ -86,8 +87,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
 	colorScheme: "light dark",
 	themeColor: [
-		{ media: "(prefers-color-scheme: light)", color: "#F6F1E3" },
-		{ media: "(prefers-color-scheme: dark)", color: "#0B1D13" },
+		{ media: "(prefers-color-scheme: light)", color: THEME_BACKGROUNDS.light },
+		{ media: "(prefers-color-scheme: dark)", color: THEME_BACKGROUNDS.dark },
 	],
 	width: "device-width",
 	initialScale: 1,

@@ -36,7 +36,7 @@ test("sign-up, onboarding, study a session, dashboard updates", async ({
 	await page.getByRole("button", { name: /continue/i }).click();
 
 	await page.getByRole("button", { name: /10 min/i }).click();
-	await page.getByRole("button", { name: /build my deck/i }).click();
+	await page.getByRole("button", { name: /build my collection/i }).click();
 	await expect(page).toHaveURL(/\/dashboard/);
 
 	// Study one card end-to-end

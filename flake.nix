@@ -105,6 +105,8 @@
                 "src/content/generated/types.ts"
                 "src/content/generated/collections.ts"
                 "src/content/generated/index.ts"
+                "src/styles/generated-accents.ts"
+                "src/styles/generated-colors.ts"
               ];
               formatter = {
                 biome = {

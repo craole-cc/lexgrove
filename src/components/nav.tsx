@@ -373,7 +373,7 @@ export function OnboardingPrompt() {
 			<GraduationCap className="size-6 text-primary" aria-hidden />
 			<p className="flex-1 text-sm">
 				<strong>Finish setting up Lexgrove</strong> — tell us your goal and
-				level so your deck fits you.
+				level so your collection fits you.
 			</p>
 			<Button size="sm" onClick={() => router.push("/onboarding")}>
 				Set up my plan

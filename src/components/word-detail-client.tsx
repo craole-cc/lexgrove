@@ -25,7 +25,7 @@ import { cn } from "@/lib/utils";
 export function WordDetailClient({ id }: { id: string }) {
 	const words = useAllWords();
 	const word = words.find((w) => w.id === id);
-	const { profile, state, toggleMyDeck, markKnown, incrementAiUsage } =
+	const { profile, state, toggleMyCollection, markKnown, incrementAiUsage } =
 		useStore();
 	const router = useRouter();
 	const [lang, setLang] = useState(profile?.nativeLanguage ?? "es");
@@ -50,7 +50,7 @@ export function WordDetailClient({ id }: { id: string }) {
 	const related = (RELATED[word.id] ?? [])
 		.map((rid) => words.find((w) => w.id === rid))
 		.filter(Boolean);
-	const inDeck = state.myDeck.includes(word.id);
+	const inCollection = state.myCollection.includes(word.id);
 	const known = state.knownWords.includes(word.id);
 	const ws = state.wordStates[word.id];
 	const langMeta = LANGUAGES.find((l) => l.code === lang);
@@ -328,13 +328,21 @@ export function WordDetailClient({ id }: { id: string }) {
 				<Button
 					onClick={() => {
 						if (!requireAuth()) return;
-						toggleMyDeck(word.id);
-						toast.success(inDeck ? "Removed from My Deck" : "Added to My Deck");
+						toggleMyCollection(word.id);
+						toast.success(
+							inCollection
+								? "Removed from My Collection"
+								: "Added to My Collection",
+						);
 					}}
-					variant={inDeck ? "accent" : "default"}
+					variant={inCollection ? "accent" : "default"}
 				>
-					{inDeck ? <BookmarkCheck aria-hidden /> : <Bookmark aria-hidden />}
-					{inDeck ? "In My Deck" : "Add to My Deck"}
+					{inCollection ? (
+						<BookmarkCheck aria-hidden />
+					) : (
+						<Bookmark aria-hidden />
+					)}
+					{inCollection ? "In My Collection" : "Add to My Collection"}
 				</Button>
 				<Button
 					variant="secondary"

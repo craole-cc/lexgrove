@@ -22,17 +22,17 @@ import {
 	activitySeries,
 	heatmapDays,
 	masteryCounts,
-	recommendedDeck,
+	recommendedCollection,
 	retentionRate,
 } from "@/lib/stats";
-import { useAllDecks, useAllWords, useStore } from "@/lib/store";
+import { useAllCollections, useAllWords, useStore } from "@/lib/store";
 import { greetingForHour } from "@/lib/streak";
 import { cn, estimateMinutes } from "@/lib/utils";
 
 export function DashboardClient() {
 	const { profile, state, streak, studyDays } = useStore();
 	const words = useAllWords();
-	const decks = useAllDecks();
+	const collections = useAllCollections();
 	const reduceMotion = useReducedMotion();
 	const hour = new Date().getHours();
 	const tz = profile?.timezone ?? "UTC";
@@ -80,8 +80,8 @@ export function DashboardClient() {
 		[state.reviews, tz],
 	);
 	const rec = profile
-		? recommendedDeck(decks, profile.level, profile.goal)
-		: decks[0];
+		? recommendedCollection(collections, profile.level, profile.goal)
+		: collections[0];
 	const recMastered = rec
 		? rec.wordIds.filter(
 				(id) =>
@@ -113,7 +113,7 @@ export function DashboardClient() {
 				subtitle={
 					profile.onboarded
 						? `Level ${profile.level} · Goal: ${profile.goal} · ${profile.dailyMinutes} minutes a day. Small steps, every day.`
-						: "Welcome to Lexgrove — set up your plan to personalise your deck."
+						: "Welcome to Lexgrove — set up your plan to personalise your collection."
 				}
 			>
 				<CefrBadge level={profile.level} />
@@ -353,7 +353,7 @@ export function DashboardClient() {
 						className="flex items-center gap-2 font-display text-lg font-semibold"
 					>
 						<Sparkles className="size-5 text-primary" aria-hidden /> Recommended
-						next deck
+						next collection
 					</h2>
 					{rec ? (
 						<>
@@ -370,13 +370,13 @@ export function DashboardClient() {
 										: 0
 								}
 								className="mt-2"
-								aria-label="Deck progress"
+								aria-label="Collection progress"
 							/>
 							<Link
-								href={`/study?deck=${rec.id}`}
+								href={`/study?collection=${rec.id}`}
 								className={cn(buttonVariants({ size: "sm" }), "mt-3")}
 							>
-								Study this deck
+								Study this collection
 							</Link>
 						</>
 					) : null}
@@ -398,27 +398,27 @@ export function DashboardClient() {
 				</section>
 			</div>
 
-			{state.myDeck.length ? (
+			{state.myCollection.length ? (
 				<section
-					aria-labelledby="mydeck-heading"
+					aria-labelledby="mycollection-heading"
 					className="mt-4 rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-soft)]"
 				>
 					<div className="flex items-center justify-between">
 						<h2
-							id="mydeck-heading"
+							id="mycollection-heading"
 							className="font-display text-lg font-semibold"
 						>
-							My Deck ({state.myDeck.length})
+							My Collection ({state.myCollection.length})
 						</h2>
 						<Link
 							className="text-sm font-semibold text-primary hover:underline"
-							href="/study?source=mydeck"
+							href="/study?source=mycollection"
 						>
 							Study it →
 						</Link>
 					</div>
 					<div className="mt-3 flex flex-wrap gap-2">
-						{state.myDeck.slice(0, 12).map((id) => {
+						{state.myCollection.slice(0, 12).map((id) => {
 							const w = words.find((x) => x.id === id);
 							return w ? (
 								<Link
@@ -430,9 +430,9 @@ export function DashboardClient() {
 								</Link>
 							) : null;
 						})}
-						{state.myDeck.length > 12 ? (
+						{state.myCollection.length > 12 ? (
 							<span className="px-2 py-1.5 text-sm text-muted-foreground">
-								+{state.myDeck.length - 12} more
+								+{state.myCollection.length - 12} more
 							</span>
 						) : null}
 					</div>

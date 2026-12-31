@@ -33,3 +33,10 @@ umber = "#231803"  # text on dark accent
 bone-border = "rgba(241, 235, 216, 0.13)"
 leaf = "#6FBF73"  # dark success
 coral = "#F87171"  # dark destructive
+
+# -- Chart palette (categorical data-viz colors) --
+stone = "#a8a29e"  # chart-1
+marigold = "#f59e0b"  # chart-2
+teal = "#0f766e"  # chart-3 (matches the Teal accent)
+terracotta = "#c2410c"  # chart-4 (matches the Terracotta accent)
+forest = "#15803d"  # chart-5 (matches the Forest accent)

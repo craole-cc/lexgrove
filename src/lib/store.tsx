@@ -11,7 +11,8 @@ import {
 	useState,
 } from "react";
 import { toast } from "sonner";
-import { ALL_WORDS, DECKS } from "@/content/generated";
+import { ALL_WORDS, COLLECTIONS } from "@/content/generated";
+import { GROVE_ACCENT, applyAccent, applyThemeMode } from "@/styles/theme";
 import { ACHIEVEMENTS, newlyUnlocked } from "./achievements";
 import { newWordState, schedule } from "./srs";
 import {
@@ -22,7 +23,6 @@ import {
 } from "./storage";
 import { calculateStreak, dayKey } from "./streak";
 import type {
-	Deck,
 	Profile,
 	Rating,
 	ReviewLog,
@@ -30,16 +30,12 @@ import type {
 	StoredState,
 	StudySessionRecord,
 	UserWordState,
-	WordEntry,
 } from "./types";
-
-// Mode-aware grove accent: when selected, --primary/--ring come from the
-// CSS palettes in globals.css (tuned per light/dark) instead of one override.
-export const GROVE_ACCENT = "#3F7D4A";
+import type { Collection, WordEntry } from "@/content/generated/types";
 
 export const DEFAULT_SETTINGS: Settings = {
 	theme: "system",
-	accent: "#3F7D4A",
+	accent: GROVE_ACCENT,
 	accentName: "Grove Green",
 	voiceRate: 0.92,
 	voicePitch: 1,
@@ -56,13 +52,13 @@ function defaultState(): StoredState {
 		wordStates: {},
 		reviews: [],
 		sessions: [],
-		myDeck: [],
+		myCollection: [],
 		knownWords: [],
 		unlockedAchievements: {},
 		speedBest: 0,
 		dailyResults: [],
 		customWords: [],
-		customDecks: [],
+		customCollections: [],
 		deletedWords: [],
 		contactMessages: [],
 		aiUsage: 0,
@@ -75,10 +71,15 @@ function load(): StoredState {
 		migrateLegacyStorage(localStorage);
 		const raw = localStorage.getItem(KEY);
 		if (!raw) return defaultState();
-		const parsed = JSON.parse(raw) as StoredState;
+		const parsed = JSON.parse(raw) as StoredState & {
+			myDeck?: string[];
+			customDecks?: Collection[];
+		};
 		return {
 			...defaultState(),
 			...parsed,
+			myCollection: parsed.myCollection ?? parsed.myDeck ?? [],
+			customCollections: parsed.customCollections ?? parsed.customDecks ?? [],
 			settings: { ...DEFAULT_SETTINGS, ...(parsed.settings ?? {}) },
 		};
 	} catch {
@@ -102,7 +103,7 @@ interface StoreApi {
 		mode: string,
 	) => UserWordState;
 	completeSession: (rec: Omit<StudySessionRecord, "id">) => void;
-	toggleMyDeck: (wordId: string) => void;
+	toggleMyCollection: (wordId: string) => void;
 	markKnown: (wordId: string) => void;
 	resetProgress: () => void;
 	deleteAccountData: () => void;
@@ -116,7 +117,7 @@ interface StoreApi {
 	addCustomWord: (w: WordEntry) => void;
 	updateCustomWord: (w: WordEntry) => void;
 	deleteWord: (id: string) => void;
-	addCustomDeck: (d: Deck) => void;
+	addCustomCollection: (d: Collection) => void;
 	addContactMessage: (m: StoredState["contactMessages"][number]) => void;
 	incrementAiUsage: () => void;
 	streak: number;
@@ -169,7 +170,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 				wordStates: { ...loaded.wordStates, ...prev.wordStates },
 				reviews: prev.reviews.length ? prev.reviews : loaded.reviews,
 				sessions: prev.sessions.length ? prev.sessions : loaded.sessions,
-				myDeck: prev.myDeck.length ? prev.myDeck : loaded.myDeck,
+				myCollection: prev.myCollection.length
+					? prev.myCollection
+					: loaded.myCollection,
 				knownWords: prev.knownWords.length
 					? prev.knownWords
 					: loaded.knownWords,
@@ -184,9 +187,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 				customWords: prev.customWords.length
 					? prev.customWords
 					: loaded.customWords,
-				customDecks: prev.customDecks.length
-					? prev.customDecks
-					: loaded.customDecks,
+				customCollections: prev.customCollections.length
+					? prev.customCollections
+					: loaded.customCollections,
 				deletedWords: prev.deletedWords.length
 					? prev.deletedWords
 					: loaded.deletedWords,
@@ -209,25 +212,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 		}
 	}, [state, hydrated]);
 
-	// Theme + accent
+	// Theme + accent (applied via the styles domain)
 	useEffect(() => {
 		if (!hydrated) return;
-		const root = document.documentElement;
-		const prefersDark = window.matchMedia(
-			"(prefers-color-scheme: dark)",
-		).matches;
-		const dark =
-			state.settings.theme === "dark" ||
-			(state.settings.theme === "system" && prefersDark);
-		root.classList.toggle("dark", dark);
-		if (state.settings.accent === GROVE_ACCENT) {
-			root.style.removeProperty("--primary");
-			root.style.removeProperty("--ring");
-		} else {
-			root.style.setProperty("--primary", state.settings.accent);
-			root.style.setProperty("--ring", state.settings.accent);
-		}
-		root.style.colorScheme = dark ? "only dark" : "only light";
+		applyThemeMode(state.settings.theme);
+		applyAccent(state.settings.accent);
 	}, [state.settings, hydrated]);
 
 	const studyDays = useMemo(() => {
@@ -360,12 +349,12 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 						sessions: [...prev.sessions, { ...rec, id: `s-${Date.now()}` }],
 					}),
 				),
-			toggleMyDeck: (wordId) =>
+			toggleMyCollection: (wordId) =>
 				setState((prev) => ({
 					...prev,
-					myDeck: prev.myDeck.includes(wordId)
-						? prev.myDeck.filter((x) => x !== wordId)
-						: [...prev.myDeck, wordId],
+					myCollection: prev.myCollection.includes(wordId)
+						? prev.myCollection.filter((x) => x !== wordId)
+						: [...prev.myCollection, wordId],
 				})),
 			markKnown: (wordId) =>
 				setState((prev) => {
@@ -448,10 +437,13 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 					deletedWords: [...prev.deletedWords.filter((x) => x !== id), id],
 					customWords: prev.customWords.filter((x) => x.id !== id),
 				})),
-			addCustomDeck: (d) =>
+			addCustomCollection: (d) =>
 				setState((prev) => ({
 					...prev,
-					customDecks: [...prev.customDecks.filter((x) => x.id !== d.id), d],
+					customCollections: [
+						...prev.customCollections.filter((x) => x.id !== d.id),
+						d,
+					],
 				})),
 			addContactMessage: (m) =>
 				setState((prev) => ({
@@ -495,9 +487,9 @@ export function useAllWords(): WordEntry[] {
 	}, [state.customWords, state.deletedWords]);
 }
 
-export function useAllDecks(): Deck[] {
+export function useAllCollections(): Collection[] {
 	const { state } = useStore();
 	return useMemo(() => {
-		return [...DECKS, ...state.customDecks];
-	}, [state.customDecks]);
+		return [...COLLECTIONS, ...state.customCollections];
+	}, [state.customCollections]);
 }

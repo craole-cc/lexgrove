@@ -15,14 +15,14 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/card";
 import { Input, Label, Textarea } from "@/components/ui/controls";
 import { useAllWords, useStore } from "@/lib/store";
-import type { WordEntry } from "@/lib/types";
+import type { WordEntry } from "@/content/generated/types";
 import { cn } from "@/lib/utils";
 
 type Tab = "explain" | "sentence" | "correct";
 
 export function AiClient() {
 	const words = useAllWords();
-	const { profile, state, incrementAiUsage, toggleMyDeck } = useStore();
+	const { profile, state, incrementAiUsage, toggleMyCollection } = useStore();
 	const [tab, setTab] = useState<Tab>("explain");
 	const [query, setQuery] = useState("");
 	const [selectedId, setSelectedId] = useState<string>(
@@ -352,12 +352,14 @@ export function AiClient() {
 									size="sm"
 									variant="secondary"
 									onClick={() => {
-										if (selected && !state.myDeck.includes(selected.id))
-											toggleMyDeck(selected.id);
-										setSavedMsg(`“${selected?.headword}” added to My Deck.`);
+										if (selected && !state.myCollection.includes(selected.id))
+											toggleMyCollection(selected.id);
+										setSavedMsg(
+											`“${selected?.headword}” added to My Collection.`,
+										);
 									}}
 								>
-									<Check aria-hidden /> Add word to My Deck
+									<Check aria-hidden /> Add word to My Collection
 								</Button>
 								<Button
 									size="sm"

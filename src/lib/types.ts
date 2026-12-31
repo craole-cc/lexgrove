@@ -1,18 +1,5 @@
-import type {
-	Cefr,
-	Collection,
-	WordEntry,
-	WordType,
-} from "../content/generated/types";
+import type { Cefr, Collection, WordEntry } from "../content/generated/types";
 
-// Content types are generated from the assets/content schemas
-// (src/content/generated/types.ts) and re-exported here during the
-// layer-separation transition, so app code keeps importing types from
-// @/lib/types. Phase 3 removes this shim.
-export type { Cefr, WordEntry, WordType };
-
-/** Pre-rename name for Collection; removed in Phase 3. */
-export type Deck = Collection;
 export type CardType = "flip" | "fill" | "match" | "listen" | "builder";
 export type Rating = 1 | 2 | 3 | 4; // Again, Hard, Good, Easy
 export type SrsState = "new" | "learning" | "review" | "relearning";
@@ -106,13 +93,13 @@ export interface StoredState {
 	wordStates: Record<string, UserWordState>;
 	reviews: ReviewLog[];
 	sessions: StudySessionRecord[];
-	myDeck: string[];
+	myCollection: string[];
 	knownWords: string[];
 	unlockedAchievements: Record<string, string>;
 	speedBest: number;
 	dailyResults: ChallengeResult[];
 	customWords: WordEntry[];
-	customDecks: Deck[];
+	customCollections: Collection[];
 	deletedWords: string[];
 	contactMessages: {
 		name: string;
