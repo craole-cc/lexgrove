@@ -6,7 +6,7 @@ import {
 	migrateLegacyCookies,
 	migrateLegacyStorage,
 	STORAGE_KEY,
-} from "@/lib/storage";
+} from "@/next/lib/storage";
 
 /** Minimal in-memory Storage stand-in (jsdom storage may be unavailable). */
 function fakeStorage(initial: Record<string, string> = {}) {

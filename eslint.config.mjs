@@ -24,7 +24,7 @@ const eslintConfig = [
 	},
 	{
 		ignores: [
-			".next/**",
+			"src/next/.next/**",
 			"node_modules/**",
 			"test-results/**",
 			"playwright-report/**",
@@ -35,9 +35,9 @@ const eslintConfig = [
 			".npm/**",
 			".arena/**",
 			"tmp/**",
-			"next-env.d.ts",
+			"**/next-env.d.ts",
 			// Build-time generator entrypoints (tooling-only, never bundled).
-			"src/*/generate.mjs",
+			"src/**/generate.mjs",
 		],
 	},
 ];

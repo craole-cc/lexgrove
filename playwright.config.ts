@@ -20,7 +20,7 @@ export default defineConfig({
 	webServer: process.env.PLAYWRIGHT_BASE_URL
 		? undefined
 		: {
-				command: "pnpm exec next dev --port 3100 --hostname 0.0.0.0",
+				command: "pnpm exec next dev src/next --port 3100 --hostname 0.0.0.0",
 				url: "http://localhost:3100",
 				reuseExistingServer: false,
 				timeout: 180_000,

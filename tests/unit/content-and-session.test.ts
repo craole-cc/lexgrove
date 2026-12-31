@@ -1,19 +1,19 @@
 import { describe, expect, it } from "vitest";
-import { fallbackCorrect, fallbackSentence } from "@/content/fallback";
-import { hashString, seededShuffle } from "@/lib/answers";
+import { fallbackCorrect, fallbackSentence } from "@/common/content/fallback";
+import { hashString, seededShuffle } from "@/common/content/answers";
 import {
 	ALL_WORDS,
 	CONTENT_COUNTS,
 	COLLECTIONS,
 	wordById,
-} from "@/content/generated";
-import { estimateLevel, PLACEMENT } from "@/lib/placement";
+} from "@/common/content/generated";
+import { estimateLevel, PLACEMENT } from "@/next/lib/placement";
 import {
 	blankOutExample,
 	buildSessionWords,
 	sessionSizeForMinutes,
-} from "@/lib/session";
-import { newWordState } from "@/lib/srs";
+} from "@/next/lib/session";
+import { newWordState } from "@/next/lib/srs";
 
 describe("bundled learning content", () => {
 	it("meets the minimum catalogue sizes", () => {

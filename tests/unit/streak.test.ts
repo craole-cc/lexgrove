@@ -4,7 +4,7 @@ import {
 	dayKey,
 	lastNDays,
 	previousDayKey,
-} from "@/lib/streak";
+} from "@/next/lib/streak";
 
 describe("timezone-aware streaks", () => {
 	it("dayKey uses the given timezone, not UTC", () => {
