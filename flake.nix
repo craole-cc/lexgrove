@@ -16,8 +16,8 @@
     inherit (lib.meta) getExe;
     inherit (lib.modules) mkForce;
     inherit (lib.sources) cleanSourceWith;
-    inherit (lib.strings) concatStringSep hasPrefix optionalString removePrefix;
-    
+    inherit (lib.strings) concatStringsSep hasPrefix optionalString removePrefix;
+
     app = {
       name = "Lexgrove";
       pname = "lexgrove";
@@ -27,7 +27,7 @@
       meta.description = "Run the ${app.name} web app";
       host = "http://localhost";
       port = "3000";
-      url = concatStringSep (with app; [host ":" port]);
+      url = concatStringsSep "" (with app; [host ":" port]);
       version = "0.1.0";
     };
 
@@ -53,7 +53,7 @@
           git = getExe pkgs.git;
           nodejs = getExe nodejs;
           biome = getExe treefmt.biome.link;
-          app = getExe self.packages.${system}.default;
+          program = getExe self.packages.${system}.default;
         };
 
         biome = let
