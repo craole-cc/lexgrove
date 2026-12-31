@@ -1,14 +1,5 @@
 {
-	"css": {
-		"parser": {
-			"tailwindDirectives": true
-		}
-	},
-	"html": {
-		"formatter": {
-			"enabled": true
-		}
-	},
+	"extends": ["./.direnv/biome-defaults.json"],
 	"vcs": {
 		"enabled": true,
 		"clientKind": "git",

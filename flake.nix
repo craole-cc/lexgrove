@@ -51,7 +51,7 @@
           git = getExe pkgs.git;
           nodejs = getExe nodejs;
           biome = getExe treefmt.biome.link;
-          app = self.packages.${system}.default;
+          app = getExe self.packages.${system}.default;
         };
 
         biome = let
@@ -121,7 +121,7 @@
           };
 
           formatter = writeShellScriptBin "treefmt" ''
-            ${getExe biome.link}
+            ${bins.biome}
             #> Prevent risk of files getting skipped.
             exec ${wrapper} --no-cache "$@"
           '';
@@ -143,7 +143,7 @@
       in
         fn (pkgs
           // {
-            inherit env treefmt packages;
+            inherit bins env treefmt packages;
             inherit (treefmt) checks formatter;
             inherit mkDerivation nodejs pnpm isLinux system;
           }));
