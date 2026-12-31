@@ -361,38 +361,32 @@
             '';
           };
 
-        rows = concatStringsSep " " (
-          map (command: let
-            inherit (command) cmd alias help;
-          in ''"$(row "${cmd} (.${alias})" "${help}")"'')
-          commands
-        );
-
-        shellHook = ''
-          ${bins.biome}
-          title=$(gum style --bold --foreground 212 "${app.name} Dev Environment")
-          versions=$(gum style --faint "Node $(node --version) · pnpm $(pnpm --version)")
-
-          row() {
-            printf '%s  %s' \
-              "$(gum style --bold --foreground 114 --width 28 "$1")" \
-              "$2"
-          }
-
-          commands=$(gum join --vertical ${rows})
-
-          gum style --border rounded --border-foreground 212 --padding "0 2" \
-            "$title" "$versions" "" "$commands"
-
-          unset -f row
-          unset title versions commands
-        '';
-      in {
-        default = mkShell {
-          inherit env shellHook;
-          packages = packages ++ map mkAlias commands;
+        #? Terminal helpers that generate gum shell code.
+        tty = rec {
+          blank = ''""'';
+          style = flags: text: ''"$(gum style ${flags} "${text}")"'';
+          faint = style "--faint";
+          bold = flags: style "--bold --foreground ${flags}";
+          join = items: ''"$(gum join --vertical ${concatStringsSep " " items})"'';
+          box = items: ''gum style --border rounded --border-foreground 212 --padding "0 2" ${concatStringsSep " " items}'';
+          row = {
+            cmd,
+            alias,
+            help,
+          }: ''"$(printf '%s  %s' ${bold "114 --width 28" "${cmd} (.${alias})"} "${help}")"'';
         };
-      }
+
+        default = mkShell {
+          inherit env;
+          packages = packages ++ map mkAlias commands;
+          shellHook = ''${bins.biome}; ${tty.box [
+              (tty.bold "212" "${app.name} Dev Environment")
+              (tty.faint "node $(node --version) · pnpm $(pnpm --version)")
+              tty.blank
+              (tty.join (map tty.row commands))
+            ]}'';
+        };
+      in {inherit default;}
     );
 
     #? `nix fmt`
