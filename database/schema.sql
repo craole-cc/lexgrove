@@ -1,5 +1,6 @@
--- PhraseCraft initial schema + Row Level Security
--- Run with: supabase db push   (or paste into the Supabase SQL editor)
+-- Lexgrove schema + Row Level Security (canonical DDL; see database/README.md)
+-- Apply: paste into the Supabase SQL editor, run `psql $DATABASE_URL -f database/schema.sql`,
+-- or copy into supabase/migrations/ and use `supabase db push`.
 create extension if not exists "pgcrypto";
 
 create extension if not exists "pg_trgm";
@@ -155,7 +156,7 @@ create table if not exists public.word_translations (
 create index if not exists idx_word_translations_word_lang on public.word_translations (word_id, language);
 
 -- ---------------------------------------------------------------------------
--- Decks
+-- Collections (historical table names: decks, deck_words)
 -- ---------------------------------------------------------------------------
 create table if not exists public.decks (
   id uuid primary key default gen_random_uuid(),
