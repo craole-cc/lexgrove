@@ -180,3 +180,30 @@ test("daily challenge can be completed and shows a result card", async ({
 		page.getByRole("button", { name: /copy result/i }),
 	).toBeVisible();
 });
+
+test("dictionary lookup shows the Plant it, Grow it and Reap it encounter", async ({
+	page,
+}) => {
+	await page.goto("/dictionary?q=look%20after");
+	await page.waitForLoadState("networkidle").catch(() => {});
+	await expect(page.getByRole("tab", { name: /1 · Plant it/i })).toBeVisible();
+	await expect(page.getByText(/Grandma/i).first()).toBeVisible();
+
+	await page
+		.getByRole("button", { name: /looks after/i })
+		.first()
+		.click();
+	await expect(
+		page.getByText(/take care of someone or something/i).first(),
+	).toBeVisible();
+
+	await page.getByRole("tab", { name: /2 · Grow it/i }).click();
+	await expect(
+		page.getByRole("button", { name: /take care of/i }).first(),
+	).toBeVisible();
+	await expect(page.getByText(/Below the surface · its roots/i)).toBeVisible();
+
+	await page.getByRole("tab", { name: /3 · Reap it/i }).click();
+	await expect(page.getByText(/look after my dog/i)).toBeVisible();
+	await expect(page.getByRole("link", { name: /youglish/i })).toBeVisible();
+});
