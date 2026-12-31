@@ -337,6 +337,23 @@
             ];
           }
           {
+            domain = "Workflow";
+            commands = [
+              {
+                alias = "stage";
+                cmd = "sync + show staging";
+                scriptFile = "scripts/stage.sh";
+                help = "switch to staging, fast-forward, and show the branch workflow";
+              }
+              {
+                alias = "deploy";
+                cmd = "promote staging → main";
+                scriptFile = "scripts/deploy.sh";
+                help = "gate staging, then fast-forward main to it (CI deploys main)";
+              }
+            ];
+          }
+          {
             domain = "Environment";
             commands = [
               {
@@ -371,15 +388,24 @@
           mkAlias = {
             alias,
             cmd,
+            scriptFile ? null,
             ...
-          }:
+          }: let
+            body =
+              if scriptFile == null
+              then "${cmd} \"$@\""
+              else ''
+                root=$(${bins.git} rev-parse --show-toplevel) || exit 1
+                exec ${runtimeShell} "$root/${scriptFile}" "$@"
+              '';
+          in
             writeTextFile {
               name = "dev-alias";
               destination = "/bin/.${alias}";
               executable = true;
               text = ''
                 #!${runtimeShell}
-                ${cmd} "$@"
+                ${body}
               '';
             };
         in
@@ -421,6 +447,7 @@
             cmd,
             alias,
             help,
+            ...
           }: ''
             "$(printf '%s %s %s' ${
               bold "114" ".${alias}"
