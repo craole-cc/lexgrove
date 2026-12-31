@@ -108,6 +108,8 @@
                 "src/common/content/generated/index.ts"
                 "src/common/styles/generated-accents.ts"
                 "src/common/styles/generated-colors.ts"
+                #? Generated catalogue seed (byte-compared by content --check).
+                "database/seed.sql"
               ];
               formatter = {
                 biome = {
@@ -205,7 +207,7 @@
           pnpmDeps = fetchPnpmDeps {
             inherit pname src pnpm;
             fetcherVersion = 5;
-            hash = "sha256-VEILbJjCG8IOcDlJkA/lyK2YfqOgO4eR4rS4f32G1pQ=";
+            hash = "sha256-ij+15j0vPbuaAuV1lWUJ3gzJjn2Ox3qPuiLNafZ7CMM=";
             # Keep the fetcher's memory bounded: `pnpm install --force` holds
             # many tarballs in memory at once and OOMs on small builders.
             # pnpm 12 removed --fetch-retries; keep only the concurrency bound.
@@ -305,7 +307,7 @@
               {
                 alias = "seed";
                 cmd = "pnpm db:seed";
-                help = "validate & seed the database when configured";
+                help = "apply generated seed.sql to Postgres (needs DATABASE_URL)";
               }
             ];
           }
