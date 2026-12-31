@@ -34,9 +34,10 @@
 
   [workspace.metadata]
     [workspace.metadata.application]
+      env_prefix = "LEX"
       name = "Lexgrove"
+      short = "Lex"
       slug = "lexgrove"
-      repository = "https://github.com/craole-cc/lexgrove"
 
     [workspace.metadata.toolchain]
       channel = "nightly-2026-11-25"
