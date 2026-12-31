@@ -180,10 +180,11 @@ function validate(instance, schema, root, at, errs) {
 	if (Array.isArray(instance)) {
 		if (schema.minItems !== undefined && instance.length < schema.minItems)
 			errs.push(`${at}: array has fewer than minItems ${schema.minItems}`);
-		if (schema.items !== undefined)
-			instance.forEach((item, i) =>
-				validate(item, schema.items, root, `${at}[${i}]`, errs),
-			);
+		if (schema.items !== undefined) {
+			for (let i = 0; i < instance.length; i++) {
+				validate(instance[i], schema.items, root, `${at}[${i}]`, errs);
+			}
+		}
 	}
 	if (
 		instance !== null &&
