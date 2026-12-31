@@ -9,9 +9,8 @@ const repoRoot = path.join(projectDir, "..", "..");
 
 // Env lives at the repo root (one .env for every tool, this checkout
 // included). Next only auto-loads env from this project dir, so load
-// the root files here. Real environment variables always win
-// (loadEnvFile never overwrites), matching dotenv precedence.
-const envBefore = new Set(Object.keys(process.env));
+// the root files here. Real environment variables are not overwritten
+// by loadEnvFile, matching dotenv precedence.
 for (const name of [".env.local", ".env"]) {
 	try {
 		process.loadEnvFile(path.join(repoRoot, name));
@@ -19,17 +18,19 @@ for (const name of [".env.local", ".env"]) {
 		// Optional: absent on deployments/CI, which inject real env.
 	}
 }
-// Node's loader does not expand ${VAR} references (Next's dotenv does).
-// Expand only the keys we just loaded, e.g.
-// NEXT_PUBLIC_APP_URL=${NEXT_PUBLIC_APP_HOST}:${NEXT_PUBLIC_APP_PORT}.
+// Node's loader does not expand ${VAR} references (Next's dotenv does),
+// and a shell that sourced .env without expansion can export the
+// literal template (e.g. NEXT_PUBLIC_APP_URL=${HOST}:${PORT}), which
+// would otherwise win over the loaded file and crash `new URL(...)`
+// in the layout. Expand references in every value; unknown variables
+// are left untouched.
 for (let pass = 0; pass < 2; pass++) {
 	for (const key of Object.keys(process.env)) {
-		if (envBefore.has(key)) continue;
 		const value = process.env[key];
 		if (value?.includes("${")) {
 			process.env[key] = value.replace(
 				/\$\{([^}]+)\}/g,
-				(_, k: string) => process.env[k] ?? "",
+				(match, k: string) => process.env[k] ?? match,
 			);
 		}
 	}
