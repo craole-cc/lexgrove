@@ -16,7 +16,7 @@ import { THEME_BACKGROUNDS } from "@/common/styles/generated-colors";
 const fraunces = localFont({
 	src: [
 		{
-			path: "../assets/fonts/fraunces-latin.woff2",
+			path: "../../../assets/fonts/fraunces-latin.woff2",
 			weight: "100 900",
 			style: "normal",
 		},
@@ -27,7 +27,7 @@ const fraunces = localFont({
 const inter = localFont({
 	src: [
 		{
-			path: "../assets/fonts/inter-latin.woff2",
+			path: "../../../assets/fonts/inter-latin.woff2",
 			weight: "100 900",
 			style: "normal",
 		},
@@ -128,7 +128,7 @@ export default function RootLayout({
 			<body className="min-h-screen bg-background text-foreground">
 				<a
 					href="#main"
-					className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[200] focus:rounded-xl focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
+					className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-200 focus:rounded-xl focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
 				>
 					Skip to main content
 				</a>
