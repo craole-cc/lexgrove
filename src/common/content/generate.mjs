@@ -686,10 +686,7 @@ const collectionsTs = [
 // ---- Emit: generated/index.ts ------------------------------------------------
 
 const langImports = codes
-	.map(
-		(c) =>
-			`import ${c}Json from "../../../../assets/content/languages/${c}.json";`,
-	)
+	.map((c) => `import ${c}Json from "#assets/content/languages/${c}.json";`)
 	.join("\n");
 const translationsRecord = codes
 	.map((c) => `\t${c}: ${c}Json as unknown as Record<string, string>,`)
@@ -699,10 +696,10 @@ const indexTs = `${HEADER}
 
 import type { CoreWordEntry, LanguageCode, WordEntry } from "./types";
 import { COLLECTIONS } from "./collections";
-import phrasalJson from "../../../../assets/content/words/phrasal.json";
-import vocabJson from "../../../../assets/content/words/vocab.json";
-import idiomsJson from "../../../../assets/content/words/idioms.json";
-import registryJson from "../../../../assets/content/languages/registry.json";
+import phrasalJson from "#assets/content/words/phrasal.json";
+import vocabJson from "#assets/content/words/vocab.json";
+import idiomsJson from "#assets/content/words/idioms.json";
+import registryJson from "#assets/content/languages/registry.json";
 ${langImports}
 
 export { COLLECTIONS };

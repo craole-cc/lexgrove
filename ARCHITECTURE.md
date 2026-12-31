@@ -124,7 +124,8 @@ src/
 ```
 
 - **`assets/`** — the only place visual values and content are authored
-  (TOML styles; JSON content with per-group schemas).
+  (TOML styles; JSON content with per-group schemas). Code reaches it through the root-defined `#assets/*` imports map in `package.json`, not by counting `../` segments. (`src/next/app/layout.tsx` fonts are
+  the exception: `next/font/local` only accepts filesystem-relative paths.)
 - **`database/`** — canonical Postgres DDL + generated catalogue seed
   (`seed.sql`, applied by the data-only runner `apply-seed.mjs` over
   `DATABASE_URL`). See decision #1 for the local-first rationale; apply

@@ -2,6 +2,9 @@
 	"name": "lexgrove",
 	"version": "1.0.0",
 	"private": true,
+	"imports": {
+		"#assets/*": "./assets/*"
+	},
 	"description": "Lexgrove — grow your words: vocabulary learning with spaced repetition.",
 	"repository": {
 		"type": "git",
