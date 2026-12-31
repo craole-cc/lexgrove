@@ -25,9 +25,9 @@ import {
 	Select,
 	Textarea,
 } from "@/components/ui/controls";
-import { ALL_WORDS } from "@/lib/data/content";
+import { ALL_WORDS } from "@/content/generated";
 import { useStore } from "@/lib/store";
-import type { Cefr, WordEntry } from "@/lib/types";
+import type { Cefr, WordEntry } from "@/content/generated/types";
 import { cn, slugify } from "@/lib/utils";
 import { adminWordSchema, validateCsvRow } from "@/lib/validation";
 
@@ -96,7 +96,7 @@ export function AdminClient() {
 		addCustomWord,
 		updateCustomWord,
 		deleteWord,
-		addCustomDeck,
+		addCustomCollection,
 	} = useStore();
 	const [search, setSearch] = useState("");
 	const [form, setForm] = useState({ ...emptyForm });
@@ -105,11 +105,11 @@ export function AdminClient() {
 	const [deleteTarget, setDeleteTarget] = useState<WordEntry | null>(null);
 	const [csvText, setCsvText] = useState("");
 	const [csvRows, setCsvRows] = useState<CsvRow[]>([]);
-	const [deckName, setDeckName] = useState("");
-	const [deckDesc, setDeckDesc] = useState("");
-	const [deckCategory, setDeckCategory] = useState("Phrasal verbs");
-	const [deckSearch, setDeckSearch] = useState("");
-	const [deckWordIds, setDeckWordIds] = useState<string[]>([]);
+	const [collectionName, setCollectionName] = useState("");
+	const [collectionDesc, setCollectionDesc] = useState("");
+	const [collectionCategory, setCollectionCategory] = useState("Phrasal verbs");
+	const [collectionSearch, setCollectionSearch] = useState("");
+	const [collectionWordIds, setCollectionWordIds] = useState<string[]>([]);
 
 	const adminWords = useMemo(() => {
 		const custom = new Map(state.customWords.map((w) => [w.id, w]));
@@ -320,36 +320,36 @@ export function AdminClient() {
 		setCsvText("");
 	}
 
-	function saveDeck(e: React.FormEvent) {
+	function saveCollection(e: React.FormEvent) {
 		e.preventDefault();
-		if (deckName.trim().length < 2) {
-			toast.error("Give your deck a name.");
+		if (collectionName.trim().length < 2) {
+			toast.error("Give your collection a name.");
 			return;
 		}
-		if (!deckWordIds.length) {
-			toast.error("Add at least one word to the deck.");
+		if (!collectionWordIds.length) {
+			toast.error("Add at least one word to the collection.");
 			return;
 		}
-		addCustomDeck({
-			id: `custom-${slugify(deckName)}-${Date.now().toString().slice(-4)}`,
-			name: deckName.trim(),
-			description: deckDesc.trim() || "Custom admin deck.",
-			category: deckCategory,
-			wordIds: deckWordIds,
+		addCustomCollection({
+			id: `custom-${slugify(collectionName)}-${Date.now().toString().slice(-4)}`,
+			name: collectionName.trim(),
+			description: collectionDesc.trim() || "Custom admin collection.",
+			category: collectionCategory,
+			wordIds: collectionWordIds,
 			icon: "BookOpen",
 		});
 		toast.success(
-			`Deck “${deckName.trim()}” created with ${deckWordIds.length} words.`,
+			`Collection “${collectionName.trim()}” created with ${collectionWordIds.length} words.`,
 		);
-		setDeckName("");
-		setDeckDesc("");
-		setDeckWordIds([]);
+		setCollectionName("");
+		setCollectionDesc("");
+		setCollectionWordIds([]);
 	}
 
-	const deckHits = deckSearch.trim()
+	const collectionHits = collectionSearch.trim()
 		? adminWords
 				.filter((w) =>
-					w.headword.toLowerCase().includes(deckSearch.toLowerCase()),
+					w.headword.toLowerCase().includes(collectionSearch.toLowerCase()),
 				)
 				.slice(0, 6)
 		: [];
@@ -685,38 +685,44 @@ export function AdminClient() {
 			</div>
 
 			<section
-				aria-labelledby="deck-heading"
+				aria-labelledby="collection-heading"
 				className="mt-4 rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)]"
 			>
-				<h2 id="deck-heading" className="font-display text-xl font-semibold">
-					Create a deck
+				<h2
+					id="collection-heading"
+					className="font-display text-xl font-semibold"
+				>
+					Create a collection
 				</h2>
-				<form onSubmit={saveDeck} className="mt-4 grid gap-4 lg:grid-cols-2">
+				<form
+					onSubmit={saveCollection}
+					className="mt-4 grid gap-4 lg:grid-cols-2"
+				>
 					<div className="space-y-3">
 						<div>
-							<Label htmlFor="deck-name">Deck name</Label>
+							<Label htmlFor="collection-name">Collection name</Label>
 							<Input
-								id="deck-name"
-								value={deckName}
-								onChange={(e) => setDeckName(e.target.value)}
-								placeholder="My exam deck"
+								id="collection-name"
+								value={collectionName}
+								onChange={(e) => setCollectionName(e.target.value)}
+								placeholder="My exam collection"
 							/>
 						</div>
 						<div>
-							<Label htmlFor="deck-desc">Description</Label>
+							<Label htmlFor="collection-desc">Description</Label>
 							<Input
-								id="deck-desc"
-								value={deckDesc}
-								onChange={(e) => setDeckDesc(e.target.value)}
+								id="collection-desc"
+								value={collectionDesc}
+								onChange={(e) => setCollectionDesc(e.target.value)}
 								placeholder="Who is it for?"
 							/>
 						</div>
 						<div>
-							<Label htmlFor="deck-cat">Category</Label>
+							<Label htmlFor="collection-cat">Category</Label>
 							<Select
-								id="deck-cat"
-								value={deckCategory}
-								onChange={(e) => setDeckCategory(e.target.value)}
+								id="collection-cat"
+								value={collectionCategory}
+								onChange={(e) => setCollectionCategory(e.target.value)}
 							>
 								{[
 									"Phrasal verbs",
@@ -732,18 +738,18 @@ export function AdminClient() {
 						</div>
 					</div>
 					<div>
-						<Label htmlFor="deck-search">
-							Add words ({deckWordIds.length} selected)
+						<Label htmlFor="collection-search">
+							Add words ({collectionWordIds.length} selected)
 						</Label>
 						<Input
-							id="deck-search"
-							value={deckSearch}
-							onChange={(e) => setDeckSearch(e.target.value)}
+							id="collection-search"
+							value={collectionSearch}
+							onChange={(e) => setCollectionSearch(e.target.value)}
 							placeholder="Search to add a word…"
 						/>
-						{deckHits.length ? (
+						{collectionHits.length ? (
 							<ul className="mt-2 space-y-1.5">
-								{deckHits.map((w) => (
+								{collectionHits.map((w) => (
 									<li
 										key={w.id}
 										className="flex items-center justify-between rounded-lg bg-muted px-3 py-2 text-sm"
@@ -754,7 +760,7 @@ export function AdminClient() {
 												{w.definition}
 											</span>
 										</span>
-										{deckWordIds.includes(w.id) ? (
+										{collectionWordIds.includes(w.id) ? (
 											<Badge>Added</Badge>
 										) : (
 											<Button
@@ -762,7 +768,7 @@ export function AdminClient() {
 												variant="secondary"
 												type="button"
 												onClick={() =>
-													setDeckWordIds((prev) => [...prev, w.id])
+													setCollectionWordIds((prev) => [...prev, w.id])
 												}
 											>
 												Add
@@ -772,19 +778,21 @@ export function AdminClient() {
 								))}
 							</ul>
 						) : null}
-						{deckWordIds.length ? (
+						{collectionWordIds.length ? (
 							<div className="mt-2 flex flex-wrap gap-1.5">
-								{deckWordIds.map((id) => {
+								{collectionWordIds.map((id) => {
 									const w = adminWords.find((x) => x.id === id);
 									return w ? (
 										<button
 											key={id}
 											type="button"
 											onClick={() =>
-												setDeckWordIds((prev) => prev.filter((x) => x !== id))
+												setCollectionWordIds((prev) =>
+													prev.filter((x) => x !== id),
+												)
 											}
 											className="rounded-full bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground"
-											aria-label={`Remove ${w.headword} from deck`}
+											aria-label={`Remove ${w.headword} from collection`}
 										>
 											{w.headword} ×
 										</button>
@@ -793,10 +801,10 @@ export function AdminClient() {
 							</div>
 						) : null}
 						<Button className="mt-4" type="submit">
-							<Plus aria-hidden /> Create deck
+							<Plus aria-hidden /> Create collection
 						</Button>
 						<p className="mt-2 text-xs text-muted-foreground">
-							Custom decks appear in the library immediately.
+							Custom collections appear in the library immediately.
 						</p>
 					</div>
 				</form>

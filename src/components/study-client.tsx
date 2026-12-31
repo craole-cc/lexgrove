@@ -24,7 +24,8 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { Badge } from "@/components/ui/card";
 import { Input } from "@/components/ui/controls";
 import { answersMatch, isClose } from "@/lib/answers";
-import { LANGUAGES } from "@/lib/data/content";
+import { LANGUAGES } from "@/content/generated";
+import type { LanguageCode } from "@/content/generated/types";
 import {
 	blankOutExample,
 	buildCards,
@@ -37,8 +38,9 @@ import {
 } from "@/lib/session";
 import { newWordState, schedule } from "@/lib/srs";
 import { LAST_SESSION_KEY } from "@/lib/storage";
-import { useAllDecks, useAllWords, useStore } from "@/lib/store";
-import type { Rating, WordEntry } from "@/lib/types";
+import { useAllCollections, useAllWords, useStore } from "@/lib/store";
+import type { Rating } from "@/lib/types";
+import type { WordEntry } from "@/content/generated/types";
 import { cn } from "@/lib/utils";
 
 const ROUND_TYPES = [
@@ -57,7 +59,12 @@ function Confetti() {
 				left: (i * 37.7) % 100,
 				delay: (i % 10) * 0.12,
 				duration: 2.2 + (i % 7) * 0.25,
-				color: ["var(--primary)", "var(--accent)", "#f59e0b", "#15803d"][i % 4],
+				color: [
+					"var(--primary)",
+					"var(--accent)",
+					"var(--chart-2)",
+					"var(--chart-5)",
+				][i % 4],
 				rotate: (i * 47) % 360,
 				size: 7 + (i % 4) * 3,
 			})),
@@ -131,12 +138,12 @@ type KeyboardRef = {
 
 export function StudyClient() {
 	const words = useAllWords();
-	const decks = useAllDecks();
+	const collections = useAllCollections();
 	const { profile, state, recordReview, completeSession } = useStore();
 	const search = useSearchParams();
 	const router = useRouter();
 
-	const deckParam = search.get("deck");
+	const collectionParam = search.get("collection") ?? search.get("deck");
 	const wordsParam = search.get("words");
 	const sourceParam = search.get("source");
 
@@ -222,13 +229,20 @@ export function StudyClient() {
 
 	const duePool = useMemo(() => {
 		if (wordsParam) return wordsParam.split(",").filter(Boolean);
-		if (deckParam) {
-			const d = decks.find((x) => x.id === deckParam);
+		if (collectionParam) {
+			const d = collections.find((x) => x.id === collectionParam);
 			return d?.wordIds ?? [];
 		}
-		if (sourceParam === "mydeck") return state.myDeck;
+		if (sourceParam === "mycollection" || sourceParam === "mydeck")
+			return state.myCollection;
 		return undefined;
-	}, [wordsParam, deckParam, sourceParam, decks, state.myDeck]);
+	}, [
+		wordsParam,
+		collectionParam,
+		sourceParam,
+		collections,
+		state.myCollection,
+	]);
 
 	const previewWords = useMemo(() => {
 		if (!profile) return [];
@@ -580,7 +594,8 @@ export function StudyClient() {
 	}
 
 	if (!current || !currentWord) {
-		const recommended = decks.find((d) => d.goal === profile.goal) ?? decks[1];
+		const recommended =
+			collections.find((d) => d.goal === profile.goal) ?? collections[1];
 		return (
 			<div className="mx-auto max-w-3xl py-6">
 				<div className="flex items-center justify-between gap-3">
@@ -600,7 +615,7 @@ export function StudyClient() {
 						) : (
 							<WifiOff className="size-3.5" aria-hidden />
 						)}
-						{online ? "Online" : "Offline — deck cached"}
+						{online ? "Online" : "Offline — collection cached"}
 					</span>
 				</div>
 				<p className="mt-2 text-muted-foreground">
@@ -634,18 +649,20 @@ export function StudyClient() {
 						</Button>
 					</div>
 					<div className="space-y-3">
-						{state.myDeck.length ? (
+						{state.myCollection.length ? (
 							<button
 								type="button"
 								onClick={() =>
-									startSession(words.filter((w) => state.myDeck.includes(w.id)))
+									startSession(
+										words.filter((w) => state.myCollection.includes(w.id)),
+									)
 								}
 								className="flex min-h-11 w-full items-center justify-between rounded-2xl border border-border bg-card px-4 py-3 text-left shadow-[var(--shadow-soft)] hover:border-primary"
 							>
 								<span>
-									<strong>My Deck</strong>{" "}
+									<strong>My Collection</strong>{" "}
 									<span className="text-sm text-muted-foreground">
-										· {state.myDeck.length} saved words
+										· {state.myCollection.length} saved words
 									</span>
 								</span>
 								<ArrowRight className="size-4" aria-hidden />
@@ -656,7 +673,7 @@ export function StudyClient() {
 								className="flex min-h-11 items-center justify-between rounded-2xl border border-dashed border-border bg-card px-4 py-3 hover:border-primary"
 							>
 								<span>
-									<strong>My Deck is empty</strong>{" "}
+									<strong>My Collection is empty</strong>{" "}
 									<span className="text-sm text-muted-foreground">
 										· add words in the library
 									</span>
@@ -828,9 +845,16 @@ export function StudyClient() {
 											{word.definition}
 										</p>
 										<p className="mt-3 max-w-md italic">“{word.examples[0]}”</p>
-										{word.translations[profile.nativeLanguage] ? (
+										{word.translations[
+											profile.nativeLanguage as LanguageCode
+										] ? (
 											<p className="mt-2 text-sm opacity-90">
-												{langLabel}: {word.translations[profile.nativeLanguage]}
+												{langLabel}:{" "}
+												{
+													word.translations[
+														profile.nativeLanguage as LanguageCode
+													]
+												}
 											</p>
 										) : null}
 										<p className="mt-3 max-w-md text-xs opacity-80">

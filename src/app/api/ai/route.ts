@@ -4,8 +4,8 @@ import {
 	fallbackExplain,
 	fallbackExtraExample,
 	fallbackSentence,
-} from "@/lib/ai-fallback";
-import type { WordEntry } from "@/lib/types";
+} from "@/content/fallback";
+import type { WordEntry } from "@/content/generated/types";
 import { aiRequestSchema } from "@/lib/validation";
 
 const hits = new Map<string, { count: number; resetAt: number }>();

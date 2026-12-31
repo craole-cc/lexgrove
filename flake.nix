@@ -99,6 +99,14 @@
               global.excludes = [
                 "pnpm-lock.yaml"
                 "next-env.d.ts"
+                #? Layer-separation generated artifacts are byte-compared
+                #? by generator --check freshness; never format-write them.
+                "src/styles/generated.css"
+                "src/content/generated/types.ts"
+                "src/content/generated/collections.ts"
+                "src/content/generated/index.ts"
+                "src/styles/generated-accents.ts"
+                "src/styles/generated-colors.ts"
               ];
               formatter = {
                 biome = {
@@ -195,7 +203,7 @@
           pnpmDeps = fetchPnpmDeps {
             inherit pname src pnpm;
             fetcherVersion = 5;
-            hash = "sha256-X+Iz63SvePStNsSScz4jl/qDNw7E0GWfHNWKNmQww1c=";
+            hash = "sha256-VEILbJjCG8IOcDlJkA/lyK2YfqOgO4eR4rS4f32G1pQ=";
             # Keep the fetcher's memory bounded: `pnpm install --force` holds
             # many tarballs in memory at once and OOMs on small builders.
             # pnpm 12 removed --fetch-retries; keep only the concurrency bound.

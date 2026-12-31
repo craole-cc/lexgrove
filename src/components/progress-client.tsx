@@ -18,10 +18,10 @@ import { ACHIEVEMENTS, achievementById } from "@/lib/achievements";
 import {
 	activitySeries,
 	masteryCounts,
-	perDeckMastery,
+	perCollectionMastery,
 	retentionRate,
 } from "@/lib/stats";
-import { useAllDecks, useAllWords, useStore } from "@/lib/store";
+import { useAllCollections, useAllWords, useStore } from "@/lib/store";
 
 function achievementIcon() {
 	return <Trophy className="size-7" aria-hidden />;
@@ -30,7 +30,7 @@ function achievementIcon() {
 export function ProgressClient() {
 	const { profile, state, streak } = useStore();
 	const words = useAllWords();
-	const decks = useAllDecks();
+	const collections = useAllCollections();
 	if (!profile) return null;
 	const tz = profile.timezone;
 	const mastery = masteryCounts(
@@ -43,10 +43,12 @@ export function ProgressClient() {
 	const touched = mastery.total;
 	const retention = retentionRate(state.reviews);
 	const series = activitySeries(state.reviews, tz, 30);
-	const perDeck = perDeckMastery(
+	const perCollection = perCollectionMastery(
 		[
-			...decks,
-			...state.customDecks.filter((d) => !decks.some((b) => b.id === d.id)),
+			...collections,
+			...state.customCollections.filter(
+				(d) => !collections.some((b) => b.id === d.id),
+			),
 		],
 		words,
 		state.wordStates,
@@ -176,27 +178,30 @@ export function ProgressClient() {
 			</div>
 
 			<section
-				aria-labelledby="decks-heading"
+				aria-labelledby="collections-heading"
 				className="mt-4 rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-soft)]"
 			>
-				<h2 id="decks-heading" className="font-display text-lg font-semibold">
-					Mastery by deck
+				<h2
+					id="collections-heading"
+					className="font-display text-lg font-semibold"
+				>
+					Mastery by collection
 				</h2>
 				<div className="mt-3 space-y-3">
-					{perDeck.map(({ deck, counts, pct, total }) => (
+					{perCollection.map(({ collection, counts, pct, total }) => (
 						<div
-							key={deck.id}
+							key={collection.id}
 							className="grid items-center gap-2 sm:grid-cols-[220px_1fr_auto]"
 						>
 							<Link
 								href={`/library`}
 								className="font-medium hover:text-primary"
 							>
-								{deck.name}
+								{collection.name}
 							</Link>
 							<Progress
 								value={pct}
-								aria-label={`${deck.name} ${pct}% mastered or reviewing`}
+								aria-label={`${collection.name} ${pct}% mastered or reviewing`}
 							/>
 							<span className="text-sm text-muted-foreground">
 								{counts.mastered} mastered · {counts.review} review ·{" "}
@@ -307,7 +312,7 @@ export function ProgressClient() {
 						{[...state.reviews]
 							.slice(-10)
 							.reverse()
-							.map((r, _i) => {
+							.map((r) => {
 								const w = words.find((x) => x.id === r.wordId);
 								return (
 									<li

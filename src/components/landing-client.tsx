@@ -23,7 +23,7 @@ import {
 	AccordionItem,
 	AccordionTrigger,
 } from "@/components/ui/controls";
-import { CONTENT_COUNTS } from "@/lib/data/content";
+import { CONTENT_COUNTS } from "@/content/generated";
 import { FEATURES } from "@/lib/features";
 import { cn } from "@/lib/utils";
 
@@ -42,7 +42,7 @@ const FAQS = [
 	],
 	[
 		"Can I study offline?",
-		"Yes. Open a deck once while online and your study session is cached. In the installed app (PWA) Lexgrove also works fully offline, and your progress syncs when you are back online in Supabase mode.",
+		"Yes. Open a collection once while online and your study session is cached. In the installed app (PWA) Lexgrove also works fully offline, and your progress syncs when you are back online in Supabase mode.",
 	],
 	[
 		"Is there an app for my phone?",
@@ -251,7 +251,7 @@ export function LandingClient() {
 						{
 							n: "1",
 							icon: Layers,
-							title: "Pick your deck",
+							title: "Pick your collection",
 							text: "Choose by goal — exams, work, travel or general English — and by level from A1 to C1. Over 580 phrases, each with audio, examples and translations in 8 languages.",
 						},
 						{
@@ -392,12 +392,12 @@ export function LandingClient() {
 						{
 							icon: Trophy,
 							t: "Progress you can see",
-							d: "Streaks, heatmaps, 30-day charts, per-deck mastery and achievement badges — proof you are improving, especially on the days motivation dips.",
+							d: "Streaks, heatmaps, 30-day charts, per-collection mastery and achievement badges — proof you are improving, especially on the days motivation dips.",
 						},
 						{
 							icon: Sparkles,
 							t: "Offline & on any device",
-							d: "Install Lexgrove as an app, cache a deck, and study on the bus. Large tap targets and full keyboard support make sessions comfortable one-handed.",
+							d: "Install Lexgrove as an app, cache a collection, and study on the bus. Large tap targets and full keyboard support make sessions comfortable one-handed.",
 						},
 					].map((f, i) => (
 						<Reveal key={f.t} delay={i * 0.08}>
@@ -509,7 +509,7 @@ export function LandingClient() {
 									"Everything in Free",
 									"Unlimited AI Coach practice",
 									"Advanced statistics & exports",
-									"Offline downloads for every deck",
+									"Offline downloads for every collection",
 									"Priority support",
 								].map((t) => (
 									<li key={t} className="flex gap-2">
@@ -566,8 +566,8 @@ export function LandingClient() {
 							Your next 5 minutes could change your English.
 						</h2>
 						<p className="relative mx-auto mt-3 max-w-xl opacity-90">
-							Take the placement test, get your personal deck, and review your
-							first cards today.
+							Take the placement test, get your personal collection, and review
+							your first cards today.
 						</p>
 						<div className="relative mt-6 flex flex-wrap justify-center gap-3">
 							<Link

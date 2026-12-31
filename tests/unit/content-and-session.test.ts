@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { fallbackCorrect, fallbackSentence } from "@/lib/ai-fallback";
+import { fallbackCorrect, fallbackSentence } from "@/content/fallback";
 import { hashString, seededShuffle } from "@/lib/answers";
-import { ALL_WORDS, CONTENT_COUNTS, DECKS, wordById } from "@/lib/data/content";
+import {
+	ALL_WORDS,
+	CONTENT_COUNTS,
+	COLLECTIONS,
+	wordById,
+} from "@/content/generated";
 import { estimateLevel, PLACEMENT } from "@/lib/placement";
 import {
 	blankOutExample,
@@ -43,9 +48,9 @@ describe("bundled learning content", () => {
 		expect(wordById("come-up-with")).toBeTruthy();
 	});
 
-	it("decks reference real words", () => {
+	it("collections reference real words", () => {
 		const ids = new Set(ALL_WORDS.map((w) => w.id));
-		for (const d of DECKS)
+		for (const d of COLLECTIONS)
 			for (const id of d.wordIds) expect(ids.has(id)).toBe(true);
 	});
 });

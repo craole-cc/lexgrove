@@ -16,9 +16,9 @@ import { toast } from "sonner";
 import { AuthGuard } from "@/components/nav";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/controls";
-import { LANGUAGES } from "@/lib/data/content";
+import { LANGUAGES } from "@/content/generated";
 import { useStore } from "@/lib/store";
-import type { Cefr } from "@/lib/types";
+import type { Cefr } from "@/content/generated/types";
 import { cn } from "@/lib/utils";
 import { onboardingSchema } from "@/lib/validation";
 
@@ -156,7 +156,7 @@ function OnboardingInner() {
 			dailyMinutes,
 			onboarded: true,
 		});
-		toast.success("Your personal deck is ready.");
+		toast.success("Your personal collection is ready.");
 		router.push("/dashboard");
 	}
 
@@ -337,7 +337,8 @@ function OnboardingInner() {
 					{step > 0 ? "Back" : "Skip for now"}
 				</Button>
 				<Button onClick={next} disabled={!canContinue}>
-					{step === 3 ? "Build my deck" : "Continue"} <ArrowRight aria-hidden />
+					{step === 3 ? "Build my collection" : "Continue"}{" "}
+					<ArrowRight aria-hidden />
 				</Button>
 			</div>
 		</main>

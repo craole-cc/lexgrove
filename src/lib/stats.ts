@@ -1,6 +1,7 @@
 import { masteryBand } from "./srs";
 import { dayKey, lastNDays } from "./streak";
-import type { Deck, ReviewLog, UserWordState, WordEntry } from "./types";
+import type { ReviewLog, UserWordState } from "./types";
+import type { Collection, WordEntry } from "@/content/generated/types";
 
 export interface MasteryCounts {
 	new: number;
@@ -80,34 +81,36 @@ export function heatmapDays(
 	return keys.map((k) => ({ day: k, count: counts.get(k) ?? 0 }));
 }
 
-export function perDeckMastery(
-	decks: Deck[],
+export function perCollectionMastery(
+	collections: Collection[],
 	words: WordEntry[],
 	states: Record<string, UserWordState>,
 	known: string[],
 ) {
 	const byId = new Map(words.map((w) => [w.id, w]));
-	return decks.map((deck) => {
-		const deckWords = deck.wordIds
+	return collections.map((collection) => {
+		const collectionWords = collection.wordIds
 			.map((id) => byId.get(id))
 			.filter(Boolean) as WordEntry[];
-		const counts = masteryCounts(deckWords, states, known);
-		const pct = deckWords.length
-			? Math.round(((counts.mastered + counts.review) / deckWords.length) * 100)
+		const counts = masteryCounts(collectionWords, states, known);
+		const pct = collectionWords.length
+			? Math.round(
+					((counts.mastered + counts.review) / collectionWords.length) * 100,
+				)
 			: 0;
-		return { deck, counts, pct, total: deckWords.length };
+		return { collection, counts, pct, total: collectionWords.length };
 	});
 }
 
-export function recommendedDeck(
-	decks: Deck[],
+export function recommendedCollection(
+	collections: Collection[],
 	level: string,
 	goal: string,
-): Deck | undefined {
+): Collection | undefined {
 	return (
-		decks.find((d) => d.goal === goal && d.cefr === level) ??
-		decks.find((d) => d.goal === goal) ??
-		decks.find((d) => d.cefr === level) ??
-		decks[0]
+		collections.find((d) => d.goal === goal && d.cefr === level) ??
+		collections.find((d) => d.goal === goal) ??
+		collections.find((d) => d.cefr === level) ??
+		collections[0]
 	);
 }

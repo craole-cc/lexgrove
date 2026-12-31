@@ -19,11 +19,11 @@ import { PageHeader, SpeakButton } from "@/components/shared";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/card";
 import { hashString, seededShuffle } from "@/lib/answers";
-import { verbAndParticle } from "@/lib/data/content";
+import { verbAndParticle } from "@/content/generated";
 import { blankOutExample, distractorDefinitions } from "@/lib/session";
 import { useAllWords, useStore } from "@/lib/store";
 import { dayKey } from "@/lib/streak";
-import type { WordEntry } from "@/lib/types";
+import type { WordEntry } from "@/content/generated/types";
 import { cn } from "@/lib/utils";
 
 type Mode = "hub" | "speed" | "builder" | "daily";

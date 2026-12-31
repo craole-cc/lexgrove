@@ -1,0 +1,43 @@
+# assets/styles/color/accents.toml
+#
+# User-selectable accent colors. An accent replaces the theme's --primary
+# and --ring. The generator emits a [data-accent="<name>"] block per
+# accent in src/styles/generated.css; runtime application consolidates
+# into src/styles/theme.ts in a later phase. Until then, the ACCENTS
+# list in src/components/settings-client.tsx mirrors this file for the
+# settings picker UI -- keep the two in sync when adding an accent.
+
+[[accent]]
+name = "grove-green"
+label = "Grove Green"
+primary = "#3F7D4A"
+
+[[accent]]
+name = "terracotta"
+label = "Terracotta"
+primary = "#c2410c"
+
+[[accent]]
+name = "forest"
+label = "Forest"
+primary = "#15803d"
+
+[[accent]]
+name = "ocean"
+label = "Ocean"
+primary = "#0369a1"
+
+[[accent]]
+name = "berry"
+label = "Berry"
+primary = "#9d174d"
+
+[[accent]]
+name = "amber"
+label = "Amber"
+primary = "#b45309"
+
+[[accent]]
+name = "teal"
+label = "Teal"
+primary = "#0f766e"

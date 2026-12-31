@@ -1,71 +1,9 @@
-/** Tailwind CSS v4 — CSS-variable theming. Accent variables are overridden at runtime from Settings. */
+/** Tailwind CSS v4 — CSS-variable theming. Theme variables are generated
+ * from assets/styles/ by src/styles/generate.mjs (src/styles/generated.css);
+ * accent variables are overridden at runtime from Settings. */
 @import "tailwindcss" source(none);
+@import "../styles/generated.css";
 @source "../**/*.{ts,tsx}";
-
-@theme {
-	--font-sans: var(--font-inter), ui-sans-system, system-ui, sans-serif;
-	--font-display: var(--font-fraunces), ui-serif, Georgia, serif;
-	--radius-xl: 1rem;
-}
-
-@theme inline {
-	--color-background: var(--background);
-	--color-foreground: var(--foreground);
-	--color-card: var(--card);
-	--color-card-foreground: var(--card-foreground);
-	--color-muted: var(--muted);
-	--color-muted-foreground: var(--muted-foreground);
-	--color-primary: var(--primary);
-	--color-primary-foreground: var(--primary-foreground);
-	--color-accent: var(--accent);
-	--color-accent-foreground: var(--accent-foreground);
-	--color-border: var(--border);
-	--color-ring: var(--ring);
-	--color-success: var(--success);
-	--color-warning: var(--warning);
-	--color-destructive: var(--destructive);
-	--shadow-soft: var(--shadow-soft);
-}
-
-:root {
-	--background: #f6f1e3;
-	--foreground: #1e3325;
-	--card: #fffdf6;
-	--card-foreground: #1e3325;
-	--muted: #efe7d2;
-	--muted-foreground: #5f7261;
-	--primary: #3f7d4a;
-	--primary-foreground: #ffffff;
-	--accent: #efd9a7;
-	--accent-foreground: #6e4e0e;
-	--border: rgba(30, 51, 37, 0.14);
-	--ring: #3f7d4a;
-	--success: #2e7d52;
-	--warning: #b45309;
-	--destructive: #b91c1c;
-	--radius: 0.9rem;
-	--shadow-soft: 0 8px 30px rgb(30 51 37 / 0.1);
-	color-scheme: only light;
-}
-.dark {
-	--background: #0b1d13;
-	--foreground: #f1ebd8;
-	--card: #10261a;
-	--card-foreground: #f1ebd8;
-	--muted: #173324;
-	--muted-foreground: #a9c0a6;
-	--primary: #8cc084;
-	--primary-foreground: #0b1d13;
-	--accent: #e5b85c;
-	--accent-foreground: #231803;
-	--border: rgba(241, 235, 216, 0.13);
-	--ring: #8cc084;
-	--success: #6fbf73;
-	--warning: #e5b85c;
-	--destructive: #f87171;
-	--shadow-soft: 0 8px 30px rgb(0 0 0 / 0.35);
-	color-scheme: only dark;
-}
 
 html {
 	scroll-behavior: smooth;

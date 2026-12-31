@@ -1,0 +1,15 @@
+{
+	"id": "phrasal-b1b2",
+	"name": "Phrasal Verbs for Real Life B1–B2",
+	"description": "Put off, come up with, get through — the verbs behind natural English.",
+	"category": "Phrasal verbs",
+	"icon": "Zap",
+	"cefr": "B2",
+	"order": 2,
+	"any": [
+		{
+			"type": "phrasal",
+			"cefr": ["B1", "B2"]
+		}
+	]
+}

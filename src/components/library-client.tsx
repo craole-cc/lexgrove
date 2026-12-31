@@ -24,9 +24,10 @@ import {
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Badge } from "@/components/ui/card";
 import { Input, Label, Select } from "@/components/ui/controls";
-import { DECKS, LANGUAGES } from "@/lib/data/content";
+import { COLLECTIONS, LANGUAGES } from "@/content/generated";
+import type { LanguageCode } from "@/content/generated/types";
 import { useAllWords, useStore } from "@/lib/store";
-import type { WordEntry } from "@/lib/types";
+import type { WordEntry } from "@/content/generated/types";
 import { cn } from "@/lib/utils";
 
 const CATEGORIES = [
@@ -39,18 +40,18 @@ const CATEGORIES = [
 	"Everyday collocations",
 ] as const;
 
-function deckIcon() {
+function collectionIcon() {
 	return <BookOpen className="size-5" aria-hidden />;
 }
 
 interface WordCardProps {
 	w: WordEntry;
 	query: string;
-	inDeck: boolean;
+	inCollection: boolean;
 	known: boolean;
 	nativeLang: string;
 	langLabel: string;
-	onToggleDeck: (wordId: string) => void;
+	onToggleCollection: (wordId: string) => void;
 	onMarkKnown: (wordId: string) => void;
 	requireAuth: (next: string) => boolean;
 }
@@ -58,11 +59,11 @@ interface WordCardProps {
 function WordCard({
 	w,
 	query,
-	inDeck,
+	inCollection,
 	known,
 	nativeLang,
 	langLabel,
-	onToggleDeck,
+	onToggleCollection,
 	onMarkKnown,
 	requireAuth,
 }: WordCardProps) {
@@ -99,10 +100,10 @@ function WordCard({
 			<p className="mt-3 flex-1 text-sm leading-relaxed">
 				<Highlighted text={w.definition} query={query} />
 			</p>
-			{w.translations[nativeLang] ? (
+			{w.translations[nativeLang as LanguageCode] ? (
 				<p className="mt-2 text-sm">
 					<span className="text-muted-foreground">{langLabel}: </span>
-					<strong>{w.translations[nativeLang]}</strong>
+					<strong>{w.translations[nativeLang as LanguageCode]}</strong>
 				</p>
 			) : null}
 			<p className="mt-2 line-clamp-2 text-sm italic text-muted-foreground">
@@ -111,16 +112,24 @@ function WordCard({
 			<div className="mt-4 flex flex-wrap gap-2">
 				<Button
 					size="sm"
-					variant={inDeck ? "accent" : "secondary"}
+					variant={inCollection ? "accent" : "secondary"}
 					onClick={() => {
 						if (!requireAuth(`/library/${w.id}`)) return;
-						onToggleDeck(w.id);
-						toast.success(inDeck ? "Removed from My Deck" : "Added to My Deck");
+						onToggleCollection(w.id);
+						toast.success(
+							inCollection
+								? "Removed from My Collection"
+								: "Added to My Collection",
+						);
 					}}
-					aria-pressed={inDeck}
+					aria-pressed={inCollection}
 				>
-					{inDeck ? <BookmarkCheck aria-hidden /> : <Bookmark aria-hidden />}
-					{inDeck ? "In My Deck" : "Add"}
+					{inCollection ? (
+						<BookmarkCheck aria-hidden />
+					) : (
+						<Bookmark aria-hidden />
+					)}
+					{inCollection ? "In My Collection" : "Add"}
 				</Button>
 				<Button
 					size="sm"
@@ -155,11 +164,11 @@ export function LibraryClient({
 	initialQuery?: string;
 }) {
 	const words = useAllWords();
-	const { profile, state, toggleMyDeck, markKnown } = useStore();
+	const { profile, state, toggleMyCollection, markKnown } = useStore();
 	const router = useRouter();
 	const [query, setQuery] = useState(initialQuery);
 	const [category, setCategory] = useState<string>("All");
-	const [deckId, setDeckId] = useState<string>("");
+	const [collectionId, setCollectionId] = useState<string>("");
 	const [cefr, setCefr] = useState<string>("all");
 	const [pos, setPos] = useState<string>("all");
 	const [topic, setTopic] = useState<string>("all");
@@ -180,13 +189,13 @@ export function LibraryClient({
 
 	const filtered = useMemo(() => {
 		const q = query.trim().toLowerCase();
-		const deck = DECKS.find((d) => d.id === deckId);
+		const collection = COLLECTIONS.find((d) => d.id === collectionId);
 		return words.filter((w) => {
 			if (
-				deck &&
-				!deck.wordIds.includes(w.id) &&
-				!state.customDecks.some(
-					(d) => d.id === deckId && d.wordIds.includes(w.id),
+				collection &&
+				!collection.wordIds.includes(w.id) &&
+				!state.customCollections.some(
+					(d) => d.id === collectionId && d.wordIds.includes(w.id),
 				)
 			)
 				return false;
@@ -241,10 +250,19 @@ export function LibraryClient({
 				return false;
 			return true;
 		});
-	}, [words, query, category, deckId, cefr, pos, topic, state.customDecks]);
+	}, [
+		words,
+		query,
+		category,
+		collectionId,
+		cefr,
+		pos,
+		topic,
+		state.customCollections,
+	]);
 
-	const activeDeck = [...DECKS, ...state.customDecks].find(
-		(d) => d.id === deckId,
+	const activeCollection = [...COLLECTIONS, ...state.customCollections].find(
+		(d) => d.id === collectionId,
 	);
 
 	function requireAuth(next: string) {
@@ -259,14 +277,15 @@ export function LibraryClient({
 		<main className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
 			<PageHeader
 				title="Vocabulary library"
-				subtitle="Phrasal verbs, core words and idioms from A1 to C1 — with audio, examples and translations. Search instantly, filter by level, then add words to your personal deck."
+				subtitle="Phrasal verbs, core words and idioms from A1 to C1 — with audio, examples and translations. Search instantly, filter by level, then add words to your personal collection."
 			>
 				{profile ? (
 					<Link
-						href={`/study${state.myDeck.length ? "?source=mydeck" : ""}`}
+						href={`/study${state.myCollection.length ? "?source=mycollection" : ""}`}
 						className={buttonVariants()}
 					>
-						<Play aria-hidden /> Study My Deck ({state.myDeck.length})
+						<Play aria-hidden /> Study My Collection (
+						{state.myCollection.length})
 					</Link>
 				) : (
 					<Link href="/login?next=%2Fdashboard" className={buttonVariants()}>
@@ -275,25 +294,28 @@ export function LibraryClient({
 				)}
 			</PageHeader>
 
-			{/* Decks */}
-			<section aria-labelledby="decks-heading">
-				<h2 id="decks-heading" className="font-display text-xl font-semibold">
-					Decks
+			{/* Collections */}
+			<section aria-labelledby="collections-heading">
+				<h2
+					id="collections-heading"
+					className="font-display text-xl font-semibold"
+				>
+					Collections
 				</h2>
 				<div className="no-scrollbar mt-3 flex gap-3 overflow-x-auto pb-2">
 					{[
-						...DECKS,
-						...state.customDecks.filter(
-							(d) => !DECKS.some((b) => b.id === d.id),
+						...COLLECTIONS,
+						...state.customCollections.filter(
+							(d) => !COLLECTIONS.some((b) => b.id === d.id),
 						),
 					].map((d) => {
-						const active = deckId === d.id;
+						const active = collectionId === d.id;
 						return (
 							<button
 								key={d.id}
 								type="button"
 								aria-pressed={active}
-								onClick={() => setDeckId(active ? "" : d.id)}
+								onClick={() => setCollectionId(active ? "" : d.id)}
 								className={cn(
 									"min-w-56 shrink-0 rounded-2xl border p-4 text-left transition hover:border-primary min-h-11",
 									active
@@ -302,7 +324,7 @@ export function LibraryClient({
 								)}
 							>
 								<span className="flex items-center justify-between">
-									{deckIcon()}
+									{collectionIcon()}
 									<Badge>{d.wordIds.length} words</Badge>
 								</span>
 								<span className="mt-2 block font-semibold">{d.name}</span>
@@ -314,18 +336,23 @@ export function LibraryClient({
 						);
 					})}
 				</div>
-				{activeDeck ? (
+				{activeCollection ? (
 					<div className="mt-2 flex flex-wrap items-center gap-3 rounded-xl bg-muted px-4 py-3 text-sm">
 						<p className="flex-1">
-							<strong>{activeDeck.name}:</strong> {activeDeck.description}
+							<strong>{activeCollection.name}:</strong>{" "}
+							{activeCollection.description}
 						</p>
 						<Link
-							href={`/study?deck=${activeDeck.id}`}
+							href={`/study?collection=${activeCollection.id}`}
 							className={buttonVariants({ size: "sm" })}
 						>
-							<Play aria-hidden /> Study this deck
+							<Play aria-hidden /> Study this collection
 						</Link>
-						<Button size="sm" variant="ghost" onClick={() => setDeckId("")}>
+						<Button
+							size="sm"
+							variant="ghost"
+							onClick={() => setCollectionId("")}
+						>
 							Show all words
 						</Button>
 					</div>
@@ -395,7 +422,7 @@ export function LibraryClient({
 							aria-pressed={category === c}
 							onClick={() => {
 								setCategory(c);
-								setDeckId("");
+								setCollectionId("");
 							}}
 							className={cn(
 								"min-h-11 shrink-0 rounded-full px-4 text-sm font-medium transition",
@@ -467,10 +494,10 @@ export function LibraryClient({
 						for “<strong>{query}</strong>”
 					</>
 				) : null}
-				{activeDeck ? (
+				{activeCollection ? (
 					<>
 						{" "}
-						in <strong>{activeDeck.name}</strong>
+						in <strong>{activeCollection.name}</strong>
 					</>
 				) : null}
 			</p>
@@ -491,11 +518,11 @@ export function LibraryClient({
 							key={w.id}
 							w={w}
 							query={query}
-							inDeck={state.myDeck.includes(w.id)}
+							inCollection={state.myCollection.includes(w.id)}
 							known={state.knownWords.includes(w.id)}
 							nativeLang={nativeLang}
 							langLabel={langLabel}
-							onToggleDeck={toggleMyDeck}
+							onToggleCollection={toggleMyCollection}
 							onMarkKnown={markKnown}
 							requireAuth={requireAuth}
 						/>
@@ -517,8 +544,8 @@ export function LibraryClient({
 								</Link>
 								<p className="truncate text-sm text-muted-foreground">
 									<Highlighted text={w.definition} query={query} />
-									{w.translations[nativeLang]
-										? ` · ${langLabel}: ${w.translations[nativeLang]}`
+									{w.translations[nativeLang as LanguageCode]
+										? ` · ${langLabel}: ${w.translations[nativeLang as LanguageCode]}`
 										: ""}
 								</p>
 							</div>

@@ -1,0 +1,15 @@
+{
+	"id": "phrasal-c1",
+	"name": "Advanced Phrasal Verbs C1",
+	"description": "Formal, precise phrasal verbs for exams and professional writing.",
+	"category": "Phrasal verbs",
+	"icon": "GraduationCap",
+	"cefr": "C1",
+	"order": 3,
+	"any": [
+		{
+			"type": "phrasal",
+			"cefr": "C1"
+		}
+	]
+}

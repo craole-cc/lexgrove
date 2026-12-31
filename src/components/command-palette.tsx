@@ -72,7 +72,7 @@ export function CommandPalette() {
 							ref={inputRef}
 							value={query}
 							onChange={(e) => setQuery(e.target.value)}
-							placeholder="Search words, decks, pages… (⌘K)"
+							placeholder="Search words, collections, pages… (⌘K)"
 							className="h-12 w-full bg-transparent text-sm outline-none"
 							aria-label="Search words and pages"
 						/>

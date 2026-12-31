@@ -16,9 +16,9 @@ const ROWS: [string, boolean | string, boolean | string][] = [
 	["Daily challenge & speed round", true, true],
 	["Progress statistics & streaks", true, true],
 	["AI Coach (explain, examples, correction)", "Limited", "Unlimited"],
-	["Advanced statistics & per-deck mastery", "Basic", true],
+	["Advanced statistics & per-collection mastery", "Basic", true],
 	["CSV export of your progress", false, true],
-	["Offline downloads for every deck", false, true],
+	["Offline downloads for every collection", false, true],
 	["Priority support", false, true],
 ];
 

@@ -3,7 +3,8 @@ import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 export const metadata: Metadata = {
 	title: "Offline",
-	description: "You are offline. Lexgrove works offline once a deck is cached.",
+	description:
+		"You are offline. Lexgrove works offline once a collection is cached.",
 };
 export default function OfflinePage() {
 	return (
@@ -15,9 +16,9 @@ export default function OfflinePage() {
 				You’re offline — and that’s fine.
 			</h1>
 			<p className="mt-3 text-muted-foreground">
-				Lexgrove caches your study deck and progress on this device. Anything
-				you review now is saved locally and syncs when you reconnect (in hosted
-				mode).
+				Lexgrove caches your study collection and progress on this device.
+				Anything you review now is saved locally and syncs when you reconnect
+				(in hosted mode).
 			</p>
 			<div className="mt-6 flex justify-center gap-3">
 				<Link href="/study" prefetch={false} className={buttonVariants()}>

@@ -26,21 +26,13 @@ import {
 	Label,
 	Select,
 } from "@/components/ui/controls";
-import { LANGUAGES } from "@/lib/data/content";
+import { LANGUAGES } from "@/content/generated";
 import { useAllWords, useStore } from "@/lib/store";
-import type { Cefr, Settings as SettingsT } from "@/lib/types";
+import { ACCENTS } from "@/styles/theme";
+import type { Settings as SettingsT } from "@/lib/types";
+import type { Cefr } from "@/content/generated/types";
 import { cn } from "@/lib/utils";
 import { settingsSchema } from "@/lib/validation";
-
-const ACCENTS = [
-	{ name: "Grove Green", hex: "#3F7D4A" },
-	{ name: "Terracotta", hex: "#c2410c" },
-	{ name: "Forest", hex: "#15803d" },
-	{ name: "Ocean", hex: "#0369a1" },
-	{ name: "Berry", hex: "#9d174d" },
-	{ name: "Amber", hex: "#b45309" },
-	{ name: "Teal", hex: "#0f766e" },
-];
 
 export function SettingsClient() {
 	const {
@@ -67,9 +59,9 @@ export function SettingsClient() {
 				: `Theme set to ${theme}.`,
 		);
 	}
-	function setAccent(a: { name: string; hex: string }) {
-		updateSettings({ accent: a.hex, accentName: a.name });
-		toast.success(`Accent colour: ${a.name}.`);
+	function setAccent(a: { label: string; hex: string }) {
+		updateSettings({ accent: a.hex, accentName: a.label });
+		toast.success(`Accent colour: ${a.label}.`);
 	}
 	function learning(patch: {
 		dailyMinutes?: 5 | 10 | 20;
@@ -191,7 +183,7 @@ export function SettingsClient() {
 										goal: e.target.value as typeof profile.goal,
 									});
 									toast.success(
-										"Goal updated — your recommended deck changed.",
+										"Goal updated — your recommended collection changed.",
 									);
 								}}
 							>
@@ -318,10 +310,10 @@ export function SettingsClient() {
 						<div className="mt-2 flex flex-wrap gap-2.5">
 							{ACCENTS.map((a) => (
 								<button
-									key={a.name}
+									key={a.slug}
 									type="button"
 									aria-pressed={s.accent === a.hex}
-									aria-label={`Accent ${a.name}`}
+									aria-label={`Accent ${a.label}`}
 									onClick={() => setAccent(a)}
 									className={cn(
 										"size-12 rounded-full border-2 shadow-sm transition hover:scale-110",
