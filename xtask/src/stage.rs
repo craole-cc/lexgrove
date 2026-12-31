@@ -8,18 +8,11 @@
 
 use {
   crate::{
-    error::{
-      Error,
-      Result,
-    },
+    error::{Error, Result},
     git,
   },
   clap::Args,
-  std::{
-    env,
-    process::Command,
-    str::FromStr,
-  },
+  std::{env, process::Command, str::FromStr},
 };
 
 /// App targets `.stage` knows how to serve.
@@ -227,10 +220,7 @@ pub fn run(args: &StageArgs) -> Result<()> {
 
 #[cfg(test)]
 mod tests {
-  use super::{
-    AppTarget,
-    resolve_app,
-  };
+  use super::{AppTarget, resolve_app};
 
   #[test]
   fn explicit_flag_wins_over_env() {

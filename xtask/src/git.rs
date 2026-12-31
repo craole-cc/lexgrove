@@ -5,17 +5,11 @@
 //! the previous bash scripts.
 
 use {
-  crate::error::{
-    Error,
-    Result,
-  },
+  crate::error::{Error, Result},
   std::{
     io,
     path::PathBuf,
-    process::{
-      Command,
-      Stdio,
-    },
+    process::{Command, Stdio},
   },
 };
 

@@ -6,10 +6,7 @@
 
 use {
   crate::{
-    error::{
-      Error,
-      Result,
-    },
+    error::{Error, Result},
     git,
   },
   clap::Args,
