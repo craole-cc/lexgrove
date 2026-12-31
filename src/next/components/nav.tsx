@@ -1,6 +1,7 @@
 "use client";
 import {
 	BookOpen,
+	BookOpenText,
 	Bot,
 	CalendarDays,
 	Flame,
@@ -116,6 +117,9 @@ export function PublicNav() {
 					<Link className="hover:text-primary" href="/library">
 						Library
 					</Link>
+					<Link className="hover:text-primary" href="/dictionary">
+						Dictionary
+					</Link>
 					<Link
 						className="hover:text-primary"
 						href="/practice"
@@ -182,6 +186,7 @@ export function PublicNav() {
 				>
 					{[
 						["Library", "/library"],
+						["Dictionary", "/dictionary"],
 						["Practice", "/practice"],
 						["Pricing", "/pricing"],
 						["Contact", "/contact"],
@@ -212,6 +217,7 @@ const APP_LINKS = [
 	{ href: "/progress", label: "Progress", icon: CalendarDays },
 	{ href: "/ai", label: "AI Coach", icon: Bot },
 	{ href: "/settings", label: "Settings", icon: SettingsIcon },
+	{ href: "/dictionary", label: "Dictionary", icon: BookOpenText },
 ];
 
 export function AuthGuard({ children }: { children: React.ReactNode }) {

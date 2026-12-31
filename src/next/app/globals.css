@@ -70,3 +70,23 @@ body {
 .no-scrollbar {
 	scrollbar-width: none;
 }
+
+/* Dictionary paper-stack entry (port of that_word's card tuck-in). */
+@keyframes dict-stack-in {
+	from {
+		transform: translate(-3%, -10px) rotate(-1.2deg);
+		opacity: 0.35;
+	}
+	to {
+		transform: translate(0, 0) rotate(0deg);
+		opacity: 1;
+	}
+}
+.dict-stack-in {
+	animation: dict-stack-in 0.45s cubic-bezier(0.3, 0.8, 0.3, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+	.dict-stack-in {
+		animation: none;
+	}
+}

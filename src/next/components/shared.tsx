@@ -180,6 +180,9 @@ export function Footer({ buildRevision = "" }: { buildRevision?: string }) {
 					<Link className="block hover:text-primary" href="/library">
 						Vocabulary library
 					</Link>
+					<Link className="block hover:text-primary" href="/dictionary">
+						Dictionary
+					</Link>
 					<Link
 						className="block hover:text-primary"
 						href="/practice"
