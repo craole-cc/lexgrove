@@ -3,9 +3,9 @@
 # rustfmt is stable and would ignore it, so nix fmt / cargo fmt must
 # share stable options only or their output diverges.
 
-comment_width = 120  # Default: 80
-edition = "2024"  # Default: "2015"
-max_width = 120  # Default: 100
+comment_width = 120       # Default: 80
+edition = "2024"          # Default: "2015"
+max_width = 120           # Default: 100
 newline_style = "Native"  # Default: "Auto"
-tab_spaces = 2  # Default: 4
-wrap_comments = true  # Default: false
+tab_spaces = 2            # Default: 4
+wrap_comments = true      # Default: false

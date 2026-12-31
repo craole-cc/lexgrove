@@ -8,36 +8,36 @@
 # settings picker UI -- keep the two in sync when adding an accent.
 
 [[accent]]
-name = "grove-green"
-label = "Grove Green"
-primary = "#3F7D4A"
+  name = "grove-green"
+  label = "Grove Green"
+  primary = "#3F7D4A"
 
 [[accent]]
-name = "terracotta"
-label = "Terracotta"
-primary = "#c2410c"
+  name = "terracotta"
+  label = "Terracotta"
+  primary = "#c2410c"
 
 [[accent]]
-name = "forest"
-label = "Forest"
-primary = "#15803d"
+  name = "forest"
+  label = "Forest"
+  primary = "#15803d"
 
 [[accent]]
-name = "ocean"
-label = "Ocean"
-primary = "#0369a1"
+  name = "ocean"
+  label = "Ocean"
+  primary = "#0369a1"
 
 [[accent]]
-name = "berry"
-label = "Berry"
-primary = "#9d174d"
+  name = "berry"
+  label = "Berry"
+  primary = "#9d174d"
 
 [[accent]]
-name = "amber"
-label = "Amber"
-primary = "#b45309"
+  name = "amber"
+  label = "Amber"
+  primary = "#b45309"
 
 [[accent]]
-name = "teal"
-label = "Teal"
-primary = "#0f766e"
+  name = "teal"
+  label = "Teal"
+  primary = "#0f766e"

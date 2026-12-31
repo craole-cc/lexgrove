@@ -1,40 +1,41 @@
 [workspace]
-resolver = "3"
-members = ["xtask"]
+  resolver = "3"
+  members = ["scripts"]
 
-[workspace.package]
-version = "0.1.0"
-edition = "2024"
-description = "Lexgrove: grow your vocabulary (Next.js app, Rust workspace automation)."
-repository = "https://github.com/craole-cc/lexgrove"
+  [workspace.package]
+    version = "0.1.0"
+    edition = "2024"
+    description = "Lexgrove: grow your vocabulary (Next.js app, Rust workspace automation)."
+    repository = "https://github.com/craole-cc/lexgrove"
 
-[workspace.dependencies]
-[workspace.dependencies.clap]
-version = "4"
-features = ["derive"]
+  [workspace.dependencies]
+    [workspace.dependencies.clap]
+      version = "4"
+      features = ["derive"]
 
-[workspace.dependencies.miette]
-version = "7"
-features = ["fancy"]
+    [workspace.dependencies.miette]
+      version = "7"
+      features = ["fancy"]
 
-[workspace.dependencies.thiserror]
-version = "2"
+    [workspace.dependencies.thiserror]
+      version = "2"
 
-[workspace.lints]
-[workspace.lints.clippy]
-all = { level = "warn", priority = -1 }
-nursery = { level = "warn", priority = -1 }
-pedantic = { level = "warn", priority = -1 }
+  [workspace.lints]
+    [workspace.lints.clippy]
+      all = { level = "warn", priority = -1 }
+      nursery = { level = "warn", priority = -1 }
+      pedantic = { level = "warn", priority = -1 }
 
-[workspace.lints.rust]
-unsafe_code = "forbid"
+    [workspace.lints.rust]
+      unsafe_code = "forbid"
 
-[workspace.metadata.application]
-name = "Lexgrove"
-slug = "lexgrove"
-repository = "https://github.com/craole-cc/lexgrove"
+  [workspace.metadata]
+    [workspace.metadata.application]
+      name = "Lexgrove"
+      slug = "lexgrove"
+      repository = "https://github.com/craole-cc/lexgrove"
 
-[workspace.metadata.toolchain]
-channel = "nightly-2026-11-25"
-components = ["rust-src", "rust-analyzer", "clippy", "rustfmt"]
-targets = []
+    [workspace.metadata.toolchain]
+      channel = "nightly-2026-11-25"
+      components = ["rust-src", "rust-analyzer", "clippy", "rustfmt"]
+      targets = []

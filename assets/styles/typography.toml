@@ -5,9 +5,9 @@
 # the fallbacks after them are the system stacks.
 
 [fonts]
-sans = "var(--font-inter), ui-sans-system, system-ui, sans-serif"
-display = "var(--font-fraunces), ui-serif, Georgia, serif"
+  sans = "var(--font-inter), ui-sans-system, system-ui, sans-serif"
+  display = "var(--font-fraunces), ui-serif, Georgia, serif"
 
 [radii]
-base = "0.9rem"
-xl = "1rem"
+  base = "0.9rem"
+  xl = "1rem"
