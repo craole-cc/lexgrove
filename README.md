@@ -75,7 +75,7 @@ Notes:
 | Idioms          | 52                                                        | meaning, origin note, 2 examples                               |
 | Translations    | ES/PT/FR/DE for everything; AR/ZH/JA/RU for 76 core words | structured per-word, extensible                                |
 
-Counts are asserted by `pnpm db:seed` and covered by a unit test.
+Counts are asserted by `pnpm content:generate` and covered by a unit test.
 
 ## Environment variables
 
@@ -90,8 +90,9 @@ cp .env.example .env.local
 | `NEXT_PUBLIC_APP_URL`           | Correct canonical/OG URLs in production | defaults to `http://localhost:3000` — set it to your production domain in your host's env vars once you have one (Supabase redirect URLs must match it too) |
 | `NEXT_PUBLIC_SUPABASE_URL`      | Hosted auth + database                  | enables magic links & Google OAuth                                                                                                                          |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Hosted mode (browser)                   | safe to expose; RLS protects data                                                                                                                           |
-| `SUPABASE_SERVICE_ROLE_KEY`     | `pnpm db:seed` only                     | **secret** — bypasses RLS; server-side only                                                                                                                 |
-| `SUPABASE_URL`                  | Seed script alternative                 | optional alias                                                                                                                                              |
+| `SUPABASE_SERVICE_ROLE_KEY`     | Server-side Supabase client only        | **secret** — bypasses RLS; server-side only                                                                                                                 |
+| `SUPABASE_URL`                  | Server-side scripts                     | optional alias                                                                                                                                              |
+| `DATABASE_URL`                  | `pnpm db:seed` only                     | **secret** — direct Postgres connection string (Supabase: Settings → Database)                                                                              |
 | `AI_API_KEY`                    | Live AI Coach responses                 | unset ⇒ built-in fallback answers                                                                                                                           |
 | `AI_BASE_URL` / `AI_MODEL`      | Any OpenAI-compatible provider          | defaults: OpenAI `gpt-4o-mini`                                                                                                                              |
 | `NEXT_PUBLIC_ENABLE_BILLING`    | Pro checkout UI                         | off by default; pricing shows “join free”                                                                                                                   |
@@ -109,7 +110,7 @@ cp .env.example .env.local
 5. Seed the content (idempotent — safe to re-run):
 
    ```bash
-   pnpm db:seed        # uses SUPABASE_URL/NEXT_PUBLIC_SUPABASE_URL + SERVICE_ROLE key
+   pnpm db:seed        # applies database/seed.sql over DATABASE_URL
    ```
 
 6. Make yourself an admin:
@@ -135,7 +136,7 @@ pnpm lint           # ESLint (Next core-web-vitals + TS)
 pnpm typecheck      # tsc --noEmit (strict)
 pnpm test           # Vitest unit tests (SRS, answers, streaks, content)
 pnpm test:e2e       # Playwright end-to-end (install browsers once, see below)
-pnpm db:seed        # validate content, or seed Supabase when configured
+pnpm db:seed        # apply generated seed.sql to Postgres (needs DATABASE_URL)
 ```
 
 Playwright browsers (one-time): `pnpm exec playwright install chromium`
@@ -161,7 +162,7 @@ src/
     stats.ts            mastery, retention, activity series, deck mastery
     supabase.ts         optional Supabase clients (null in demo mode)
     validation.ts       Zod schemas shared by client + server
-database/               Postgres schema (schema.sql) + content seeder (seed.ts);
+database/               Postgres schema (schema.sql) + generated seed data (seed.sql);
                           apply instructions in database/README.md
 tests/                  Vitest unit tests + Playwright e2e specs
 public/                 PWA manifest, icons, service worker
@@ -176,7 +177,7 @@ public/                 PWA manifest, icons, service worker
 4. Deploy. Vercel runs `pnpm build` automatically (Framework Preset: Next.js).
 5. In Supabase → Authentication → URL Configuration, add
    `https://<your-domain>/login` to redirect URLs (and Google provider settings).
-6. Run `pnpm db:seed` once from your machine with the service-role key, or from
+6. Run `pnpm db:seed` once from your machine with `DATABASE_URL` set, or from
    Vercel's CLI with env vars present.
 7. Optional: custom domain → set `NEXT_PUBLIC_APP_URL` to it and redeploy.
 

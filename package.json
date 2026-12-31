@@ -19,8 +19,7 @@
 		"test": "vitest run",
 		"test:watch": "vitest",
 		"test:e2e": "playwright test",
-		"db:seed": "tsx database/seed.ts",
-		"db:seed:demo": "tsx database/seed.ts",
+		"db:seed": "node database/apply-seed.mjs",
 		"styles:generate": "node src/common/styles/generate.mjs",
 		"styles:check": "node src/common/styles/generate.mjs --check",
 		"content:generate": "node src/common/content/generate.mjs",
@@ -51,11 +50,11 @@
 		"@types/react-dom": "^19.3.0",
 		"eslint": "^10.17.0",
 		"eslint-config-next": "16.5.3",
+		"pg": "^8.23.1",
 		"postcss": "^8.5.35",
 		"smol-toml": "^1.9.1",
 		"tailwindcss": "^4.3.5",
-		"tsx": "^4.23.18",
-		"typescript": "^7.1.2",
+		"typescript": "^6.0.3",
 		"vitest": "^5.1.2"
 	},
 	"packageManager": "pnpm@10.34.10"

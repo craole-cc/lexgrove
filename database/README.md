@@ -1,8 +1,10 @@
 # Database layer
 
-The canonical Postgres schema and the content seeder live here, outside
-any framework. `schema.sql` is plain Postgres DDL; `seed.ts` loads the
-generated catalogue (`src/content/generated`) into it.
+The canonical Postgres schema and the catalogue seed data live here,
+outside any framework. `schema.sql` is plain Postgres DDL. `seed.sql`
+is generated data — the content generator emits it from
+`assets/content` (freshness-checked by `pnpm content:check`), and
+`apply-seed.mjs` applies it. There is no seeding logic in TypeScript.
 
 ## Files
 
@@ -11,10 +13,13 @@ generated catalogue (`src/content/generated`) into it.
   shape (`profiles`, `user_word_state`, `review_logs`, …) so hosted mode
   is a data migration, not a rewrite. The content tables keep their
   historical names (`decks`, `deck_words`) — they are the external
-  contract the seeder writes to.
-- **`seed.ts`** — idempotent upserts of words, examples, translations,
-  and collections (`pnpm db:seed`). Without credentials it validates
-  the bundled content and exits 0 (demo mode).
+  contract the seed writes to.
+- **`seed.sql`** (generated — do not edit) — words, examples,
+  translations, collections, and membership as idempotent SQL:
+  upserts by slug, per-word example replace, translation upsert,
+  per-collection membership replace, all in one transaction.
+- **`apply-seed.mjs`** — the whole "logic": open one Postgres
+  connection (`DATABASE_URL`) and execute `seed.sql`.
 
 ## Applying the schema
 
@@ -39,22 +44,26 @@ psql "$DATABASE_URL" -f database/schema.sql
 ## Seeding
 
 ```bash
-# .env.local (never commit):
-SUPABASE_URL=https://<project>.supabase.co
-SUPABASE_SERVICE_ROLE_KEY=<service-role-key>
+# .env.local (never commit) — a direct Postgres connection string:
+DATABASE_URL=postgresql://user:password@host:5432/dbname
+# Supabase: Settings -> Database -> Connection string (use the Session
+# pooler or direct connection; the runner enables SSL automatically
+# for *.supabase.co hosts).
 
-pnpm db:seed
+pnpm db:seed        # applies database/seed.sql; re-running is safe
 ```
 
-The seeder currently talks to Postgres over the Supabase REST API
-(supabase-js). That transport is the one documented swap point — any
-Postgres client that can upsert the same rows works without touching
-the schema or the app.
+Without `DATABASE_URL`, `pnpm db:seed` prints these instructions and
+exits 0 (demo mode — the app serves the same catalogue from the
+bundle). Content sanity thresholds (≥200 phrasal / ≥300 vocab /
+≥50 idioms, every entry has examples) are asserted by the content
+generator, so `pnpm content:generate` fails loudly before a bad
+seed can be emitted.
 
 ## What stays in the app
 
-`src/lib/supabase.ts` is the Next.js-side adapter (browser anon client
-for magic-link auth, server/service-role client for the contact
+`src/next/lib/supabase.ts` is the Next.js-side adapter (browser anon
+client for magic-link auth, server/service-role client for the contact
 route). It is implementation code, not part of this layer; a future
 non-Next implementation would write its own adapter against this
-schema.
+schema. Seeding needs none of it — direct SQL over the wire.

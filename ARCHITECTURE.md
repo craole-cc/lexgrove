@@ -16,9 +16,11 @@ local-first:
   `database/schema.sql` mirrors the local state shape **exactly**
   (`profiles`, `user_word_state`, `review_logs`, …), so moving a learner to
   hosted mode is a data migration, not a rewrite.
-- The seed script (`database/seed.ts`) is the bridge: with service-role
-  credentials it upserts the bundled catalogue into Postgres idempotently;
-  without them it validates content and exits 0.
+- Catalogue seeding is data, not code: the content generator emits
+  `database/seed.sql` (freshness-checked by `pnpm content:check`), and
+  `pnpm db:seed` applies it over a direct Postgres connection
+  (`DATABASE_URL`). Without credentials it prints instructions and
+  exits 0.
 
 This is also what makes offline study trivially correct: a session is generated
 from local data, reviews are applied to the local store immediately, and the
@@ -45,8 +47,9 @@ Hard → difficulty +1, gentler growth; Good → standard growth; Easy → diffi
 
 `src/next/lib/data/*.ts` (compact, reviewable tuple tables) is compiled by
 `content.ts` into `WordEntry[]` + decks. The app, the placement/daily-challenge
-generators, the sitemap, and `pnpm db:seed` all read the same objects — there is
-no second copy to drift. Translations are a per-word record
+generators, the sitemap, and `pnpm db:seed` (via the generated
+`seed.sql`) all consume that same compiled catalogue — there is no
+second copy to drift. Translations are a per-word record
 (`{ es, fr, de, pt, ar, zh, ja, ru }` subset), so adding a language is adding
 keys, never a schema change (and in Postgres it's rows in `word_translations`).
 
@@ -110,7 +113,7 @@ the owned layers (this section folds the former `FRAMEWORK_SWAP.md`):
 ```
 assets/            owned sources (framework-agnostic)
   styles/**/*.toml, content/**/*.json
-database/          schema.sql (canonical Postgres DDL) + seed.ts
+database/          schema.sql (canonical Postgres DDL) + seed.sql (generated) + apply-seed.mjs
 src/
   common/          shared web domains (consumed by every web impl)
     styles/        generate.mjs -> generated.css / accents / theme colors; theme.ts
@@ -122,10 +125,11 @@ src/
 
 - **`assets/`** — the only place visual values and content are authored
   (TOML styles; JSON content with per-group schemas).
-- **`database/`** — canonical Postgres DDL + content seeder. See
-  decision #1 for the local-first rationale; apply methods and the
-  `auth.users`/`auth.uid()` assumption live in `database/README.md`.
-  The seeder's supabase-js REST transport is the one documented swap point.
+- **`database/`** — canonical Postgres DDL + generated catalogue seed
+  (`seed.sql`, applied by the data-only runner `apply-seed.mjs` over
+  `DATABASE_URL`). See decision #1 for the local-first rationale; apply
+  methods and the `auth.users`/`auth.uid()` assumption live in
+  `database/README.md`.
 - **`src/common/`** — plain-Node generators plus the artifacts every web
   implementation consumes (`generated.css` can be served verbatim by any
   framework).
