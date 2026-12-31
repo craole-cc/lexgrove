@@ -1,0 +1,12 @@
+# DOC rustfmt doc - https://rust-lang.github.io/rustfmt/
+
+comment_width = 120  # Default: 80
+edition = "2024"  # Default: "2015"
+group_imports = "One"  # Default: "Preserve"
+imports_granularity = "One"  # Default: "Preserve"
+imports_layout = "Vertical"  # Default: "Mixed"
+max_width = 120  # Default: 100
+newline_style = "Native"  # Default: "Auto"
+tab_spaces = 2  # Default: 4
+unstable_features = true  # Default: false
+wrap_comments = true  # Default: false

@@ -189,6 +189,7 @@
               "result"
               ".np-bin"
               ".nix-portable"
+              "target"
             ];
           in
             !any (name: hasPrefix "/${name}" rel) excluded;
@@ -388,24 +389,15 @@
           mkAlias = {
             alias,
             cmd,
-            scriptFile ? null,
             ...
-          }: let
-            body =
-              if scriptFile == null
-              then "${cmd} \"$@\""
-              else ''
-                root=$(${bins.git} rev-parse --show-toplevel) || exit 1
-                exec ${runtimeShell} "$root/${scriptFile}" "$@"
-              '';
-          in
+          }:
             writeTextFile {
               name = "dev-alias";
               destination = "/bin/.${alias}";
               executable = true;
               text = ''
                 #!${runtimeShell}
-                ${body}
+                ${cmd} "$@"
               '';
             };
         in
