@@ -1,4 +1,4 @@
-# Lexgrove — Architecture & decisions
+# Architecture & Decisions
 
 ## The three most important decisions
 
@@ -52,7 +52,7 @@ keys, never a schema change (and in Postgres it's rows in `word_translations`).
 
 ## Request / data flow
 
-```
+```md
 Browser ──► Next.js (App Router, RSC by default)
               ├─ Server Actions / Route Handlers ──► Zod validation ──► rate limit
               │        └─ AI Coach: provider (env) or deterministic fallback
@@ -107,7 +107,7 @@ Service worker ──► cache-first assets, network-first navigations, /offline
 The repo is layered so the framework can be replaced without touching
 the owned layers (this section folds the former `FRAMEWORK_SWAP.md`):
 
-```
+```md
 assets/            owned sources (framework-agnostic)
   styles/**/*.toml, content/**/*.json
 database/          schema.sql (canonical Postgres DDL) + seed.ts

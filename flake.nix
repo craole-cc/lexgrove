@@ -441,6 +441,7 @@
 
     #? `nix fmt`
     formatter = forAllSystems ({formatter, ...}: formatter);
+
     #? `nix flake check` fails on unformatted files or lint errors.
     checks = forAllSystems ({checks, ...}: checks);
   };

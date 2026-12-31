@@ -1,4 +1,4 @@
-# Lexgrove — Grow your words.
+# Lexgrove: _Grow Your Words_
 
 Lexgrove is a vocabulary-building app: FSRS spaced repetition, five card types,
 practice games, an AI coach with a built-in fallback, progress analytics,
@@ -7,7 +7,7 @@ configuration** in a local-first demo mode. English is the current focus
 (225+ phrasal verbs, 310+ core words and 52 idioms for CEFR A1–C1 learners);
 other languages, translation, lessons and exercises are planned as the grove grows.
 
-Source: https://github.com/craole-cc/lexgrove
+Source: [https://github.com/craole-cc/lexgrove](https://github.com/craole-cc/lexgrove)
 
 ![Stack](https://img.shields.io/badge/Next.js-15-blue) ![TypeScript](https://img.shields.io/badge/TypeScript-strict-blue) ![Tailwind](https://img.shields.io/badge/TailwindCSS-v4-38bdf8)
 
