@@ -10,6 +10,14 @@
   };
 
   outputs = {self, ...} @ inputs: let
+    inherit (inputs.nixpkgs) legacyPackages lib;
+    inherit (lib.attrsets) attrValues genAttrs;
+    inherit (lib.lists) any optionals;
+    inherit (lib.meta) getExe;
+    inherit (lib.modules) mkForce;
+    inherit (lib.sources) cleanSourceWith;
+    inherit (lib.strings) concatStringSep hasPrefix optionalString removePrefix;
+    
     app = {
       name = "Lexgrove";
       pname = "lexgrove";
@@ -17,16 +25,11 @@
       bin = "$out/bin/${app.pname}";
       description = "${app.name}: vocabulary & phrasal-verb learning web app";
       meta.description = "Run the ${app.name} web app";
+      host = "http://localhost";
       port = "3000";
+      url = concatStringSep (with app; [host ":" port]);
       version = "0.1.0";
     };
-    inherit (inputs.nixpkgs) legacyPackages lib;
-    inherit (lib.attrsets) attrValues genAttrs;
-    inherit (lib.lists) any optionals;
-    inherit (lib.meta) getExe;
-    inherit (lib.modules) mkForce;
-    inherit (lib.sources) cleanSourceWith;
-    inherit (lib.strings) hasPrefix optionalString removePrefix;
 
     # Call `fn` for every supported system. It receives all of `pkgs` plus the
     # shared extras below, so each output names only what it uses.
@@ -260,7 +263,7 @@
       default = {
         type = "app";
         inherit (app) meta;
-        program = bins.app;
+        inherit (bins) program;
       };
     });
 
@@ -285,7 +288,7 @@
 
           commands=$(gum join --vertical \
             "$(row "pnpm install" "install JavaScript dependencies")" \
-            "$(row "pnpm dev" "start the dev server on http://localhost:${app.port}")" \
+            "$(row "pnpm dev" "start the dev server on ${app.url}")" \
             "$(row "pnpm test" "unit tests")" \
             "$(row "pnpm test:e2e" "Playwright end-to-end tests")" \
             "$(row "pnpm db:seed" "validate content / seed Supabase when configured")" \
