@@ -20,8 +20,6 @@
   toolchain = config.toolchain.next;
   inherit (toolchain) version;
 
-  packageJson = importJSON (home.package or {});
-
   validateVersion = name: required: package: let
     expected = splitVersion required;
     actual = package.version or (throw "${name} package has no version");
@@ -37,7 +35,7 @@
     required = true;
     sources = {
       nodejs.target = "nodejs_${major toolchain.node.version}";
-      pnpm.target = "pnpm_${major toolchain.pnpm.version}";
+      pnpm.target = pnpm.target;
     };
   };
   node = {
@@ -45,14 +43,32 @@
     package = validateVersion "Node.js" toolchain.node.version resolved.records.nodejs.package;
   };
   pnpm = {
-    enable = toolchain.pnpm.enable or true;
+    config = toolchain.pnpm;
+    enable = pnpm.config.enable or true;
+    version = pnpm.config.version;
+    target = "pnpm_${major pnpm.version}";
+    manifest = importJSON home.package;
     package = let
-      required = toolchain.pnpm.version;
       inherit (resolved.records.pnpm) package;
     in
-      if (packageJson.packageManager or null) != "pnpm@${required}"
-      then throw "package.json packageManager must match pnpm@${required} from .app.toml"
-      else validateVersion "pnpm" required package;
+      if (pnpm.manifest.packageManager or null) != "pnpm@${pnpm.version}"
+      then throw "package.json packageManager must match pnpm@${pnpm.version} from .app.toml"
+      else validateVersion "pnpm" pnpm.version package;
+    root = src;
+    dependencies = pkgs.fetchPnpmDeps {
+      inherit pname version;
+      pnpm = pnpm.package;
+      src = source;
+      fetcherVersion = 5;
+      pnpmRoot = pnpm.root;
+      hash = "sha256-ij+15j0vPbuaAuV1lWUJ3gzJjn2Ox3qPuiLNafZ7CMM=";
+      pnpmInstallFlags = ["--network-concurrency=1"];
+      NODE_OPTIONS = "--max-old-space-size=512";
+      pnpm_config_trust_lockfile = "true";
+      pnpm_config_minimum_release_age = "0";
+    };
+    hook = pkgs.pnpmConfigHook;
+    build = "pnpm --dir ${pnpm.root} build";
   };
 
   source = cleanSourceWith {
@@ -70,21 +86,9 @@
     pnpm = pnpm.package;
     src = source;
 
-    pnpmDeps = pkgs.fetchPnpmDeps {
-      inherit pname version;
-      pnpm = pnpm.package;
-      src = source;
-      fetcherVersion = 5;
-      pnpmRoot = src;
-      hash = "sha256-ij+15j0vPbuaAuV1lWUJ3gzJjn2Ox3qPuiLNafZ7CMM=";
-      pnpmInstallFlags = ["--network-concurrency=1"];
-      NODE_OPTIONS = "--max-old-space-size=512";
-      pnpm_config_trust_lockfile = "true";
-      pnpm_config_minimum_release_age = "0";
-    };
-
-    pnpmRoot = src;
-    nativeBuildInputs = [node.package pnpm.package pkgs.pnpmConfigHook];
+    pnpmDeps = pnpm.dependencies;
+    pnpmRoot = pnpm.root;
+    nativeBuildInputs = [node.package pnpm.package pnpm.hook];
     dontStrip = true;
     NEXT_OUTPUT_STANDALONE = "1";
     NEXT_TELEMETRY_DISABLED = "1";
@@ -92,7 +96,7 @@
 
     buildPhase = ''
       runHook preBuild
-      pnpm --dir ${src} build
+      ${pnpm.build}
       runHook postBuild
     '';
 
