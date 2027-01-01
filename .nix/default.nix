@@ -55,13 +55,15 @@
         }) ([alias] ++ aliases))
     (concatMap (group: group.commands) tooling);
 
+  row = name: description: ''"$(printf '%s  %s' ${print.bold "114" name} ${print.faint "" description})"'';
+
   section = {
     domain,
     commands,
   }:
     ["\"\"" (print.h2 domain)]
     ++ map (entry:
-      print.faint "" "${entry.alias}  ${entry.help}")
+      row entry.alias entry.help)
     commands;
 
   shellHookFor = tooling:
@@ -70,12 +72,12 @@
         (print.h1 "${application.name} Dev Environment")
         "\"\""
         (print.h2 "Aliases")
-        (print.faint "" ".menu  show commands")
-        (print.faint "" ".info  show commands, status and repository information")
+        (row ".menu" "show commands")
+        (row ".info" "show commands, status and repository information")
       ]
       ++ concatMap (group:
         concatMap (entry:
-          map (alias: print.faint "" "${alias}  ${entry.help}") (entry.aliases or []))
+          map (alias: row alias entry.help) (entry.aliases or []))
         group.commands)
       tooling
       ++ concatMap section tooling
