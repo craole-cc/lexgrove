@@ -68,6 +68,7 @@
     print.box (
       [
         (print.h1 "${application.name} Dev Environment")
+        (print.faint "" ".menu  show commands  ·  .info  show commands, status and repository information")
       ]
       ++ concatMap section tooling
     );
@@ -81,10 +82,22 @@
   mkDevShell = includeRust: let
     names = builtins.filter (name: includeRust || name != "rust") (attrNames enabled);
     tooling = toolingFor names;
+    menu = pkgs.writeShellScriptBin ".menu" (shellHookFor tooling);
+    info = pkgs.writeShellScriptBin ".info" ''
+      ${getExe menu}
+      ${optionalString (enabled ? git) ''
+        cd "$(${getExe pkgs.git} rev-parse --show-toplevel)" || exit 1
+        printf '\nGit status:\n'
+        ${getExe pkgs.git} status --short
+        printf '\nRepository information:\n'
+        ${getExe pkgs.onefetch}
+        ${getExe pkgs.tokei}
+      ''}
+    '';
   in
     pkgs.mkShell {
       packages =
-        [pkgs.gum]
+        [pkgs.gum menu info]
         ++ optionals (enabled ? git) (with pkgs; [gh git gitui onefetch openssh tokei])
         ++ optionals (toolkit ? next && toolkit.next ? nodejs) [toolkit.next.nodejs]
         ++ optionals (toolkit ? next && toolkit.next ? pnpm) [toolkit.next.pnpm]
