@@ -20,15 +20,14 @@
     };
   };
 
-  enabledLeptos = filterAttrs (name: tool: name != "enable" && (tool.enable or true)) (rust.config.leptos or {});
   resolved = pkgsFrom {
     inherit pkgs;
     inputs = {};
     required = true;
     sources =
       {pkg-config = null;}
-      // optionalAttrs (rust.config ? topcoat && (rust.config.topcoat.enable or true)) {topcoat-cli = null;}
-      // optionalAttrs (rust.config.leptos.enable or false) (mapAttrs (_: _: null) enabledLeptos);
+      // optionalAttrs topcoat.enable {topcoat-cli = null;}
+      // optionalAttrs leptos.enable (mapAttrs (_: _: null) leptos.tools);
   };
   requireVersion = name: version: let
     inherit (resolved.records.${name}) package;
@@ -59,10 +58,11 @@
 
   leptos = {
     enable = rust.config.leptos.enable or false;
+    tools = filterAttrs (name: tool: name != "enable" && (tool.enable or true)) (rust.config.leptos or {});
 
     packages = optionalAttrs leptos.enable (
       mapAttrs (name: tool: requireVersion name tool.version)
-      enabledLeptos
+      leptos.tools
     );
 
     formatters = optionalAttrs (!topcoat.enable && leptos.packages ? leptosfmt) {
