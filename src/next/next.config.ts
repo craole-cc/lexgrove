@@ -47,6 +47,7 @@ const development = (
 	}
 ).next.development;
 const application = projectConfig.application as {
+	env_prefix: string;
 	features: {
 		billing: boolean;
 		"ai-tutor": {
@@ -68,6 +69,10 @@ if (aiTutor.limit.period !== "day") {
 
 const nextConfig: NextConfig = {
 	env: {
+		// Derived from application.env_prefix in config.toml at build time,
+		// mirroring the Rust configuration crate's ENV_PREFIX: server code
+		// looks up app-prefixed variables as `${APP_ENV_PREFIX}_<NAME>`.
+		APP_ENV_PREFIX: application.env_prefix,
 		NEXT_PUBLIC_APP_URL:
 			process.env.NEXT_PUBLIC_APP_URL ??
 			`${development.host}:${development.port}`,

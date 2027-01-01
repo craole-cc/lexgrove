@@ -110,9 +110,19 @@ export function rowsToEntry(rows: OewnRow[]): LiveEntry | null {
 	return { headword, phonetics, senses, etymology: [] };
 }
 
-/** Env override, else the conventional repo-root location (dev and standalone layouts). */
-export function resolveOewnDbPath(): string | undefined {
-	const override = process.env.LEXGROVE_OEWN_PATH;
+/**
+ * Env override, else the conventional repo-root location (dev and
+ * standalone layouts). The variable name is derived from
+ * `application.env_prefix` in `config.toml`: `next.config.ts` injects
+ * `APP_ENV_PREFIX` at build time, mirroring the Rust configuration
+ * crate's `ENV_PREFIX`. The pre-derivation `LEXGROVE_OEWN_PATH` name
+ * is still honoured as a legacy fallback.
+ */
+export function resolveOewnDbPath(
+	env: Record<string, string | undefined> = process.env,
+): string | undefined {
+	const prefix = process.env.APP_ENV_PREFIX ?? env.APP_ENV_PREFIX ?? "LEX";
+	const override = env[`${prefix}_OEWN_PATH`] ?? env.LEXGROVE_OEWN_PATH;
 	if (override) return override;
 	const candidates = [
 		path.join(process.cwd(), "database", "oewn.sqlite"),
