@@ -3,7 +3,9 @@ let
   inherit (lib.lists) concatLists filter head isList;
   inherit (lib.meta) getExe;
   inherit (lib.strings) concatStringsSep escapeShellArg isString;
+
   toJSON = (pkgs.formats.json {}).generate;
+
   concat = delimiterOrInput: let
     _ctx = "strings.concat";
     isSingleArg = isList delimiterOrInput;

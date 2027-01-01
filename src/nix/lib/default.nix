@@ -6,21 +6,25 @@
   config ? {},
   ...
 }: let
-  inherit (lib.attrsets) genAttrs mapAttrs recursiveUpdate;
+  inherit (lib.attrsets) genAttrs intersectAttrs mapAttrs recursiveUpdate;
+  inherit (lib.trivial) functionArgs;
 
-  extend = type: dependencies:
-    let
-      module = import ./${type}.nix;
-      args = {inherit lib pkgs config;} // genAttrs dependencies (name: modules.${name});
-    in
-      recursiveUpdate (lib.${type} or {}) (module (builtins.intersectAttrs (builtins.functionArgs module) args));
+  extend = type: dependencies: let
+    module = import ./${type}.nix;
+    args =
+      {inherit lib pkgs config;}
+      // genAttrs dependencies (name: modules.${name});
+  in
+    recursiveUpdate (lib.${type} or {}) (
+      module (intersectAttrs (functionArgs module) args)
+    );
 
   modules = mapAttrs extend {
-    attrsets = [];
+    attrsets = ["filesystem"];
     derivations = [];
     filesystem = [];
     lists = [];
-    meta = ["derivations" "versions"];
+    meta = ["filesystem"];
     strings = ["filesystem"];
     trivial = [];
     versions = [];
