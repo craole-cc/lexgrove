@@ -121,24 +121,24 @@
     };
   };
 in
-  {
-    inherit config;
-  }
+  {inherit config;}
   // optionalAttrs node.enable {nodejs = node.package;}
   // optionalAttrs pnpm.enable {pnpm = pnpm.package;}
-  // optionalAttrs (node.enable && pnpm.enable) {
-    packages = {
-      next = package;
+  // optionalAttrs (toolchain.enable or true) {
+    packages = let
       default = package;
+    in {
+      inherit default;
+      ${mod} = default;
     };
     apps = let
-      next = {
+      default = {
         type = "app";
         program = getExe package;
         meta = {inherit (application) description;};
       };
     in {
-      inherit next;
-      default = next;
+      inherit default;
+      ${mod} = default;
     };
   }
