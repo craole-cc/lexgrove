@@ -5,7 +5,8 @@
 }: let
   inherit (lib.attrsets) attrNames attrValues filterAttrs isEnabledToolkit mapAttrsToList optionalAttrs;
   inherit (lib.lists) concatMap groupBy optionals;
-  inherit (lib.strings) asPath optionalString print toUpper;
+  inherit (lib.strings) asPath concatStringsSep optionalString print toUpper;
+  inherit (lib.trivial) max;
   inherit (lib.meta) getExe;
   inherit (pkgs.stdenv.hostPlatform) isLinux;
 
@@ -55,29 +56,38 @@
         }) ([alias] ++ aliases))
     (concatMap (group: group.commands) tooling);
 
-  row = name: description: ''"$(printf '%s  %s' ${print.bold "114" name} ${print.faint "" description})"'';
+  row = width: name: description: let
+    padding = concatStringsSep "" (builtins.genList (_: " ") (width - builtins.stringLength name + 2));
+  in ''"$(printf '%s%s%s' ${print.bold "114" name} "${padding}" ${print.faint "" description})"'';
 
-  section = {
+  section = width: {
     domain,
     commands,
   }:
     ["\"\"" (print.h2 domain)]
     ++ optionals (domain == "Environment") [
-      (row ".menu" "show commands")
-      (row ".info" "show commands, status and repository information")
+      (row width ".menu" "show commands")
+      (row width ".info" "show commands, status and repository information")
     ]
     ++ concatMap (entry:
-      [(row entry.alias entry.help)]
-      ++ map (alias: row alias entry.help) (entry.aliases or []))
+      [(row width entry.alias entry.help)]
+      ++ map (alias: row width alias entry.help) (entry.aliases or []))
     commands;
 
-  shellHookFor = tooling:
+  shellHookFor = tooling: let
+    names =
+      [".menu" ".info"]
+      ++ concatMap (group:
+        concatMap (entry: [entry.alias] ++ (entry.aliases or [])) group.commands)
+      tooling;
+    width = builtins.foldl' (longest: name: max longest (builtins.stringLength name)) 0 names;
+  in
     print.box (
       [
         (print.h1 "${application.name} Dev Environment")
       ]
-      ++ concatMap section tooling
-      ++ optionals (!(builtins.any (group: group.domain == "Environment") tooling)) (section {
+      ++ concatMap (section width) tooling
+      ++ optionals (!(builtins.any (group: group.domain == "Environment") tooling)) (section width {
         domain = "Environment";
         commands = [];
       })
