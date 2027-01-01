@@ -15,6 +15,23 @@ The canonical Postgres schema is `database/schema.sql`. The Next.js catalogue se
   per-collection membership replace, all in one transaction.
 - **`src/next/generated/database/apply-seed.mjs`** — the whole "logic": open one Postgres connection (`DATABASE_URL`)
   and execute `generated-seed.sql`.
+- **`src/next/generated/database/import-oewn.mjs`** — downloads the official Open English WordNet JSON release
+  (en-word.net) and builds `database/oewn.sqlite`, the local dictionary corpus described below.
+
+## Open English WordNet corpus
+
+Words outside the curated collection are defined from a local copy of the Open English WordNet 2025 (CC BY 4.0), built
+into `database/oewn.sqlite` (gitignored) by `next.oewn`:
+
+```bash
+next.oewn   # downloads english-wordnet-2025-json.zip from en-word.net and rebuilds the corpus
+```
+
+The dictionary route (`src/next/app/api/dictionary`) reads the corpus server-side with `node:sqlite`
+(`LEXGROVE_OEWN_PATH` overrides the location) and normalises senses into the same shape as the live fallback. Curated
+Lexgrove entries remain the primary source in the UI; OEWN is consulted only for words the curated collection does not
+have, and the that_word live proxy remains the fallback when the corpus is absent or has no exact lemma. Re-running
+`next.oewn` replaces the corpus atomically; the `meta` table records the edition, source URL and import time.
 
 ## Supabase CLI
 

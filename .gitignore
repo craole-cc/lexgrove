@@ -9,3 +9,7 @@
 *cache
 .DS_Store
 target/
+
+# Local Open English WordNet corpus (built by next.oewn)
+/database/oewn.sqlite
+/database/oewn.sqlite-*
