@@ -18,9 +18,12 @@
   inherit (inputs.treefmt.lib) evalModule;
 
   rust.enable = (config.toolchain.rust.enable or true) && config.toolchain.rust ? topcoat && (config.toolchain.rust.topcoat.enable or true);
-  formatterInputs = packages // optionalAttrs rust.enable {topcoat = toolchain.rust.formatters.topcoat;};
-  fileConfig = importTOML treefmtConfigFile;
-  formatters = removeAttrs fileConfig.formatter (optionals (!rust.enable) ["topcoat"]);
+  treefmt = {
+    configFile = treefmtConfigFile;
+    config = importTOML treefmt.configFile;
+    inputs = packages // optionalAttrs rust.enable {topcoat = toolchain.rust.formatters.topcoat;};
+    formatters = removeAttrs treefmt.config.formatter (optionals (!rust.enable) ["topcoat"]);
+  };
 
   result = let
     programs = {
@@ -53,8 +56,8 @@
 
     resolved = pkgsFrom {
       inputs = {};
-      pkgs = pkgs // formatterInputs // programs;
-      sources = genAttrs (attrNames formatters ++ ["statix" "alejandra"]) (_: null);
+      pkgs = pkgs // treefmt.inputs // programs;
+      sources = genAttrs (attrNames treefmt.formatters ++ ["statix" "alejandra"]) (_: null);
       required = true;
     };
     packages = (mapAttrs (_: record: record.package) resolved.records) // programs;
@@ -67,7 +70,7 @@
         cd ${root}
         ${getCmd {
           path = "biome";
-          set = formatterInputs;
+          set = treefmt.inputs;
         }} lint --config-path=${paths.config.biome} .
         touch "$out"
       '';
@@ -75,7 +78,7 @@
         cd ${root}
         ${getCmd {
           path = "typos";
-          set = formatterInputs;
+          set = treefmt.inputs;
         }} --config ${paths.config.typos} .
         touch "$out"
       '';
@@ -83,7 +86,7 @@
   };
 
   settings = let
-    config = fileConfig;
+    inherit (treefmt) config;
     formatter = let
       common =
         mapAttrs (name: tool:
@@ -91,11 +94,11 @@
           // {
             command = getCmd {
               path = name;
-              set = formatterInputs // result.programs;
+              set = treefmt.inputs // result.programs;
               inherit (tool) command;
             };
           })
-        formatters;
+        treefmt.formatters;
     in
       common;
   in

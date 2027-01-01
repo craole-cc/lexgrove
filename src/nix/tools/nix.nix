@@ -14,7 +14,7 @@
   inherit (__.trivial) writeTextFile;
   inherit (config) application;
   configured = config.toolchain;
-  shellPackages = pkgsFrom {
+  shell.packages = pkgsFrom {
     inherit pkgs;
     inputs = {};
     required = true;
@@ -85,7 +85,7 @@
           executable = true;
           text = ''
             #!${pkgs.runtimeShell}
-            ${optionalString root ''cd "$(${getExe shellPackages.records.git.package} rev-parse --show-toplevel)" || exit 1''}
+            ${optionalString root ''cd "$(${getExe shell.packages.records.git.package} rev-parse --show-toplevel)" || exit 1''}
             ${cmd} "$@"${optionalString (after != null) " && ${after}"}
           '';
         }) ([alias] ++ aliases))
@@ -120,7 +120,7 @@
     ["\"\"" (print.h2 domain)]
     ++ map (entry: row width entry.name entry.help) (sort (left: right: left.name < right.name) entries);
 
-  shellHookFor = tooling: let
+  shell.hookFor = tooling: let
     names =
       [".menu" ".info"]
       ++ concatMap (group:
@@ -144,17 +144,17 @@
       ++ ["\"\"" (print.faint "" "Refer to .app.toml for details.")]
     );
 
-  shellEnv =
+  shell.env =
     optionalAttrs (toolchain ? next) {NEXT_TELEMETRY_DISABLED = "1";}
     // (toolchain.supabase.env or {})
     // optionalAttrs (isLinux && toolchain ? next) {
-      PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH = getExe shellPackages.records.chromium.package;
+      PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH = getExe shell.packages.records.chromium.package;
     };
 
-  mkDevShell = includeRust: let
+  shell.make = includeRust: let
     names = filter (name: includeRust || name != "rust") (attrNames enabled);
     tooling = toolingFor names;
-    menu = pkgs.writeShellScriptBin ".menu" (shellHookFor tooling);
+    menu = pkgs.writeShellScriptBin ".menu" (shell.hookFor tooling);
     info = pkgs.writeShellScriptBin ".info" ''
       ${getExe menu}
       ${optionalString (enabled ? git) ''
@@ -165,7 +165,7 @@
   in
     pkgs.mkShell {
       packages =
-        shellPackages.packages
+        shell.packages.packages
         ++ [menu info]
         ++ optionals (toolchain ? next && toolchain.next ? nodejs) [toolchain.next.nodejs]
         ++ optionals (toolchain ? next && toolchain.next ? pnpm) [toolchain.next.pnpm]
@@ -175,11 +175,11 @@
         ++ aliasesFor tooling;
 
       inputsFrom = optionals (includeRust && toolchain ? rust) [toolchain.rust.shell];
-      env = shellEnv // optionalAttrs (includeRust && toolchain ? rust) toolchain.rust.env;
-      shellHook = shellHookFor tooling;
+      env = shell.env // optionalAttrs (includeRust && toolchain ? rust) toolchain.rust.env;
+      shellHook = shell.hookFor tooling;
     };
-  core = mkDevShell false;
-  rust = mkDevShell true;
+  core = shell.make false;
+  rust = shell.make true;
 in {
   devShells =
     {

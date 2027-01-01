@@ -19,6 +19,11 @@
       in "python${elemAt parts 0}${elemAt parts 1}"
       else "python3";
     package = requireVersion "Python" python.config resolved.records.python.package;
+    contract = python.package.withPackages (pythonPackages:
+      with pythonPackages; [
+        ruamel-yaml
+        tiktoken
+      ]);
   };
   uv = {
     config = toolchain.uv or {};
@@ -44,9 +49,5 @@ in {
     optionalAttrs (python.config.enable or true) {python = python.package;}
     // optionalAttrs (uv.config.enable or true) {uv = uv.package;};
 
-  contract = python.package.withPackages (pythonPackages:
-    with pythonPackages; [
-      ruamel-yaml
-      tiktoken
-    ]);
+  inherit (python) contract;
 }

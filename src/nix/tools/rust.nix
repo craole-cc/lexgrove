@@ -18,6 +18,27 @@
     package = rust.pkgs.rust-bin.fromRustupToolchain {
       inherit (rust.config.default) channel components targets;
     };
+
+    env = let
+      mk = stem: asPath [rust.package stem];
+    in {
+      PRJ_TITLE = config.application.name;
+      PRJ_NAME = config.application.slug;
+      PRJ_PREFIX = config.application.env_prefix;
+      PRJ_DESCRIPTION = config.application.description;
+      PRJ_REPOSITORY = rust.crate.repository;
+      PRJ_VERSION = rust.crate.version;
+      PRJ_VERSION_RUST = rust.config.default.channel;
+      RUSTC = mk ["bin" "rustc"];
+      RUSTDOC = mk ["bin" "rustdoc"];
+      RUSTUP_TOOLCHAIN = mk [];
+      RUST_SRC_PATH = mk ["lib" "rustlib" "src" "rust" "library"];
+    };
+
+    shell = pkgs.mkShell {
+      inherit (rust) env;
+      packages = attrValues packages;
+    };
   };
 
   resolved = pkgsFrom {
@@ -79,28 +100,8 @@
       pkg-config = resolved.records.pkg-config.package;
       rust = rust.package;
     };
-
-  env = let
-    mk = stem: asPath [rust.package stem];
-  in {
-    PRJ_TITLE = config.application.name;
-    PRJ_NAME = config.application.slug;
-    PRJ_PREFIX = config.application.env_prefix;
-    PRJ_DESCRIPTION = config.application.description;
-    PRJ_REPOSITORY = rust.crate.repository;
-    PRJ_VERSION = rust.crate.version;
-    PRJ_VERSION_RUST = rust.config.default.channel;
-    RUSTC = mk ["bin" "rustc"];
-    RUSTDOC = mk ["bin" "rustdoc"];
-    RUSTUP_TOOLCHAIN = mk [];
-    RUST_SRC_PATH = mk ["lib" "rustlib" "src" "rust" "library"];
-  };
-
-  shell = pkgs.mkShell {
-    inherit env;
-    packages = attrValues packages;
-  };
 in {
   inherit (rust) config;
-  inherit env packages shell formatters;
+  inherit (rust) env shell;
+  inherit packages formatters;
 }
