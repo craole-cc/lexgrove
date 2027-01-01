@@ -15,6 +15,18 @@
       limit = { requests = 20, period = "day" }
 
 [paths]
+  [paths.config]
+    app = ".app.toml"
+    biome = ".biome.jsonc"
+    direnv = ".envrc"
+    env = ".env"
+    env_example = ".env.example"
+    flake = "flake.nix"
+    shellcheck = ".shellcheckrc"
+    tombi = ".tombi.toml"
+    treefmt = ".treefmt.toml"
+    typos = ".typos.toml"
+
   [paths.assets]
     root = "assets"
     fonts = "fonts"
@@ -43,6 +55,12 @@
       generated = "generated"
       public = "public"
       package = "package.json"
+      next_config = "next.config.ts"
+      playwright_config = "playwright.config.ts"
+      postcss_config = "postcss.config.mjs"
+      typescript_config = "tsconfig.json"
+      vitest_config = "vitest.config.ts"
+      eslint_config = "eslint.config.mjs"
 
     [paths.code.nix]
       root = "nix"
@@ -52,6 +70,8 @@
     [paths.code.rust]
       root = "rust"
       cargo = "Cargo.toml"
+      rustfmt = ".rustfmt.toml"
+      rust_analyzer = ".rust-analyzer.toml"
       scripts = "scripts"
 
 [toolchain]
