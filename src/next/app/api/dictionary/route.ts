@@ -5,12 +5,16 @@ import {
 	normalizeLiveEntry,
 	normalizeQuery,
 } from "@/next/lib/dictionary";
+import { lookupOewn, OEWN_SOURCE } from "./oewn";
 
 /**
- * Live fallback for words outside Lexgrove's own corpus: proxies that_word's
- * `/search/data` JSON server-side (avoids CORS, keeps the browser off
- * that_word's rate limiter) and normalises it into the shared shape.
- * Responses are cacheable for a day — that_word definitions change rarely.
+ * Dictionary lookup for words outside Lexgrove's own corpus. Primary
+ * source is the local Open English WordNet corpus (database/oewn.sqlite,
+ * built by `next.oewn`); when it is missing or has no exact lemma, falls
+ * back to proxying that_word's `/search/data` JSON server-side (avoids
+ * CORS, keeps the browser off that_word's rate limiter) and normalising
+ * it into the same shared shape. Responses are cacheable for a day —
+ * dictionary definitions change rarely.
  */
 const SOURCE =
 	"that_word (tword.craole.cc) — definitions from Wiktionary (CC BY-SA 3.0) and Open English WordNet (CC BY 4.0)";
@@ -22,6 +26,21 @@ export async function GET(req: NextRequest) {
 			{ error: "Enter a word to look up." },
 			{ status: 400 },
 		);
+	}
+
+	const local = lookupOewn(q);
+	if (local && local.length > 0) {
+		const body: LiveDictionaryResponse = {
+			query: q,
+			entries: local,
+			source: OEWN_SOURCE,
+		};
+		return NextResponse.json(body, {
+			headers: {
+				"Cache-Control":
+					"public, s-maxage=86400, stale-while-revalidate=604800",
+			},
+		});
 	}
 
 	const base = (

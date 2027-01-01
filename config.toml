@@ -39,6 +39,7 @@
   [paths.db]
     root = "database"
     schema = "schema.sql"
+    oewn = "oewn.sqlite"
 
   [paths.docs]
     root = "documentation"
@@ -255,6 +256,11 @@
         [toolchain.next.commands.gen.styles]
           cmd = "pnpm --dir {paths.code.next} styles:generate"
           help = "regenerate styles"
+          root = true
+
+        [toolchain.next.commands.gen.oewn]
+          cmd = "node src/next/generated/database/import-oewn.mjs"
+          help = "import the local Open English WordNet corpus (SQLite)"
           root = true
 
     [toolchain.next.development]
