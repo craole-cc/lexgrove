@@ -29,32 +29,11 @@
 
   outputs = {self, ...} @ inputs:
     inputs.utils.lib.eachDefaultSystem (
-      system: let
-        src = ./src/nix;
-
-        lix = import ./src/lix.nix {
+      system:
+        (import ./src/nix/nix.nix {
+          inherit self system;
           configFile = ./.app.toml;
-          pkgs = import inputs.nixpkgs {
-            inherit system;
-            overlays = [inputs.rust.overlays.default];
-          };
-        };
-        inherit (lix.attrsets) collectAttrs genAttrs hasAttr optionalAttrs mkToolchain;
-
-        toolchain = mkToolchain {
-          inherit inputs lix self system src;
-          overrides.treefmt.source = inputs.treefmt;
-        };
-        collectTool = name:
-          optionalAttrs
-          (hasAttr name toolchain)
-          (collectAttrs name toolchain);
-      in
-        {
-          inherit (toolchain.default) devShells;
-          formatter = toolchain.treefmt.formatter or lix.pkgs.alejandra;
-          checks = collectTool "checks";
-        }
-        // genAttrs ["apps" "packages"] collectTool
+          inputs = {inherit (inputs) treefmt rust nixpkgs;};
+        }).toolchain.default
     );
 }

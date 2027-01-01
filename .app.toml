@@ -14,6 +14,47 @@
       model = "qwen/qwen3.8-27b"
       limit = { requests = 20, period = "day" }
 
+[paths]
+  [paths.assets]
+    root = "assets"
+    fonts = "fonts"
+    styles = "styles"
+
+    [paths.assets.content]
+      root = "content"
+      version = "VERSION"
+
+  [paths.db]
+    root = "database"
+    schema = "schema.sql"
+
+  [paths.docs]
+    root = "documentation"
+    next = "next"
+    rust = "rust"
+
+  [paths.code]
+    root = "src"
+    python = "python"
+
+    [paths.code.next]
+      root = "next"
+      app = "app"
+      generated = "generated"
+      public = "public"
+      package = "package.json"
+
+    [paths.code.nix]
+      root = "nix"
+      lib = "lib"
+      tools = "tools"
+      shell = "shell.nix"
+
+    [paths.code.rust]
+      root = "rust"
+      cargo = "Cargo.toml"
+      scripts = "scripts"
+
 [toolchain]
   [toolchain.git]
     enable = true
@@ -38,39 +79,6 @@
       update = { cmd = "nix flake update", help = "update flake inputs and lock file", after = "nix.reload" }
       reload = { cmd = "direnv reload", help = "reload the flake", aliases = [".reload"] }
 
-  [toolchain.next]
-    enable = true
-    version = "0.1.0"
-
-    [toolchain.next.commands.quality]
-      test = { cmd = "pnpm --dir src/next test", help = "test the Next.js workspace", root = true }
-      e2e = { cmd = "pnpm --dir src/next test:e2e", help = "test end-to-end with Playwright", root = true }
-      typecheck = { cmd = "pnpm --dir src/next typecheck", help = "check TypeScript types", root = true }
-      eslint = { cmd = "pnpm --dir src/next lint", help = "lint JavaScript and TypeScript", root = true }
-      content-check = { cmd = "pnpm --dir src/next content:check", help = "check generated content is current", root = true }
-      styles-check = { cmd = "pnpm --dir src/next styles:check", help = "check generated styles are current", root = true }
-      watch = { cmd = "pnpm --dir src/next test:watch", help = "run unit tests in watch mode", root = true }
-
-    [toolchain.next.commands.app]
-      dev = { cmd = "pnpm --dir src/next dev", help = "start the Next.js dev server", root = true }
-      dep = { cmd = "pnpm --dir src/next install", help = "install JavaScript dependencies", root = true }
-      build = { cmd = "pnpm --dir src/next build", help = "build the Next.js app", root = true }
-
-    [toolchain.next.commands.gen]
-      "gen.database" = { cmd = "pnpm --dir src/next db:seed", help = "apply generated-seed.sql to Postgres", root = true }
-      "gen.content" = { cmd = "pnpm --dir src/next content:generate", help = "regenerate content", root = true }
-      "gen.styles" = { cmd = "pnpm --dir src/next styles:generate", help = "regenerate styles", root = true }
-
-    [toolchain.next.development]
-      host = "http://localhost"
-      port = "3100"
-
-    [toolchain.next.node]
-      version = "26.15.1"
-
-    [toolchain.next.pnpm]
-      version = "12.9.0"
-
   [toolchain.python]
     enable = false
 
@@ -84,9 +92,20 @@
     [toolchain.supabase.environment]
 
     [toolchain.supabase.commands.database]
-      version = { cmd = "supabase --version", help = "show the Supabase CLI version", root = true }
-      status = { cmd = "supabase status", help = "show local Supabase service status", root = true }
-      migrations = { cmd = "supabase migration list", help = "list database migrations", root = true }
+      [toolchain.supabase.commands.database.version]
+        cmd = "supabase --version"
+        help = "show the Supabase CLI version"
+        root = true
+
+      [toolchain.supabase.commands.database.status]
+        cmd = "supabase status"
+        help = "show local Supabase service status"
+        root = true
+
+      [toolchain.supabase.commands.database.migrations]
+        cmd = "supabase migration list"
+        help = "list database migrations"
+        root = true
 
   [toolchain.treefmt]
     enable = true
@@ -96,17 +115,33 @@
     version = "0.1.0"
 
     [toolchain.rust.commands.quality]
-      check = { cmd = "cargo check --manifest-path src/rust/Cargo.toml --workspace", help = "check the Rust workspace", root = true }
-      rust-test = { cmd = "cargo test --manifest-path src/rust/Cargo.toml --workspace", help = "test the Rust workspace", root = true }
-      clippy = { cmd = "cargo clippy --manifest-path src/rust/Cargo.toml --workspace --all-targets", help = "lint all Rust workspace targets", root = true }
+      [toolchain.rust.commands.quality.check]
+        cmd = "cargo check --manifest-path {paths.code.rust.cargo} --workspace"
+        help = "check the Rust workspace"
+        root = true
+
+        [toolchain.rust.commands.quality.check.test]
+          cmd = "cargo test --manifest-path {paths.code.rust.cargo} --workspace"
+          help = "test the Rust workspace"
+          root = true
+
+        [toolchain.rust.commands.quality.check.clippy]
+          cmd = "cargo clippy --manifest-path {paths.code.rust.cargo} --workspace --all-targets"
+          help = "lint all Rust workspace targets"
+          root = true
 
     [toolchain.rust.commands.workflow]
-      stage = { cmd = "cargo run --manifest-path src/rust/Cargo.toml -p scripts -- stage", help = "sync staging and serve the selected app", root = true, aliases = [
-        ".stage"
-      ] }
-      deploy = { cmd = "cargo run --manifest-path src/rust/Cargo.toml -p scripts -- deploy", help = "gate staging and fast-forward main", root = true, aliases = [
-        ".deploy"
-      ] }
+      [toolchain.rust.commands.workflow.stage]
+        cmd = "cargo run --manifest-path {paths.code.rust.cargo} -p scripts -- stage"
+        help = "sync staging and serve the selected app"
+        root = true
+        aliases = [".stage"]
+
+      [toolchain.rust.commands.workflow.deploy]
+        cmd = "cargo run --manifest-path {paths.code.rust.cargo} -p scripts -- deploy"
+        help = "gate staging and fast-forward main"
+        root = true
+        aliases = [".deploy"]
 
     [toolchain.rust.development]
       host = "http://localhost"
@@ -128,3 +163,87 @@
 
       [toolchain.rust.leptos.leptosfmt]
         version = "0.1.34"
+
+  [toolchain.next]
+    enable = true
+    version = "0.1.0"
+
+    [toolchain.next.commands]
+      [toolchain.next.commands.quality]
+        [toolchain.next.commands.quality.lint]
+          cmd = "pnpm --dir {paths.code.next} lint"
+          help = "lint JavaScript and TypeScript"
+          root = true
+
+        [toolchain.next.commands.quality.test]
+          cmd = "pnpm --dir {paths.code.next} test"
+          help = "test the Next.js workspace"
+          root = true
+
+          [toolchain.next.commands.quality.test.e2e]
+            cmd = "pnpm --dir {paths.code.next} test:e2e"
+            help = "test end-to-end with Playwright"
+            root = true
+
+        [toolchain.next.commands.quality.check]
+          [toolchain.next.commands.quality.check.types]
+            cmd = "pnpm --dir {paths.code.next} typecheck"
+            help = "check TypeScript types"
+            root = true
+
+          [toolchain.next.commands.quality.check.content]
+            cmd = "pnpm --dir {paths.code.next} content:check"
+            help = "check generated content is current"
+            root = true
+
+          [toolchain.next.commands.quality.check.styles]
+            cmd = "pnpm --dir {paths.code.next} styles:check"
+            help = "check generated styles are current"
+            root = true
+
+        [toolchain.next.commands.quality.watch]
+          cmd = "pnpm --dir {paths.code.next} test:watch"
+          help = "run unit tests in watch mode"
+          root = true
+
+      [toolchain.next.commands.app]
+        [toolchain.next.commands.app.dev]
+          cmd = "pnpm --dir {paths.code.next} dev"
+          help = "start the Next.js dev server"
+          root = true
+
+        [toolchain.next.commands.app.dep]
+          cmd = "pnpm --dir {paths.code.next} install"
+          help = "install JavaScript dependencies"
+          root = true
+
+        [toolchain.next.commands.app.build]
+          cmd = "pnpm --dir {paths.code.next} build"
+          help = "build the Next.js app"
+          root = true
+
+      [toolchain.next.commands.gen]
+        [toolchain.next.commands.gen.database]
+          cmd = "pnpm --dir {paths.code.next} db:seed"
+          help = "apply generated-seed.sql to Postgres"
+          root = true
+
+        [toolchain.next.commands.gen.content]
+          cmd = "pnpm --dir {paths.code.next} content:generate"
+          help = "regenerate content"
+          root = true
+
+        [toolchain.next.commands.gen.styles]
+          cmd = "pnpm --dir {paths.code.next} styles:generate"
+          help = "regenerate styles"
+          root = true
+
+    [toolchain.next.development]
+      host = "http://localhost"
+      port = "3100"
+
+    [toolchain.next.node]
+      version = "26.15.1"
+
+    [toolchain.next.pnpm]
+      version = "12.9.0"

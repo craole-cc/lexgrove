@@ -1,12 +1,12 @@
 {
-  configFile ? self + "/.treefmt.toml",
+  configFile ? paths.root + "/.treefmt.toml",
   lib,
   packages ? {},
   pkgs,
   projectRootFile ? "flake.nix",
-  source,
+  inputs,
   toolkit,
-  self ? ../../.,
+  paths,
   ...
 }: let
   inherit (lib.attrsets) isEnabledToolkit mapAttrs optionalAttrs recursiveUpdate;
@@ -14,7 +14,7 @@
   inherit (lib.lists) optionals;
   inherit (lib.meta) getCmd;
   inherit (lib.trivial) importTOML runCommand writeShellScriptBin;
-  inherit (source.lib) evalModule;
+  inherit (inputs.treefmt.lib) evalModule;
 
   rustEnabled = isEnabledToolkit "rust" && (lib.projectConfig.toolchain.rust.topcoat.enable or true);
   formatterInputs = packages // optionalAttrs rustEnabled {topcoat = toolkit.rust.formatter;};
@@ -57,9 +57,9 @@
     inherit binaries packages programs;
     formatter = programs.fmtree;
     checks = {
-      formatting = check self;
+      formatting = check paths.root;
       biome = runCommand "biome-lint" {} ''
-        cd ${self}
+        cd ${paths.root}
         ${getCmd {
           path = "biome";
           set = formatterInputs;
@@ -67,7 +67,7 @@
         touch "$out"
       '';
       typos = runCommand "typos-check" {} ''
-        cd ${self}
+        cd ${paths.root}
         ${getCmd {
           path = "typos";
           set = formatterInputs;

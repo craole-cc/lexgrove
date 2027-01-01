@@ -1,8 +1,9 @@
 {
   lib,
   pkgs ? lib.pkgs,
-  self,
-  src ? ../../.,
+  lix,
+  paths,
+  src ? paths.root,
 }: let
   inherit (lib.attrsets) getAttrFromPath optionalAttrs;
   inherit (lib.lists) any take;
@@ -50,7 +51,7 @@
   };
 
   pname = application.slug;
-  revision = self.shortRev or (self.rev or "unknown");
+  revision = lix.revision;
   package = pkgs.stdenv.mkDerivation {
     inherit pname pnpm version;
     src = source;
