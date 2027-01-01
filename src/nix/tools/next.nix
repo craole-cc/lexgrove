@@ -18,8 +18,6 @@
   home = paths.code.next or {};
   src = home.root;
   toolchain = config.toolchain.next;
-  nodeEnabled = toolchain.node.enable or true;
-  pnpmEnabled = toolchain.pnpm.enable or true;
   inherit (toolchain) version;
 
   packageJson = importJSON (home.package or {});
@@ -42,14 +40,20 @@
       pnpm.target = "pnpm_${major toolchain.pnpm.version}";
     };
   };
-  nodejs = validateVersion "Node.js" toolchain.node.version resolved.records.nodejs.package;
-  pnpm = let
-    required = toolchain.pnpm.version;
-    inherit (resolved.records.pnpm) package;
-  in
-    if (packageJson.packageManager or null) != "pnpm@${required}"
-    then throw "package.json packageManager must match pnpm@${required} from .app.toml"
-    else validateVersion "pnpm" required package;
+  node = {
+    enable = toolchain.node.enable or true;
+    package = validateVersion "Node.js" toolchain.node.version resolved.records.nodejs.package;
+  };
+  pnpm = {
+    enable = toolchain.pnpm.enable or true;
+    package = let
+      required = toolchain.pnpm.version;
+      inherit (resolved.records.pnpm) package;
+    in
+      if (packageJson.packageManager or null) != "pnpm@${required}"
+      then throw "package.json packageManager must match pnpm@${required} from .app.toml"
+      else validateVersion "pnpm" required package;
+  };
 
   source =
     cleanSourceWith {
@@ -63,11 +67,13 @@
 
   pname = application.slug;
   package = mkDerivation {
-    inherit pname pnpm version;
+    inherit pname version;
+    pnpm = pnpm.package;
     src = source;
 
     pnpmDeps = pkgs.fetchPnpmDeps {
-      inherit pname pnpm version;
+      inherit pname version;
+      pnpm = pnpm.package;
       src = source;
       fetcherVersion = 5;
       pnpmRoot = src;
@@ -79,7 +85,7 @@
     };
 
     pnpmRoot = src;
-    nativeBuildInputs = [nodejs pnpm pkgs.pnpmConfigHook];
+    nativeBuildInputs = [node.package pnpm.package pkgs.pnpmConfigHook];
     dontStrip = true;
     NEXT_OUTPUT_STANDALONE = "1";
     NEXT_TELEMETRY_DISABLED = "1";
@@ -99,7 +105,7 @@
       cp -r ${src}/public "$out/${src}/public"
       cat > "$out/bin/${pname}" <<EOF
       #!${runtimeShell}
-      exec ${getExe nodejs} "$out/${src}/server.js" "\$@"
+      exec ${getExe node.package} "$out/${src}/server.js" "\$@"
       EOF
       chmod +x "$out/bin/${pname}"
       runHook postInstall
@@ -114,9 +120,9 @@ in
   {
     inherit config;
   }
-  // optionalAttrs nodeEnabled {inherit nodejs;}
-  // optionalAttrs pnpmEnabled {inherit pnpm;}
-  // optionalAttrs (nodeEnabled && pnpmEnabled) {
+  // optionalAttrs node.enable {nodejs = node.package;}
+  // optionalAttrs pnpm.enable {pnpm = pnpm.package;}
+  // optionalAttrs (node.enable && pnpm.enable) {
     packages = {
       next = package;
       default = package;

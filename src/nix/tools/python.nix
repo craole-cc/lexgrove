@@ -10,20 +10,26 @@
   inherit (__.versions) splitVersion;
 
   toolchain = config.toolchain.python;
-  pythonConfig = toolchain.python or {};
-  uvConfig = toolchain.uv or {};
-  pythonName =
-    if pythonConfig ? version
-    then let
-      parts = splitVersion pythonConfig.version;
-    in "python${elemAt parts 0}${elemAt parts 1}"
-    else "python3";
+  python = {
+    config = toolchain.python or {};
+    name =
+      if python.config ? version
+      then let
+        parts = splitVersion python.config.version;
+      in "python${elemAt parts 0}${elemAt parts 1}"
+      else "python3";
+    package = requireVersion "Python" python.config resolved.records.python.package;
+  };
+  uv = {
+    config = toolchain.uv or {};
+    package = requireVersion "uv" uv.config resolved.records.uv.package;
+  };
   resolved = pkgsFrom {
     inherit pkgs;
     inputs = {};
     required = true;
     sources = {
-      python.target = pythonName;
+      python.target = python.name;
       uv = null;
     };
   };
@@ -31,14 +37,12 @@
     if !(settings ? version) || package.version == settings.version
     then package
     else throw "Expected ${name} ${settings.version}, got ${package.version}";
-  python = requireVersion "Python" pythonConfig resolved.records.python.package;
-  uv = requireVersion "uv" uvConfig resolved.records.uv.package;
 in {
   packages =
-    optionalAttrs (pythonConfig.enable or true) {inherit python;}
-    // optionalAttrs (uvConfig.enable or true) {inherit uv;};
+    optionalAttrs (python.config.enable or true) {python = python.package;}
+    // optionalAttrs (uv.config.enable or true) {uv = uv.package;};
 
-  contract = python.withPackages (pythonPackages:
+  contract = python.package.withPackages (pythonPackages:
     with pythonPackages; [
       ruamel-yaml
       tiktoken

@@ -15,10 +15,10 @@
   inherit (__.trivial) importTOML runCommand writeShellScriptBin;
   inherit (inputs.treefmt.lib) evalModule;
 
-  rustEnabled = (config.toolchain.rust.enable or true) && config.toolchain.rust ? topcoat && (config.toolchain.rust.topcoat.enable or true);
-  formatterInputs = packages // optionalAttrs rustEnabled {topcoat = toolchain.rust.formatters.topcoat;};
+  rust.enable = (config.toolchain.rust.enable or true) && config.toolchain.rust ? topcoat && (config.toolchain.rust.topcoat.enable or true);
+  formatterInputs = packages // optionalAttrs rust.enable {topcoat = toolchain.rust.formatters.topcoat;};
   fileConfig = importTOML treefmtConfigFile;
-  formatters = removeAttrs fileConfig.formatter (optionals (!rustEnabled) ["topcoat"]);
+  formatters = removeAttrs fileConfig.formatter (optionals (!rust.enable) ["topcoat"]);
 
   result = let
     programs = {
