@@ -12,7 +12,7 @@
 
   rust = {
     config = config.toolchain.rust;
-    cargo = importTOML (paths.code.rust.cargo);
+    cargo = importTOML paths.code.rust.cargo;
     crate = rust.cargo.workspace.package or (throw "Cargo.toml must have a [workspace.package] section");
     pkgs = pkgs.extend inputs.rust.overlays.default;
     package = rust.pkgs.rust-bin.fromRustupToolchain {

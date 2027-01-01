@@ -9,10 +9,10 @@
 [dependencies]
   macros.workspace = true
 
-[build-dependencies]
+[dev-dependencies]
   toml.workspace = true
 
-[dev-dependencies]
+[build-dependencies]
   toml.workspace = true
 
 [lints]

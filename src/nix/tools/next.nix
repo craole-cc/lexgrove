@@ -55,15 +55,14 @@
       else validateVersion "pnpm" required package;
   };
 
-  source =
-    cleanSourceWith {
-      inherit src;
-      filter = path: _type: let
-        relative = removePrefix (toString src) (toString path);
-        excluded = ["node_modules" "src/next/node_modules" ".next" "src/next/.next" ".git" "test-results" "playwright-report" "coverage" ".direnv" "result" ".np-bin" ".nix-portable" "target" "src/rust/target" "src/rust/target-previous"];
-      in
-        !(any (name: relative == "/${name}" || hasPrefix "/${name}/" relative) excluded);
-    };
+  source = cleanSourceWith {
+    inherit src;
+    filter = path: _type: let
+      relative = removePrefix (toString src) (toString path);
+      excluded = ["node_modules" "src/next/node_modules" ".next" "src/next/.next" ".git" "test-results" "playwright-report" "coverage" ".direnv" "result" ".np-bin" ".nix-portable" "target" "src/rust/target" "src/rust/target-previous"];
+    in
+      !(any (name: relative == "/${name}" || hasPrefix "/${name}/" relative) excluded);
+  };
 
   pname = application.slug;
   package = mkDerivation {

@@ -1,7 +1,6 @@
 # Attribute macros for creating stable crate and module exports
 
-Invalid public forms produce an explicit diagnostic instead of silently
-disappearing from a generated prelude.
+Invalid public forms produce an explicit diagnostic instead of silently disappearing from a generated prelude.
 
 ```compile_fail
 use macros_proc::prelude;

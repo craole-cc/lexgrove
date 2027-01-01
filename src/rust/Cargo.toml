@@ -8,8 +8,15 @@
     repository = "https://github.com/craole-cc/lexgrove"
 
   [workspace.dependencies]
+    [workspace.dependencies.clap]
+      version = "4.6.10"
+      features = ["derive"]
+
     [workspace.dependencies.configuration]
       path = "configuration"
+
+    [workspace.dependencies.heck]
+      version = "0.5"
 
     [workspace.dependencies.macros]
       path = "macros/declarative"
@@ -17,8 +24,9 @@
     [workspace.dependencies.macros-proc]
       path = "macros/procedural"
 
-    [workspace.dependencies.heck]
-      version = "0.5"
+    [workspace.dependencies.miette]
+      version = "7.6.0"
+      features = ["fancy"]
 
     [workspace.dependencies.proc-macro2]
       version = "1"
@@ -30,19 +38,11 @@
       version = "3.0.15"
       features = ["full"]
 
-    [workspace.dependencies.toml]
-      version = "1.2.3"
-
-    [workspace.dependencies.clap]
-      version = "4.6.10"
-      features = ["derive"]
-
-    [workspace.dependencies.miette]
-      version = "7.6.0"
-      features = ["fancy"]
-
     [workspace.dependencies.thiserror]
       version = "2.0.30"
+
+    [workspace.dependencies.toml]
+      version = "1.2.3"
 
     [workspace.dependencies.tracing]
       version = "0.1"

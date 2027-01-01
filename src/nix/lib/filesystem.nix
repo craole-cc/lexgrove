@@ -38,5 +38,4 @@
       if value == ""
       then fallback
       else value;
-
 in {inherit asPath readFile resolveVersion;}

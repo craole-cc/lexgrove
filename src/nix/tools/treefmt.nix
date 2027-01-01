@@ -10,6 +10,7 @@
   toolchain,
   ...
 }: let
+  inherit (paths) root;
   inherit (__.attrsets) attrNames genAttrs mapAttrs optionalAttrs recursiveUpdate;
   inherit (__.derivations) getCmd pkgsFrom;
   inherit (__.lists) optionals;
@@ -61,9 +62,9 @@
     inherit binaries packages programs;
     formatter = programs.fmtree;
     checks = {
-      formatting = check ../../../.;
+      formatting = check root;
       biome = runCommand "biome-lint" {} ''
-        cd ${../../../.}
+        cd ${root}
         ${getCmd {
           path = "biome";
           set = formatterInputs;
@@ -71,7 +72,7 @@
         touch "$out"
       '';
       typos = runCommand "typos-check" {} ''
-        cd ${../../../.}
+        cd ${root}
         ${getCmd {
           path = "typos";
           set = formatterInputs;

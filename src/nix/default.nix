@@ -26,7 +26,7 @@
 
   args = {
     inherit __ config configFile inputs lix outputs paths pkgs self system toolchain;
-    revision = self.shortRev or (self.rev or "unknown");
+    revision = self.shortRev or (self.dirtyShortRev or (self.rev or "unknown"));
   };
 in
   args

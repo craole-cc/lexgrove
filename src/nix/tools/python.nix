@@ -24,6 +24,7 @@
     config = toolchain.uv or {};
     package = requireVersion "uv" uv.config resolved.records.uv.package;
   };
+
   resolved = pkgsFrom {
     inherit pkgs;
     inputs = {};
@@ -33,6 +34,7 @@
       uv = null;
     };
   };
+
   requireVersion = name: settings: package:
     if !(settings ? version) || package.version == settings.version
     then package
