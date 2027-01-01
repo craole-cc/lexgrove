@@ -181,13 +181,12 @@
   core = shell.make false;
   rust = shell.make true;
 in {
-  devShells =
-    {
-      inherit core;
-      default =
-        if toolchain ? rust
-        then rust
-        else core;
-    }
+  devShells = let
+    default =
+      if toolchain ? rust
+      then rust
+      else core;
+  in
+    {inherit core default;}
     // optionalAttrs (toolchain ? rust) {inherit rust;};
 }
