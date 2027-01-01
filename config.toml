@@ -1,0 +1,87 @@
+[application]
+  env_prefix = "LEX"
+  name = "Lexgrove"
+  short = "Lex"
+  slug = "lexgrove"
+  description = "grow your vocabulary learning web app"
+
+[toolchain]
+  [toolchain.git]
+    enable = true
+
+    [toolchain.git.commands.environment]
+      git = { cmd = "gitui", help = "open gitui to commit and push" }
+      info = { cmd = "onefetch --config onefetch.jsonc; tokei", help = "show repository and code stats" }
+      pull = { cmd = "git pull --ff-only", help = "pull in remote changes" }
+      status = { cmd = "git fetch origin; git status --short", help = "fetch and show repository status" }
+
+  [toolchain.nix]
+    enable = true
+
+    [toolchain.nix.commands.quality]
+      fmt = { cmd = "nix fmt", help = "format the project tree" }
+      lint = { cmd = "nix flake check", help = "check formatting and lint errors" }
+
+    [toolchain.nix.commands.environment]
+      reload = { cmd = "direnv reload", help = "reload the flake" }
+
+  [toolchain.next]
+    enable = true
+    version = "0.1.0"
+
+    [toolchain.next.commands.quality]
+      test = { cmd = "pnpm test", help = "test the Next.js workspace" }
+      e2e = { cmd = "pnpm test:e2e", help = "test end-to-end with Playwright" }
+
+    [toolchain.next.commands.app]
+      dev = { cmd = "pnpm dev", help = "start the Next.js dev server" }
+      install = { cmd = "pnpm install", help = "install JavaScript dependencies" }
+      seed = { cmd = "pnpm db:seed", help = "apply generated-seed.sql to Postgres" }
+
+    [toolchain.next.development]
+      host = "http://localhost"
+      port = "3100"
+
+    [toolchain.next.node]
+      version = "26.15.1"
+
+    [toolchain.next.pnpm]
+      version = "12.9.0"
+
+  [toolchain.python]
+    enable = false
+
+    [toolchain.python.uv]
+      version = "0.14.0"
+
+  [toolchain.treefmt]
+    enable = true
+
+  [toolchain.rust]
+    enable = true
+    version = "0.1.0"
+
+    [toolchain.rust.commands.workflow]
+      stage = { cmd = "cargo run -p scripts -- stage", help = "sync staging and serve the selected app", root = true }
+      deploy = { cmd = "cargo run -p scripts -- deploy", help = "gate staging and fast-forward main", root = true }
+
+    [toolchain.rust.development]
+      host = "http://localhost"
+      port = "3101"
+
+    [toolchain.rust.default]
+      channel = "nightly-2026-12-31"
+      components = ["rust-src", "rust-analyzer", "clippy", "rustfmt"]
+      targets = ["wasm32-unknown-unknown"]
+
+    [toolchain.rust.topcoat]
+      version = "0.12.1"
+
+    [toolchain.rust.leptos]
+      enable = false
+
+      [toolchain.rust.leptos.cargo-leptos]
+        version = "0.3.14"
+
+      [toolchain.rust.leptos.leptosfmt]
+        version = "0.1.34"

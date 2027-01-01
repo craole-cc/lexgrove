@@ -4,14 +4,7 @@
 //! `staging`. Pushes to `main` trigger CI deploys, so this command
 //! never force-pushes and never deploys anything but synced staging.
 
-use {
-  crate::{
-    error::{Error, Result},
-    git,
-  },
-  clap::Args,
-  std::env,
-};
+use crate::commands::__internal::prelude::*;
 
 /// Arguments for the `deploy` command.
 #[derive(Debug, Args)]
@@ -35,7 +28,7 @@ const GATES: [(&str, &[&str], &str); 5] = [
 ];
 
 /// Run the `deploy` command.
-pub fn run(args: &DeployArgs) -> Result<()> {
+pub(crate) fn run(args: &DeployArgs) -> Result<()> {
   let root = git::repo_root()?;
   env::set_current_dir(&root)?;
   git::ensure_tracked_clean("before deploying")?;

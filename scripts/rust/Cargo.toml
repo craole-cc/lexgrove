@@ -2,13 +2,15 @@
   name = "scripts"
   version.workspace = true
   edition.workspace = true
-  description.workspace = true
+  description = "Development tooling and scripts for the workspace"
   repository.workspace = true
 
 [dependencies]
   clap.workspace = true
   miette.workspace = true
   thiserror.workspace = true
+  tracing.workspace = true
+  tracing-subscriber.workspace = true
 
 [lints]
   workspace = true

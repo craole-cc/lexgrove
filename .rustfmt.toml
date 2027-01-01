@@ -1,11 +1,20 @@
 # DOC rustfmt doc - https://rust-lang.github.io/rustfmt/
-# NOTE: SOT nightly-only import grouping omitted - the flake nixpkgs
-# rustfmt is stable and would ignore it, so nix fmt / cargo fmt must
-# share stable options only or their output diverges.
 
-comment_width = 120       # Default: 80
-edition = "2024"          # Default: "2015"
-max_width = 120           # Default: 100
-newline_style = "Native"  # Default: "Auto"
-tab_spaces = 2            # Default: 4
-wrap_comments = true      # Default: false
+comment_width = 120          # Default: 80
+edition = "2024"             # Default: "2015"
+group_imports = "One"        # Default: "Preserve"
+imports_granularity = "One"  # Default: "Preserve"
+imports_layout = "Vertical"  # Default: "Mixed"
+max_width = 120              # Default: 100
+newline_style = "Native"     # Default: "Auto"
+tab_spaces = 2               # Default: 4
+unstable_features = true     # Default: false
+wrap_comments = true         # Default: false
+
+# Files rustfmt must not rewrite: their macro-generated preludes import the
+# same item plain and aliased in a single use tree, and rustfmt's import
+# merging (imports_granularity = "One") silently drops aliases from such
+# trees, breaking the build. These stay at their hand baseline (#23).
+ignore = [
+  # "configuration/src/lib.rs",
+]

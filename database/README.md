@@ -1,7 +1,7 @@
 # Database layer
 
 The canonical Postgres schema and the catalogue seed data live here,
-outside any framework. `schema.sql` is plain Postgres DDL. `seed.sql`
+outside any framework. `schema.sql` is plain Postgres DDL. `generated-seed.sql`
 is generated data — the content generator emits it from
 `assets/content` (freshness-checked by `pnpm content:check`), and
 `apply-seed.mjs` applies it. There is no seeding logic in TypeScript.
@@ -14,12 +14,12 @@ is generated data — the content generator emits it from
   is a data migration, not a rewrite. The content tables keep their
   historical names (`decks`, `deck_words`) — they are the external
   contract the seed writes to.
-- **`seed.sql`** (generated — do not edit) — words, examples,
+- **`generated-seed.sql`** (generated — do not edit) — words, examples,
   translations, collections, and membership as idempotent SQL:
   upserts by slug, per-word example replace, translation upsert,
   per-collection membership replace, all in one transaction.
 - **`apply-seed.mjs`** — the whole "logic": open one Postgres
-  connection (`DATABASE_URL`) and execute `seed.sql`.
+  connection (`DATABASE_URL`) and execute `generated-seed.sql`.
 
 ## Applying the schema
 
@@ -50,7 +50,7 @@ DATABASE_URL=postgresql://user:password@host:5432/dbname
 # pooler or direct connection; the runner enables SSL automatically
 # for *.supabase.co hosts).
 
-pnpm db:seed        # applies database/seed.sql; re-running is safe
+pnpm db:seed        # applies database/generated-seed.sql; re-running is safe
 ```
 
 Without `DATABASE_URL`, `pnpm db:seed` prints these instructions and

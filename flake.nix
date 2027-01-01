@@ -2,14 +2,67 @@
   description = "Lexgrove: grow your vocabulary (Next.js 15, TypeScript, Tailwind CSS v4)";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    treefmt = {
-      url = "github:numtide/treefmt-nix";
+    nixpkgs = {
+      type = "github";
+      owner = "nixos";
+      repo = "nixpkgs";
+      ref = "nixos-unstable";
+    };
+    rust = {
+      type = "github";
+      owner = "oxalica";
+      repo = "rust-overlay";
       inputs.nixpkgs.follows = "nixpkgs";
+    };
+    treefmt = {
+      type = "github";
+      owner = "numtide";
+      repo = "treefmt-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    utils = {
+      type = "github";
+      owner = "numtide";
+      repo = "flake-utils";
     };
   };
 
-  outputs = {self, ...} @ inputs: let
+  outputs = {self, ...} @ inputs:
+    inputs.utils.lib.eachDefaultSystem (
+      system: let
+        pkgs = import inputs.nixpkgs {
+          inherit system;
+          overlays = [inputs.rust.overlays.default];
+        };
+        lib = import ./.nix/lib.nix {
+          config = importTOML ./config.toml;
+          inherit pkgs;
+        };
+        inherit (lib.attrsets) collectAttrs mkToolkits;
+        inherit (pkgs.lib.trivial) importTOML;
+
+        toolchain =
+          mkToolkits {
+            inherit inputs lib pkgs self system;
+            overrides.treefmt.source = inputs.treefmt;
+          } {
+            default = ./.nix;
+            next = ./.nix/next.nix;
+            rust = ./.nix/rust.nix;
+            treefmt = ./.nix/treefmt.nix;
+            python = ./.nix/python.nix;
+          };
+      in {
+        apps = collectAttrs "apps" toolchain;
+        checks = collectAttrs "checks" toolchain;
+        formatter = toolchain.treefmt.formatter or pkgs.alejandra;
+        packages = collectAttrs "packages" toolchain;
+        inherit (toolchain.default) devShells;
+      }
+    );
+
+  /*
+  outputss = {self, ...} @ inputs: let
     inherit (inputs.nixpkgs) legacyPackages lib;
     inherit (lib.attrsets) attrValues genAttrs;
     inherit (lib.lists) any concatMap foldl' optionals;
@@ -48,33 +101,12 @@
         inherit system;
         nodejs = pkgs.nodejs_26;
         pnpm = pkgs.pnpm_12;
-        toJSON = (pkgs.formats.json {}).generate;
 
         bins = {
           git = getExe pkgs.git;
           nodejs = getExe nodejs;
-          biome = getExe treefmt.biome.link;
           program = getExe self.packages.${system}.default;
         };
-
-        biome = let
-          defaults = toJSON "biome-defaults.json" {
-            css.parser.tailwindDirectives = true;
-            html.formatter.enabled = true;
-          };
-          link = writeShellScriptBin "link-biome" ''
-            root=$(${bins.git} rev-parse --show-toplevel) || exit
-            mkdir -p "$root/.direnv"
-            ln -sfn ${defaults} "$root/.direnv/biome-defaults.json"
-          '';
-          #? The checks only see tracked files, so add the link to a copy.
-          src = runCommand "lint-src" {} ''
-            cp -r ${self} $out
-            chmod -R u+w $out
-            mkdir -p $out/.direnv
-            ln -s ${defaults} $out/.direnv/biome-defaults.json
-          '';
-        in {inherit link src;};
 
         treefmt = let
           config = {
@@ -86,7 +118,7 @@
                 enable = true; #? TS, JS, JSON, CSS, HTML, Markdown, YAML
                 formatCommand = "format";
               };
-              rustfmt.enable = true; #? Rust (xtask)
+              rustfmt.enable = true; #? Rust (scripts)
               shellcheck.enable = true; #? shell scripts, .envrc
               shfmt.enable = true; #? shell scripts, .envrc
               sql-formatter = {
@@ -112,7 +144,7 @@
                 "src/common/styles/generated-accents.ts"
                 "src/common/styles/generated-colors.ts"
                 #? Generated catalogue seed (byte-compared by content --check).
-                "database/seed.sql"
+                "database/generated-seed.sql"
               ];
               formatter = {
                 biome = {
@@ -128,23 +160,22 @@
           inherit (eval) programs;
 
           checks = {
-            formatting = eval.check biome.src;
+            formatting = eval.check self;
             lint = runCommand "biome-lint" {nativeBuildInputs = [programs.biome];} ''
-              cd ${biome.src}
+              cd ${self}
               biome lint
               touch $out
             '';
           };
 
           formatter = writeShellScriptBin "treefmt" ''
-            ${bins.biome}
             #> Prevent risk of files getting skipped.
             exec ${wrapper} --no-cache "$@"
           '';
 
           packages = [eval.wrapper] ++ attrValues programs;
         in
-          eval // {inherit biome checks formatter packages programs;};
+          eval // {inherit checks formatter packages programs;};
 
         packages =
           (with pkgs; [cargo clippy gh git gitui gum nodejs onefetch openssh pnpm rust-analyzer rustc tokei])
@@ -311,7 +342,7 @@
               {
                 alias = "seed";
                 cmd = "pnpm db:seed";
-                help = "apply generated seed.sql to Postgres (needs DATABASE_URL)";
+                help = "apply generated generated-seed.sql to Postgres (needs DATABASE_URL)";
               }
             ];
           }
@@ -468,7 +499,7 @@
         default = mkShell {
           inherit env;
           packages = packages ++ aliases;
-          shellHook = ''${bins.biome}; ${print.box ([
+          shellHook = ''${print.box ([
                 (print.h1 "${app.name} Dev Environment")
                 (print.faint "" "node $(node --version) · pnpm $(pnpm --version)")
               ]
@@ -482,5 +513,6 @@
 
     #? `nix flake check` fails on unformatted files or lint errors.
     checks = forAllSystems ({checks, ...}: checks);
-  };
+  };*
+  */
 }

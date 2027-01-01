@@ -1,38 +1,30 @@
-//! Lexgrove workspace automation.
+//! Workspace automation.
 //!
-//! Run via the cargo alias (`cargo xtask <command>`) from anywhere in
-//! the checkout, or through the flake dev-shell aliases `.stage` and
-//! `.deploy`. Commands another shell would run are spawned directly
+//! Run via `cargo run -p scripts -- <command>` from the checkout, or
+//! through the flake dev-shell aliases `.rust.stage` and `.rust.deploy`.
+//! Commands another shell would run are spawned directly
 //! as argv vectors — no shell is involved at any layer.
 
-mod deploy;
+mod commands;
 mod error;
-mod git;
-mod stage;
+#[cfg(test)]
+mod tests;
+mod utils;
 
-use clap::{Parser, Subcommand};
+include!("prelude.rs");
 
-/// Lexgrove workspace automation.
-#[derive(Debug, Parser)]
-#[command(name = "xtask", version, about = "Lexgrove workspace automation")]
-struct Cli {
-  /// Command to run.
-  #[command(subcommand)]
-  command: Commands,
-}
+use crate::__internal::prelude::*;
 
-/// Available xtask commands.
-#[derive(Debug, Subcommand)]
-enum Commands {
-  /// Sync staging, then serve the selected app (default).
-  Stage(stage::StageArgs),
-
-  /// Gate staging, then fast-forward main to it.
-  Deploy(deploy::DeployArgs),
-}
-
-fn main() -> miette::Result<()> {
-  let Cli { command } = Cli::parse();
+fn main() -> Report {
+  let Cli { command, verbose } = Cli::parse();
+  tracing_subscriber::fmt()
+    .with_max_level(if verbose {
+      tracing::Level::DEBUG
+    } else {
+      tracing::Level::WARN
+    })
+    .with_writer(stderr)
+    .init();
   match command {
     Commands::Stage(args) => stage::run(&args),
     Commands::Deploy(args) => deploy::run(&args),

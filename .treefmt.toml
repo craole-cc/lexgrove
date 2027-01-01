@@ -1,0 +1,62 @@
+[global]
+  excludes = [
+    "*.lock",
+    "target/**",
+    ".cache/**",
+    "notes/**",
+    "LICENSE",
+    "test-results/**",
+
+    "pnpm-lock.yaml",
+    "*.lock",
+    "target/**",
+    "next-env.d.ts",
+
+    # ? Layer-separation generated artifacts are byte-compared
+    # ? by generator --check freshness; never format-write them.
+    "generated/**",
+    "**/generated/**",
+    "generated*",
+    "**/generated*"
+  ]
+
+[formatter.fmtnix]
+  command = "fmtnix"
+  includes = ["*.nix"]
+  excludes = ["docker/Dockerfile.nix"]
+
+[formatter.biome]
+  command = "biome"
+  includes = ["*.css", "*.json", "*.jsonc", "*.js", "*.jsx", "*.ts", "*.tsx"]
+  options = ["format", "--write"]
+
+[formatter.rumdl]
+  command = "rumdl"
+  includes = ["*.md", "*.markdown"]
+  options = ["fmt"]
+
+[formatter.shfmt]
+  command = "shfmt"
+  includes = ["*.sh", ".envrc"]
+  options = ["-i", "2", "-w"]
+
+[formatter.shellcheck]
+  command = "shellcheck"
+  includes = ["*.sh", ".envrc"]
+  options = ["--severity=style", "--exclude=SC1091"]
+
+[formatter.sql-formatter]
+  command = "sql-formatter"
+  includes = ["*.sql"]
+  options = ["--fix", "--language", "postgresql"]
+  no-positional-arg-support = true
+
+[formatter.topcoat]
+  command = "topcoat"
+  includes = ["*.rs"]
+  options = ["fmt", "--rustfmt"]
+
+[formatter.tombi]
+  command = "tombi"
+  includes = ["*.toml"]
+  options = ["format", "--offline"]

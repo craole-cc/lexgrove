@@ -5,23 +5,27 @@
   [workspace.package]
     version = "0.1.0"
     edition = "2024"
-    description = "Lexgrove: grow your vocabulary"
     repository = "https://github.com/craole-cc/lexgrove"
 
   [workspace.dependencies]
     [workspace.dependencies.clap]
-      version = "4"
+      version = "4.6.10"
       features = ["derive"]
 
     [workspace.dependencies.miette]
-      version = "7"
+      version = "7.6.0"
       features = ["fancy"]
 
-    [workspace.dependencies.scripts]
-      path = "scripts/rust"
-
     [workspace.dependencies.thiserror]
-      version = "2"
+      version = "2.0.29"
+
+    [workspace.dependencies.tracing]
+      version = "0.1"
+
+    [workspace.dependencies.tracing-subscriber]
+      version = "0.3.24"
+      default-features = false
+      features = ["fmt", "registry"]
 
   [workspace.lints]
     [workspace.lints.clippy]
@@ -31,15 +35,3 @@
 
     [workspace.lints.rust]
       unsafe_code = "forbid"
-
-  [workspace.metadata]
-    [workspace.metadata.application]
-      env_prefix = "LEX"
-      name = "Lexgrove"
-      short = "Lex"
-      slug = "lexgrove"
-
-    [workspace.metadata.toolchain]
-      channel = "nightly-2026-12-31"
-      components = ["rust-src", "rust-analyzer", "clippy", "rustfmt"]
-      targets = []

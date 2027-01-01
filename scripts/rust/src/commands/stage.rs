@@ -6,16 +6,9 @@
 //!   2. `$LEXGROVE_APP`
 //!   3. built-in default: `next`
 
-use {
-  crate::{
-    error::{Error, Result},
-    git,
-  },
-  clap::Args,
-  std::{env, process::Command, str::FromStr},
-};
+use crate::commands::__internal::prelude::*;
 
-/// App targets `.stage` knows how to serve.
+/// App targets `.rust.stage` knows how to serve.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum AppTarget {
   /// The Next.js app (`pnpm dev`).
@@ -126,14 +119,14 @@ fn resolve_app(explicit: Option<AppTarget>, env_value: Option<String>) -> Result
 
 const WORKFLOW: &str = r"
 Workflow:
-  .stage                                      # sync staging + serve (you are here)
+  .rust.stage                                 # sync staging + serve (you are here)
   git switch -c agent/<topic> staging         # branch from staging
   ... commit, verify with .lint/.test/.e2e, preview branches with .dev ...
   PR agent/<topic> -> staging                 # auto-merge when complete
-  .stage --no-serve                           # back on staging, synced, no server
-  .deploy                                     # fast-forward main to staging
+  .rust.stage --no-serve                      # back on staging, synced, no server
+  .rust.deploy                                # fast-forward main to staging
 
-Local preview: .stage serves staging; .dev previews the current (feature) branch.
+Local preview: .rust.stage serves staging; .next.dev previews the current (feature) branch.
 ";
 
 fn serve_app(app: AppTarget, server_args: &[String]) -> Result<()> {
@@ -147,9 +140,9 @@ fn serve_app(app: AppTarget, server_args: &[String]) -> Result<()> {
           Some(0) | None => Ok(()),
           Some(code) => Err(Error::ServeFailed { app: "next", code }),
         },
-        Err(source) if source.kind() == std::io::ErrorKind::NotFound => Err(Error::CommandNotFound {
+        Err(source) if source.kind() == IOErrorKind::NotFound => Err(Error::CommandNotFound {
           program: "pnpm".to_owned(),
-          hint: "run inside the Lexgrove dev shell or install pnpm",
+          hint: "run inside the dev shell or install pnpm",
         }),
         Err(source) => Err(Error::from(source)),
       }
@@ -159,7 +152,7 @@ fn serve_app(app: AppTarget, server_args: &[String]) -> Result<()> {
 }
 
 /// Run the `stage` command.
-pub fn run(args: &StageArgs) -> Result<()> {
+pub(crate) fn run(args: &StageArgs) -> Result<()> {
   let app = resolve_app(args.app_selection.explicit(), env::var("LEXGROVE_APP").ok())?;
   let serve = !args.no_serve;
 
@@ -206,7 +199,7 @@ pub fn run(args: &StageArgs) -> Result<()> {
   println!("\nStaging synced: {branch_name} @ {head_short} — {head_subject}");
   println!("Relative to origin/main: {ahead_of_main} ahead, {behind_main} behind");
   if behind_main > 0 {
-    eprintln!("warning: origin/main has commits not in staging; reconcile before .deploy");
+    eprintln!("warning: origin/main has commits not in staging; reconcile before .rust.deploy");
   }
   println!("\nRecent staging commits:");
   git::run("git", &["log", "--oneline", "--decorate", "-5"], git::NETWORK_HINT)?;
@@ -220,7 +213,10 @@ pub fn run(args: &StageArgs) -> Result<()> {
 
 #[cfg(test)]
 mod tests {
-  use super::{AppTarget, resolve_app};
+  use super::{
+    AppTarget,
+    resolve_app,
+  };
 
   #[test]
   fn explicit_flag_wins_over_env() {

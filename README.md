@@ -101,21 +101,26 @@ cp .env.example .env.local
 ## Supabase setup (hosted mode)
 
 1. Create a free project at [supabase.com](https://supabase.com).
+
 2. SQL Editor → paste and run `database/schema.sql`
    (or `supabase db push` with the Supabase CLI).
+
 3. Authentication → Providers: enable **Email** (magic link) and **Google**
    (create a Google OAuth client in Google Cloud, add its secret, and add your
    app URL + `/login` to the authorized redirect URIs).
+
 4. Put the project URL + anon key in `.env.local`.
+
 5. Seed the content (idempotent — safe to re-run):
 
    ```bash
-   pnpm db:seed        # applies database/seed.sql over DATABASE_URL
+   pnpm db:seed        # applies database/generated-seed.sql over DATABASE_URL
    ```
 
 6. Make yourself an admin:
    `update public.roles set role = 'admin' where user_id = '<your-uuid>';`
    (or run the same update on `profiles.role`).
+
 7. Deploy (below) and add the production URL to Supabase Auth redirect URLs.
 
 Local data model: `profiles`, `roles`, `words`, `word_examples`,
@@ -136,14 +141,14 @@ pnpm lint           # ESLint (Next core-web-vitals + TS)
 pnpm typecheck      # tsc --noEmit (strict)
 pnpm test           # Vitest unit tests (SRS, answers, streaks, content)
 pnpm test:e2e       # Playwright end-to-end (install browsers once, see below)
-pnpm db:seed        # apply generated seed.sql to Postgres (needs DATABASE_URL)
+pnpm db:seed        # apply generated-seed.sql to Postgres (needs DATABASE_URL)
 ```
 
 Playwright browsers (one-time): `pnpm exec playwright install chromium`
 
 ## Project structure
 
-```
+```text
 src/
   app/                  App Router pages (landing, auth, onboarding, placement,
                         library, study, dashboard, practice, progress, settings,
@@ -162,7 +167,7 @@ src/
     stats.ts            mastery, retention, activity series, deck mastery
     supabase.ts         optional Supabase clients (null in demo mode)
     validation.ts       Zod schemas shared by client + server
-database/               Postgres schema (schema.sql) + generated seed data (seed.sql);
+database/               Postgres schema (schema.sql) + generated seed data (generated-seed.sql);
                           apply instructions in database/README.md
 tests/                  Vitest unit tests + Playwright e2e specs
 public/                 PWA manifest, icons, service worker

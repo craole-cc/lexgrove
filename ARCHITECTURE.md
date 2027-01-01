@@ -17,7 +17,7 @@ local-first:
   (`profiles`, `user_word_state`, `review_logs`, …), so moving a learner to
   hosted mode is a data migration, not a rewrite.
 - Catalogue seeding is data, not code: the content generator emits
-  `database/seed.sql` (freshness-checked by `pnpm content:check`), and
+  `database/generated-seed.sql` (freshness-checked by `pnpm content:check`), and
   `pnpm db:seed` applies it over a direct Postgres connection
   (`DATABASE_URL`). Without credentials it prints instructions and
   exits 0.
@@ -48,14 +48,14 @@ Hard → difficulty +1, gentler growth; Good → standard growth; Easy → diffi
 `src/next/lib/data/*.ts` (compact, reviewable tuple tables) is compiled by
 `content.ts` into `WordEntry[]` + decks. The app, the placement/daily-challenge
 generators, the sitemap, and `pnpm db:seed` (via the generated
-`seed.sql`) all consume that same compiled catalogue — there is no
+`generated-seed.sql`) all consume that same compiled catalogue — there is no
 second copy to drift. Translations are a per-word record
 (`{ es, fr, de, pt, ar, zh, ja, ru }` subset), so adding a language is adding
 keys, never a schema change (and in Postgres it's rows in `word_translations`).
 
 ## Request / data flow
 
-```
+```text
 Browser ──► Next.js (App Router, RSC by default)
               ├─ Server Actions / Route Handlers ──► Zod validation ──► rate limit
               │        └─ AI Coach: provider (env) or deterministic fallback
@@ -110,10 +110,10 @@ Service worker ──► cache-first assets, network-first navigations, /offline
 The repo is layered so the framework can be replaced without touching
 the owned layers (this section folds the former `FRAMEWORK_SWAP.md`):
 
-```
+```text
 assets/            owned sources (framework-agnostic)
   styles/**/*.toml, content/**/*.json
-database/          schema.sql (canonical Postgres DDL) + seed.sql (generated) + apply-seed.mjs
+database/          schema.sql (canonical Postgres DDL) + generated-seed.sql (generated) + apply-seed.mjs
 src/
   common/          shared web domains (consumed by every web impl)
     styles/        generate.mjs -> generated.css / accents / theme colors; theme.ts
@@ -127,7 +127,7 @@ src/
   (TOML styles; JSON content with per-group schemas). Code reaches it through the root-defined `#assets/*` imports map in `package.json`, not by counting `../` segments. (`src/next/app/layout.tsx` fonts are
   the exception: `next/font/local` only accepts filesystem-relative paths.)
 - **`database/`** — canonical Postgres DDL + generated catalogue seed
-  (`seed.sql`, applied by the data-only runner `apply-seed.mjs` over
+  (`generated-seed.sql`, applied by the data-only runner `apply-seed.mjs` over
   `DATABASE_URL`). See decision #1 for the local-first rationale; apply
   methods and the `auth.users`/`auth.uid()` assumption live in
   `database/README.md`.

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Applies database/seed.sql — generated catalogue data — to Postgres.
+ * Applies database/generated-seed.sql — generated catalogue data — to Postgres.
  *
  * This runner contains no mapping logic: it opens one connection and
  * executes the SQL file (which wraps itself in a transaction). Set
@@ -66,8 +66,8 @@ const ssl =
 const client = new pg.Client({ connectionString, ssl });
 await client.connect();
 try {
-	await client.query(readFileSync(path.join(here, "seed.sql"), "utf8"));
-	console.log("seed.sql applied.");
+	await client.query(readFileSync(path.join(here, "generated-seed.sql"), "utf8"));
+	console.log("generated-seed.sql applied.");
 } finally {
 	await client.end();
 }

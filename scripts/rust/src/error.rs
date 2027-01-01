@@ -1,25 +1,28 @@
-//! Typed failures for xtask commands.
+//! Typed failures for scripting commands.
 //!
 //! Errors derive `miette::Diagnostic` so the process boundary can render
 //! codes and hints, mirroring the boundary style used by the source-of-truth
-//! project's xtask checkers.
+//! project's script checkers.
 
-use std::io;
+use crate::__internal::prelude::*;
 
-/// Convenience alias for fallible xtask operations.
-pub type Result<T> = std::result::Result<T, Error>;
+/// Convenience alias for fallible scripting operations.
+pub type Result<T> = StdResult<T, Error>;
 
-/// Failures returned by xtask commands.
-#[derive(Debug, thiserror::Error, miette::Diagnostic)]
+/// Result carrying a diagnostic report at the process boundary.
+pub type Report<T = ()> = StdResult<T, miette::Report>;
+
+/// Failures returned by scripting commands.
+#[derive(Debug, ThisError, Diagnostic)]
 pub enum Error {
   /// Not inside a git checkout.
   #[error("not inside a git checkout")]
-  #[diagnostic(code(xtask::not_a_git_checkout), help("run from inside the Lexgrove repository"))]
+  #[diagnostic(code(scripts::not_a_git_checkout), help("run from inside the repository"))]
   NotGitCheckout,
 
   /// Tracked working tree has uncommitted changes.
   #[error("tracked working tree is dirty ({context})")]
-  #[diagnostic(code(xtask::dirty_tree), help("commit or stash the tracked changes first"))]
+  #[diagnostic(code(scripts::dirty_tree), help("commit or stash the tracked changes first"))]
   DirtyTree {
     /// What the caller was about to do (e.g. "before switching branches").
     context: &'static str,
@@ -28,7 +31,7 @@ pub enum Error {
   /// `origin/main` could not be found.
   #[error("origin/main not found")]
   #[diagnostic(
-    code(xtask::origin_main_missing),
+    code(scripts::origin_main_missing),
     help("fetch from origin and check the remote configuration")
   )]
   OriginMainMissing,
@@ -36,33 +39,39 @@ pub enum Error {
   /// `origin/staging` could not be found.
   #[error("origin/staging not found")]
   #[diagnostic(
-    code(xtask::origin_staging_missing),
-    help("run `cargo xtask stage` to bootstrap/sync staging")
+    code(scripts::origin_staging_missing),
+    help("run `cargo run -p scripts -- stage` to bootstrap/sync staging")
   )]
   OriginStagingMissing,
 
   /// Local staging diverged from its remote.
   #[error("local staging diverged from origin/staging")]
-  #[diagnostic(code(xtask::staging_diverged), help("reconcile manually; xtask never auto-rebases"))]
+  #[diagnostic(
+    code(scripts::staging_diverged),
+    help("reconcile manually; scripts never auto-rebases")
+  )]
   DivergedStaging,
 
   /// `main` is not an ancestor of `staging`, so promotion cannot fast-forward.
   #[error("origin/main is not an ancestor of origin/staging")]
   #[diagnostic(
-    code(xtask::main_diverged),
-    help("reconcile with a staging -> main PR; xtask never force-pushes")
+    code(scripts::main_diverged),
+    help("reconcile with a staging -> main PR; scripts never force-pushes")
   )]
   DivergedMain,
 
   /// Local staging is not synced at `origin/staging`.
   #[error("local staging is not synced at origin/staging")]
-  #[diagnostic(code(xtask::staging_not_synced), help("run `cargo xtask stage --no-serve` first"))]
+  #[diagnostic(
+    code(scripts::staging_not_synced),
+    help("run `cargo run -p scripts -- stage --no-serve` first")
+  )]
   NotSyncedStaging,
 
   /// Unknown app target name.
   #[error("unknown app target: {0} (known: next, rust)")]
   #[diagnostic(
-    code(xtask::unknown_app),
+    code(scripts::unknown_app),
     help("pass a known target: --next, --rust, or --app <NAME>")
   )]
   UnknownApp(String),
@@ -70,14 +79,14 @@ pub enum Error {
   /// The Rust app target is reserved but not configured yet.
   #[error("app target \"rust\" is not configured yet")]
   #[diagnostic(
-    code(xtask::rust_not_configured),
+    code(scripts::rust_not_configured),
     help("reserved for the Next-vs-Rust comparison; use --next until the Rust app target lands")
   )]
   RustNotConfigured,
 
   /// A child command exited unsuccessfully.
   #[error("command `{program} {args}` failed with {status}; {hint}")]
-  #[diagnostic(code(xtask::command_failed))]
+  #[diagnostic(code(scripts::command_failed))]
   CommandFailed {
     /// Program that was run.
     program: String,
@@ -91,7 +100,7 @@ pub enum Error {
 
   /// A child command could not be found on `PATH`.
   #[error("command not found: {program}; {hint}")]
-  #[diagnostic(code(xtask::command_not_found))]
+  #[diagnostic(code(scripts::command_not_found))]
   CommandNotFound {
     /// Program that could not be spawned.
     program: String,
@@ -101,7 +110,7 @@ pub enum Error {
 
   /// The app server exited with a nonzero code.
   #[error("app server ({app}) exited with code {code}")]
-  #[diagnostic(code(xtask::serve_failed), help("see the server output above"))]
+  #[diagnostic(code(scripts::serve_failed), help("see the server output above"))]
   ServeFailed {
     /// App target that was served.
     app: &'static str,
@@ -111,16 +120,16 @@ pub enum Error {
 
   /// Underlying I/O failure.
   #[error("io error: {source}")]
-  #[diagnostic(code(xtask::io))]
+  #[diagnostic(code(scripts::io))]
   Io {
     /// The original I/O error.
     #[source]
-    source: io::Error,
+    source: IOError,
   },
 }
 
-impl From<io::Error> for Error {
-  fn from(source: io::Error) -> Self {
+impl From<IOError> for Error {
+  fn from(source: IOError) -> Self {
     Self::Io { source }
   }
 }
