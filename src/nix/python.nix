@@ -1,5 +1,5 @@
 {
-  pkgs,
+  pkgs ? lib.pkgs,
   lib,
 }: let
   inherit (pkgs) python3;

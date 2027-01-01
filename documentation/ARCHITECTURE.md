@@ -9,7 +9,7 @@ same authored content and database contract, while owning their own code and gen
 ```text
 assets/                         Authored content, style tokens and fonts
 database/schema.sql             Shared PostgreSQL schema
-config.toml                     Application and toolchain configuration
+.app.toml                     Application and toolchain configuration
 documentation/                  Project guides and implementation documentation
 src/next/                       Next.js app, tests and JavaScript package
   app/                          App Router pages and API routes
@@ -53,7 +53,7 @@ installing the CLI does not apply the schema or establish migration history. See
 
 ## Configuration And Secrets
 
-`config.toml` owns non-private defaults, including development host and port, feature settings, the AI provider and
+`.app.toml` owns non-private defaults, including development host and port, feature settings, the AI provider and
 toolchain versions. Next.js reads it in `next.config.ts`; public settings are included in the app at build time.
 Environment values can override supported settings. `.env.example` documents private or deployment-specific values;
 `.env` and `.env.local` must not be committed. The Groq API key and Supabase service-role key are server-only.
@@ -63,7 +63,7 @@ responses. Its request limits are held in process memory, so they are not shared
 
 ## Toolchains And Workflow
 
-Nix provides the development shell and packages through `src/nix`. The shell commands are defined in `config.toml`;
+Nix provides the development shell and packages through `src/nix`. The shell commands are defined in `.app.toml`;
 `.menu` lists the enabled commands. Supabase CLI configuration is separate from private project credentials.
 
 The Rust `scripts` crate provides `rust.stage` and `rust.deploy`. These commands perform Git and network operations;
@@ -71,7 +71,7 @@ consult their help and implementation before running them. The Rust app itself i
 [Contributing](CONTRIBUTING.md) for setup and checks, and [Agent Guidance](AGENTS.md) for repository-specific working
 conventions.
 
-The Rust `configuration` crate embeds application and development defaults from the root `config.toml` at build time.
+The Rust `configuration` crate embeds application and development defaults from the root `.app.toml` at build time.
 Its environment helpers read values at runtime and use the configured application prefix; the existing `LEXGROVE_APP`
 staging selector remains a separate legacy contract. The `macros` and `macros-proc` crates provide shared tracing and
 module export macros, adapted from Source of Truth. The procedural macros require the configured nightly Rust toolchain.

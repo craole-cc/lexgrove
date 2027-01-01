@@ -1,24 +1,22 @@
 {
-  lib,
-  pkgs,
+  lix,
+  pkgs ? lix.pkgs,
   toolkit,
 }: let
-  inherit (lib.attrsets) attrNames attrValues filterAttrs isEnabledToolkit mapAttrsToList optionalAttrs;
-  inherit (lib.lists) concatMap groupBy optionals;
-  inherit (lib.strings) asPath concatStringsSep optionalString print toUpper;
-  inherit (lib.trivial) max;
-  inherit (lib.meta) getExe;
+  inherit (lix.attrsets) attrNames attrValues filterAttrs isEnabledToolkit mapAttrsToList optionalAttrs;
+  inherit (lix.lists) any filter foldl' concatMap genList groupBy optionals sort;
+  inherit (lix.strings) asPath concatStringsSep optionalString print stringLength substring toUpper;
+  inherit (lix.trivial) max;
+  inherit (lix.meta) getExe;
   inherit (pkgs.stdenv.hostPlatform) isLinux;
+  inherit (lix.trivial) writeTextFile;
+  inherit (lix.settings) application toolchain;
 
-  inherit (lib) projectConfig;
-  config = projectConfig;
-  inherit (config) application;
-
-  enabled = filterAttrs (name: _: isEnabledToolkit name) config.toolchain;
+  enabled = filterAttrs (name: _: isEnabledToolkit name) toolchain;
 
   toolingFor = names: let
     commands =
-      concatMap (toolchain:
+      concatMap (tool:
         concatMap (category:
           mapAttrsToList (alias: command:
             command
@@ -26,12 +24,14 @@
               inherit category;
               alias = "${toolchain}.${alias}";
             })
-          config.toolchain.${toolchain}.commands.${category})
-        (attrNames (config.toolchain.${toolchain}.commands or {})))
+          toolchain.${tool}.commands.${category})
+        (attrNames (toolchain.${tool}.commands or {})))
       names;
   in
     mapAttrsToList (category: entries: {
-      domain = (toUpper (builtins.substring 0 1 category)) + (builtins.substring 1 (builtins.stringLength category) category);
+      domain =
+        (toUpper (substring 0 1 category))
+        + (substring 1 (stringLength category) category);
       commands = entries;
     }) (groupBy (command: command.category) commands);
 
@@ -45,7 +45,7 @@
       ...
     }:
       map (name:
-        pkgs.writeTextFile {
+        writeTextFile {
           name = "dev-alias";
           destination = asPath ["/bin" name];
           executable = true;
@@ -58,7 +58,7 @@
     (concatMap (group: group.commands) tooling);
 
   row = width: name: description: let
-    padding = concatStringsSep "" (builtins.genList (_: " ") (width - builtins.stringLength name + 2));
+    padding = concatStringsSep "" (genList (_: " ") (width - stringLength name + 2));
   in ''"$(printf '%s%s%s' ${print.bold "114" name} "${padding}" ${print.faint "" description})"'';
 
   section = width: {
@@ -84,7 +84,7 @@
       commands;
   in
     ["\"\"" (print.h2 domain)]
-    ++ map (entry: row width entry.name entry.help) (builtins.sort (left: right: left.name < right.name) entries);
+    ++ map (entry: row width entry.name entry.help) (sort (left: right: left.name < right.name) entries);
 
   shellHookFor = tooling: let
     names =
@@ -92,10 +92,10 @@
       ++ concatMap (group:
         concatMap (entry: [entry.alias] ++ (entry.aliases or [])) group.commands)
       tooling;
-    width = builtins.foldl' (longest: name: max longest (builtins.stringLength name)) 0 names;
+    width = foldl' (longest: name: max longest (stringLength name)) 0 names;
     sections =
       tooling
-      ++ optionals (!(builtins.any (group: group.domain == "Environment") tooling)) [
+      ++ optionals (!(any (group: group.domain == "Environment") tooling)) [
         {
           domain = "Environment";
           commands = [];
@@ -106,8 +106,8 @@
       [
         (print.h1 "${application.name} Dev Environment")
       ]
-      ++ concatMap (section width) (builtins.sort (left: right: left.domain < right.domain) sections)
-      ++ ["\"\"" (print.faint "" "Refer to config.toml for details.")]
+      ++ concatMap (section width) (sort (left: right: left.domain < right.domain) sections)
+      ++ ["\"\"" (print.faint "" "Refer to .app.toml for details.")]
     );
 
   shellEnv =
@@ -118,7 +118,7 @@
     };
 
   mkDevShell = includeRust: let
-    names = builtins.filter (name: includeRust || name != "rust") (attrNames enabled);
+    names = filter (name: includeRust || name != "rust") (attrNames enabled);
     tooling = toolingFor names;
     menu = pkgs.writeShellScriptBin ".menu" (shellHookFor tooling);
     info = pkgs.writeShellScriptBin ".info" ''

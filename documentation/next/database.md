@@ -18,7 +18,7 @@ The canonical Postgres schema is `database/schema.sql`. The Next.js catalogue se
 
 ## Supabase CLI
 
-The development shell provides the Supabase CLI through `toolchain.supabase` in `config.toml`. `supabase.version` shows
+The development shell provides the Supabase CLI through `toolchain.supabase` in `.app.toml`. `supabase.version` shows
 its version; `supabase.status` and `supabase.migrations` inspect a configured Supabase project. The optional
 `toolchain.supabase.environment` table is for non-private environment defaults. Keep project credentials and private
 connection details in `.env`.

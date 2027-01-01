@@ -19,10 +19,10 @@ fn main() {
       manifest_dir.display()
     )
   });
-  let path = root.join("config.toml");
+  let path = root.join(".app.toml");
   println!("cargo:rerun-if-changed={}", path.display());
-  let source = fs::read_to_string(&path).expect("read repository config.toml");
-  let config: Value = toml::from_str(&source).expect("parse repository config.toml");
+  let source = fs::read_to_string(&path).expect("read repository .app.toml");
+  let config: Value = toml::from_str(&source).expect("parse repository .app.toml");
   let mut output = String::new();
   let mut names = Vec::new();
   for (name, keys) in [

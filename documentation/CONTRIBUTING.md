@@ -9,7 +9,7 @@ nix develop
 next.dep
 ```
 
-Alternatively, enable direnv for `.envrc`. Run `next.dev` to start the app on the host and port in `config.toml`. Demo
+Alternatively, enable direnv for `.envrc`. Run `next.dev` to start the app on the host and port in `.app.toml`. Demo
 mode does not require credentials. Copy `.env.example` to `.env` only if you need the documented private or
 deployment-specific values. Keep credentials out of tracked files and logs.
 
@@ -45,7 +45,7 @@ nix.fmt                  # format project files
 nix.lint                 # Nix flake checks
 ```
 
-`nix.fmt` writes changes. Playwright starts a development server using the port in `config.toml` and writes output under
+`nix.fmt` writes changes. Playwright starts a development server using the port in `.app.toml` and writes output under
 `src/next/log/playwright`. Run `nix build .#next` to check the Nix package when packaging or dependencies change. A
 successful build is not evidence of deployment or a live service.
 

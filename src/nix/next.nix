@@ -1,6 +1,6 @@
 {
   lib,
-  pkgs,
+  pkgs ? lib.pkgs,
   self,
   src ? ../../.,
 }: let
@@ -37,7 +37,7 @@
     package = getAttrFromPath ["pnpm_${major required}"] pkgs;
   in
     if (packageJson.packageManager or null) != "pnpm@${required}"
-    then throw "package.json packageManager must match pnpm@${required} from config.toml"
+    then throw "package.json packageManager must match pnpm@${required} from .app.toml"
     else validateVersion "pnpm" required package;
 
   source = cleanSourceWith {
