@@ -32,7 +32,7 @@
       system:
         (import ./src/nix {
           inherit self system;
-          configFile = ./.app.toml;
+          configFile = ./config.toml;
           inputs = {
             inherit (inputs) treefmt rust;
             nix = inputs.nixpkgs;

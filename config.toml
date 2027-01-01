@@ -16,7 +16,7 @@
 
 [paths]
   [paths.config]
-    app = ".app.toml"
+    app = "config.toml"
     biome = ".biome.jsonc"
     direnv = ".envrc"
     env = ".env"

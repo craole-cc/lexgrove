@@ -8,7 +8,7 @@
   inherit (__.attrsets) isAttrs mapAttrs;
   inherit (__.filesystem) asPath;
 
-  absolute = mapAttrs (
+  absolute = root: mapAttrs (
     _: stem:
       if isAttrs stem
       then absolute stem
@@ -16,5 +16,12 @@
       then root
       else asPath [root stem]
   );
+
+  mkPaths = {
+    root,
+    config ? {},
+    paths ? config.paths or {},
+  }:
+    absolute root paths // {stems = paths;};
 in
-  absolute config.paths // {stems = config.paths;}
+  mkPaths {inherit root config;}
