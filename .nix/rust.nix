@@ -11,7 +11,7 @@
     },
 }: let
   inherit (lib.filesystem) asPath;
-  inherit (lib.attrsets) attrValues filterAttrs mapAttrs' nameValuePair optionalAttrs;
+  inherit (lib.attrsets) attrValues filterAttrs mapAttrs mapAttrs' nameValuePair optionalAttrs;
   inherit (lib.meta) getCmd;
   inherit (lib.lists) take;
   inherit (lib.trivial) importTOML;
@@ -51,7 +51,14 @@
 
   leptosPackages =
     if config.toolchain.leptos.enable or false
-    then (import ./leptos.nix {inherit lib pkgs;}).packages
+    then
+      mapAttrs (name: tool: let
+        package = pkgs.${name};
+      in
+        if package.version == tool.version
+        then package
+        else throw "Expected ${name} ${tool.version}, got ${package.version}")
+      (filterAttrs (name: tool: name != "enable" && (tool.enable or true)) config.toolchain.leptos)
     else {};
 
   packages =
