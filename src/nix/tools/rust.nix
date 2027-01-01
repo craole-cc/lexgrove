@@ -5,14 +5,15 @@
   paths,
   pkgs,
 }: let
+  mod = "rust";
   inherit (__.filesystem) asPath;
   inherit (__.attrsets) attrValues filterAttrs mapAttrs optionalAttrs;
   inherit (__.derivations) getCmd pkgsFrom;
   inherit (__.trivial) importTOML writeShellScriptBin;
 
   rust = {
-    config = config.toolchain.rust;
-    cargo = importTOML paths.code.rust.cargo;
+    config = config.toolchain.${mod};
+    cargo = importTOML paths.code.${mod}.cargo;
     crate = rust.cargo.workspace.package or (throw "Cargo.toml must have a [workspace.package] section");
     pkgs = pkgs.extend inputs.rust.overlays.default;
     package = rust.pkgs.rust-bin.fromRustupToolchain {
@@ -98,7 +99,7 @@
     // leptos.packages
     // {
       pkg-config = resolved.records.pkg-config.package;
-      rust = rust.package;
+      ${mod} = rust.package;
     };
 in {
   inherit (rust) config;

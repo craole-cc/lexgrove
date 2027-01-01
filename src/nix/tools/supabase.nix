@@ -3,9 +3,10 @@
   config,
   pkgs,
 }: let
+  mod = "supabase";
   inherit (__.derivations) pkgsFrom;
   supabase = {
-    config = config.toolchain.supabase;
+    config = config.toolchain.${mod};
     resolved = pkgsFrom {
       inherit pkgs;
       inputs = {};
@@ -21,6 +22,6 @@
     env = supabase.config.environment or {};
   };
 in {
-  packages.supabase = supabase.package;
+  packages.${mod} = supabase.package;
   inherit (supabase) env;
 }

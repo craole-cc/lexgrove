@@ -1,5 +1,5 @@
 {
-  treefmtConfigFile ? paths.config.treefmt,
+  treefmtConfigFile ? null,
   config,
   __,
   paths,
@@ -10,16 +10,20 @@
   toolchain,
   ...
 }: let
+  mod = "treefmt";
   inherit (paths) root;
   inherit (__.attrsets) attrNames genAttrs mapAttrs optionalAttrs recursiveUpdate;
   inherit (__.derivations) getCmd pkgsFrom;
   inherit (__.lists) optionals;
   inherit (__.trivial) importTOML runCommand writeShellScriptBin;
-  inherit (inputs.treefmt.lib) evalModule;
+  inherit (inputs.${mod}.lib) evalModule;
 
   rust.enable = (config.toolchain.rust.enable or true) && config.toolchain.rust ? topcoat && (config.toolchain.rust.topcoat.enable or true);
   treefmt = {
-    configFile = treefmtConfigFile;
+    configFile =
+      if treefmtConfigFile == null
+      then paths.config.${mod}
+      else treefmtConfigFile;
     config = importTOML treefmt.configFile;
     inputs = packages // optionalAttrs rust.enable {topcoat = toolchain.rust.formatters.topcoat;};
     formatters = removeAttrs treefmt.config.formatter (optionals (!rust.enable) ["topcoat"]);
@@ -37,12 +41,12 @@
       fmtree = writeShellScriptBin "fmtree" ''
         #> Prevent risk of files getting skipped.
         exec ${getCmd {
-          path = "treefmt";
+          path = mod;
           set = programs;
         }} --no-cache "$@"
       '';
 
-      treefmt = wrapper;
+      ${mod} = wrapper;
     };
 
     binaries =

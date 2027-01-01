@@ -4,12 +4,13 @@
   pkgs,
   ...
 }: let
+  mod = "python";
   inherit (__.attrsets) optionalAttrs;
   inherit (__.derivations) pkgsFrom;
   inherit (__.lists) elemAt;
   inherit (__.versions) splitVersion;
 
-  toolchain = config.toolchain.python;
+  toolchain = config.toolchain.${mod};
   python = {
     config = toolchain.python or {};
     name =
@@ -46,7 +47,7 @@
     else throw "Expected ${name} ${settings.version}, got ${package.version}";
 in {
   packages =
-    optionalAttrs (python.config.enable or true) {python = python.package;}
+    optionalAttrs (python.config.enable or true) {${mod} = python.package;}
     // optionalAttrs (uv.config.enable or true) {uv = uv.package;};
 
   inherit (python) contract;

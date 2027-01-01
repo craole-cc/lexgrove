@@ -5,6 +5,7 @@
   revision,
   paths,
 }: let
+  mod = "next";
   inherit (__.attrsets) optionalAttrs;
   inherit (__.derivations) pkgsFrom;
   inherit (__.lists) any head length take;
@@ -15,9 +16,9 @@
   inherit (__.trivial) importJSON mkDerivation runtimeShell;
   inherit (config) application;
 
-  home = paths.code.next or {};
+  home = paths.code.${mod} or {};
   src = home.root;
-  toolchain = config.toolchain.next;
+  toolchain = config.toolchain.${mod};
   inherit (toolchain) version;
 
   validateVersion = name: required: package: let

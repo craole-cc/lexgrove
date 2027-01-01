@@ -1,1 +1,4 @@
-{__, ...} @ args: __.meta.tools.make args
+{__, ...} @ args: let
+  mod = "tools";
+in
+  __.meta.${mod}.make args

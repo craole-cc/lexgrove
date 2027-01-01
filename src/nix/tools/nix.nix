@@ -4,6 +4,7 @@
   config,
   toolchain,
 }: let
+  mod = "nix";
   inherit (__.attrsets) attrNames attrValues filterAttrs mapAttrsToList optionalAttrs isAttrs;
   inherit (__.lists) any filter foldl' concatMap genList groupBy optionals sort;
   inherit (__.derivations) pkgsFrom;
