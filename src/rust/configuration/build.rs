@@ -8,8 +8,18 @@ use {
   toml::Value,
 };
 
+#[path = "src/repository.rs"]
+mod repository;
+
 fn main() {
-  let path = PathBuf::from(env::var_os("CARGO_MANIFEST_DIR").expect("manifest directory")).join("../../../config.toml");
+  let manifest_dir = PathBuf::from(env::var_os("CARGO_MANIFEST_DIR").expect("manifest directory"));
+  let root = repository::find_root(&manifest_dir).unwrap_or_else(|| {
+    panic!(
+      "could not find the Lexgrove repository root above {}",
+      manifest_dir.display()
+    )
+  });
+  let path = root.join("config.toml");
   println!("cargo:rerun-if-changed={}", path.display());
   let source = fs::read_to_string(&path).expect("read repository config.toml");
   let config: Value = toml::from_str(&source).expect("parse repository config.toml");
@@ -71,11 +81,9 @@ fn main() {
     }
     writeln!(output, "pub const {name}: {kind} = {number};").expect("write constant");
   }
-  fs::write(
-    PathBuf::from(env::var_os("OUT_DIR").expect("output directory")).join("configuration.rs"),
-    output,
-  )
-  .expect("write generated configuration");
+  let output_dir = PathBuf::from(env::var_os("OUT_DIR").expect("output directory"));
+  fs::write(output_dir.join("configuration.rs"), output).expect("write generated configuration");
+  fs::write(output_dir.join("source-config.toml"), source).expect("write configuration test snapshot");
 }
 
 fn lookup<'a>(config: &'a Value, keys: &[&str]) -> &'a Value {

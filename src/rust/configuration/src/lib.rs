@@ -4,6 +4,9 @@
 
 include!(concat!(env!("OUT_DIR"), "/configuration.rs"));
 
+#[cfg(test)]
+mod repository;
+
 /// Return the configured application-prefixed environment variable name.
 #[must_use]
 pub fn env_key(key: &str) -> String {
@@ -73,7 +76,7 @@ mod tests {
 
   #[test]
   fn generated_values_match_repository_configuration() {
-    let source = include_str!(concat!(env!("CARGO_MANIFEST_DIR"), "/../../../config.toml"));
+    let source = include_str!(concat!(env!("OUT_DIR"), "/source-config.toml"));
     let config: toml::Value = toml::from_str(source).expect("valid configuration");
     assert_eq!(super::APP_NAME, config["application"]["name"].as_str().unwrap());
     assert_eq!(
