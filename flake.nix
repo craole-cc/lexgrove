@@ -27,16 +27,13 @@
     };
   };
 
-  outputs = {self, ...} @ inputs: let
-    mkProject = system:
-      import ./src/nix {
-        inherit self system;
-        configFile = ./.app.toml;
-        inputs = {inherit (inputs) treefmt rust nixpkgs;};
-      };
-  in
-    {lib = removeAttrs (mkProject "x86_64-linux") ["self" "__"];}
-    // inputs.utils.lib.eachDefaultSystem (
-      system: (mkProject system).outputs
+  outputs = {self, ...} @ inputs:
+    inputs.utils.lib.eachDefaultSystem (
+      system:
+        (import ./src/nix {
+          inherit self system;
+          configFile = ./.app.toml;
+          inputs = {inherit (inputs) treefmt rust nixpkgs;};
+        }).outputs
     );
 }
