@@ -4,7 +4,7 @@
   config,
   toolchain,
 }: let
-  inherit (__.attrsets) attrNames attrValues genAttrs hasAttr filterAttrs mapAttrsToList optionalAttrs isAttrs;
+  inherit (__.attrsets) attrNames attrValues filterAttrs mapAttrsToList optionalAttrs isAttrs;
   inherit (__.lists) any filter foldl' concatMap genList groupBy optionals sort;
   inherit (__.strings) asPath concatStringsSep optionalString print stringLength substring toUpper;
   inherit (__.trivial) max;
@@ -15,9 +15,6 @@
   configured = config.toolchain;
 
   enabled = filterAttrs (_: value: value.enable or true) configured;
-
-  collectTool = name:
-    __.attrsets.members.collect name (removeAttrs toolchain ["default"]);
 
   toolingFor = names: let
     flatten = tool: category: prefix: commands:
@@ -164,18 +161,14 @@
     };
   core = mkDevShell false;
   rust = mkDevShell true;
-in
-  {
-    checks = collectTool "checks";
-    devShells =
-      {
-        inherit core;
-        default =
-          if toolchain ? rust
-          then rust
-          else core;
-      }
-      // optionalAttrs (toolchain ? rust) {inherit rust;};
-    formatter = toolchain.treefmt.formatter or pkgs.alejandra;
-  }
-  // genAttrs ["apps" "packages"] collectTool
+in {
+  devShells =
+    {
+      inherit core;
+      default =
+        if toolchain ? rust
+        then rust
+        else core;
+    }
+    // optionalAttrs (toolchain ? rust) {inherit rust;};
+}

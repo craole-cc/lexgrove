@@ -8,17 +8,16 @@
   inherit (__.trivial) functionArgs pathExists;
 
   tools = {
-    isEnabled = name: name == "default" || (config.toolchain.${name}.enable or true);
+    isEnabled = name: config.toolchain.${name}.enable or true;
 
-    # The Nix tool supplies the default flake outputs.
     discover = paths: let
       pathFor = name: asPath [paths.tools "${name}.nix"];
       names =
         filter
-        (name: name != "default" && name != "nix" && pathExists (pathFor name))
+        (name: pathExists (pathFor name))
         (attrNames (config.toolchain or {}));
     in
-      {default = pathFor "nix";} // genAttrs names pathFor;
+      genAttrs names pathFor;
 
     make = {paths, ...} @ args: let
       toolchain =

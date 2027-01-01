@@ -34,6 +34,6 @@
           inherit self system;
           configFile = ./.app.toml;
           inputs = {inherit (inputs) treefmt rust nixpkgs;};
-        }).toolchain.default
+        }).outputs
     );
 }
