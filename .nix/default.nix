@@ -62,25 +62,25 @@
     commands,
   }:
     ["\"\"" (print.h2 domain)]
-    ++ map (entry:
-      row entry.alias entry.help)
+    ++ optionals (domain == "Environment") [
+      (row ".menu" "show commands")
+      (row ".info" "show commands, status and repository information")
+    ]
+    ++ concatMap (entry:
+      [(row entry.alias entry.help)]
+      ++ map (alias: row alias entry.help) (entry.aliases or []))
     commands;
 
   shellHookFor = tooling:
     print.box (
       [
         (print.h1 "${application.name} Dev Environment")
-        "\"\""
-        (print.h2 "Aliases")
-        (row ".menu" "show commands")
-        (row ".info" "show commands, status and repository information")
       ]
-      ++ concatMap (group:
-        concatMap (entry:
-          map (alias: row alias entry.help) (entry.aliases or []))
-        group.commands)
-      tooling
       ++ concatMap section tooling
+      ++ optionals (!(builtins.any (group: group.domain == "Environment") tooling)) (section {
+        domain = "Environment";
+        commands = [];
+      })
       ++ ["\"\"" (print.faint "" "Toolchain commands are defined in config.toml under toolchain.<name>.commands.")]
     );
 
