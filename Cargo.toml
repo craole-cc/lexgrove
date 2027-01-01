@@ -1,6 +1,6 @@
 [workspace]
   resolver = "3"
-  members = ["scripts/rust"]
+  members = ["src/rust/configuration", "src/rust/scripts"]
 
   [workspace.package]
     version = "0.1.0"

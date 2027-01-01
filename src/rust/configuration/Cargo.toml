@@ -1,0 +1,9 @@
+[package]
+  name = "configuration"
+  version.workspace = true
+  edition.workspace = true
+  description = "Shared configuration for the Rust implementation"
+  repository.workspace = true
+
+[lints]
+  workspace = true
