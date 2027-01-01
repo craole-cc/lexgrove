@@ -69,7 +69,7 @@
       [
         (print.h1 "${application.name} Dev Environment")
         "\"\""
-        (print.h2 "Shortcuts")
+        (print.h2 "Aliases")
         (print.faint "" ".menu  show commands")
         (print.faint "" ".info  show commands, status and repository information")
       ]
