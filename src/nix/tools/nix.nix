@@ -188,6 +188,9 @@ in {
       then rust
       else core;
   in
-    {inherit core default;}
+    {
+      inherit core default;
+      "${mod}" = default;
+    }
     // optionalAttrs (toolchain ? rust) {inherit rust;};
 }
