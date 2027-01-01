@@ -4,7 +4,7 @@
   toolkit,
 }: let
   inherit (lib.attrsets) attrNames attrValues filterAttrs isEnabledToolkit mapAttrsToList optionalAttrs;
-  inherit (lib.lists) concatMap optionals;
+  inherit (lib.lists) concatMap groupBy optionals;
   inherit (lib.strings) asPath optionalString print toUpper;
   inherit (lib.meta) getExe;
   inherit (pkgs.stdenv.hostPlatform) isLinux;
@@ -15,17 +15,24 @@
 
   enabled = filterAttrs (name: _: isEnabledToolkit name) config.toolchain;
 
-  toolingFor = names:
-    concatMap (toolchain: let
-      groups = config.toolchain.${toolchain}.commands or {};
-      prefix = "${toolchain}.";
-    in
-      mapAttrsToList (name: group: {
-        domain = "${prefix}" + (toUpper (builtins.substring 0 1 name)) + (builtins.substring 1 (builtins.stringLength name) name);
-        commands = mapAttrsToList (alias: command: command // {alias = "${prefix}${alias}";}) group;
-      })
-      groups)
-    names;
+  toolingFor = names: let
+    commands =
+      concatMap (toolchain:
+        concatMap (category:
+          mapAttrsToList (alias: command:
+            command
+            // {
+              inherit category;
+              alias = "${toolchain}.${alias}";
+            })
+          config.toolchain.${toolchain}.commands.${category})
+        (attrNames (config.toolchain.${toolchain}.commands or {})))
+      names;
+  in
+    mapAttrsToList (category: entries: {
+      domain = (toUpper (builtins.substring 0 1 category)) + (builtins.substring 1 (builtins.stringLength category) category);
+      commands = entries;
+    }) (groupBy (command: command.category) commands);
 
   aliasesFor = tooling:
     map ({
