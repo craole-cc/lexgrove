@@ -19,11 +19,11 @@ Use `.menu` to see the shell commands. Outside the shell, prefix commands with `
 ## Make Changes
 
 Read [Architecture](ARCHITECTURE.md) before changing a boundary shared by the implementations. Make content and style
-edits in `assets/`; regenerate the Next.js outputs with `next.gen.content` or `next.gen.styles`. The content command
-also regenerates the Next.js database seed. Do not edit generated artefacts by hand.
+edits in `assets/`; regenerate the Next.js outputs with `next.content` or `next.styles`. The content command also
+regenerates the Next.js database seed. Do not edit generated artefacts by hand.
 
 `database/schema.sql` is the shared schema. A Supabase CLI project and migration history have not been set up; do not
-assume `supabase db push` applies this file. The seed command `next.gen.database` connects to the database named by
+assume `supabase db push` applies this file. The seed command `next.database` connects to the database named by
 `DATABASE_URL` and writes data. Use it only when you intend to change that database.
 
 ## Check Changes
@@ -31,16 +31,16 @@ assume `supabase db push` applies this file. The seed command `next.gen.database
 Choose checks that cover the change. These commands run inside `nix develop`:
 
 ```bash
-next.content-check       # generated content and database seed
-next.styles-check        # generated styles
-next.typecheck           # TypeScript
-next.eslint              # JavaScript and TypeScript lint
+next.check.content       # generated content and database seed
+next.check.styles        # generated styles
+next.check.types         # TypeScript
+next.lint                # JavaScript and TypeScript lint
 next.test                # Vitest unit tests
-next.e2e                 # Playwright browser tests
+next.test.e2e            # Playwright browser tests
 next.build               # Next.js production build
 rust.check               # Rust workspace check
-rust.rust-test           # Rust workspace tests
-rust.clippy              # Rust workspace lint
+rust.check.test          # Rust workspace tests
+rust.check.clippy        # Rust workspace lint
 nix.fmt                  # format project files
 nix.lint                 # Nix flake checks
 ```

@@ -1,5 +1,5 @@
 {
-  description = "Lexgrove: grow your vocabulary (Next.js 15, TypeScript, Tailwind CSS v4)";
+  description = "Lexgrove: grow your vocabulary learning web app (Next.js, TypeScript, Tailwind CSS)";
 
   inputs = {
     nixpkgs = {
