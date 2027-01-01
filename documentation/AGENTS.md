@@ -20,5 +20,5 @@ activation and live-service evidence.
   `src/nix`.
 - Put non-private application and toolchain defaults in `.app.toml`. Keep secrets, private hosts and connection details
   out of tracked files and logs.
-- Treat `next.gen.database`, Supabase commands that change state, `rust.stage` and `rust.deploy` as stateful operations.
-  Run them only within the user's authorised scope.
+- Treat `next.database`, Supabase commands that change state, `rust.stage` and `rust.deploy` as stateful operations. Run
+  them only within the user's authorised scope.

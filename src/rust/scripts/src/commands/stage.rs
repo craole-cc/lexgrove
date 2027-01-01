@@ -121,7 +121,7 @@ const WORKFLOW: &str = r"
 Workflow:
   rust.stage                                  # sync staging + serve (you are here)
   git switch -c agent/<topic> staging         # branch from staging
-  ... commit, verify with .lint/.test/.e2e, preview branches with .dev ...
+  ... commit, verify with next.lint/next.test/next.test.e2e, preview branches with next.dev ...
   PR agent/<topic> -> staging                 # auto-merge when complete
   rust.stage --no-serve                       # back on staging, synced, no server
   rust.deploy                                 # fast-forward main to staging

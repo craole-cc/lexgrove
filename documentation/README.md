@@ -34,11 +34,11 @@ These commands run inside `nix develop`:
 ```bash
 next.dev             # start the Next.js development server
 next.test            # run unit tests
-next.e2e             # run browser tests
-next.typecheck       # check TypeScript
-next.gen.content     # regenerate content and the database seed
-next.gen.styles      # regenerate styles
-rust.rust-test       # test the Rust workspace
+next.test.e2e        # run browser tests
+next.check.types     # check TypeScript
+next.content         # regenerate content and the database seed
+next.styles          # regenerate styles
+rust.check.test      # test the Rust workspace
 ```
 
 From outside the shell, use `nix develop --command` before the command. Run `nix build .#next` to build the Next.js Nix
