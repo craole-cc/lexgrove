@@ -90,7 +90,7 @@
 
   `pkgs`
   : an already-instantiated `pkgs` to fall back to and to derive `system`
-    from; default `null` (falls back to importing `inputs.nixpkgs`
+    from; default `null` (falls back to importing `inputs.nix`
     directly using `system`)
 
   `system`
@@ -165,7 +165,7 @@
         legacy =
           if pkgs != null
           then pkgs
-          else import init.inputs.nixpkgs {inherit (init) system;};
+          else import init.inputs.nix {inherit (init) system;};
         flakes = optionalAttrs (input != null) (fromInputs {
           inherit (init) system;
           inherit input inputs;

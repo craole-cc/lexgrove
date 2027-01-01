@@ -1,7 +1,7 @@
 {
   system ? builtins.currentSystem,
   inputs ? {},
-  pkgs ? import (inputs.nixpkgs or <nixpkgs>) {inherit system;},
+  pkgs ? import (inputs.nix or <nixpkgs>) {inherit system;},
   lib ? pkgs.lib,
   config ? {},
   ...
