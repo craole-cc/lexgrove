@@ -1,24 +1,23 @@
 {
-  configFile ? paths.root + "/.treefmt.toml",
-  lib,
+  treefmtConfigFile ? ../../../.treefmt.toml,
+  config,
+  __,
   packages ? {},
   pkgs,
   projectRootFile ? "flake.nix",
   inputs,
-  toolkit,
-  paths,
+  toolchain,
   ...
 }: let
-  inherit (lib.attrsets) isEnabledToolkit mapAttrs optionalAttrs recursiveUpdate;
-  inherit (lib.derivations) getPackage;
-  inherit (lib.lists) optionals;
-  inherit (lib.meta) getCmd;
-  inherit (lib.trivial) importTOML runCommand writeShellScriptBin;
+  inherit (__.attrsets) mapAttrs optionalAttrs recursiveUpdate;
+  inherit (__.derivations) getCmd getPackage;
+  inherit (__.lists) optionals;
+  inherit (__.trivial) importTOML runCommand writeShellScriptBin;
   inherit (inputs.treefmt.lib) evalModule;
 
-  rustEnabled = isEnabledToolkit "rust" && (lib.projectConfig.toolchain.rust.topcoat.enable or true);
-  formatterInputs = packages // optionalAttrs rustEnabled {topcoat = toolkit.rust.formatter;};
-  fileConfig = importTOML configFile;
+  rustEnabled = (config.toolchain.rust.enable or true) && config.toolchain.rust ? topcoat && (config.toolchain.rust.topcoat.enable or true);
+  formatterInputs = packages // optionalAttrs rustEnabled {topcoat = toolchain.rust.formatters.topcoat;};
+  fileConfig = importTOML treefmtConfigFile;
   formatters = removeAttrs fileConfig.formatter (optionals (!rustEnabled) ["topcoat"]);
 
   result = let
@@ -57,9 +56,9 @@
     inherit binaries packages programs;
     formatter = programs.fmtree;
     checks = {
-      formatting = check paths.root;
+      formatting = check ../../../.;
       biome = runCommand "biome-lint" {} ''
-        cd ${paths.root}
+        cd ${../../../.}
         ${getCmd {
           path = "biome";
           set = formatterInputs;
@@ -67,7 +66,7 @@
         touch "$out"
       '';
       typos = runCommand "typos-check" {} ''
-        cd ${paths.root}
+        cd ${../../../.}
         ${getCmd {
           path = "typos";
           set = formatterInputs;

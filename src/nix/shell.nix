@@ -1,33 +1,48 @@
 {
   __,
   pkgs,
+  config,
+  toolchain,
 }: let
-  inherit (__.attrsets) attrNames attrValues collectAttrs genAttrs hasAttr filterAttrs isEnabledToolkit mapAttrsToList optionalAttrs;
+  inherit (__.attrsets) attrNames attrValues genAttrs hasAttr filterAttrs mapAttrsToList optionalAttrs isAttrs;
   inherit (__.lists) any filter foldl' concatMap genList groupBy optionals sort;
   inherit (__.strings) asPath concatStringsSep optionalString print stringLength substring toUpper;
   inherit (__.trivial) max;
   inherit (__.meta) getExe;
   inherit (pkgs.stdenv.hostPlatform) isLinux;
   inherit (__.trivial) writeTextFile;
-  inherit (__.config) application toolchain;
+  inherit (config) application;
+  configured = config.toolchain;
 
-  enabled = filterAttrs (name: _: isEnabledToolkit name) toolchain;
+  enabled = filterAttrs (_: value: value.enable or true) configured;
 
   collectTool = name:
-    optionalAttrs (hasAttr name toolchain) (collectAttrs name toolchain);
+    __.attrsets.members.collect name (removeAttrs toolchain ["default"]);
 
   toolingFor = names: let
+    flatten = tool: category: prefix: commands:
+      concatMap (name: let
+        value = commands.${name};
+        alias =
+          if prefix == ""
+          then name
+          else "${prefix}.${name}";
+        children = filterAttrs (_: isAttrs) value;
+      in
+        optionals (value ? cmd) [
+          (value
+            // {
+              inherit category;
+              alias = "${tool}.${alias}";
+            })
+        ]
+        ++ flatten tool category alias children)
+      (attrNames commands);
     commands =
       concatMap (tool:
         concatMap (category:
-          mapAttrsToList (alias: command:
-            command
-            // {
-              inherit category;
-              alias = "${toolchain}.${alias}";
-            })
-          toolchain.${tool}.commands.${category})
-        (attrNames (toolchain.${tool}.commands or {})))
+          flatten tool category "" configured.${tool}.commands.${category})
+        (attrNames (configured.${tool}.commands or {})))
       names;
   in
     mapAttrsToList (category: entries: {

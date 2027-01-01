@@ -1,14 +1,14 @@
 {
-  lib,
+  config,
   pkgs,
 }: let
-  config = lib.projectConfig.toolchain.supabase;
+  settings = config.toolchain.supabase;
   inherit (pkgs) supabase-cli;
   package =
-    if supabase-cli.version == config.version
+    if supabase-cli.version == settings.version
     then supabase-cli
-    else throw "Expected Supabase CLI ${config.version}, got ${supabase-cli.version}";
+    else throw "Expected Supabase CLI ${settings.version}, got ${supabase-cli.version}";
 in {
   packages.supabase = package;
-  env = config.environment or {};
+  env = settings.environment or {};
 }

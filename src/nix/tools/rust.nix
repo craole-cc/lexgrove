@@ -7,13 +7,12 @@
 }: let
   inherit (__.filesystem) asPath;
   inherit (__.attrsets) attrValues filterAttrs mapAttrs optionalAttrs;
-  inherit (__.meta) getCmd;
+  inherit (__.derivations) getCmd;
   inherit (__.trivial) importTOML writeShellScriptBin;
-  inherit (__.versions) getVersion;
 
   rust = {
     config = config.toolchain.rust;
-    cargo = importTOML (paths.rust + "/Cargo.toml");
+    cargo = importTOML (paths.code.rust.cargo);
     crate = rust.cargo.workspace.package or (throw "Cargo.toml must have a [workspace.package] section");
     pkgs = pkgs.extend inputs.rust.overlays.default;
     package = rust.pkgs.rust-bin.fromRustupToolchain {
@@ -21,15 +20,16 @@
     };
   };
 
+  requireVersion = name: version: package:
+    if package.version == version
+    then package
+    else throw "Expected ${name} ${version}, got ${package.version}";
+
   topcoat = {
     enable = rust.config ? topcoat && (rust.config.topcoat.enable or true);
 
     packages = optionalAttrs topcoat.enable {
-      topcoat-cli = getVersion {
-        name = "topcoat";
-        package = "topcoat-cli";
-        inherit (rust.config.topcoat) version;
-      };
+      topcoat-cli = requireVersion "topcoat-cli" rust.config.topcoat.version pkgs.topcoat-cli;
     };
 
     formatters = optionalAttrs topcoat.enable {
@@ -49,12 +49,7 @@
     enable = rust.config.leptos.enable or false;
 
     packages = optionalAttrs leptos.enable (
-      mapAttrs (name: tool:
-        getVersion {
-          inherit name;
-          inherit (tool) version;
-          package = name;
-        })
+      mapAttrs (name: tool: requireVersion name tool.version pkgs.${name})
       (filterAttrs (name: tool: name != "enable" && (tool.enable or true)) rust.config.leptos)
     );
 
