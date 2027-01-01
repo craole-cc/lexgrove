@@ -61,7 +61,7 @@
   }:
     ["\"\"" (print.h2 domain)]
     ++ map (entry:
-      print.faint "" "${entry.alias} (${entry.cmd})  ${entry.help}")
+      print.faint "" "${entry.alias}  ${entry.help}")
     commands;
 
   shellHookFor = tooling:
@@ -75,10 +75,11 @@
       ]
       ++ concatMap (group:
         concatMap (entry:
-          map (alias: print.faint "" "${alias} (${entry.alias})  ${entry.help}") (entry.aliases or []))
+          map (alias: print.faint "" "${alias}  ${entry.help}") (entry.aliases or []))
         group.commands)
       tooling
       ++ concatMap section tooling
+      ++ ["\"\"" (print.faint "" "Toolchain commands are defined in config.toml under toolchain.<name>.commands.")]
     );
 
   shellEnv =
