@@ -17,8 +17,8 @@ import { CefrBadge, SpeakButton } from "@/next/components/shared";
 import { Button, buttonVariants } from "@/next/components/ui/button";
 import { Badge } from "@/next/components/ui/card";
 import { Label, Select } from "@/next/components/ui/controls";
-import { LANGUAGES, RELATED } from "@/common/content/generated";
-import type { LanguageCode } from "@/common/content/generated/types";
+import { LANGUAGES, RELATED } from "@/next/generated/content";
+import type { LanguageCode } from "@/next/generated/content/types";
 import { useAllWords, useStore } from "@/next/lib/store";
 import { cn } from "@/next/lib/utils";
 

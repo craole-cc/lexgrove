@@ -1,0 +1,56 @@
+# Contributing
+
+## Set Up
+
+Enter the Nix development shell from the repository root and install the Next.js dependencies:
+
+```bash
+nix develop
+next.dep
+```
+
+Alternatively, enable direnv for `.envrc`. Run `next.dev` to start the app on the host and port in `config.toml`. Demo
+mode does not require credentials. Copy `.env.example` to `.env` only if you need the documented private or
+deployment-specific values. Keep credentials out of tracked files and logs.
+
+Use `.menu` to see the shell commands. Outside the shell, prefix commands with `nix develop --command`, for example
+`nix develop --command next.test`.
+
+## Make Changes
+
+Read [Architecture](ARCHITECTURE.md) before changing a boundary shared by the implementations. Make content and style
+edits in `assets/`; regenerate the Next.js outputs with `next.gen.content` or `next.gen.styles`. The content command
+also regenerates the Next.js database seed. Do not edit generated artefacts by hand.
+
+`database/schema.sql` is the shared schema. A Supabase CLI project and migration history have not been set up; do not
+assume `supabase db push` applies this file. The seed command `next.gen.database` connects to the database named by
+`DATABASE_URL` and writes data. Use it only when you intend to change that database.
+
+## Check Changes
+
+Choose checks that cover the change. These commands run inside `nix develop`:
+
+```bash
+next.content-check       # generated content and database seed
+next.styles-check        # generated styles
+next.typecheck           # TypeScript
+next.eslint              # JavaScript and TypeScript lint
+next.test                # Vitest unit tests
+next.e2e                 # Playwright browser tests
+next.build               # Next.js production build
+rust.check               # Rust workspace check
+rust.rust-test           # Rust workspace tests
+rust.clippy              # Rust workspace lint
+nix.fmt                  # format project files
+nix.lint                 # Nix flake checks
+```
+
+`nix.fmt` writes changes. Playwright starts a development server using the port in `config.toml` and writes output under
+`src/next/log/playwright`. Run `nix build .#next` to check the Nix package when packaging or dependencies change. A
+successful build is not evidence of deployment or a live service.
+
+## Staging And Deployment
+
+`rust.stage` synchronises the staging branch and normally starts the selected app; `rust.deploy` gates and promotes
+staging to main. Both can change Git or remote state. Inspect `rust.stage --help` and `rust.deploy --help`, and run them
+only when the operation is intended. The Rust app target is not yet available.

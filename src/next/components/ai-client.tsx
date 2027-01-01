@@ -15,7 +15,7 @@ import { Button } from "@/next/components/ui/button";
 import { Badge } from "@/next/components/ui/card";
 import { Input, Label, Textarea } from "@/next/components/ui/controls";
 import { useAllWords, useStore } from "@/next/lib/store";
-import type { WordEntry } from "@/common/content/generated/types";
+import type { WordEntry } from "@/next/generated/content/types";
 import { cn } from "@/next/lib/utils";
 
 type Tab = "explain" | "sentence" | "correct";
@@ -123,7 +123,7 @@ export function AiClient() {
 								? "live AI model"
 								: capped
 									? "built-in practice mode (today's live AI allowance used — back tomorrow)"
-									: "built-in practice mode (no AI key configured — set AI_API_KEY to upgrade)"}
+									: "built-in practice mode (no AI key configured — set GROQ_API_KEY to upgrade)"}
 						</strong>
 						.{" "}
 					</>

@@ -1,4 +1,4 @@
-import pkg from "../../../package.json";
+import pkg from "../package.json";
 
 /** App version from package.json — shown in the footer build tag. */
 export const APP_VERSION: string = pkg.version;

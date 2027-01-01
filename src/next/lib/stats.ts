@@ -1,7 +1,7 @@
 import { masteryBand } from "./srs";
 import { dayKey, lastNDays } from "./streak";
 import type { ReviewLog, UserWordState } from "./types";
-import type { Collection, WordEntry } from "@/common/content/generated/types";
+import type { Collection, WordEntry } from "@/next/generated/content/types";
 
 export interface MasteryCounts {
 	new: number;

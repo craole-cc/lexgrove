@@ -40,7 +40,7 @@ pub enum Error {
   #[error("origin/staging not found")]
   #[diagnostic(
     code(scripts::origin_staging_missing),
-    help("run `cargo run -p scripts -- stage` to bootstrap/sync staging")
+    help("run `cargo run --manifest-path src/rust/Cargo.toml -p scripts -- stage` to bootstrap/sync staging")
   )]
   OriginStagingMissing,
 
@@ -64,7 +64,7 @@ pub enum Error {
   #[error("local staging is not synced at origin/staging")]
   #[diagnostic(
     code(scripts::staging_not_synced),
-    help("run `cargo run -p scripts -- stage --no-serve` first")
+    help("run `cargo run --manifest-path src/rust/Cargo.toml -p scripts -- stage --no-serve` first")
   )]
   NotSyncedStaging,
 

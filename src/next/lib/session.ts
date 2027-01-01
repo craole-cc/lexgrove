@@ -1,6 +1,6 @@
-import { hashString, seededShuffle } from "@/common/content/answers";
+import { hashString, seededShuffle } from "@/next/lib/content/answers";
 import type { CardType, UserWordState } from "./types";
-import type { WordEntry } from "@/common/content/generated/types";
+import type { WordEntry } from "@/next/generated/content/types";
 
 export interface StudyCard {
 	wordId: string;

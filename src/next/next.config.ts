@@ -1,4 +1,6 @@
 import path from "node:path";
+import { readFileSync } from "node:fs";
+import { parse } from "smol-toml";
 import { fileURLToPath } from "node:url";
 import type { NextConfig } from "next";
 
@@ -36,16 +38,58 @@ for (let pass = 0; pass < 2; pass++) {
 	}
 }
 
+const projectConfig = parse(
+	readFileSync(path.join(repoRoot, "config.toml"), "utf8"),
+);
+const development = (
+	projectConfig.toolchain as {
+		next: { development: { host: string; port: string | number } };
+	}
+).next.development;
+const application = projectConfig.application as {
+	features: {
+		billing: boolean;
+		"ai-tutor": {
+			enable: boolean;
+			provider: string;
+			model: string;
+			limit: { requests: number; period: string };
+		};
+	};
+};
+const aiTutor = application.features["ai-tutor"];
+
+if (aiTutor.provider !== "groq") {
+	throw new Error(`Unsupported AI provider: ${aiTutor.provider}`);
+}
+if (aiTutor.limit.period !== "day") {
+	throw new Error(`Unsupported AI limit period: ${aiTutor.limit.period}`);
+}
+
 const nextConfig: NextConfig = {
+	env: {
+		NEXT_PUBLIC_APP_URL:
+			process.env.NEXT_PUBLIC_APP_URL ??
+			`${development.host}:${development.port}`,
+		NEXT_PUBLIC_ENABLE_AI:
+			process.env.NEXT_PUBLIC_ENABLE_AI ?? String(aiTutor.enable),
+		NEXT_PUBLIC_ENABLE_BILLING:
+			process.env.NEXT_PUBLIC_ENABLE_BILLING ??
+			String(application.features.billing),
+		AI_PROVIDER: aiTutor.provider,
+		AI_MODEL: process.env.AI_MODEL ?? aiTutor.model,
+		AI_DAILY_LIMIT:
+			process.env.AI_DAILY_LIMIT ?? String(aiTutor.limit.requests),
+	},
 	outputFileTracingRoot: repoRoot,
 	// Turbopack root is the repo root so resolution can reach the root
-	// node_modules and the shared src/common + assets trees.
+	// node_modules and the shared assets tree.
 	turbopack: {
 		root: repoRoot,
 	},
 	reactStrictMode: true,
 	distDir: process.env.NEXT_DIST_DIR || undefined,
-	allowedDevOrigins: process.env.NEXT_DEV_ALLOWED_ORIGINS?.split(",")
+	allowedDevOrigins: process.env.HOSTS?.split(",")
 		.map((s) => s.trim())
 		.filter(Boolean),
 	// Set NEXT_OUTPUT_STANDALONE=1 (the Nix package does) for a self-contained server bundle.

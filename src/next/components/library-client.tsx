@@ -24,10 +24,10 @@ import {
 import { Button, buttonVariants } from "@/next/components/ui/button";
 import { Badge } from "@/next/components/ui/card";
 import { Input, Label, Select } from "@/next/components/ui/controls";
-import { COLLECTIONS, LANGUAGES } from "@/common/content/generated";
-import type { LanguageCode } from "@/common/content/generated/types";
+import { COLLECTIONS, LANGUAGES } from "@/next/generated/content";
+import type { LanguageCode } from "@/next/generated/content/types";
 import { useAllWords, useStore } from "@/next/lib/store";
-import type { WordEntry } from "@/common/content/generated/types";
+import type { WordEntry } from "@/next/generated/content/types";
 import { cn } from "@/next/lib/utils";
 
 const CATEGORIES = [

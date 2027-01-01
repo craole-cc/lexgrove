@@ -18,12 +18,12 @@ import { toast } from "sonner";
 import { PageHeader, SpeakButton } from "@/next/components/shared";
 import { Button } from "@/next/components/ui/button";
 import { Badge } from "@/next/components/ui/card";
-import { hashString, seededShuffle } from "@/common/content/answers";
-import { verbAndParticle } from "@/common/content/generated";
+import { hashString, seededShuffle } from "@/next/lib/content/answers";
+import { verbAndParticle } from "@/next/generated/content";
 import { blankOutExample, distractorDefinitions } from "@/next/lib/session";
 import { useAllWords, useStore } from "@/next/lib/store";
 import { dayKey } from "@/next/lib/streak";
-import type { WordEntry } from "@/common/content/generated/types";
+import type { WordEntry } from "@/next/generated/content/types";
 import { cn } from "@/next/lib/utils";
 
 type Mode = "hub" | "speed" | "builder" | "daily";

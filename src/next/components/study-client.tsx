@@ -23,9 +23,9 @@ import { CefrBadge, EmptyState, SpeakButton } from "@/next/components/shared";
 import { Button, buttonVariants } from "@/next/components/ui/button";
 import { Badge } from "@/next/components/ui/card";
 import { Input } from "@/next/components/ui/controls";
-import { answersMatch, isClose } from "@/common/content/answers";
-import { LANGUAGES } from "@/common/content/generated";
-import type { LanguageCode } from "@/common/content/generated/types";
+import { answersMatch, isClose } from "@/next/lib/content/answers";
+import { LANGUAGES } from "@/next/generated/content";
+import type { LanguageCode } from "@/next/generated/content/types";
 import {
 	blankOutExample,
 	buildCards,
@@ -40,7 +40,7 @@ import { newWordState, schedule } from "@/next/lib/srs";
 import { LAST_SESSION_KEY } from "@/next/lib/storage";
 import { useAllCollections, useAllWords, useStore } from "@/next/lib/store";
 import type { Rating } from "@/next/lib/types";
-import type { WordEntry } from "@/common/content/generated/types";
+import type { WordEntry } from "@/next/generated/content/types";
 import { cn } from "@/next/lib/utils";
 
 const ROUND_TYPES = [

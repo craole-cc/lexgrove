@@ -16,9 +16,9 @@ import { toast } from "sonner";
 import { AuthGuard } from "@/next/components/nav";
 import { Button } from "@/next/components/ui/button";
 import { Progress } from "@/next/components/ui/controls";
-import { LANGUAGES } from "@/common/content/generated";
+import { LANGUAGES } from "@/next/generated/content";
 import { useStore } from "@/next/lib/store";
-import type { Cefr } from "@/common/content/generated/types";
+import type { Cefr } from "@/next/generated/content/types";
 import { cn } from "@/next/lib/utils";
 import { onboardingSchema } from "@/next/lib/validation";
 

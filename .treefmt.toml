@@ -2,10 +2,13 @@
   excludes = [
     "*.lock",
     "target/**",
+    "**/target/**",
+    "**/target-previous/**",
     ".cache/**",
     "notes/**",
     "LICENSE",
     "test-results/**",
+    "src/next/log/**",
 
     "pnpm-lock.yaml",
     "*.lock",
@@ -27,13 +30,18 @@
 
 [formatter.biome]
   command = "biome"
-  includes = ["*.css", "*.json", "*.jsonc", "*.js", "*.jsx", "*.ts", "*.tsx"]
+  includes = [
+    "*.css",
+    "*.json",
+    "*.jsonc",
+    "*.js",
+    "*.jsx",
+    "*.ts",
+    "*.tsx",
+    "*.md",
+    "*.markdown",
+  ]
   options = ["format", "--write"]
-
-[formatter.rumdl]
-  command = "rumdl"
-  includes = ["*.md", "*.markdown"]
-  options = ["fmt"]
 
 [formatter.shfmt]
   command = "shfmt"
@@ -43,7 +51,7 @@
 [formatter.shellcheck]
   command = "shellcheck"
   includes = ["*.sh", ".envrc"]
-  options = ["--severity=style", "--exclude=SC1091"]
+  options = ["--severity=style"]
 
 [formatter.sql-formatter]
   command = "sql-formatter"

@@ -134,7 +134,7 @@ fn serve_app(app: AppTarget, server_args: &[String]) -> Result<()> {
     AppTarget::Next => {
       println!("\nServing app target \"next\" (pnpm dev)...");
       let mut command = Command::new("pnpm");
-      command.arg("dev").args(server_args);
+      command.args(["--dir", "src/next", "dev"]).args(server_args);
       match command.status() {
         Ok(status) => match status.code() {
           Some(0) | None => Ok(()),

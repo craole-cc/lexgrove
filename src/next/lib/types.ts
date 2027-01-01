@@ -2,7 +2,7 @@ import type {
 	Cefr,
 	Collection,
 	WordEntry,
-} from "@/common/content/generated/types";
+} from "@/next/generated/content/types";
 
 export type CardType = "flip" | "fill" | "match" | "listen" | "builder";
 export type Rating = 1 | 2 | 3 | 4; // Again, Hard, Good, Easy

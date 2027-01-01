@@ -23,7 +23,7 @@ import {
 	AccordionItem,
 	AccordionTrigger,
 } from "@/next/components/ui/controls";
-import { CONTENT_COUNTS } from "@/common/content/generated";
+import { CONTENT_COUNTS } from "@/next/generated/content";
 import { FEATURES } from "@/next/lib/features";
 import { cn } from "@/next/lib/utils";
 

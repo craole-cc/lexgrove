@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { ALL_WORDS } from "@/common/content/generated";
+import { ALL_WORDS } from "@/next/generated/content";
 
 export default function sitemap(): MetadataRoute.Sitemap {
 	const base = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";

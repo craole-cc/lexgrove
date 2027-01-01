@@ -34,7 +34,7 @@
           inherit system;
           overlays = [inputs.rust.overlays.default];
         };
-        lib = import ./.nix/lib.nix {
+        lib = import ./src/nix/lib.nix {
           config = importTOML ./config.toml;
           inherit pkgs;
         };
@@ -46,11 +46,12 @@
             inherit inputs lib pkgs self system;
             overrides.treefmt.source = inputs.treefmt;
           } {
-            default = ./.nix;
-            next = ./.nix/next.nix;
-            rust = ./.nix/rust.nix;
-            treefmt = ./.nix/treefmt.nix;
-            python = ./.nix/python.nix;
+            default = ./src/nix;
+            next = ./src/nix/next.nix;
+            rust = ./src/nix/rust.nix;
+            treefmt = ./src/nix/treefmt.nix;
+            python = ./src/nix/python.nix;
+            supabase = ./src/nix/supabase.nix;
           };
       in {
         apps = collectAttrs "apps" toolchain;

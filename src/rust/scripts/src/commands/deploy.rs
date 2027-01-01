@@ -21,10 +21,26 @@ const GATES: [(&str, &[&str], &str); 5] = [
     &["flake", "check"],
     "fix formatting/lint errors before deploying",
   ),
-  ("pnpm", &["typecheck"], "fix type errors before deploying"),
-  ("pnpm", &["lint"], "fix lint errors before deploying"),
-  ("pnpm", &["test"], "fix failing tests before deploying"),
-  ("pnpm", &["build"], "fix the production build before deploying"),
+  (
+    "pnpm",
+    &["--dir", "src/next", "typecheck"],
+    "fix type errors before deploying",
+  ),
+  (
+    "pnpm",
+    &["--dir", "src/next", "lint"],
+    "fix lint errors before deploying",
+  ),
+  (
+    "pnpm",
+    &["--dir", "src/next", "test"],
+    "fix failing tests before deploying",
+  ),
+  (
+    "pnpm",
+    &["--dir", "src/next", "build"],
+    "fix the production build before deploying",
+  ),
 ];
 
 /// Run the `deploy` command.

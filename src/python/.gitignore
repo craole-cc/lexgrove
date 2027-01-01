@@ -1,0 +1,9 @@
+/.venv/
+/venv/
+/.tox/
+/.nox/
+/build/
+/dist/
+*.egg-info/
+*.py[cod]
+__pycache__/

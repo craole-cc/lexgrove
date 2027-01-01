@@ -1,0 +1,22 @@
+# Changelog
+
+Notable changes are recorded here as they are prepared for release. This file starts with the current unreleased work;
+earlier release history has not been reconstructed.
+
+## Unreleased
+
+### Added
+
+- Added a Supabase CLI toolchain and commands to inspect its version, local status and migrations.
+- Added contributor and agent guidance for the current repository layout.
+
+### Changed
+
+- Moved the Next.js package, tests, tooling configuration and generated content, styles and database seed under
+  `src/next`.
+- Moved the Rust workspace and Nix toolkits under `src/rust` and `src/nix`.
+- Centralised non-private application and toolchain defaults in `config.toml`, including the AI tutor provider, model
+  and request limit.
+- Kept private credentials and host details in `.env`, with setup guidance in `.env.example`.
+- Updated the architecture guide to distinguish current local-first behaviour from planned shared-database and Rust app
+  work.

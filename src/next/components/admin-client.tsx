@@ -25,9 +25,9 @@ import {
 	Select,
 	Textarea,
 } from "@/next/components/ui/controls";
-import { ALL_WORDS } from "@/common/content/generated";
+import { ALL_WORDS } from "@/next/generated/content";
 import { useStore } from "@/next/lib/store";
-import type { Cefr, WordEntry } from "@/common/content/generated/types";
+import type { Cefr, WordEntry } from "@/next/generated/content/types";
 import { cn, slugify } from "@/next/lib/utils";
 import { adminWordSchema, validateCsvRow } from "@/next/lib/validation";
 

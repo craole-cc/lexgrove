@@ -1,0 +1,37 @@
+{
+	"css": {
+		"parser": {
+			//> Parse Tailwind directives in stylesheets.
+			"tailwindDirectives": true
+		}
+	},
+	"html": {
+		"formatter": {
+			//> Enable formatting for HTML files.
+			"enabled": true
+		}
+	},
+	"markdown": {
+		"formatter": {
+			//> Reflow prose at 120 columns and leave embedded code as written.
+			"lineWidth": 120,
+			"proseWrap": "always",
+			"formatEmbeds": false
+		}
+	},
+	"vcs": {
+		//> Exclude files ignored by Git during discovery.
+		"enabled": true,
+		"clientKind": "git",
+		"useIgnoreFile": true
+	},
+	"linter": {
+		"rules": {
+			//> Check for repeated top-level headings without requiring an initial heading.
+			"nursery": {
+				"useSingleTopLevelHeading": "error",
+				"useTopLevelHeading": "off"
+			}
+		}
+	}
+}

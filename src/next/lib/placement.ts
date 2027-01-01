@@ -1,4 +1,4 @@
-import type { Cefr } from "@/common/content/generated/types";
+import type { Cefr } from "@/next/generated/content/types";
 
 export interface PlacementQuestion {
 	id: string;

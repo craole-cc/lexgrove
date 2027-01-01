@@ -9,7 +9,7 @@ import { CommandPalette } from "@/next/components/command-palette";
 import { SwRegister } from "@/next/components/sw-register";
 import { shortRevision } from "@/next/lib/build-info";
 import { StoreProvider } from "@/next/lib/store";
-import { THEME_BACKGROUNDS } from "@/common/styles/generated-colors";
+import { THEME_BACKGROUNDS } from "@/next/generated/styles/generated-colors";
 
 // Self-hosted variable fonts (latin subsets, OFL-licensed) so production builds
 // never need network access to Google Fonts — required for hermetic Nix builds.

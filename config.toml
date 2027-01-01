@@ -5,16 +5,26 @@
   slug = "lexgrove"
   description = "grow your vocabulary learning web app"
 
+  [application.features]
+    billing = false
+
+    [application.features.ai-tutor]
+      enable = true
+      provider = "groq"
+      model = "qwen/qwen3.8-27b"
+      limit = { requests = 20, period = "day" }
+
 [toolchain]
   [toolchain.git]
     enable = true
 
     [toolchain.git.commands.environment]
-      fetch = { cmd = "git fetch", help = "fetch remote changes", aliases = [".fetch"] }
-      git = { cmd = "gitui", help = "open gitui to commit and push" }
-      info = { cmd = "onefetch --config onefetch.jsonc; tokei", help = "show repository and code stats" }
-      pull = { cmd = "git pull --ff-only", help = "pull in remote changes" }
-      status = { cmd = "git fetch origin; git status --short", help = "fetch and show repository status" }
+      info = { cmd = "onefetch; tokei", help = "show repository and code stats" }
+      pull = { cmd = "git pull --ff-only", help = "pull in remote changes", after = "nix.reload" }
+      status = { cmd = "git fetch origin; git status --short", help = "fetch and show repository status", aliases = [
+        ".fetch"
+      ] }
+      ui = { cmd = "gitui", help = "open gitui to commit and push" }
 
   [toolchain.nix]
     enable = true
@@ -24,6 +34,8 @@
       lint = { cmd = "nix flake check", help = "check formatting and lint errors" }
 
     [toolchain.nix.commands.environment]
+      show = { cmd = "nix flake show", help = "show the outputs provided by a flake" }
+      update = { cmd = "nix flake update", help = "update flake inputs and lock file", after = "nix.reload" }
       reload = { cmd = "direnv reload", help = "reload the flake", aliases = [".reload"] }
 
   [toolchain.next]
@@ -31,13 +43,23 @@
     version = "0.1.0"
 
     [toolchain.next.commands.quality]
-      test = { cmd = "pnpm test", help = "test the Next.js workspace" }
-      e2e = { cmd = "pnpm test:e2e", help = "test end-to-end with Playwright" }
+      test = { cmd = "pnpm --dir src/next test", help = "test the Next.js workspace", root = true }
+      e2e = { cmd = "pnpm --dir src/next test:e2e", help = "test end-to-end with Playwright", root = true }
+      typecheck = { cmd = "pnpm --dir src/next typecheck", help = "check TypeScript types", root = true }
+      eslint = { cmd = "pnpm --dir src/next lint", help = "lint JavaScript and TypeScript", root = true }
+      content-check = { cmd = "pnpm --dir src/next content:check", help = "check generated content is current", root = true }
+      styles-check = { cmd = "pnpm --dir src/next styles:check", help = "check generated styles are current", root = true }
+      watch = { cmd = "pnpm --dir src/next test:watch", help = "run unit tests in watch mode", root = true }
 
     [toolchain.next.commands.app]
-      dev = { cmd = "pnpm dev", help = "start the Next.js dev server" }
-      dep = { cmd = "pnpm install", help = "install JavaScript dependencies", root = true }
-      seed = { cmd = "pnpm db:seed", help = "apply generated-seed.sql to Postgres" }
+      dev = { cmd = "pnpm --dir src/next dev", help = "start the Next.js dev server", root = true }
+      dep = { cmd = "pnpm --dir src/next install", help = "install JavaScript dependencies", root = true }
+      build = { cmd = "pnpm --dir src/next build", help = "build the Next.js app", root = true }
+
+    [toolchain.next.commands.gen]
+      "gen.database" = { cmd = "pnpm --dir src/next db:seed", help = "apply generated-seed.sql to Postgres", root = true }
+      "gen.content" = { cmd = "pnpm --dir src/next content:generate", help = "regenerate content", root = true }
+      "gen.styles" = { cmd = "pnpm --dir src/next styles:generate", help = "regenerate styles", root = true }
 
     [toolchain.next.development]
       host = "http://localhost"
@@ -55,6 +77,17 @@
     [toolchain.python.uv]
       version = "0.14.0"
 
+  [toolchain.supabase]
+    enable = true
+    version = "2.111.0"
+
+    [toolchain.supabase.environment]
+
+    [toolchain.supabase.commands.database]
+      version = { cmd = "supabase --version", help = "show the Supabase CLI version", root = true }
+      status = { cmd = "supabase status", help = "show local Supabase service status", root = true }
+      migrations = { cmd = "supabase migration list", help = "list database migrations", root = true }
+
   [toolchain.treefmt]
     enable = true
 
@@ -62,9 +95,18 @@
     enable = true
     version = "0.1.0"
 
+    [toolchain.rust.commands.quality]
+      check = { cmd = "cargo check --manifest-path src/rust/Cargo.toml --workspace", help = "check the Rust workspace", root = true }
+      rust-test = { cmd = "cargo test --manifest-path src/rust/Cargo.toml --workspace", help = "test the Rust workspace", root = true }
+      clippy = { cmd = "cargo clippy --manifest-path src/rust/Cargo.toml --workspace --all-targets", help = "lint all Rust workspace targets", root = true }
+
     [toolchain.rust.commands.workflow]
-      stage = { cmd = "cargo run -p scripts -- stage", help = "sync staging and serve the selected app", root = true, aliases = [".stage"] }
-      deploy = { cmd = "cargo run -p scripts -- deploy", help = "gate staging and fast-forward main", root = true, aliases = [".deploy"] }
+      stage = { cmd = "cargo run --manifest-path src/rust/Cargo.toml -p scripts -- stage", help = "sync staging and serve the selected app", root = true, aliases = [
+        ".stage"
+      ] }
+      deploy = { cmd = "cargo run --manifest-path src/rust/Cargo.toml -p scripts -- deploy", help = "gate staging and fast-forward main", root = true, aliases = [
+        ".deploy"
+      ] }
 
     [toolchain.rust.development]
       host = "http://localhost"

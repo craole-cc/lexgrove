@@ -11,12 +11,12 @@ import {
 	useState,
 } from "react";
 import { toast } from "sonner";
-import { ALL_WORDS, COLLECTIONS } from "@/common/content/generated";
+import { ALL_WORDS, COLLECTIONS } from "@/next/generated/content";
 import {
 	GROVE_ACCENT,
 	applyAccent,
 	applyThemeMode,
-} from "@/common/styles/theme";
+} from "@/next/lib/styles/theme";
 import { ACHIEVEMENTS, newlyUnlocked } from "./achievements";
 import { newWordState, schedule } from "./srs";
 import {
@@ -35,7 +35,7 @@ import type {
 	StudySessionRecord,
 	UserWordState,
 } from "./types";
-import type { Collection, WordEntry } from "@/common/content/generated/types";
+import type { Collection, WordEntry } from "@/next/generated/content/types";
 
 export const DEFAULT_SETTINGS: Settings = {
 	theme: "system",

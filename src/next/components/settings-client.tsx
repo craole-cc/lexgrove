@@ -26,11 +26,11 @@ import {
 	Label,
 	Select,
 } from "@/next/components/ui/controls";
-import { LANGUAGES } from "@/common/content/generated";
+import { LANGUAGES } from "@/next/generated/content";
 import { useAllWords, useStore } from "@/next/lib/store";
-import { ACCENTS } from "@/common/styles/theme";
+import { ACCENTS } from "@/next/lib/styles/theme";
 import type { Settings as SettingsT } from "@/next/lib/types";
-import type { Cefr } from "@/common/content/generated/types";
+import type { Cefr } from "@/next/generated/content/types";
 import { cn } from "@/next/lib/utils";
 import { settingsSchema } from "@/next/lib/validation";
 

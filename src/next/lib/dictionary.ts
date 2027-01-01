@@ -1,4 +1,4 @@
-import type { WordEntry } from "@/common/content/generated/types";
+import type { WordEntry } from "@/next/generated/content/types";
 
 /** Entry shape returned by that_word's `/search/data` JSON, normalised. */
 export interface LivePhonetic {
