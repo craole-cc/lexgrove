@@ -4,7 +4,7 @@ import { parse } from "smol-toml";
 import { defineConfig, devices } from "@playwright/test";
 
 const development = (
-	parse(readFileSync(path.resolve(__dirname, "../../.app.toml"), "utf8"))
+	parse(readFileSync(path.resolve(__dirname, "../../config.toml"), "utf8"))
 		.toolchain as {
 		next: { development: { host: string; port: string | number } };
 	}
