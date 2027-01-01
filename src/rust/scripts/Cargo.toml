@@ -7,6 +7,7 @@
 
 [dependencies]
   clap.workspace = true
+  configuration.workspace = true
   miette.workspace = true
   thiserror.workspace = true
   tracing.workspace = true

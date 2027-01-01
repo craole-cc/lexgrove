@@ -69,3 +69,8 @@ The Rust `scripts` crate provides `rust.stage` and `rust.deploy`. These commands
 consult their help and implementation before running them. The Rust app itself is not configured. See
 [Contributing](CONTRIBUTING.md) for setup and checks, and [Agent Guidance](AGENTS.md) for repository-specific working
 conventions.
+
+The Rust `configuration` crate embeds application and development defaults from the root `config.toml` at build time.
+Its environment helpers read values at runtime and use the configured application prefix; the existing `LEXGROVE_APP`
+staging selector remains a separate legacy contract. The `macros` and `macros-proc` crates provide shared tracing and
+module export macros, adapted from Source of Truth. The procedural macros require the configured nightly Rust toolchain.

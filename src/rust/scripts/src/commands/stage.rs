@@ -153,7 +153,10 @@ fn serve_app(app: AppTarget, server_args: &[String]) -> Result<()> {
 
 /// Run the `stage` command.
 pub(crate) fn run(args: &StageArgs) -> Result<()> {
-  let app = resolve_app(args.app_selection.explicit(), env::var("LEXGROVE_APP").ok())?;
+  let app = resolve_app(
+    args.app_selection.explicit(),
+    configuration::external("LEXGROVE_APP").ok(),
+  )?;
   let serve = !args.no_serve;
 
   let root = git::repo_root()?;

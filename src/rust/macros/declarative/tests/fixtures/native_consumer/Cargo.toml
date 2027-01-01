@@ -1,0 +1,10 @@
+[package]
+  name = "native-consumer-fixture"
+  version = "0.0.0"
+  edition = "2024"
+  publish = false
+
+[dependencies]
+  macros = { path = "../../.." }
+
+[workspace]
