@@ -7,7 +7,7 @@
 }: let
   inherit (__.filesystem) asPath;
   inherit (__.attrsets) attrValues filterAttrs mapAttrs optionalAttrs;
-  inherit (__.derivations) getCmd;
+  inherit (__.derivations) getCmd pkgsFrom;
   inherit (__.trivial) importTOML writeShellScriptBin;
 
   rust = {
@@ -20,7 +20,19 @@
     };
   };
 
-  requireVersion = name: version: package:
+  enabledLeptos = filterAttrs (name: tool: name != "enable" && (tool.enable or true)) (rust.config.leptos or {});
+  resolved = pkgsFrom {
+    inherit pkgs;
+    inputs = {};
+    required = true;
+    sources =
+      {pkg-config = null;}
+      // optionalAttrs (rust.config ? topcoat && (rust.config.topcoat.enable or true)) {topcoat-cli = null;}
+      // optionalAttrs (rust.config.leptos.enable or false) (mapAttrs (_: _: null) enabledLeptos);
+  };
+  requireVersion = name: version: let
+    inherit (resolved.records.${name}) package;
+  in
     if package.version == version
     then package
     else throw "Expected ${name} ${version}, got ${package.version}";
@@ -29,7 +41,7 @@
     enable = rust.config ? topcoat && (rust.config.topcoat.enable or true);
 
     packages = optionalAttrs topcoat.enable {
-      topcoat-cli = requireVersion "topcoat-cli" rust.config.topcoat.version pkgs.topcoat-cli;
+      topcoat-cli = requireVersion "topcoat-cli" rust.config.topcoat.version;
     };
 
     formatters = optionalAttrs topcoat.enable {
@@ -49,8 +61,8 @@
     enable = rust.config.leptos.enable or false;
 
     packages = optionalAttrs leptos.enable (
-      mapAttrs (name: tool: requireVersion name tool.version pkgs.${name})
-      (filterAttrs (name: tool: name != "enable" && (tool.enable or true)) rust.config.leptos)
+      mapAttrs (name: tool: requireVersion name tool.version)
+      enabledLeptos
     );
 
     formatters = optionalAttrs (!topcoat.enable && leptos.packages ? leptosfmt) {
@@ -64,7 +76,7 @@
     topcoat.packages
     // leptos.packages
     // {
-      inherit (pkgs) pkg-config;
+      pkg-config = resolved.records.pkg-config.package;
       rust = rust.package;
     };
 

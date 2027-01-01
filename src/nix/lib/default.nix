@@ -23,6 +23,7 @@
 
   modules = mapAttrs extend {
     attrsets = [];
+    debug = [];
     derivations = ["attrsets" "debug" "strings" "lists"];
     filesystem = [];
     lists = [];

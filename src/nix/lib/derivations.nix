@@ -23,11 +23,11 @@
     };
   in
     with packages;
-      if isNotEmpty sys
+      if sys != null && sys != {}
       then sys
-      else if isNotEmpty legacy
+      else if legacy != null && legacy != {}
       then legacy
-      else optionalAttrs (isNotEmpty fmt) {${input} = fmt;};
+      else optionalAttrs (fmt != null) {${input} = fmt;};
 
   # -- pkgOf
 

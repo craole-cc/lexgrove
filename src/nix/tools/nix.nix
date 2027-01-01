@@ -6,6 +6,7 @@
 }: let
   inherit (__.attrsets) attrNames attrValues filterAttrs mapAttrsToList optionalAttrs isAttrs;
   inherit (__.lists) any filter foldl' concatMap genList groupBy optionals sort;
+  inherit (__.derivations) pkgsFrom;
   inherit (__.strings) asPath concatStringsSep optionalString print stringLength substring toUpper;
   inherit (__.trivial) max;
   inherit (__.meta) getExe;
@@ -13,6 +14,25 @@
   inherit (__.trivial) writeTextFile;
   inherit (config) application;
   configured = config.toolchain;
+  shellPackages = pkgsFrom {
+    inherit pkgs;
+    inputs = {};
+    required = true;
+    exclude = optionals (!(enabled ? git)) ["git"];
+    sources =
+      {
+        gum = null;
+        git = null;
+      }
+      // optionalAttrs (enabled ? git) {
+        gh = null;
+        gitui = null;
+        onefetch = null;
+        openssh = null;
+        tokei = null;
+      }
+      // optionalAttrs (isLinux && toolchain ? next) {chromium = null;};
+  };
 
   enabled = filterAttrs (_: value: value.enable or true) configured;
 
@@ -65,7 +85,7 @@
           executable = true;
           text = ''
             #!${pkgs.runtimeShell}
-            ${optionalString root ''cd "$(${getExe pkgs.git} rev-parse --show-toplevel)" || exit 1''}
+            ${optionalString root ''cd "$(${getExe shellPackages.records.git.package} rev-parse --show-toplevel)" || exit 1''}
             ${cmd} "$@"${optionalString (after != null) " && ${after}"}
           '';
         }) ([alias] ++ aliases))
@@ -128,7 +148,7 @@
     optionalAttrs (toolchain ? next) {NEXT_TELEMETRY_DISABLED = "1";}
     // (toolchain.supabase.env or {})
     // optionalAttrs (isLinux && toolchain ? next) {
-      PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH = getExe pkgs.chromium;
+      PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH = getExe shellPackages.records.chromium.package;
     };
 
   mkDevShell = includeRust: let
@@ -145,15 +165,14 @@
   in
     pkgs.mkShell {
       packages =
-        [pkgs.gum menu info]
-        ++ optionals (enabled ? git) (with pkgs; [gh git gitui onefetch openssh tokei])
+        shellPackages.packages
+        ++ [menu info]
         ++ optionals (toolchain ? next && toolchain.next ? nodejs) [toolchain.next.nodejs]
         ++ optionals (toolchain ? next && toolchain.next ? pnpm) [toolchain.next.pnpm]
         ++ attrValues (toolchain.treefmt.packages or {})
         ++ attrValues (toolchain.python.packages or {})
         ++ attrValues (toolchain.supabase.packages or {})
-        ++ aliasesFor tooling
-        ++ optionals (isLinux && toolchain ? next) [pkgs.chromium];
+        ++ aliasesFor tooling;
 
       inputsFrom = optionals (includeRust && toolchain ? rust) [toolchain.rust.shell];
       env = shellEnv // optionalAttrs (includeRust && toolchain ? rust) toolchain.rust.env;

@@ -9,8 +9,8 @@
   toolchain,
   ...
 }: let
-  inherit (__.attrsets) mapAttrs optionalAttrs recursiveUpdate;
-  inherit (__.derivations) getCmd getPackage;
+  inherit (__.attrsets) attrNames genAttrs mapAttrs optionalAttrs recursiveUpdate;
+  inherit (__.derivations) getCmd pkgsFrom;
   inherit (__.lists) optionals;
   inherit (__.trivial) importTOML runCommand writeShellScriptBin;
   inherit (inputs.treefmt.lib) evalModule;
@@ -24,9 +24,9 @@
     programs = {
       fmtnix = writeShellScriptBin "fmtnix" ''
         for file in "$@"; do
-          ${getCmd "statix"} fix "$file" || exit $?
+          ${resolved.records.statix.exe} fix "$file" || exit $?
         done
-        exec ${getCmd "alejandra"} "$@"
+        exec ${resolved.records.alejandra.exe} "$@"
       '';
 
       fmtree = writeShellScriptBin "fmtree" ''
@@ -49,9 +49,13 @@
         })
       programs;
 
-    packages =
-      (mapAttrs (name: _: getPackage [name] (formatterInputs // programs)) formatters)
-      // programs;
+    resolved = pkgsFrom {
+      inputs = {};
+      pkgs = pkgs // formatterInputs // programs;
+      sources = genAttrs (attrNames formatters ++ ["statix" "alejandra"]) (_: null);
+      required = true;
+    };
+    packages = (mapAttrs (_: record: record.package) resolved.records) // programs;
   in {
     inherit binaries packages programs;
     formatter = programs.fmtree;

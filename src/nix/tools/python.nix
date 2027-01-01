@@ -5,37 +5,40 @@
   ...
 }: let
   inherit (__.attrsets) optionalAttrs;
+  inherit (__.derivations) pkgsFrom;
   inherit (__.lists) elemAt;
-  inherit (__.versions) splitVersion getVersion;
-  inherit (pkgs) python3;
+  inherit (__.versions) splitVersion;
+
   toolchain = config.toolchain.python;
-
-  python = let
-    version = toolchain.python.version or "3.15.3";
-    parts = splitVersion version;
-    major = elemAt parts 0;
-    minor = elemAt parts 1;
-    pkg = "python${major}${minor}";
-  in {
-    enable = toolchain.python.enable or true;
-    inherit version;
-    package = pkgs.${pkg} or (throw "Python package '${pkg}' not found in pkgs");
-  };
-
-  uv = let
-    name = "topcoat";
-    package = "topcoat-cli";
-  in {
-    enable = toolchain.uv.enable or true;
-    package = pkgs.uv;
-    version = getVersion {
-      version = toolchain.uv.version or "1.44.2";
+  pythonConfig = toolchain.python or {};
+  uvConfig = toolchain.uv or {};
+  pythonName =
+    if pythonConfig ? version
+    then let
+      parts = splitVersion pythonConfig.version;
+    in "python${elemAt parts 0}${elemAt parts 1}"
+    else "python3";
+  resolved = pkgsFrom {
+    inherit pkgs;
+    inputs = {};
+    required = true;
+    sources = {
+      python.target = pythonName;
+      uv = null;
     };
   };
+  requireVersion = name: settings: package:
+    if !(settings ? version) || package.version == settings.version
+    then package
+    else throw "Expected ${name} ${settings.version}, got ${package.version}";
+  python = requireVersion "Python" pythonConfig resolved.records.python.package;
+  uv = requireVersion "uv" uvConfig resolved.records.uv.package;
 in {
-  packages = optionalAttrs uv.enable {inherit uv;};
+  packages =
+    optionalAttrs (pythonConfig.enable or true) {inherit python;}
+    // optionalAttrs (uvConfig.enable or true) {inherit uv;};
 
-  contract = python3.withPackages (pythonPackages:
+  contract = python.withPackages (pythonPackages:
     with pythonPackages; [
       ruamel-yaml
       tiktoken

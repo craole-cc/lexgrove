@@ -1,5 +1,5 @@
 {__}: let
-  inherit (__.debug) addErrorContext;
+  inherit (builtins) addErrorContext;
   inherit (__.asserts) assertMsg;
 
   assertMsgFn = {

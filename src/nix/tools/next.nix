@@ -5,7 +5,8 @@
   revision,
   paths,
 }: let
-  inherit (__.attrsets) getAttrFromPath optionalAttrs;
+  inherit (__.attrsets) optionalAttrs;
+  inherit (__.derivations) pkgsFrom;
   inherit (__.lists) any head length take;
   inherit (__.meta) getExe;
   inherit (__.sources) cleanSourceWith;
@@ -32,12 +33,19 @@
     else throw "Expected ${name} ${required}, got ${actual}";
 
   major = version: head (splitVersion version);
-  nodejs = validateVersion "Node.js" toolchain.node.version (
-    getAttrFromPath ["nodejs_${major toolchain.node.version}"] pkgs
-  );
+  resolved = pkgsFrom {
+    inherit pkgs;
+    inputs = {};
+    required = true;
+    sources = {
+      nodejs.target = "nodejs_${major toolchain.node.version}";
+      pnpm.target = "pnpm_${major toolchain.pnpm.version}";
+    };
+  };
+  nodejs = validateVersion "Node.js" toolchain.node.version resolved.records.nodejs.package;
   pnpm = let
     required = toolchain.pnpm.version;
-    package = getAttrFromPath ["pnpm_${major required}"] pkgs;
+    inherit (resolved.records.pnpm) package;
   in
     if (packageJson.packageManager or null) != "pnpm@${required}"
     then throw "package.json packageManager must match pnpm@${required} from .app.toml"
