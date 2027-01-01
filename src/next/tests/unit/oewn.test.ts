@@ -2,7 +2,11 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
-import { lookupOewn, rowsToEntry } from "@/next/app/api/dictionary/oewn";
+import {
+	lookupOewn,
+	resolveOewnDbPath,
+	rowsToEntry,
+} from "@/next/app/api/dictionary/oewn";
 import { buildDatabase } from "@/next/generated/database/import-oewn.mjs";
 
 const dir = mkdtempSync(path.join(tmpdir(), "lexgrove-oewn-"));
@@ -149,5 +153,26 @@ describe("OEWN corpus import and lookup", () => {
 	it("returns null for unknown words and missing databases", () => {
 		expect(lookupOewn("zzzznotaword", dbPath)).toBeNull();
 		expect(lookupOewn("alive", "/definitely/missing/oewn.sqlite")).toBeNull();
+	});
+});
+
+describe("resolveOewnDbPath", () => {
+	it("derives the override name from the configured env prefix", () => {
+		expect(
+			resolveOewnDbPath({
+				APP_ENV_PREFIX: "PRO",
+				PRO_OEWN_PATH: "/tmp/pro.sqlite",
+				LEXGROVE_OEWN_PATH: "/tmp/legacy.sqlite",
+			}),
+		).toBe("/tmp/pro.sqlite");
+	});
+
+	it("honours the legacy LEXGROVE_OEWN_PATH fallback", () => {
+		expect(
+			resolveOewnDbPath({
+				APP_ENV_PREFIX: "LEX",
+				LEXGROVE_OEWN_PATH: "/tmp/legacy.sqlite",
+			}),
+		).toBe("/tmp/legacy.sqlite");
 	});
 });

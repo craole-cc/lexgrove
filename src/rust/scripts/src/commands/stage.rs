@@ -3,7 +3,8 @@
 //!
 //! App target resolution, highest precedence first:
 //!   1. `--next` / `--rust` / `--app NAME`
-//!   2. `$LEXGROVE_APP`
+//!   2. `$<env_prefix>_APP` (`application.env_prefix` in `config.toml`, read via the `configuration` crate), then
+//!      legacy `$LEXGROVE_APP`
 //!   3. built-in default: `next`
 
 use crate::commands::__internal::prelude::*;
@@ -106,7 +107,7 @@ pub struct StageArgs {
   pub server_args: Vec<String>,
 }
 
-/// Resolve the app target: explicit flag, else `$LEXGROVE_APP`, else `next`.
+/// Resolve the app target: explicit flag, else env value, else `next`.
 fn resolve_app(explicit: Option<AppTarget>, env_value: Option<String>) -> Result<AppTarget> {
   if let Some(app) = explicit {
     return Ok(app);
@@ -155,7 +156,9 @@ fn serve_app(app: AppTarget, server_args: &[String]) -> Result<()> {
 pub(crate) fn run(args: &StageArgs) -> Result<()> {
   let app = resolve_app(
     args.app_selection.explicit(),
-    configuration::external("LEXGROVE_APP").ok(),
+    configuration::env("APP")
+      .ok()
+      .or_else(|| configuration::external("LEXGROVE_APP").ok()),
   )?;
   let serve = !args.no_serve;
 
