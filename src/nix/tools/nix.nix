@@ -142,7 +142,7 @@
         (print.h1 "${application.name} Dev Environment")
       ]
       ++ concatMap (section width) (sort (left: right: left.domain < right.domain) sections)
-      ++ ["\"\"" (print.faint "" "Refer to .app.toml for details.")]
+      ++ ["\"\"" (print.faint "" "Refer to ${builtins.baseNameOf config.paths.config.app} for details.")]
     );
 
   shell.env =
