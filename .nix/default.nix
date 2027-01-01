@@ -5,7 +5,7 @@
 }: let
   inherit (lib.attrsets) attrNames attrValues filterAttrs isEnabledToolkit mapAttrsToList optionalAttrs;
   inherit (lib.lists) concatMap groupBy optionals;
-  inherit (lib.strings) asPath concatStringsSep optionalString print toUpper;
+  inherit (lib.strings) asPath optionalString print toUpper;
   inherit (lib.meta) getExe;
   inherit (pkgs.stdenv.hostPlatform) isLinux;
 
@@ -61,15 +61,23 @@
   }:
     ["\"\"" (print.h2 domain)]
     ++ map (entry:
-      print.faint "" "${concatStringsSep ", " ([entry.alias] ++ (entry.aliases or []))} (${entry.cmd})  ${entry.help}")
+      print.faint "" "${entry.alias} (${entry.cmd})  ${entry.help}")
     commands;
 
   shellHookFor = tooling:
     print.box (
       [
         (print.h1 "${application.name} Dev Environment")
-        (print.faint "" ".menu  show commands  ·  .info  show commands, status and repository information")
+        "\"\""
+        (print.h2 "Shortcuts")
+        (print.faint "" ".menu  show commands")
+        (print.faint "" ".info  show commands, status and repository information")
       ]
+      ++ concatMap (group:
+        concatMap (entry:
+          map (alias: print.faint "" "${alias} (${entry.alias})  ${entry.help}") (entry.aliases or []))
+        group.commands)
+      tooling
       ++ concatMap section tooling
     );
 
