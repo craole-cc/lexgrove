@@ -86,12 +86,8 @@
     info = pkgs.writeShellScriptBin ".info" ''
       ${getExe menu}
       ${optionalString (enabled ? git) ''
-        cd "$(${getExe pkgs.git} rev-parse --show-toplevel)" || exit 1
-        printf '\nGit status:\n'
-        ${getExe pkgs.git} status --short
-        printf '\nRepository information:\n'
-        ${getExe pkgs.onefetch}
-        ${getExe pkgs.tokei}
+        git.status
+        git.info
       ''}
     '';
   in
