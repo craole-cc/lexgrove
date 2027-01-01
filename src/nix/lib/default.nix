@@ -3,23 +3,25 @@
   inputs ? {},
   pkgs ? import (inputs.nix or <nixpkgs>) {inherit system;},
   lib ? pkgs.lib,
-  config ? {},
   ...
 }: let
   inherit (lib.attrsets) genAttrs intersectAttrs mapAttrs recursiveUpdate;
   inherit (lib.trivial) functionArgs;
 
+  extended = lib // modules;
+
   extend = type: dependencies: let
     module = import ./${type}.nix;
     args =
-      {inherit lib pkgs config __;}
+      {
+        inherit pkgs;
+        lib = extended;
+      }
       // genAttrs dependencies (name: modules.${name});
   in
     recursiveUpdate (lib.${type} or {}) (
       module (intersectAttrs (functionArgs module) args)
     );
-
-  __ = lib // modules;
 
   modules = mapAttrs extend {
     attrsets = [];
@@ -27,11 +29,10 @@
     derivations = ["attrsets" "debug" "strings" "lists"];
     filesystem = [];
     lists = [];
-    meta = ["filesystem"];
     strings = ["filesystem"];
-    trivial = [];
+    trivial = ["filesystem"];
     types = [];
     versions = [];
   };
 in
-  __
+  extended

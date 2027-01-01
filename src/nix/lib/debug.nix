@@ -1,6 +1,6 @@
-{__}: let
-  inherit (builtins) addErrorContext;
-  inherit (__.asserts) assertMsg;
+{lib, ...}: let
+  inherit (lib.debug) addErrorContext;
+  inherit (lib.asserts) assertMsg;
 
   assertMsgFn = {
     name,

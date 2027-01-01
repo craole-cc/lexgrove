@@ -1,14 +1,14 @@
 {
-  __,
   config,
+  lib,
   pkgs,
   ...
 }: let
   mod = "python";
-  inherit (__.attrsets) optionalAttrs;
-  inherit (__.derivations) pkgsFrom;
-  inherit (__.lists) elemAt;
-  inherit (__.versions) splitVersion;
+  inherit (lib.attrsets) optionalAttrs;
+  inherit (lib.derivations) pkgsFrom;
+  inherit (lib.lists) elemAt;
+  inherit (lib.versions) splitVersion;
 
   toolchain = config.toolchain.${mod};
   python = {

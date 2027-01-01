@@ -1,15 +1,15 @@
 {
-  __,
+  lib,
   pkgs,
 }: let
-  inherit (__.attrsets) attrNames attrValues filterAttrs genAttrs getAttrFromPath getBin hasAttrByPath isAttrs mapAttrs mapAttrs' mergeSafe nameValuePair optionalAttrs;
-  inherit (__.debug) withContext;
-  inherit (__.filesystem) readDir;
-  inherit (__.lists) elem filter findFirst last optionals toList unique;
-  inherit (__.meta) getExe';
-  inherit (__.strings) concatStringsSep hasPrefix hasSuffix isString removeSuffix concat;
-  inherit (__.trivial) functionArgs unsafeDiscardStringContext;
-  inherit (__.versions) getVersion;
+  inherit (lib.attrsets) attrNames attrValues filterAttrs genAttrs getAttrFromPath getBin hasAttrByPath isAttrs mapAttrs mapAttrs' mergeSafe nameValuePair optionalAttrs;
+  inherit (lib.debug) withContext;
+  inherit (lib.filesystem) readDir;
+  inherit (lib.lists) elem filter findFirst last optionals toList unique;
+  inherit (lib.meta) getExe';
+  inherit (lib.strings) concatStringsSep hasPrefix hasSuffix isString removeSuffix concat;
+  inherit (lib.trivial) functionArgs unsafeDiscardStringContext;
+  inherit (lib.versions) getVersion;
 
   fromInputs = {
     inputs,
@@ -243,7 +243,7 @@
               inherit (init) inputs;
               source = src.outPath or null;
               builders = {inherit (init.source.legacy) applyPatches;};
-              libraries = __;
+              libraries = lib;
             };
 
         src =

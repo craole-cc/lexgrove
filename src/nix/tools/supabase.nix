@@ -1,10 +1,10 @@
 {
-  __,
   config,
+  lib,
   pkgs,
 }: let
   mod = "supabase";
-  inherit (__.derivations) pkgsFrom;
+  inherit (lib.derivations) pkgsFrom;
   supabase = {
     config = config.toolchain.${mod};
     resolved = pkgsFrom {

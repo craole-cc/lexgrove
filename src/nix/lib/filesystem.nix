@@ -1,8 +1,11 @@
 {lib}: let
-  inherit (builtins) isPath;
+  inherit (lib.attrsets) mapAttrs isAttrs;
+  inherit (lib.debug) withContext;
+  inherit (lib.filesystem) isPath;
   inherit (lib.lists) filter flatten head toList;
-  inherit (lib.strings) concatStringsSep hasPrefix hasSuffix readFile removeSuffix trim;
+  inherit (lib.strings) concatStringsSep hasPrefix hasSuffix isString match readFile removeSuffix trim;
   inherit (lib.trivial) pathExists;
+
   # Join path-like values with slashes, ignoring nulls.
   asPath = stems: let
     trimTrailing = value:
@@ -38,4 +41,66 @@
       if value == ""
       then fallback
       else value;
-in {inherit asPath readFile resolveVersion;}
+
+  mkPaths = {
+    root,
+    stems ? {},
+  }: let
+    groundPaths = mapAttrs (
+      _: stem:
+        if isAttrs stem
+        then groundPaths stem
+        else if stem == ""
+        then root
+        else asPath [root stem]
+    );
+  in
+    groundPaths stems // {__meta = {inherit root stems;};};
+
+  isValidPath = path: (path != null) && pathExists path;
+
+  pathOf = input:
+    if input == null || isPath input || isString input
+    then input
+    else asPath input;
+
+  extensionOf = path:
+    if isValidPath path
+    then let
+      matchResult = match ".*\\.([^.]+)$" (toString path);
+    in
+      if matchResult == null
+      then null
+      else head matchResult
+    else null;
+
+  resolveConfigFile = {
+    path,
+    format ? null,
+    context ? "parsing configuration",
+  }: let
+    valid = isValidPath path;
+    actual = extensionOf path;
+    formatMatches = format == null || actual == format;
+  in
+    assert withContext {
+      name = "config path";
+      assertion = valid && actual != null && formatMatches;
+      message =
+        if !valid
+        then "expected an existing config file path"
+        else if actual == null
+        then "expected a config file with an extension"
+        else "expected a .${format} file";
+      inherit context;
+    }; {
+      inherit path;
+      format = actual;
+    };
+in {
+  inherit asPath mkPaths extensionOf isValidPath readFile resolveConfigFile resolveVersion pathOf;
+  mkPath = asPath;
+  access = {inherit extensionOf;};
+  predicates = {inherit isValidPath;};
+  resolution = {inherit pathOf resolveConfigFile;};
+}

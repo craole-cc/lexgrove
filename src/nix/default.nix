@@ -4,14 +4,18 @@
   inputs ? {},
   pkgs ? import (inputs.nix or <nixpkgs>) {inherit system;},
   lib ? pkgs.lib or (import <nixpkgs/lib>),
-  configFile,
+  root ? self.outPath or ../../.,
+  configFile ? root + "/config.toml",
   ...
 }: let
-  __ = import ./lib {inherit system inputs pkgs lib config;};
-  lix = __;
-  inherit (__.attrsets) genAttrs;
+  lix = import ./lib {inherit config system inputs pkgs lib;};
+  inherit (lix.attrsets) genAttrs collectAttrs;
 
-  collectTool = name: __.attrsets.members.collect name toolchain;
+  config = import ./config args;
+  inherit (import ./tools args) toolchain;
+
+  collectTool = name: collectAttrs name toolchain;
+
   outputs =
     {
       devShells = toolchain.nix.devShells or {};
@@ -20,12 +24,10 @@
     }
     // genAttrs ["apps" "checks" "packages"] collectTool;
 
-  config = import ./config.nix args;
-  paths = import ./paths.nix args;
-  toolchain = import ./tools args;
-
   args = {
-    inherit __ config configFile inputs lix outputs paths pkgs self system toolchain;
+    inherit config configFile root toolchain inputs outputs pkgs self system;
+    inherit (config) paths;
+    lib = lix;
     revision = self.shortRev or (self.dirtyShortRev or (self.rev or "unknown"));
   };
 in

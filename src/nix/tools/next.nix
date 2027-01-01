@@ -1,19 +1,19 @@
 {
   config,
   pkgs,
-  __,
+  lib,
   revision,
   paths,
 }: let
   mod = "next";
-  inherit (__.attrsets) optionalAttrs;
-  inherit (__.derivations) pkgsFrom;
-  inherit (__.lists) any head length take;
-  inherit (__.meta) getExe;
-  inherit (__.sources) cleanSourceWith;
-  inherit (__.strings) hasPrefix removePrefix;
-  inherit (__.versions) splitVersion;
-  inherit (__.trivial) importJSON mkDerivation runtimeShell;
+  inherit (lib.attrsets) optionalAttrs;
+  inherit (lib.derivations) pkgsFrom;
+  inherit (lib.lists) any head length take;
+  inherit (lib.meta) getExe;
+  inherit (lib.sources) cleanSourceWith;
+  inherit (lib.strings) hasPrefix removePrefix;
+  inherit (lib.versions) splitVersion;
+  inherit (lib.trivial) importJSON mkDerivation runtimeShell;
   inherit (config) application;
 
   home = paths.code.${mod} or {};

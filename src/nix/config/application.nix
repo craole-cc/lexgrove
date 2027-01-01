@@ -1,0 +1,5 @@
+{
+  expand,
+  application,
+}:
+expand application

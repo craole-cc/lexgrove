@@ -1,12 +1,15 @@
-{__}: let
-  inherit (__.attrsets) attrNames foldlAttrs isAttrs recursiveUpdateUntil;
-  inherit (__.lists) foldl' isList;
+{lib}: let
+  inherit (lib.attrsets) attrNames foldlAttrs isAttrs optionalAttrs recursiveUpdateUntil;
+  inherit (lib.lists) foldl' isList;
+
+  attrsOrEmpty = value: optionalAttrs (isAttrs value) value;
 
   # Merge one optional attribute set from each member; later names win.
-  members = {
-    collect = field:
-      foldlAttrs (result: _: member: result // (member.${field} or {})) {};
-  };
+  collectAttrs = field:
+    foldlAttrs (
+      value: _: name:
+        value // (name.${field} or {})
+    ) {};
 
   mergeSafe = let
     baseMatcher = recursiveUpdateUntil (
@@ -20,4 +23,12 @@
       if isList args
       then foldl' baseMatcher {} args
       else baseMatcher args;
-in {inherit members mergeSafe;}
+in {
+  inherit collectAttrs mergeSafe attrsOrEmpty;
+  access = {inherit attrsOrEmpty;};
+  aggregation = {inherit mergeSafe;};
+  resolution = {
+    inherit attrsOrEmpty collectAttrs;
+    collect = collectAttrs;
+  };
+}

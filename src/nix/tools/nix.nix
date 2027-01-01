@@ -1,19 +1,19 @@
 {
-  __,
+  lib,
   pkgs,
   config,
   toolchain,
 }: let
   mod = "nix";
-  inherit (__.attrsets) attrNames attrValues filterAttrs mapAttrsToList optionalAttrs isAttrs;
-  inherit (__.lists) any filter foldl' concatMap genList groupBy optionals sort;
-  inherit (__.derivations) pkgsFrom;
-  inherit (__.strings) asPath concatStringsSep optionalString print stringLength substring toUpper;
-  inherit (__.trivial) max;
-  inherit (__.meta) getExe;
-  inherit (pkgs.stdenv.hostPlatform) isLinux;
-  inherit (__.trivial) writeTextFile;
   inherit (config) application;
+  inherit (lib.attrsets) attrNames attrValues filterAttrs mapAttrsToList optionalAttrs isAttrs;
+  inherit (lib.derivations) pkgsFrom;
+  inherit (lib.lists) any filter foldl' concatMap genList groupBy optionals sort;
+  inherit (lib.meta) getExe;
+  inherit (lib.strings) asPath concatStringsSep optionalString print stringLength substring toUpper;
+  inherit (lib.trivial) max;
+  inherit (lib.trivial) writeTextFile;
+  inherit (pkgs.stdenv.hostPlatform) isLinux;
   configured = config.toolchain;
   shell.packages = pkgsFrom {
     inherit pkgs;

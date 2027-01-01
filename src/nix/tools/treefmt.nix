@@ -1,22 +1,22 @@
 {
-  treefmtConfigFile ? null,
   config,
-  __,
-  paths,
+  inputs,
+  lib,
   packages ? {},
+  paths,
   pkgs,
   projectRootFile ? paths.stems.config.flake,
-  inputs,
   toolchain,
+  treefmtConfigFile ? null,
   ...
 }: let
   mod = "treefmt";
-  inherit (paths) root;
-  inherit (__.attrsets) attrNames genAttrs mapAttrs optionalAttrs recursiveUpdate;
-  inherit (__.derivations) getCmd pkgsFrom;
-  inherit (__.lists) optionals;
-  inherit (__.trivial) importTOML runCommand writeShellScriptBin;
   inherit (inputs.${mod}.lib) evalModule;
+  inherit (lib.attrsets) attrNames genAttrs mapAttrs optionalAttrs recursiveUpdate;
+  inherit (lib.derivations) getCmd pkgsFrom;
+  inherit (lib.lists) optionals;
+  inherit (lib.trivial) importTOML runCommand writeShellScriptBin;
+  inherit (paths) root;
 
   rust.enable = (config.toolchain.rust.enable or true) && config.toolchain.rust ? topcoat && (config.toolchain.rust.topcoat.enable or true);
   treefmt = {

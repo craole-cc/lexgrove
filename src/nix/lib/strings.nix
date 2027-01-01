@@ -1,7 +1,7 @@
 {
   lib,
   pkgs,
-  filesystem,
+  # filesystem,
 }: let
   inherit (lib.lists) concatLists filter head isList;
   inherit (lib.meta) getExe;
@@ -52,6 +52,6 @@
     box = items: gum ''style --border rounded --border-foreground 212 --padding "0 2" ${concat " " items}'';
   };
 in {
-  inherit (filesystem) asPath resolveVersion;
+  inherit (lib.filesystem) asPath resolveVersion;
   inherit print toJSON;
 }
