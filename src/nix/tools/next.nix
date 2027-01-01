@@ -117,6 +117,7 @@ in
       next = {
         type = "app";
         program = getExe package;
+        meta = {inherit (application) description;};
       };
     in {
       inherit next;
