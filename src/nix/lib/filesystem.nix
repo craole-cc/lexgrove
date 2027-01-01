@@ -1,4 +1,5 @@
 {lib}: let
+  inherit (builtins) isPath;
   inherit (lib.lists) filter flatten head toList;
   inherit (lib.strings) concatStringsSep hasPrefix hasSuffix readFile removeSuffix trim;
   inherit (lib.trivial) pathExists;
@@ -8,7 +9,10 @@
       if value != "" && hasSuffix "/" value
       then trimTrailing (removeSuffix "/" value)
       else value;
-    parts = map toString (
+    parts = map (stem:
+      if isPath stem
+      then "${stem}"
+      else toString stem) (
       filter
       (stem: stem != null && toString stem != "")
       (flatten (toList stems))
