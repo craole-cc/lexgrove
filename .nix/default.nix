@@ -5,7 +5,7 @@
 }: let
   inherit (lib.attrsets) attrNames attrValues filterAttrs isEnabledToolkit mapAttrsToList optionalAttrs;
   inherit (lib.lists) concatMap groupBy optionals;
-  inherit (lib.strings) asPath optionalString print toUpper;
+  inherit (lib.strings) asPath concatStringsSep optionalString print toUpper;
   inherit (lib.meta) getExe;
   inherit (pkgs.stdenv.hostPlatform) isLinux;
 
@@ -35,22 +35,24 @@
     }) (groupBy (command: command.category) commands);
 
   aliasesFor = tooling:
-    map ({
+    concatMap ({
       alias,
+      aliases ? [],
       cmd,
       root ? false,
       ...
     }:
-      pkgs.writeTextFile {
-        name = "dev-alias";
-        destination = asPath ["/bin" alias];
-        executable = true;
-        text = ''
-          #!${pkgs.runtimeShell}
-          ${optionalString root ''cd "$(${getExe pkgs.git} rev-parse --show-toplevel)" || exit 1''}
-          ${cmd} "$@"
-        '';
-      })
+      map (name:
+        pkgs.writeTextFile {
+          name = "dev-alias";
+          destination = asPath ["/bin" name];
+          executable = true;
+          text = ''
+            #!${pkgs.runtimeShell}
+            ${optionalString root ''cd "$(${getExe pkgs.git} rev-parse --show-toplevel)" || exit 1''}
+            ${cmd} "$@"
+          '';
+        }) ([alias] ++ aliases))
     (concatMap (group: group.commands) tooling);
 
   section = {
@@ -59,7 +61,7 @@
   }:
     ["\"\"" (print.h2 domain)]
     ++ map (entry:
-      print.faint "" "${entry.alias} (${entry.cmd})  ${entry.help}")
+      print.faint "" "${concatStringsSep ", " ([entry.alias] ++ (entry.aliases or []))} (${entry.cmd})  ${entry.help}")
     commands;
 
   shellHookFor = tooling:

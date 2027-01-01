@@ -10,6 +10,7 @@
     enable = true
 
     [toolchain.git.commands.environment]
+      fetch = { cmd = "git fetch", help = "fetch remote changes", aliases = [".fetch"] }
       git = { cmd = "gitui", help = "open gitui to commit and push" }
       info = { cmd = "onefetch --config onefetch.jsonc; tokei", help = "show repository and code stats" }
       pull = { cmd = "git pull --ff-only", help = "pull in remote changes" }
@@ -23,7 +24,7 @@
       lint = { cmd = "nix flake check", help = "check formatting and lint errors" }
 
     [toolchain.nix.commands.environment]
-      reload = { cmd = "direnv reload", help = "reload the flake" }
+      reload = { cmd = "direnv reload", help = "reload the flake", aliases = [".reload"] }
 
   [toolchain.next]
     enable = true
@@ -62,8 +63,8 @@
     version = "0.1.0"
 
     [toolchain.rust.commands.workflow]
-      stage = { cmd = "cargo run -p scripts -- stage", help = "sync staging and serve the selected app", root = true }
-      deploy = { cmd = "cargo run -p scripts -- deploy", help = "gate staging and fast-forward main", root = true }
+      stage = { cmd = "cargo run -p scripts -- stage", help = "sync staging and serve the selected app", root = true, aliases = [".stage"] }
+      deploy = { cmd = "cargo run -p scripts -- deploy", help = "gate staging and fast-forward main", root = true, aliases = [".deploy"] }
 
     [toolchain.rust.development]
       host = "http://localhost"
