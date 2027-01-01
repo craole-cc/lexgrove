@@ -1,37 +1,37 @@
 {
-  lib,
-  pkgs ? lib.pkgs,
+  config,
+  pkgs,
   lix,
   revision,
   paths,
-  src ? paths.root,
 }: let
-  inherit (lib.attrsets) getAttrFromPath optionalAttrs;
-  inherit (lib.lists) any take;
-  inherit (lib.meta) getExe;
-  inherit (lib.sources) cleanSourceWith;
-  inherit (lib.strings) hasPrefix removePrefix;
-  inherit (lib.versions) splitVersion;
-  inherit (lib.trivial) mkDerivation;
-
-  inherit (lib) projectConfig;
-  config = projectConfig;
+  inherit (lix.attrsets) getAttrFromPath optionalAttrs;
+  inherit (lix.lists) any head length take;
+  inherit (lix.meta) getExe;
+  inherit (lix.sources) cleanSourceWith;
+  inherit (lix.strings) hasPrefix removePrefix;
+  inherit (lix.versions) splitVersion;
+  inherit (lix.trivial) importJSON mkDerivation runtimeShell;
   inherit (config) application;
+
+  home = paths.code.next or {};
+  src = home.root;
   toolchain = config.toolchain.next;
   nodeEnabled = toolchain.node.enable or true;
   pnpmEnabled = toolchain.pnpm.enable or true;
   inherit (toolchain) version;
-  packageJson = builtins.fromJSON (builtins.readFile (src + "/src/next/package.json"));
+
+  packageJson = importJSON (home.package or {});
 
   validateVersion = name: required: package: let
     expected = splitVersion required;
     actual = package.version or (throw "${name} package has no version");
   in
-    if take (builtins.length expected) (splitVersion actual) == expected
+    if take (length expected) (splitVersion actual) == expected
     then package
     else throw "Expected ${name} ${required}, got ${actual}";
 
-  major = version: builtins.head (splitVersion version);
+  major = version: head (splitVersion version);
   nodejs = validateVersion "Node.js" toolchain.node.version (
     getAttrFromPath ["nodejs_${major toolchain.node.version}"] pkgs
   );
@@ -43,14 +43,15 @@
     then throw "package.json packageManager must match pnpm@${required} from .app.toml"
     else validateVersion "pnpm" required package;
 
-  source = cleanSourceWith {
-    inherit src;
-    filter = path: _type: let
-      relative = removePrefix (toString src) (toString path);
-      excluded = ["node_modules" "src/next/node_modules" ".next" "src/next/.next" ".git" "test-results" "playwright-report" "coverage" ".direnv" "result" ".np-bin" ".nix-portable" "target" "src/rust/target" "src/rust/target-previous"];
-    in
-      !(any (name: relative == "/${name}" || hasPrefix "/${name}/" relative) excluded);
-  };
+  source =
+    cleanSourceWith {
+      inherit src;
+      filter = path: _type: let
+        relative = removePrefix (toString src) (toString path);
+        excluded = ["node_modules" "src/next/node_modules" ".next" "src/next/.next" ".git" "test-results" "playwright-report" "coverage" ".direnv" "result" ".np-bin" ".nix-portable" "target" "src/rust/target" "src/rust/target-previous"];
+      in
+        !(any (name: relative == "/${name}" || hasPrefix "/${name}/" relative) excluded);
+    };
 
   pname = application.slug;
   package = mkDerivation {
@@ -61,7 +62,7 @@
       inherit pname pnpm version;
       src = source;
       fetcherVersion = 5;
-      pnpmRoot = "src/next";
+      pnpmRoot = src;
       hash = "sha256-ij+15j0vPbuaAuV1lWUJ3gzJjn2Ox3qPuiLNafZ7CMM=";
       pnpmInstallFlags = ["--network-concurrency=1"];
       NODE_OPTIONS = "--max-old-space-size=512";
@@ -69,7 +70,7 @@
       pnpm_config_minimum_release_age = "0";
     };
 
-    pnpmRoot = "src/next";
+    pnpmRoot = src;
     nativeBuildInputs = [nodejs pnpm pkgs.pnpmConfigHook];
     dontStrip = true;
     NEXT_OUTPUT_STANDALONE = "1";
@@ -78,19 +79,19 @@
 
     buildPhase = ''
       runHook preBuild
-      pnpm --dir src/next build
+      pnpm --dir ${src} build
       runHook postBuild
     '';
 
     installPhase = ''
       runHook preInstall
       mkdir -p "$out/bin"
-      cp -r src/next/.next/standalone/. "$out/"
-      cp -r src/next/.next/static "$out/src/next/.next/static"
-      cp -r src/next/public "$out/src/next/public"
+      cp -r ${src}/.next/standalone/. "$out/"
+      cp -r ${src}/.next/static "$out/${src}/.next/static"
+      cp -r ${src}/public "$out/${src}/public"
       cat > "$out/bin/${pname}" <<EOF
-      #!${pkgs.runtimeShell}
-      exec ${getExe nodejs} "$out/src/next/server.js" "\$@"
+      #!${runtimeShell}
+      exec ${getExe nodejs} "$out/${src}/server.js" "\$@"
       EOF
       chmod +x "$out/bin/${pname}"
       runHook postInstall

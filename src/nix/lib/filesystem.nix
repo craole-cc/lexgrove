@@ -1,5 +1,4 @@
-{ lib }:
-let
+{lib}: let
   inherit (lib.lists) filter flatten head toList;
   inherit (lib.strings) concatStringsSep hasPrefix hasSuffix readFile removeSuffix trim;
   inherit (lib.trivial) pathExists;
@@ -35,4 +34,5 @@ let
       if value == ""
       then fallback
       else value;
-in { inherit asPath readFile resolveVersion; }
+
+in {inherit asPath readFile resolveVersion;}
