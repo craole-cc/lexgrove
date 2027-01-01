@@ -1,7 +1,7 @@
 //! Workspace automation.
 //!
 //! Run via `cargo run -p scripts -- <command>` from the checkout, or
-//! through the flake dev-shell aliases `.rust.stage` and `.rust.deploy`.
+//! through the flake dev-shell aliases `rust.stage` and `rust.deploy`.
 //! Commands another shell would run are spawned directly
 //! as argv vectors — no shell is involved at any layer.
 

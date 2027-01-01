@@ -8,7 +8,7 @@
 
 use crate::commands::__internal::prelude::*;
 
-/// App targets `.rust.stage` knows how to serve.
+/// App targets `rust.stage` knows how to serve.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum AppTarget {
   /// The Next.js app (`pnpm dev`).
@@ -119,14 +119,14 @@ fn resolve_app(explicit: Option<AppTarget>, env_value: Option<String>) -> Result
 
 const WORKFLOW: &str = r"
 Workflow:
-  .rust.stage                                 # sync staging + serve (you are here)
+  rust.stage                                  # sync staging + serve (you are here)
   git switch -c agent/<topic> staging         # branch from staging
   ... commit, verify with .lint/.test/.e2e, preview branches with .dev ...
   PR agent/<topic> -> staging                 # auto-merge when complete
-  .rust.stage --no-serve                      # back on staging, synced, no server
-  .rust.deploy                                # fast-forward main to staging
+  rust.stage --no-serve                       # back on staging, synced, no server
+  rust.deploy                                 # fast-forward main to staging
 
-Local preview: .rust.stage serves staging; .next.dev previews the current (feature) branch.
+Local preview: rust.stage serves staging; next.dev previews the current (feature) branch.
 ";
 
 fn serve_app(app: AppTarget, server_args: &[String]) -> Result<()> {
@@ -199,7 +199,7 @@ pub(crate) fn run(args: &StageArgs) -> Result<()> {
   println!("\nStaging synced: {branch_name} @ {head_short} — {head_subject}");
   println!("Relative to origin/main: {ahead_of_main} ahead, {behind_main} behind");
   if behind_main > 0 {
-    eprintln!("warning: origin/main has commits not in staging; reconcile before .rust.deploy");
+    eprintln!("warning: origin/main has commits not in staging; reconcile before rust.deploy");
   }
   println!("\nRecent staging commits:");
   git::run("git", &["log", "--oneline", "--decorate", "-5"], git::NETWORK_HINT)?;

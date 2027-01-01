@@ -43,7 +43,7 @@
     }:
       pkgs.writeTextFile {
         name = "dev-alias";
-        destination = asPath ["/bin" ".${alias}"];
+        destination = asPath ["/bin" alias];
         executable = true;
         text = ''
           #!${pkgs.runtimeShell}
@@ -59,7 +59,7 @@
   }:
     ["\"\"" (print.h2 domain)]
     ++ map (entry:
-      print.faint "" ".${entry.alias} (${entry.cmd})  ${entry.help}")
+      print.faint "" "${entry.alias} (${entry.cmd})  ${entry.help}")
     commands;
 
   shellHookFor = tooling:
