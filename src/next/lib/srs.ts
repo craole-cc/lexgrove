@@ -4,7 +4,7 @@ import type { Rating, SrsState, UserWordState } from "./types";
  * FSRS-inspired scheduler (pure, unit-tested).
  * We implement the core FSRS ideas — stability, difficulty (1–10),
  * retrievability-based intervals and the again/hard/good/easy effects —
- * with the simplified formulae documented in ARCHITECTURE.md. This keeps
+ * with the simplified formulae documented in documentation/ARCHITECTURE.md. This keeps
  * the module dependency-free and deterministic in tests, while behaving like
  * FSRS for learners: lapses collapse stability, easy ratings grow intervals
  * super-linearly, and hard ratings grow them only slightly.

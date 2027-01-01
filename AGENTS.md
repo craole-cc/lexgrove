@@ -2,7 +2,7 @@
 
 ## Working In This Repository
 
-Read [Architecture](ARCHITECTURE.md) and [Contributing](CONTRIBUTING.md) for the current layout and workflows. Inspect
+Read [Architecture](documentation/ARCHITECTURE.md) and [Contributing](documentation/CONTRIBUTING.md) for the current layout and workflows. Inspect
 the working tree before editing and preserve changes that belong to the user or another task. Follow more specific
 `AGENTS.md` instructions when they apply; Next.js may generate local guidance under `src/next`.
 

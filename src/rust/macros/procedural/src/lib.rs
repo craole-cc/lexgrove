@@ -1,5 +1,5 @@
 #![feature(proc_macro_tracked_path)]
-#![doc = include_str!("module_definition/README.md")]
+#![doc = include_str!("../../../../../documentation/rust/macro-attributes.md")]
 
 mod error;
 mod module_definition;

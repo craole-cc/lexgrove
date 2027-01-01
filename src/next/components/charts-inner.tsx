@@ -2,7 +2,7 @@
 
 /**
  * Lightweight SVG/div charts (no chart library) — keeps the bundle and the
- * production-build memory footprint small, per ARCHITECTURE.md.
+ * production-build memory footprint small, per documentation/ARCHITECTURE.md.
  */
 
 export function ActivityChart({

@@ -10,6 +10,7 @@ same authored content and database contract, while owning their own code and gen
 assets/                         Authored content, style tokens and fonts
 database/schema.sql             Shared PostgreSQL schema
 config.toml                     Application and toolchain configuration
+documentation/                  Project guides and implementation documentation
 src/next/                       Next.js app, tests and JavaScript package
   app/                          App Router pages and API routes
   components/                   User interface components
@@ -48,7 +49,7 @@ progress: a cross-device sync contract, conflict handling and a Rust database ad
 Both implementations are intended to use the same logical database and schema for a given environment. Development,
 staging and production should use separate databases. There is no Supabase CLI migration project in this repository yet;
 installing the CLI does not apply the schema or establish migration history. See
-[Next.js Database Setup](src/next/database/README.md) for current setup.
+[Next.js Database Setup](next/database.md) for current setup.
 
 ## Configuration And Secrets
 
@@ -67,7 +68,7 @@ Nix provides the development shell and packages through `src/nix`. The shell com
 
 The Rust `scripts` crate provides `rust.stage` and `rust.deploy`. These commands perform Git and network operations;
 consult their help and implementation before running them. The Rust app itself is not configured. See
-[Contributing](CONTRIBUTING.md) for setup and checks, and [Agent Guidance](AGENTS.md) for repository-specific working
+[Contributing](CONTRIBUTING.md) for setup and checks, and [Agent Guidance](../AGENTS.md) for repository-specific working
 conventions.
 
 The Rust `configuration` crate embeds application and development defaults from the root `config.toml` at build time.
