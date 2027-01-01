@@ -2,6 +2,7 @@
   lib,
   pkgs ? lib.pkgs,
   lix,
+  revision,
   paths,
   src ? paths.root,
 }: let
@@ -11,6 +12,7 @@
   inherit (lib.sources) cleanSourceWith;
   inherit (lib.strings) hasPrefix removePrefix;
   inherit (lib.versions) splitVersion;
+  inherit (lib.trivial) mkDerivation;
 
   inherit (lib) projectConfig;
   config = projectConfig;
@@ -51,8 +53,7 @@
   };
 
   pname = application.slug;
-  revision = lix.revision;
-  package = pkgs.stdenv.mkDerivation {
+  package = mkDerivation {
     inherit pname pnpm version;
     src = source;
 

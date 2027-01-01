@@ -27,6 +27,7 @@
     meta = ["filesystem"];
     strings = ["filesystem"];
     trivial = [];
+    types = [];
     versions = [];
   };
 in
