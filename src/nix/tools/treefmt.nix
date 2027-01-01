@@ -1,11 +1,11 @@
 {
-  treefmtConfigFile ? paths.root + "/${config.paths.config.treefmt}",
+  treefmtConfigFile ? paths.config.treefmt,
   config,
   __,
   paths,
   packages ? {},
   pkgs,
-  projectRootFile ? config.paths.config.flake,
+  projectRootFile ? paths.stems.config.flake,
   inputs,
   toolchain,
   ...
@@ -67,7 +67,7 @@
         ${getCmd {
           path = "biome";
           set = formatterInputs;
-        }} lint --config-path=${paths.root}/${config.paths.config.biome} .
+        }} lint --config-path=${paths.config.biome} .
         touch "$out"
       '';
       typos = runCommand "typos-check" {} ''
@@ -75,7 +75,7 @@
         ${getCmd {
           path = "typos";
           set = formatterInputs;
-        }} --config ${paths.root}/${config.paths.config.typos} .
+        }} --config ${paths.config.typos} .
         touch "$out"
       '';
     };

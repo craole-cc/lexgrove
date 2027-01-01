@@ -6,13 +6,12 @@
   ...
 }: let
   inherit (__.attrsets) isAttrs mapAttrs;
-  inherit (__.filesystem) asPath;
 
   absolute = mapAttrs (_: value:
     if isAttrs value
     then absolute value
     else if value == ""
     then root
-    else asPath [root value]);
+    else "${root}/${value}");
 in
-  absolute config.paths
+  absolute config.paths // {stems = config.paths;}
