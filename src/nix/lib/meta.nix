@@ -1,11 +1,11 @@
 {
-  lib,
+  __,
   config,
 }: let
-  inherit (lib.attrsets) attrNames filterAttrs genAttrs intersectAttrs mapAttrs;
-  inherit (lib.filesystem) asPath;
-  inherit (lib.lists) filter;
-  inherit (lib.trivial) functionArgs pathExists;
+  inherit (__.attrsets) attrNames filterAttrs genAttrs intersectAttrs mapAttrs;
+  inherit (__.filesystem) asPath;
+  inherit (__.lists) filter;
+  inherit (__.trivial) functionArgs pathExists;
 
   tools = {
     isEnabled = name: name == "default" || (config.toolchain.${name}.enable or true);

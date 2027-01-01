@@ -1,17 +1,17 @@
 {
   config,
   pkgs,
-  lix,
+  __,
   revision,
   paths,
 }: let
-  inherit (lix.attrsets) getAttrFromPath optionalAttrs;
-  inherit (lix.lists) any head length take;
-  inherit (lix.meta) getExe;
-  inherit (lix.sources) cleanSourceWith;
-  inherit (lix.strings) hasPrefix removePrefix;
-  inherit (lix.versions) splitVersion;
-  inherit (lix.trivial) importJSON mkDerivation runtimeShell;
+  inherit (__.attrsets) getAttrFromPath optionalAttrs;
+  inherit (__.lists) any head length take;
+  inherit (__.meta) getExe;
+  inherit (__.sources) cleanSourceWith;
+  inherit (__.strings) hasPrefix removePrefix;
+  inherit (__.versions) splitVersion;
+  inherit (__.trivial) importJSON mkDerivation runtimeShell;
   inherit (config) application;
 
   home = paths.code.next or {};

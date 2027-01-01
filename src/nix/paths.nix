@@ -1,12 +1,12 @@
 {
   self ? null,
-  lix,
-  root ? self.outPath or ../../.,
+  __,
+  root ? ../../.,
   config,
   ...
 }: let
-  inherit (lix.attrsets) isAttrs mapAttrs;
-  inherit (lix.filesystem) asPath;
+  inherit (__.attrsets) isAttrs mapAttrs;
+  inherit (__.filesystem) asPath;
 
   absolute = mapAttrs (_: value:
     if isAttrs value

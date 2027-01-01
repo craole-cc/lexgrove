@@ -12,15 +12,17 @@
   extend = type: dependencies: let
     module = import ./${type}.nix;
     args =
-      {inherit lib pkgs config;}
+      {inherit lib pkgs config __;}
       // genAttrs dependencies (name: modules.${name});
   in
     recursiveUpdate (lib.${type} or {}) (
       module (intersectAttrs (functionArgs module) args)
     );
 
+  __ = lib // modules;
+
   modules = mapAttrs extend {
-    attrsets = ["filesystem"];
+    attrsets = [];
     derivations = [];
     filesystem = [];
     lists = [];
@@ -31,4 +33,4 @@
     versions = [];
   };
 in
-  lib // modules
+  __

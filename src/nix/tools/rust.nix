@@ -1,15 +1,15 @@
 {
   config,
   inputs,
-  lix,
+  __,
   paths,
   pkgs,
 }: let
-  inherit (lix.filesystem) asPath;
-  inherit (lix.attrsets) attrValues filterAttrs mapAttrs optionalAttrs;
-  inherit (lix.meta) getCmd;
-  inherit (lix.trivial) importTOML writeShellScriptBin;
-  inherit (lix.versions) getVersion;
+  inherit (__.filesystem) asPath;
+  inherit (__.attrsets) attrValues filterAttrs mapAttrs optionalAttrs;
+  inherit (__.meta) getCmd;
+  inherit (__.trivial) importTOML writeShellScriptBin;
+  inherit (__.versions) getVersion;
 
   rust = {
     config = config.toolchain.rust;

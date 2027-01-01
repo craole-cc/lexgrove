@@ -1,13 +1,13 @@
 {
-  lix,
+  __,
   configFile,
   ...
 }: let
-  inherit (lix.attrsets) attrNames isAttrs mapAttrs;
-  inherit (lix.filesystem) asPath;
-  inherit (lix.lists) concatMap filter isList;
-  inherit (lix.strings) isString replaceStrings;
-  inherit (lix.trivial) importTOML;
+  inherit (__.attrsets) attrNames isAttrs mapAttrs;
+  inherit (__.filesystem) asPath;
+  inherit (__.lists) concatMap filter isList;
+  inherit (__.strings) isString replaceStrings;
+  inherit (__.trivial) importTOML;
 
   join = parent: child:
     if parent == ""

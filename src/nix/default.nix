@@ -7,15 +7,16 @@
   configFile,
   ...
 }: let
-  config = import ./config.nix {inherit lix configFile;};
-  lix = import ./lib {inherit system inputs pkgs lib config;};
-  paths = import ./paths.nix {inherit config lix self;};
+  __ = import ./lib {inherit system inputs pkgs lib config;};
+  lix = __;
+
+  config = import ./config.nix args;
+  paths = import ./paths.nix args;
   toolchain = import ./tools args;
 
   args = {
-    inherit config configFile inputs lix paths pkgs toolchain system;
+    inherit __ config configFile inputs lix paths pkgs self system toolchain;
     revision = self.shortRev or (self.rev or "unknown");
   };
-
 in
   args

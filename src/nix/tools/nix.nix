@@ -1,15 +1,15 @@
 {
-  lix,
-  pkgs ? lix.pkgs,
+  __,
+  pkgs ? __.pkgs,
 }: let
-  inherit (lix.attrsets) attrNames attrValues collectAttrs genAttrs hasAttr filterAttrs isEnabledToolkit mapAttrsToList optionalAttrs;
-  inherit (lix.lists) any filter foldl' concatMap genList groupBy optionals sort;
-  inherit (lix.strings) asPath concatStringsSep optionalString print stringLength substring toUpper;
-  inherit (lix.trivial) max;
-  inherit (lix.meta) getExe;
+  inherit (__.attrsets) attrNames attrValues collectAttrs genAttrs hasAttr filterAttrs isEnabledToolkit mapAttrsToList optionalAttrs;
+  inherit (__.lists) any filter foldl' concatMap genList groupBy optionals sort;
+  inherit (__.strings) asPath concatStringsSep optionalString print stringLength substring toUpper;
+  inherit (__.trivial) max;
+  inherit (__.meta) getExe;
   inherit (pkgs.stdenv.hostPlatform) isLinux;
-  inherit (lix.trivial) writeTextFile;
-  inherit (lix.config) application toolchain;
+  inherit (__.trivial) writeTextFile;
+  inherit (__.config) application toolchain;
 
   enabled = filterAttrs (name: _: isEnabledToolkit name) toolchain;
 

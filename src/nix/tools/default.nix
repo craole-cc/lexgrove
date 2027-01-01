@@ -1,1 +1,1 @@
-{lix, ...} @ args: lix.attrsets.mkToolchain args
+{__, ...} @ args: __.meta.tools.make args
