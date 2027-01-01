@@ -39,7 +39,7 @@ for (let pass = 0; pass < 2; pass++) {
 }
 
 const projectConfig = parse(
-	readFileSync(path.join(repoRoot, ".app.toml"), "utf8"),
+	readFileSync(path.join(repoRoot, "config.toml"), "utf8"),
 );
 const development = (
 	projectConfig.toolchain as {
