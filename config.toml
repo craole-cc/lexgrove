@@ -36,7 +36,7 @@
 
     [toolchain.next.commands.app]
       dev = { cmd = "pnpm dev", help = "start the Next.js dev server" }
-      install = { cmd = "pnpm install", help = "install JavaScript dependencies" }
+      dep = { cmd = "pnpm install", help = "install JavaScript dependencies" }
       seed = { cmd = "pnpm db:seed", help = "apply generated-seed.sql to Postgres" }
 
     [toolchain.next.development]
