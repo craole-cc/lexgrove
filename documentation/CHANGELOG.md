@@ -17,8 +17,12 @@ earlier release history has not been reconstructed.
 - Moved the Next.js package, tests, tooling configuration and generated content, styles and database seed under
   `src/next`.
 - Moved the Rust workspace and Nix toolkits under `src/rust` and `src/nix`.
-- Centralised non-private application and toolchain defaults in `.app.toml`, including the AI tutor provider, model and
-  request limit.
+- Centralised non-private application and toolchain defaults in `config.toml`, including the AI tutor provider, model
+  and request limit.
+- Renamed the configuration file from `.app.toml` to `config.toml` and refactored Nix configuration loading under
+  `src/nix/config`; shell messages now derive the filename from `config.paths.config.app`.
+- Documented sharing one Open English WordNet corpus between clones via a sibling `temp/` directory, with throwaway
+  clones kept there and cleaned up regularly.
 - Kept private credentials and host details in `.env`, with setup guidance in `.env.example`.
 - Updated the architecture guide to distinguish current local-first behaviour from planned shared-database and Rust app
   work.

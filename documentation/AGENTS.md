@@ -7,8 +7,8 @@ the working tree before editing and preserve changes that belong to the user or 
 [Next.js Agent Guidance](next/AGENTS.md) when working under `src/next`; Next.js may also generate local guidance there.
 
 Use the development shell for project tools: `nix develop --command <command>` works from the repository root. Prefer
-the commands in `.app.toml` and run checks appropriate to the change. Report the checks performed and distinguish build,
-activation and live-service evidence.
+the commands in `config.toml` and run checks appropriate to the change. Report the checks performed and distinguish
+build, activation and live-service evidence.
 
 ## Boundaries
 
@@ -18,7 +18,10 @@ activation and live-service evidence.
   Rust app and hosted progress sync are not implemented yet.
 - Keep Next.js code, package and tests under `src/next`, the Rust workspace under `src/rust`, and Nix toolkits under
   `src/nix`.
-- Put non-private application and toolchain defaults in `.app.toml`. Keep secrets, private hosts and connection details
-  out of tracked files and logs.
+- Put non-private application and toolchain defaults in `config.toml`. Keep secrets, private hosts and connection
+  details out of tracked files and logs.
 - Treat `next.database`, `next.oewn`, Supabase commands that change state, `rust.stage` and `rust.deploy` as stateful
   operations. Run them only within the user's authorised scope.
+- Keep throwaway agent clones in a sibling `temp/` directory (for example `../temp/<topic>`) and remove them when
+  finished, so stale clones do not accumulate. The shared Open English WordNet corpus also lives there; see
+  [Next.js Database Setup](next/database.md).
