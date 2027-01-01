@@ -33,9 +33,16 @@ Lexgrove entries remain the primary source in the UI; OEWN is consulted only for
 have, and the that_word live proxy remains the fallback when the corpus is absent or has no exact lemma. Re-running
 `next.oewn` replaces the corpus atomically; the `meta` table records the edition, source URL and import time.
 
+To avoid rebuilding the corpus for every clone, keep one shared copy in a sibling `temp/` directory
+(`../temp/oewn.sqlite` from the repository root) and either symlink it to `database/oewn.sqlite` or point
+`LEXGROVE_OEWN_PATH` at it. Refresh the shared copy with
+`node src/next/generated/database/import-oewn.mjs --out=../temp/oewn.sqlite`; without `--out` the importer writes
+`database/oewn.sqlite` (from `paths.db` in `config.toml`). Throwaway clones belong in the same `temp/` directory and
+should be removed when finished (see [Agent Guidance](../AGENTS.md)).
+
 ## Supabase CLI
 
-The development shell provides the Supabase CLI through `toolchain.supabase` in `.app.toml`. `supabase.version` shows
+The development shell provides the Supabase CLI through `toolchain.supabase` in `config.toml`. `supabase.version` shows
 its version; `supabase.status` and `supabase.migrations` inspect a configured Supabase project. The optional
 `toolchain.supabase.environment` table is for non-private environment defaults. Keep project credentials and private
 connection details in `.env`.
