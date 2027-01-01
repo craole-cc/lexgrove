@@ -53,7 +53,7 @@
       inherit (resolved.records.pnpm) package;
     in
       if (pnpm.manifest.packageManager or null) != "pnpm@${pnpm.version}"
-      then throw "package.json packageManager must match pnpm@${pnpm.version} from .app.toml"
+      then throw "package.json packageManager must match pnpm@${pnpm.version} from ${builtins.baseNameOf config.paths.config.app}"
       else validateVersion "pnpm" pnpm.version package;
     root = src;
     dependencies = pkgs.fetchPnpmDeps {
