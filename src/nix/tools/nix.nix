@@ -1,6 +1,6 @@
 {
   __,
-  pkgs ? __.pkgs,
+  pkgs,
 }: let
   inherit (__.attrsets) attrNames attrValues collectAttrs genAttrs hasAttr filterAttrs isEnabledToolkit mapAttrsToList optionalAttrs;
   inherit (__.lists) any filter foldl' concatMap genList groupBy optionals sort;
