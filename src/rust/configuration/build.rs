@@ -24,6 +24,7 @@ fn main() {
   let source = fs::read_to_string(&path).expect("read repository config.toml");
   let config: Value = toml::from_str(&source).expect("parse repository config.toml");
   let mut output = String::new();
+  let mut names = Vec::new();
   for (name, keys) in [
     ("APP_NAME", &["application", "name"][..]),
     ("APP_SHORT", &["application", "short"]),
@@ -43,6 +44,7 @@ fn main() {
       .as_str()
       .unwrap_or_else(|| panic!("{} must be a string", keys.join(".")));
     writeln!(output, "pub const {name}: &str = {value:?};").expect("write constant");
+    names.push(name);
   }
   for (name, keys) in [
     ("BILLING_ENABLED", &["application", "features", "billing"][..]),
@@ -52,6 +54,7 @@ fn main() {
       .as_bool()
       .unwrap_or_else(|| panic!("{} must be a boolean", keys.join(".")));
     writeln!(output, "pub const {name}: bool = {value};").expect("write constant");
+    names.push(name);
   }
   for (name, keys, kind) in [
     (
@@ -80,7 +83,9 @@ fn main() {
       u16::try_from(number).expect("development port must fit u16");
     }
     writeln!(output, "pub const {name}: {kind} = {number};").expect("write constant");
+    names.push(name);
   }
+  writeln!(output, "pub mod prelude {{ pub use super::{{{}}}; }}", names.join(", ")).expect("write generated prelude");
   let output_dir = PathBuf::from(env::var_os("OUT_DIR").expect("output directory"));
   fs::write(output_dir.join("configuration.rs"), output).expect("write generated configuration");
   fs::write(output_dir.join("source-config.toml"), source).expect("write configuration test snapshot");
