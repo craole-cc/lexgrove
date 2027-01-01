@@ -63,16 +63,27 @@
   section = width: {
     domain,
     commands,
-  }:
+  }: let
+    entries =
+      optionals (domain == "Environment") [
+        {
+          name = ".menu";
+          help = "show commands";
+        }
+        {
+          name = ".info";
+          help = "show commands, status and repository information";
+        }
+      ]
+      ++ concatMap (entry:
+        map (name: {
+          inherit name;
+          inherit (entry) help;
+        }) ([entry.alias] ++ (entry.aliases or [])))
+      commands;
+  in
     ["\"\"" (print.h2 domain)]
-    ++ optionals (domain == "Environment") [
-      (row width ".menu" "show commands")
-      (row width ".info" "show commands, status and repository information")
-    ]
-    ++ concatMap (entry:
-      [(row width entry.alias entry.help)]
-      ++ map (alias: row width alias entry.help) (entry.aliases or []))
-    commands;
+    ++ map (entry: row width entry.name entry.help) (builtins.sort (left: right: left.name < right.name) entries);
 
   shellHookFor = tooling: let
     names =
@@ -81,16 +92,20 @@
         concatMap (entry: [entry.alias] ++ (entry.aliases or [])) group.commands)
       tooling;
     width = builtins.foldl' (longest: name: max longest (builtins.stringLength name)) 0 names;
+    sections =
+      tooling
+      ++ optionals (!(builtins.any (group: group.domain == "Environment") tooling)) [
+        {
+          domain = "Environment";
+          commands = [];
+        }
+      ];
   in
     print.box (
       [
         (print.h1 "${application.name} Dev Environment")
       ]
-      ++ concatMap (section width) tooling
-      ++ optionals (!(builtins.any (group: group.domain == "Environment") tooling)) (section width {
-        domain = "Environment";
-        commands = [];
-      })
+      ++ concatMap (section width) (builtins.sort (left: right: left.domain < right.domain) sections)
       ++ ["\"\"" (print.faint "" "Toolchain commands are defined in config.toml under toolchain.<name>.commands.")]
     );
 
