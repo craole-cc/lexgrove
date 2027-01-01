@@ -1,6 +1,9 @@
 //! Access application and external environment variables at runtime.
 
-use crate::ENV_PREFIX;
+use {
+  crate::ENV_PREFIX,
+  macros::export_module,
+};
 
 /// Return the configured application-prefixed environment variable name.
 #[must_use]
@@ -35,3 +38,5 @@ pub fn external(key: &str) -> Result<String, std::env::VarError> {
 pub fn external_os(key: &str) -> Option<std::ffi::OsString> {
   std::env::var_os(key)
 }
+
+export_module!(values);

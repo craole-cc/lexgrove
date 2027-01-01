@@ -2,36 +2,33 @@
 //!
 //! Defaults are embedded at build time; environment variables are read at runtime.
 
+macros::export_tree! {
+  root = "src/lib.rs",
+  prefix = "configuration",
+  merge = true,
+  overrides { values(prefix = "") }
+}
+
 /// Defaults generated from the repository configuration at build time.
 pub mod __generated {
   include!(concat!(env!("OUT_DIR"), "/configuration.rs"));
 }
 
-mod values;
+pub mod values;
 
 #[cfg(test)]
 mod repository;
 
 pub use {
   __generated::prelude::*,
-  values::{
-    env,
-    env_key,
-    env_os,
-    external,
-    external_os,
-  },
+  values::prelude::*,
 };
 
 /// Common configuration exports for other workspace crates.
 pub mod prelude {
   pub use crate::{
     __generated::prelude::*,
-    env,
-    env_key,
-    env_os,
-    external,
-    external_os,
+    values::prelude::*,
   };
 }
 
@@ -40,6 +37,11 @@ mod tests {
   #[test]
   fn environment_key_uses_configured_prefix() {
     assert_eq!(super::env_key("EXAMPLE"), format!("{}_EXAMPLE", super::ENV_PREFIX));
+    assert_eq!(super::prelude::env_key("EXAMPLE"), super::values::env_key("EXAMPLE"));
+    let _: fn(&str) -> Result<String, std::env::VarError> = super::prelude::env;
+    let _: fn(&str) -> Option<std::ffi::OsString> = super::prelude::env_os;
+    let _: fn(&str) -> Result<String, std::env::VarError> = super::prelude::external;
+    let _: fn(&str) -> Option<std::ffi::OsString> = super::prelude::external_os;
   }
 
   #[test]

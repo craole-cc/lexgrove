@@ -75,3 +75,5 @@ The Rust `configuration` crate embeds application and development defaults from 
 Its environment helpers read values at runtime and use the configured application prefix; the existing `LEXGROVE_APP`
 staging selector remains a separate legacy contract. The `macros` and `macros-proc` crates provide shared tracing and
 module export macros, adapted from Source of Truth. The procedural macros require the configured nightly Rust toolchain.
+The configuration crate uses the export macros for its environment accessors, and the scripts crate uses the shared
+tracing macros for child-process diagnostics.

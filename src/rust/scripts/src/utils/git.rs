@@ -48,7 +48,7 @@ pub(crate) fn ensure_tracked_clean(context: &'static str) -> Result<()> {
 
 /// Run a command with inherited stdio; fail (with hint) on nonzero exit.
 pub(crate) fn run(program: &str, args: &[&str], hint: &'static str) -> Result<()> {
-  tracing::debug!(program, ?args, "running command");
+  macros::debug!(program, ?args, "running command");
   let mut command = Command::new(program);
   command.args(args);
   match command.status() {
@@ -60,7 +60,7 @@ pub(crate) fn run(program: &str, args: &[&str], hint: &'static str) -> Result<()
 
 /// Run a command, capturing stdout (trimmed) on success.
 pub(crate) fn output(program: &str, args: &[&str], hint: &'static str) -> Result<String> {
-  tracing::debug!(program, ?args, "capturing command output");
+  macros::debug!(program, ?args, "capturing command output");
   let mut command = Command::new(program);
   command.args(args);
   match command.output() {

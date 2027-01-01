@@ -11,6 +11,9 @@
     [workspace.dependencies.configuration]
       path = "configuration"
 
+    [workspace.dependencies.macros]
+      path = "macros/declarative"
+
     [workspace.dependencies.macros-proc]
       path = "macros/procedural"
 
