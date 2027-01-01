@@ -48,7 +48,6 @@
       root = "nix"
       lib = "lib"
       tools = "tools"
-      shell = "shell.nix"
 
     [paths.code.rust]
       root = "rust"

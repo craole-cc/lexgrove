@@ -10,15 +10,15 @@
   tools = {
     isEnabled = name: name == "default" || (config.toolchain.${name}.enable or true);
 
-    # The default shell lives in shell.nix, every other tool in tools/<name>.nix.
+    # The Nix tool supplies the default flake outputs.
     discover = paths: let
       pathFor = name: asPath [paths.tools "${name}.nix"];
       names =
         filter
-        (name: name != "default" && pathExists (pathFor name))
+        (name: name != "default" && name != "nix" && pathExists (pathFor name))
         (attrNames (config.toolchain or {}));
     in
-      {default = paths.shell;} // genAttrs names pathFor;
+      {default = pathFor "nix";} // genAttrs names pathFor;
 
     make = {paths, ...} @ args: let
       toolchain =
