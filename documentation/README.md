@@ -23,7 +23,7 @@ you need and keep them private. Application defaults, including the AI provider 
 
 - [Architecture](ARCHITECTURE.md): current boundaries, data flow and planned work.
 - [Contributing](CONTRIBUTING.md): setup, generation, tests and workflows.
-- [Agent Guidance](../AGENTS.md): repository-specific instructions for agents.
+- [Agent Guidance](AGENTS.md): repository-specific instructions for agents.
 - [Changelog](CHANGELOG.md): changes since the last recorded release.
 - [Next.js Database Setup](next/database.md): schema and seed setup.
 

@@ -2,9 +2,8 @@
 
 ## Working In This Repository
 
-Read [Architecture](documentation/ARCHITECTURE.md) and [Contributing](documentation/CONTRIBUTING.md) for the current layout and workflows. Inspect
-the working tree before editing and preserve changes that belong to the user or another task. Follow more specific
-`AGENTS.md` instructions when they apply; Next.js may generate local guidance under `src/next`.
+Read [Architecture](ARCHITECTURE.md) and [Contributing](CONTRIBUTING.md) for the current layout and workflows. Inspect
+the working tree before editing and preserve changes that belong to the user or another task. Read [Next.js Agent Guidance](next/AGENTS.md) when working under `src/next`; Next.js may also generate local guidance there.
 
 Use the development shell for project tools: `nix develop --command <command>` works from the repository root. Prefer
 the commands in `config.toml` and run checks appropriate to the change. Report the checks performed and distinguish
