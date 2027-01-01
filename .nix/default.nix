@@ -106,7 +106,7 @@
         (print.h1 "${application.name} Dev Environment")
       ]
       ++ concatMap (section width) (builtins.sort (left: right: left.domain < right.domain) sections)
-      ++ ["\"\"" (print.faint "" "Toolchain commands are defined in config.toml under toolchain.<name>.commands.")]
+      ++ ["\"\"" (print.faint "" "Refer to config.toml for details.")]
     );
 
   shellEnv =
