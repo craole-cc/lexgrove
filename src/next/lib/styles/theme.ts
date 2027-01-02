@@ -11,7 +11,7 @@ export type { Accent } from "../../generated/styles/generated-accents";
  * - Grove Green: no override -- the mode-aware theme palettes apply
  *   (--primary differs per light/dark).
  * - Other known accents: [data-accent="<slug>"] CSS blocks generated
- *   from assets/styles (see generated.css).
+ *   from styles (see generated.css).
  * - Unknown hex (e.g. a future accent): inline --primary/--ring vars.
  */
 export const GROVE_ACCENT =

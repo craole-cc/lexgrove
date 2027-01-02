@@ -127,7 +127,7 @@ const ENTRY_NAMES: [&str; 20] = [
 ];
 
 fn resolve_layers(root: &Path) -> (Value, Vec<PathBuf>) {
-  let config_dir = root.join(".config");
+  let config_dir = root.join("configuration");
   let master_path = ENTRY_NAMES
     .iter()
     .map(|name| config_dir.join(name))

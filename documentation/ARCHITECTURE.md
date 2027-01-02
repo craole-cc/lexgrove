@@ -7,9 +7,10 @@ same authored content and database contract, while owning their own code and gen
 ## Repository Layout
 
 ```text
-assets/                         Authored content, style tokens and fonts
+assets/fonts/                   Fonts
+configuration/main.toml         Master config: identity + sources (modular config in configuration/)
+content/                        Authored content sources
 database/schema.sql             Shared PostgreSQL schema
-.config/main.toml           Master config: identity + sources (modular config in .config/)
 documentation/                  Project guides and implementation documentation
 src/next/                       Next.js app, tests and JavaScript package
   app/                          App Router pages and API routes
@@ -19,6 +20,7 @@ src/next/                       Next.js app, tests and JavaScript package
   tests/                        Vitest and Playwright tests
 src/rust/                       Cargo workspace and development scripts
 src/nix/                        Nix configuration, toolkits and development shell
+styles/                         Authored style tokens
 ```
 
 `flake.nix` is the Nix entry point. The JavaScript package, lockfile and `node_modules` live under `src/next`. The Rust
@@ -26,14 +28,14 @@ workspace manifest, lockfile and build output live under `src/rust`.
 
 ## Content And Styles
 
-`assets/content` and `assets/styles` are the authored sources. The Next.js content generator validates the content and
-emits TypeScript modules and a PostgreSQL seed. The style generator emits CSS and TypeScript theme data. The outputs and
+`content/` and `styles/` are the authored sources. The Next.js content generator validates the content and emits
+TypeScript modules and a PostgreSQL seed. The style generator emits CSS and TypeScript theme data. The outputs and
 generators live in `src/next/generated`; edit the authored sources and regenerate rather than editing generated files.
 Freshness checks compare the outputs with the generators.
 
-The shared assets are available to the Next.js package through its `#assets/*` import mapping. A future Rust app may
-produce its own content, styles and database artefacts from the same sources. Cross-implementation seed equivalence and
-deployment ownership have not yet been implemented.
+The shared assets are available to the Next.js package through its `#assets/*` (fonts) and `#content/*` import mappings.
+A future Rust app may produce its own content, styles and database artefacts from the same sources. Cross-implementation
+seed equivalence and deployment ownership have not yet been implemented.
 
 ## State And Database
 
@@ -53,7 +55,7 @@ installing the CLI does not apply the schema or establish migration history. See
 
 ## Configuration And Secrets
 
-The layered configuration in `.config/` owns non-private defaults, including development host and port, feature
+The layered configuration in `configuration/` owns non-private defaults, including development host and port, feature
 settings, the AI provider and toolchain versions. Next.js reads it in `next.config.ts`; public settings are included in
 the app at build time. Environment values can override supported settings. `.env.example` documents private or
 deployment-specific values; `.env` and `.env.local` must not be committed. The Groq API key and Supabase service-role
@@ -67,9 +69,9 @@ Layered resolution (master file, ordered sources, precedence) is specified in [C
 ## Toolchains And Workflow
 
 Nix provides the development shell and packages through `src/nix`. The shell commands are defined in
-`.config/toolchain/`; `.menu` lists the enabled commands. Configuration is parsed and grounded under `src/nix/config`;
-toolkit modules under `src/nix/tools` build the shell, packages and checks from it. Supabase CLI configuration is
-separate from private project credentials.
+`configuration/toolchain/`; `.menu` lists the enabled commands. Configuration is parsed and grounded under
+`src/nix/config`; toolkit modules under `src/nix/tools` build the shell, packages and checks from it. Supabase CLI
+configuration is separate from private project credentials.
 
 The Rust `scripts` crate provides `rust.stage` and `rust.deploy`. These commands perform Git and network operations;
 consult their help and implementation before running them. The Rust app itself is not configured. See

@@ -1,4 +1,4 @@
-# assets/styles/color/accents.toml
+# styles/color/accents.toml
 #
 # User-selectable accent colors. An accent replaces the theme's --primary
 # and --ring. The generator emits a [data-accent="<name>"] block per

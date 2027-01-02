@@ -1,6 +1,6 @@
 //! Shared application defaults generated from the repository's layered configuration
-//! (a `.config/` entry file (stem `main`, `_`, `mod`, `index`, or `default`; extension `toml`, `jsonc`, `json`, or
-//! `yaml`) and its sources).
+//! (a `configuration/` entry file (stem `main`, `_`, `mod`, `index`, or `default`; extension `toml`, `jsonc`, `json`,
+//! or `yaml`) and its sources).
 //!
 //! Defaults are embedded at build time; environment variables are read at runtime.
 

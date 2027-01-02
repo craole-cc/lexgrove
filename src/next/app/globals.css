@@ -1,5 +1,5 @@
 /** Tailwind CSS v4 — CSS-variable theming. Theme variables are generated
- * from assets/styles/ by src/next/generated/styles/generate.mjs (src/next/generated/styles/generated.css);
+ * from styles/ by src/next/generated/styles/generate.mjs (src/next/generated/styles/generated.css);
  * accent variables are overridden at runtime from Settings. */
 @import "tailwindcss" source(none);
 @import "../generated/styles/generated.css";

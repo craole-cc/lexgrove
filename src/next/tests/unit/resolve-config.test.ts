@@ -5,7 +5,7 @@ import { afterAll, describe, expect, it } from "vitest";
 import { loadProjectConfig } from "@/next/scripts/resolve-config.mjs";
 
 const root = mkdtempSync(path.join(tmpdir(), "lexgrove-config-"));
-const configDir = path.join(root, ".config");
+const configDir = path.join(root, "configuration");
 
 function write(relative: string, body: string) {
 	const file = path.join(root, relative);
@@ -14,30 +14,30 @@ function write(relative: string, body: string) {
 }
 
 write(
-	".config/mod.toml",
+	"configuration/mod.toml",
 	'[application]\nname = "Fixture"\nslug = "fixture"\n\n[config]\nsources = ["../config.local.toml", "../config.toml", ".", "{xdg_config}/{slug}"]\n',
 );
 write("config.toml", '[app]\nname = "base"\n\n[shared]\nvalue = "root-file"\n');
 write("config.local.toml", '[shared]\nvalue = "local"\n');
 // Folder files merge at their path-as-keys position: app.name here loses to
 // the file entries listed above the "." folder in the master sources.
-write(".config/app.toml", 'name = "folder"\n');
-write(".config/app/extra.toml", "deep = true\n");
-write(".config/shared.toml", 'value = "folder"\nfolder_only = "yes"\n');
-write(".config/tool/main.toml", 'level = "main"\nmain_only = true\n');
-write(".config/tool/_.toml", 'level = "underscore"\nown = true\n');
-write(".config/tool/mod.toml", 'level = "mod"\n');
+write("configuration/app.toml", 'name = "folder"\n');
+write("configuration/app/extra.toml", "deep = true\n");
+write("configuration/shared.toml", 'value = "folder"\nfolder_only = "yes"\n');
+write("configuration/tool/main.toml", 'level = "main"\nmain_only = true\n');
+write("configuration/tool/_.toml", 'level = "underscore"\nown = true\n');
+write("configuration/tool/mod.toml", 'level = "mod"\n');
 write(
-	".config/tool/sub/mod.toml",
+	"configuration/tool/sub/mod.toml",
 	'own = "sub"\nsources = ["b.toml", "a.toml"]\n',
 );
-write(".config/tool/sub/a.toml", 'v = "a"\nonly_a = 1\n');
-write(".config/tool/sub/b.toml", 'v = "b"\n');
-write(".config/tool/sub/c.toml", 'v = "c"\n');
-write(".config/idx/index.toml", 'k = "index"\n');
-write(".config/yamltest/main.yaml", "level: yamlmain\n");
-write(".config/yamltest/_.toml", 'level = "underscore"\n');
-write(".config/yamltest/data.yaml", "x: 1\nnested:\n  ok: true\n");
+write("configuration/tool/sub/a.toml", 'v = "a"\nonly_a = 1\n');
+write("configuration/tool/sub/b.toml", 'v = "b"\n');
+write("configuration/tool/sub/c.toml", 'v = "c"\n');
+write("configuration/idx/index.toml", 'k = "index"\n');
+write("configuration/yamltest/main.yaml", "level: yamlmain\n");
+write("configuration/yamltest/_.toml", 'level = "underscore"\n');
+write("configuration/yamltest/data.yaml", "x: 1\nnested:\n  ok: true\n");
 
 const startDir = path.join(root, "nested", "deep");
 mkdirSync(startDir, { recursive: true });
@@ -54,7 +54,7 @@ describe("loadProjectConfig", () => {
 		expect(config.shared.value).toBe("local");
 		expect(config.shared.folder_only).toBe("yes");
 		expect(config.app.name).toBe("base");
-		// Keys-as-folders: .config/app/extra.toml lands at app.extra.
+		// Keys-as-folders: configuration/app/extra.toml lands at app.extra.
 		expect(config.app.extra.deep).toBe(true);
 		// Master identity seeds the merged config.
 		expect(config.application.slug).toBe("fixture");

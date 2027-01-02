@@ -44,3 +44,6 @@ earlier release history has not been reconstructed.
 - Unified config entry discovery across all loaders: entry stems (`main`, `_`, `mod`, `index`, `default`) by extension
   (`toml`, `jsonc`, `json`, `yaml`) in every folder, with Nix master discovery in `src/nix/config/discover.nix`; Rust
   and Next.js now parse YAML too.
+- Lifted configuration out of the hidden `.config/` folder to the top-level `configuration/` folder, and authored
+  content and style tokens from `assets/content/`/`assets/styles/` to top-level `content/`/`styles/` (`assets/fonts/`
+  stays); loaders, generators, import mappings and documentation follow the new layout.

@@ -1,7 +1,7 @@
 # Next.js Database Setup
 
 The canonical Postgres schema is `database/schema.sql`. The Next.js catalogue seed is generated at
-`src/next/generated/database/generated-seed.sql` from `assets/content` (freshness-checked by
+`src/next/generated/database/generated-seed.sql` from `content/` (freshness-checked by
 `pnpm --dir src/next content:check`), and `apply-seed.mjs` applies it. There is no seeding logic in TypeScript.
 
 ## Files
@@ -38,12 +38,12 @@ To avoid rebuilding the corpus for every clone, keep one shared copy in a siblin
 (`../temp/oewn.sqlite` from the repository root) and either symlink it to `database/oewn.sqlite` or point
 `LEX_OEWN_PATH` at it. Refresh the shared copy with
 `node src/next/generated/database/import-oewn.mjs --out=../temp/oewn.sqlite`; without `--out` the importer writes
-`database/oewn.sqlite` (from `paths.db` in `.config/paths/db.toml`). Throwaway clones belong in the same `temp/`
+`database/oewn.sqlite` (from `paths.db` in `configuration/paths/db.toml`). Throwaway clones belong in the same `temp/`
 directory and should be removed when finished (see [Agent Guidance](../AGENTS.md)).
 
 ## Supabase CLI
 
-The development shell provides the Supabase CLI through `toolchain.supabase` in `.config/toolchain/supabase.toml`.
+The development shell provides the Supabase CLI through `toolchain.supabase` in `configuration/toolchain/supabase.toml`.
 `supabase.version` shows its version; `supabase.status` and `supabase.migrations` inspect a configured Supabase project.
 The optional `toolchain.supabase.environment` table is for non-private environment defaults. Keep project credentials
 and private connection details in `.env`.

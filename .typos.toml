@@ -1,5 +1,5 @@
 [files]
-  extend-exclude = ["assets/content/languages/**", "src/next/generated/database/generated-seed.sql"]
+  extend-exclude = ["content/languages/**", "src/next/generated/database/generated-seed.sql"]
 
 [default.extend-words]
   abandone = "abandone"

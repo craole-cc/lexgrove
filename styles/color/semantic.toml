@@ -1,4 +1,4 @@
-# assets/styles/color/semantic.toml
+# styles/color/semantic.toml
 #
 # Theme roles, one table per theme. Each role names a primitive from
 # primitives.toml; the generator resolves the reference and fails on
