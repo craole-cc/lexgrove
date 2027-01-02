@@ -101,12 +101,13 @@ export function SettingsClient() {
 				fill(COPY.settings.reminders_on_template, { time: s.reminderTime }),
 			);
 			new Notification(COPY.settings.notif_title, {
-				body: fill(COPY.settings.notif_body_template, { time: s.reminderTime, minutes: profile!.dailyMinutes }),
+				body: fill(COPY.settings.notif_body_template, {
+					time: s.reminderTime,
+					minutes: profile!.dailyMinutes,
+				}),
 			});
 		} else {
-			toast.error(
-				COPY.settings.notif_denied,
-			);
+			toast.error(COPY.settings.notif_denied);
 		}
 	}
 
@@ -162,7 +163,9 @@ export function SettingsClient() {
 		<div>
 			<PageHeader
 				title={COPY.settings.meta_title}
-				subtitle={fill(COPY.settings.signed_in_template, { email: profile.email })}
+				subtitle={fill(COPY.settings.signed_in_template, {
+					email: profile.email,
+				})}
 			/>
 
 			<div className="space-y-4">
@@ -170,7 +173,9 @@ export function SettingsClient() {
 					aria-labelledby="learn-heading"
 					className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)]"
 				>
-					<h2 id="learn-heading" className="font-display text-xl font-semibold">{COPY.settings.learning_profile}</h2>
+					<h2 id="learn-heading" className="font-display text-xl font-semibold">
+						{COPY.settings.learning_profile}
+					</h2>
 					<div className="mt-4 grid gap-4 sm:grid-cols-2">
 						<div>
 							<Label htmlFor="set-goal">{COPY.settings.goal_label}</Label>
@@ -181,9 +186,7 @@ export function SettingsClient() {
 									updateProfile({
 										goal: e.target.value as typeof profile.goal,
 									});
-									toast.success(
-										COPY.settings.goal_updated,
-									);
+									toast.success(COPY.settings.goal_updated);
 								}}
 							>
 								<option value="exam">{COPY.settings.goal_exam}</option>
@@ -199,7 +202,11 @@ export function SettingsClient() {
 								value={profile.level}
 								onChange={(e) => {
 									updateProfile({ level: e.target.value as Cefr });
-									toast.success(fill(COPY.settings.level_set_template, { level: e.target.value }));
+									toast.success(
+										fill(COPY.settings.level_set_template, {
+											level: e.target.value,
+										}),
+									);
 								}}
 							>
 								{["A1", "A2", "B1", "B2", "C1"].map((l) => (
@@ -210,12 +217,16 @@ export function SettingsClient() {
 							</Select>
 							<p className="mt-1 text-xs text-muted-foreground">
 								Or{" "}
-								<a className="underline" href="/placement">{COPY.settings.retake_link}</a>
+								<a className="underline" href="/placement">
+									{COPY.settings.retake_link}
+								</a>
 								.
 							</p>
 						</div>
 						<div>
-							<Label htmlFor="set-lang">{COPY.settings.native_label_full}</Label>
+							<Label htmlFor="set-lang">
+								{COPY.settings.native_label_full}
+							</Label>
 							<Select
 								id="set-lang"
 								value={profile.nativeLanguage}
@@ -230,7 +241,9 @@ export function SettingsClient() {
 							</Select>
 						</div>
 						<fieldset>
-							<legend className="text-sm font-medium">{COPY.settings.daily_target}</legend>
+							<legend className="text-sm font-medium">
+								{COPY.settings.daily_target}
+							</legend>
 							<div className="mt-1.5 flex gap-2">
 								{([5, 10, 20] as const).map((m) => (
 									<button
@@ -239,7 +252,9 @@ export function SettingsClient() {
 										aria-pressed={profile!.dailyMinutes === m}
 										onClick={() => {
 											learning({ dailyMinutes: m });
-											toast.success(fill(COPY.settings.daily_goal_template, { minutes: m }));
+											toast.success(
+												fill(COPY.settings.daily_goal_template, { minutes: m }),
+											);
 										}}
 										className={cn(
 											"min-h-11 flex-1 rounded-xl border px-3 text-sm font-semibold",
@@ -264,9 +279,13 @@ export function SettingsClient() {
 						id="theme-heading"
 						className="flex items-center gap-2 font-display text-xl font-semibold"
 					>
-						<Palette className="size-5 text-primary" aria-hidden />{COPY.settings.appearance_heading}</h2>
+						<Palette className="size-5 text-primary" aria-hidden />
+						{COPY.settings.appearance_heading}
+					</h2>
 					<fieldset className="mt-4">
-						<legend className="text-sm font-medium">{COPY.settings.theme_label}</legend>
+						<legend className="text-sm font-medium">
+							{COPY.settings.theme_label}
+						</legend>
 						<div className="mt-2 grid gap-2 sm:grid-cols-3">
 							{[
 								{ id: "light" as const, icon: Sun, label: "Light" },
@@ -307,7 +326,9 @@ export function SettingsClient() {
 									key={a.slug}
 									type="button"
 									aria-pressed={s.accent === a.hex}
-									aria-label={fill(COPY.settings.accent_aria_template, { label: a.label })}
+									aria-label={fill(COPY.settings.accent_aria_template, {
+										label: a.label,
+									})}
 									onClick={() => setAccent(a)}
 									className={cn(
 										"size-12 rounded-full border-2 shadow-sm transition hover:scale-110",
@@ -334,7 +355,9 @@ export function SettingsClient() {
 						id="audio-heading"
 						className="flex items-center gap-2 font-display text-xl font-semibold"
 					>
-						<Volume2 className="size-5 text-primary" aria-hidden />{COPY.settings.voice_heading}</h2>
+						<Volume2 className="size-5 text-primary" aria-hidden />
+						{COPY.settings.voice_heading}
+					</h2>
 					<div className="mt-4 grid gap-5 sm:grid-cols-2">
 						<div>
 							<Label htmlFor="voice-rate">
@@ -396,7 +419,9 @@ export function SettingsClient() {
 								updateSettings({ useSystemVoice: e.target.checked })
 							}
 							className="size-4 accent-[var(--primary)]"
-						/>{COPY.settings.voice_system}</label>
+						/>
+						{COPY.settings.voice_system}
+					</label>
 				</section>
 
 				<section
@@ -407,10 +432,14 @@ export function SettingsClient() {
 						id="rem-heading"
 						className="flex items-center gap-2 font-display text-xl font-semibold"
 					>
-						<Bell className="size-5 text-primary" aria-hidden />{COPY.settings.reminder_heading}</h2>
+						<Bell className="size-5 text-primary" aria-hidden />
+						{COPY.settings.reminder_heading}
+					</h2>
 					<div className="mt-4 flex flex-wrap items-end gap-4">
 						<div>
-							<Label htmlFor="rem-time">{COPY.settings.reminder_time_label}</Label>
+							<Label htmlFor="rem-time">
+								{COPY.settings.reminder_time_label}
+							</Label>
 							<Input
 								id="rem-time"
 								type="time"
@@ -427,16 +456,25 @@ export function SettingsClient() {
 									updateSettings({ reminderEnabled: e.target.checked })
 								}
 								className="size-4 accent-[var(--primary)]"
-							/>{COPY.settings.reminders_on}</label>
-						<Button variant="secondary" onClick={enableNotifications}>{COPY.settings.enable_notif}</Button>
+							/>
+							{COPY.settings.reminders_on}
+						</label>
+						<Button variant="secondary" onClick={enableNotifications}>
+							{COPY.settings.enable_notif}
+						</Button>
 						<Button
 							variant="ghost"
 							onClick={() =>
 								toast.success(
-									fill(COPY.settings.reminder_set_template, { time: s.reminderTime, minutes: profile.dailyMinutes }),
+									fill(COPY.settings.reminder_set_template, {
+										time: s.reminderTime,
+										minutes: profile.dailyMinutes,
+									}),
 								)
 							}
-						>{COPY.settings.test_reminder}</Button>
+						>
+							{COPY.settings.test_reminder}
+						</Button>
 					</div>
 					<p className="mt-2 text-xs text-muted-foreground">
 						{COPY.settings.notif_note}
@@ -447,17 +485,25 @@ export function SettingsClient() {
 					aria-labelledby="data-heading"
 					className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)]"
 				>
-					<h2 id="data-heading" className="font-display text-xl font-semibold">{COPY.settings.data_heading}</h2>
+					<h2 id="data-heading" className="font-display text-xl font-semibold">
+						{COPY.settings.data_heading}
+					</h2>
 					<div className="mt-4 flex flex-wrap gap-3">
 						<Button variant="secondary" onClick={exportCsv}>
-							<Download aria-hidden />{COPY.settings.export_button}</Button>
+							<Download aria-hidden />
+							{COPY.settings.export_button}
+						</Button>
 						<Button variant="outline" onClick={() => setConfirmReset(true)}>
-							<RotateCcw aria-hidden />{COPY.settings.reset_button}</Button>
+							<RotateCcw aria-hidden />
+							{COPY.settings.reset_button}
+						</Button>
 						<Button
 							variant="destructive"
 							onClick={() => setConfirmDelete(true)}
 						>
-							<Trash2 aria-hidden />{COPY.settings.delete_button}</Button>
+							<Trash2 aria-hidden />
+							{COPY.settings.delete_button}
+						</Button>
 					</div>
 					<p className="mt-3 text-sm text-muted-foreground">
 						{COPY.settings.data_note}
@@ -467,7 +513,9 @@ export function SettingsClient() {
 
 			<Dialog open={confirmReset} onOpenChange={setConfirmReset}>
 				<DialogContent>
-					<DialogTitle className="font-display text-xl font-semibold">{COPY.settings.reset_confirm_title}</DialogTitle>
+					<DialogTitle className="font-display text-xl font-semibold">
+						{COPY.settings.reset_confirm_title}
+					</DialogTitle>
 					<DialogDescription className="mt-2 text-sm text-muted-foreground">
 						This clears {state.reviews.length} reviews, schedules, streaks and
 						achievements. Your profile, level and settings stay. This cannot be
@@ -482,18 +530,20 @@ export function SettingsClient() {
 							onClick={() => {
 								resetProgress();
 								setConfirmReset(false);
-								toast.success(
-									COPY.settings.reset_done,
-								);
+								toast.success(COPY.settings.reset_done);
 							}}
-						>{COPY.settings.reset_button}</Button>
+						>
+							{COPY.settings.reset_button}
+						</Button>
 					</div>
 				</DialogContent>
 			</Dialog>
 
 			<Dialog open={confirmDelete} onOpenChange={setConfirmDelete}>
 				<DialogContent>
-					<DialogTitle className="font-display text-xl font-semibold">{COPY.settings.delete_confirm_title}</DialogTitle>
+					<DialogTitle className="font-display text-xl font-semibold">
+						{COPY.settings.delete_confirm_title}
+					</DialogTitle>
 					<DialogDescription className="mt-2 text-sm text-muted-foreground">
 						This permanently removes your profile and all learning data for{" "}
 						{profile.email} from this service and signs you out. Export a CSV
@@ -510,7 +560,9 @@ export function SettingsClient() {
 								toast.success(COPY.settings.deleted_toast);
 								router.push("/");
 							}}
-						>{COPY.settings.delete_everything}</Button>
+						>
+							{COPY.settings.delete_everything}
+						</Button>
 					</div>
 				</DialogContent>
 			</Dialog>

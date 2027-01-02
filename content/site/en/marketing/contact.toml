@@ -7,7 +7,13 @@ another = "Send another message"
 name_label = "Your name"
 email_label = "Email"
 topic_label = "Topic"
-topics = ["General question", "Help with my account or progress", "Content correction (a word or example looks wrong)", "Privacy / my data", "Other"]
+topics = [
+  "General question",
+  "Help with my account or progress",
+  "Content correction (a word or example looks wrong)",
+  "Privacy / my data",
+  "Other"
+]
 message_label = "Message"
 message_placeholder = "Write your message (at least 10 characters)…"
 submit = "Send message"

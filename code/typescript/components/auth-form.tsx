@@ -67,9 +67,12 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
 		toast.success(
 			role === "admin"
 				? COPY.auth.welcome_admin
-				: fill(mode === "signup" ? COPY.auth.welcome_new : COPY.auth.welcome_back, {
-						name: displayName || mail.split("@")[0],
-				  }),
+				: fill(
+						mode === "signup" ? COPY.auth.welcome_new : COPY.auth.welcome_back,
+						{
+							name: displayName || mail.split("@")[0],
+						},
+					),
 		);
 		// Hard navigation: a pre-sign-in prefetch of the target may have cached the
 		// middleware redirect to /login; a fresh document load cannot reuse it.
@@ -102,9 +105,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
 			}
 		} catch (err) {
 			toast.error(
-				err instanceof Error
-					? err.message
-					: COPY.auth.sign_in_failed,
+				err instanceof Error ? err.message : COPY.auth.sign_in_failed,
 			);
 		} finally {
 			setBusy(false);
@@ -128,9 +129,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
 			}
 			await finishDemo(name || "Google Learner", email || "learner@gmail.com");
 		} catch (err) {
-			toast.error(
-				err instanceof Error ? err.message : COPY.auth.google_failed,
-			);
+			toast.error(err instanceof Error ? err.message : COPY.auth.google_failed);
 		} finally {
 			setBusy(false);
 		}
@@ -142,16 +141,15 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
 				{mode === "signup" ? COPY.auth.title_signup : COPY.auth.title_login}
 			</h1>
 			<p className="mt-2 text-sm text-muted-foreground">
-				{mode === "signup"
-					? COPY.auth.sub_signup
-					: COPY.auth.sub_login}
+				{mode === "signup" ? COPY.auth.sub_signup : COPY.auth.sub_login}
 			</p>
 			{!supabaseReady ? (
 				<p
 					role="status"
 					className="mt-4 rounded-xl border border-warning/40 bg-warning/10 px-3 py-2.5 text-xs leading-relaxed"
 				>
-					<strong>{COPY.auth.demo_bold}</strong> {COPY.auth.demo_before} <code>{COPY.auth.demo_code}</code> {COPY.auth.demo_after}
+					<strong>{COPY.auth.demo_bold}</strong> {COPY.auth.demo_before}{" "}
+					<code>{COPY.auth.demo_code}</code> {COPY.auth.demo_after}
 				</p>
 			) : null}
 			<form onSubmit={magicLink} className="mt-5 space-y-4" noValidate>
@@ -194,7 +192,9 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
 				className="my-4 flex items-center gap-3 text-xs text-muted-foreground"
 				aria-hidden
 			>
-				<span className="h-px flex-1 bg-border" />{COPY.auth.or_divider}<span className="h-px flex-1 bg-border" />
+				<span className="h-px flex-1 bg-border" />
+				{COPY.auth.or_divider}
+				<span className="h-px flex-1 bg-border" />
 			</div>
 			<Button
 				type="button"
@@ -220,7 +220,9 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
 						fill="#EA4335"
 						d="M12 4.7c1.8 0 3 .8 3.7 1.4l2.7-2.6A11.9 11.9 0 0 0 12 0a12 12 0 0 0-10.7 6.5l4.1 3.1C6.3 6.8 8.9 4.7 12 4.7z"
 					/>
-				</svg>{COPY.auth.google_cta}</Button>
+				</svg>
+				{COPY.auth.google_cta}
+			</Button>
 			<Button
 				type="button"
 				variant="ghost"
@@ -237,7 +239,9 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
 						<Link
 							className="font-semibold text-primary hover:underline"
 							href="/login"
-						>{COPY.auth.signin_link}</Link>
+						>
+							{COPY.auth.signin_link}
+						</Link>
 					</>
 				) : (
 					<>
@@ -245,15 +249,21 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
 						<Link
 							className="font-semibold text-primary hover:underline"
 							href="/signup"
-						>{COPY.auth.signup_link}</Link>
+						>
+							{COPY.auth.signup_link}
+						</Link>
 					</>
 				)}
 			</p>
 			<p className="mt-3 text-center text-xs text-muted-foreground">
 				{COPY.auth.terms_before}{" "}
-				<Link className="underline" href="/terms">{COPY.auth.terms_link}</Link>{" "}
+				<Link className="underline" href="/terms">
+					{COPY.auth.terms_link}
+				</Link>{" "}
 				{COPY.auth.terms_and}{" "}
-				<Link className="underline" href="/privacy">{COPY.auth.privacy_link}</Link>
+				<Link className="underline" href="/privacy">
+					{COPY.auth.privacy_link}
+				</Link>
 				{COPY.auth.terms_after}
 			</p>
 		</div>

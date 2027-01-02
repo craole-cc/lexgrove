@@ -27,7 +27,9 @@ export default function OpengraphImage() {
 					color: "#3F7D4A",
 					textTransform: "uppercase",
 				}}
-			>{COPY.og_image.brand}</div>
+			>
+				{COPY.og_image.brand}
+			</div>
 			<div
 				style={{
 					fontSize: 72,
@@ -35,7 +37,9 @@ export default function OpengraphImage() {
 					marginTop: 18,
 					maxWidth: 900,
 				}}
-			>{COPY.og_image.tagline}</div>
+			>
+				{COPY.og_image.tagline}
+			</div>
 			<div
 				style={{
 					fontSize: 30,
@@ -43,7 +47,9 @@ export default function OpengraphImage() {
 					color: "#5F7261",
 					fontFamily: "Helvetica, Arial, sans-serif",
 				}}
-			>{COPY.og_image.subline}</div>
+			>
+				{COPY.og_image.subline}
+			</div>
 			<div style={{ display: "flex", gap: 12, marginTop: 36 }}>
 				{COPY.og_image.chips.map((w) => (
 					<div

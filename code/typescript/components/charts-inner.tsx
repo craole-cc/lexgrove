@@ -25,7 +25,12 @@ export function ActivityChart({
 			<div
 				className="flex h-48 items-end gap-[3px]"
 				role="img"
-				aria-label={fill(COPY.charts.activity_aria_template, { days: data.length, peakDay: peak.day, peakMinutes: peak.minutes, totalCards: data.reduce((s, d) => s + d.cards, 0) })}
+				aria-label={fill(COPY.charts.activity_aria_template, {
+					days: data.length,
+					peakDay: peak.day,
+					peakMinutes: peak.minutes,
+					totalCards: data.reduce((s, d) => s + d.cards, 0),
+				})}
 			>
 				{data.map((d) => (
 					<div
@@ -68,12 +73,16 @@ export function ActivityChart({
 					<span
 						aria-hidden
 						className="mr-1 inline-block size-2.5 rounded-sm bg-primary"
-					/>{COPY.charts.minutes_label}</span>
+					/>
+					{COPY.charts.minutes_label}
+				</span>
 				<span>
 					<span
 						aria-hidden
 						className="mr-1 inline-block size-2.5 rounded-sm bg-accent/60"
-					/>{COPY.charts.cards_label}</span>
+					/>
+					{COPY.charts.cards_label}
+				</span>
 			</p>
 			<table className="sr-only">
 				<caption>{COPY.charts.chart_caption}</caption>
@@ -118,7 +127,9 @@ export function MasteryChart({
 		<div
 			className="flex items-center justify-center"
 			role="img"
-			aria-label={fill(COPY.charts.mastery_aria_template, { items: data.map((d) => `${d.name} ${d.value}`).join(", ") })}
+			aria-label={fill(COPY.charts.mastery_aria_template, {
+				items: data.map((d) => `${d.name} ${d.value}`).join(", "),
+			})}
 		>
 			<svg viewBox="0 0 140 140" className="h-44 w-44 -rotate-90" aria-hidden>
 				<circle

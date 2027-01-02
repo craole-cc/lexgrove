@@ -1,5 +1,0 @@
-{
-  expand,
-  toolchain,
-}:
-expand toolchain

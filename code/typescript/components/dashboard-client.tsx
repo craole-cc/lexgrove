@@ -117,7 +117,11 @@ export function DashboardClient() {
 				title={`${greetingForHour(hour)}, ${profile.name.split(" ")[0]}`}
 				subtitle={
 					profile.onboarded
-						? fill(COPY.dashboard.summary_template, { level: profile.level, goal: profile.goal, minutes: profile.dailyMinutes })
+						? fill(COPY.dashboard.summary_template, {
+								level: profile.level,
+								goal: profile.goal,
+								minutes: profile.dailyMinutes,
+							})
 						: COPY.dashboard.welcome_setup
 				}
 			>
@@ -133,7 +137,9 @@ export function DashboardClient() {
 						id="today-heading"
 						className="flex items-center gap-2 font-display text-2xl font-semibold"
 					>
-						<Play className="size-6 text-primary" aria-hidden />{COPY.dashboard.today_session}</h2>
+						<Play className="size-6 text-primary" aria-hidden />
+						{COPY.dashboard.today_session}
+					</h2>
 					<p className="mt-2 text-muted-foreground">
 						<strong className="text-foreground">{dueWords.length}</strong> cards
 						are due now. A balanced session would be about{" "}
@@ -145,13 +151,17 @@ export function DashboardClient() {
 						.
 					</p>
 					<div className="mt-4 flex flex-wrap gap-3">
-						<Link href="/study" className={buttonVariants({ size: "lg" })}>{COPY.dashboard.start_studying}<ArrowRight aria-hidden />
+						<Link href="/study" className={buttonVariants({ size: "lg" })}>
+							{COPY.dashboard.start_studying}
+							<ArrowRight aria-hidden />
 						</Link>
 						<Link
 							href="/practice"
 							className={buttonVariants({ variant: "outline", size: "lg" })}
 						>
-							<Zap aria-hidden />{COPY.dashboard.quick_game}</Link>
+							<Zap aria-hidden />
+							{COPY.dashboard.quick_game}
+						</Link>
 					</div>
 					<p className="mt-3 text-xs text-muted-foreground">
 						{COPY.dashboard.quick_game_note}
@@ -197,13 +207,17 @@ export function DashboardClient() {
 				aria-labelledby="stats-heading"
 				className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
 			>
-				<h2 id="stats-heading" className="sr-only">{COPY.dashboard.progress_glance}</h2>
+				<h2 id="stats-heading" className="sr-only">
+					{COPY.dashboard.progress_glance}
+				</h2>
 				{[
 					{
 						icon: BookOpen,
 						v: uniqueLearned,
 						l: "words learned (reviewed)",
-						s: fill(COPY.dashboard.reviews_total_template, { count: state.reviews.length }),
+						s: fill(COPY.dashboard.reviews_total_template, {
+							count: state.reviews.length,
+						}),
 					},
 					{
 						icon: Target,
@@ -224,7 +238,9 @@ export function DashboardClient() {
 						icon: CalendarCheck,
 						v: state.sessions.length,
 						l: "sessions completed",
-						s: fill(COPY.dashboard.daily_goal_template, { minutes: profile.dailyMinutes }),
+						s: fill(COPY.dashboard.daily_goal_template, {
+							minutes: profile.dailyMinutes,
+						}),
 					},
 				].map((c) => (
 					<div
@@ -244,8 +260,12 @@ export function DashboardClient() {
 					aria-labelledby="chart-heading"
 					className="rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-soft)] lg:col-span-3"
 				>
-					<h2 id="chart-heading" className="font-display text-lg font-semibold">{COPY.dashboard.chart_title}</h2>
-					<p className="text-xs text-muted-foreground">{COPY.dashboard.chart_caption_note}</p>
+					<h2 id="chart-heading" className="font-display text-lg font-semibold">
+						{COPY.dashboard.chart_title}
+					</h2>
+					<p className="text-xs text-muted-foreground">
+						{COPY.dashboard.chart_caption_note}
+					</p>
 					<ActivityChart data={series} />
 					{state.reviews.length === 0 ? (
 						<p className="rounded-xl bg-muted px-3 py-2 text-sm">
@@ -253,7 +273,9 @@ export function DashboardClient() {
 							<Link
 								className="font-semibold text-primary underline"
 								href="/study"
-							>{COPY.dashboard.start_now}</Link>
+							>
+								{COPY.dashboard.start_now}
+							</Link>
 						</p>
 					) : null}
 				</section>
@@ -264,7 +286,9 @@ export function DashboardClient() {
 					<h2
 						id="mastery-heading"
 						className="font-display text-lg font-semibold"
-					>{COPY.dashboard.mastery_title}</h2>
+					>
+						{COPY.dashboard.mastery_title}
+					</h2>
 					<p className="text-xs text-muted-foreground">
 						Across the {touched} words you have started.
 					</p>
@@ -277,13 +301,19 @@ export function DashboardClient() {
 						]}
 					/>
 					<ul className="mt-1 grid grid-cols-2 gap-1 text-sm">
-						<li>{COPY.dashboard.legend_new}{" "}<strong>{mastery.new}</strong>
+						<li>
+							{COPY.dashboard.legend_new} <strong>{mastery.new}</strong>
 						</li>
-						<li>{COPY.dashboard.legend_learning}{" "}<strong>{mastery.learning}</strong>
+						<li>
+							{COPY.dashboard.legend_learning}{" "}
+							<strong>{mastery.learning}</strong>
 						</li>
-						<li>{COPY.dashboard.legend_review}{" "}<strong>{mastery.review}</strong>
+						<li>
+							{COPY.dashboard.legend_review} <strong>{mastery.review}</strong>
 						</li>
-						<li>{COPY.dashboard.legend_mastered}{" "}<strong>{mastery.mastered}</strong>
+						<li>
+							{COPY.dashboard.legend_mastered}{" "}
+							<strong>{mastery.mastered}</strong>
 						</li>
 					</ul>
 				</section>
@@ -294,21 +324,28 @@ export function DashboardClient() {
 					aria-labelledby="heat-heading"
 					className="rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-soft)] lg:col-span-3"
 				>
-					<h2 id="heat-heading" className="font-display text-lg font-semibold">{COPY.dashboard.heatmap_title}</h2>
+					<h2 id="heat-heading" className="font-display text-lg font-semibold">
+						{COPY.dashboard.heatmap_title}
+					</h2>
 					<p className="text-xs text-muted-foreground">
 						{COPY.dashboard.heatmap_note}
 					</p>
 					<div
 						className="mt-3 grid grid-cols-7 gap-1.5"
 						role="img"
-						aria-label={fill(COPY.dashboard.heatmap_aria_template, { count: heat.filter((d) => d.count > 0).length })}
+						aria-label={fill(COPY.dashboard.heatmap_aria_template, {
+							count: heat.filter((d) => d.count > 0).length,
+						})}
 					>
 						{heat.map((d) => (
 							<button
 								type="button"
 								key={d.day}
 								title={`${d.day}: ${d.count} reviews`}
-								aria-label={fill(COPY.dashboard.heatmap_day_template, { day: d.day, count: d.count })}
+								aria-label={fill(COPY.dashboard.heatmap_day_template, {
+									day: d.day,
+									count: d.count,
+								})}
 								className={cn(
 									"aspect-square rounded-md transition hover:scale-110 focus:scale-110",
 									heatClass(d.count),
@@ -336,13 +373,20 @@ export function DashboardClient() {
 						id="rec-heading"
 						className="flex items-center gap-2 font-display text-lg font-semibold"
 					>
-						<Sparkles className="size-5 text-primary" aria-hidden />{COPY.dashboard.recommended}</h2>
+						<Sparkles className="size-5 text-primary" aria-hidden />
+						{COPY.dashboard.recommended}
+					</h2>
 					{rec ? (
 						<>
 							<p className="mt-2 font-semibold">{rec.name}</p>
 							<p className="text-sm text-muted-foreground">{rec.description}</p>
 							<p className="mt-2 text-xs text-muted-foreground">
-								{fill(COPY.dashboard.rec_progress_template, { mastered: recMastered, total: rec.wordIds.length, level: profile.level, goal: profile.goal })}
+								{fill(COPY.dashboard.rec_progress_template, {
+									mastered: recMastered,
+									total: rec.wordIds.length,
+									level: profile.level,
+									goal: profile.goal,
+								})}
 							</p>
 							<Progress
 								value={
@@ -356,19 +400,27 @@ export function DashboardClient() {
 							<Link
 								href={`/study?collection=${rec.id}`}
 								className={cn(buttonVariants({ size: "sm" }), "mt-3")}
-							>{COPY.dashboard.study_collection}</Link>
+							>
+								{COPY.dashboard.study_collection}
+							</Link>
 						</>
 					) : null}
 					<div className="mt-4 border-t border-border pt-3">
-						<p className="text-sm font-semibold">{COPY.dashboard.daily_challenge}</p>
-						<p className="text-sm text-muted-foreground">{COPY.dashboard.daily_challenge_note}</p>
+						<p className="text-sm font-semibold">
+							{COPY.dashboard.daily_challenge}
+						</p>
+						<p className="text-sm text-muted-foreground">
+							{COPY.dashboard.daily_challenge_note}
+						</p>
 						<Link
 							href="/practice"
 							className={cn(
 								buttonVariants({ variant: "secondary", size: "sm" }),
 								"mt-2",
 							)}
-						>{COPY.dashboard.play_challenge}</Link>
+						>
+							{COPY.dashboard.play_challenge}
+						</Link>
 					</div>
 				</section>
 			</div>
@@ -388,7 +440,9 @@ export function DashboardClient() {
 						<Link
 							className="text-sm font-semibold text-primary hover:underline"
 							href="/study?source=mycollection"
-						>{COPY.dashboard.study_it}</Link>
+						>
+							{COPY.dashboard.study_it}
+						</Link>
 					</div>
 					<div className="mt-3 flex flex-wrap gap-2">
 						{state.myCollection.slice(0, 12).map((id) => {

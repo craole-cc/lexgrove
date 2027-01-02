@@ -29,16 +29,13 @@ import { COPY } from "@/typescript/lib/content/copy";
 
 export function Logo() {
 	return (
-		<Link
-			href="/"
-			className="nav-logo"
-			aria-label={COPY.nav.logo_aria}
-		>
+		<Link href="/" className="nav-logo" aria-label={COPY.nav.logo_aria}>
 			<span className="nav-logo-mark">
 				<Sprout className="size-5" aria-hidden />
 			</span>
 			<span>
-				{COPY.nav.logo_before}<span className="nav-logo-accent">{COPY.nav.logo_em}</span>
+				{COPY.nav.logo_before}
+				<span className="nav-logo-accent">{COPY.nav.logo_em}</span>
 			</span>
 		</Link>
 	);
@@ -85,7 +82,11 @@ export function ThemeToggle({
 			title={label}
 		>
 			{isDark ? <Sun aria-hidden /> : <Moon aria-hidden />}
-			{showLabel ? <span>{isDark ? COPY.nav.theme_label_light : COPY.nav.theme_label_dark}</span> : null}
+			{showLabel ? (
+				<span>
+					{isDark ? COPY.nav.theme_label_light : COPY.nav.theme_label_dark}
+				</span>
+			) : null}
 		</Button>
 	);
 }
@@ -101,24 +102,28 @@ export function PublicNav() {
 		return () => window.removeEventListener("scroll", onScroll);
 	}, []);
 	return (
-		<header
-			className={cn("nav-header", scrolled && "nav-header--scrolled")}
-		>
+		<header className={cn("nav-header", scrolled && "nav-header--scrolled")}>
 			<div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
 				<Logo />
 				<nav
 					aria-label={COPY.nav.nav_main_aria}
 					className="hidden items-center gap-6 text-sm font-medium md:flex"
 				>
-					<Link className="nav-link" href="/library">{COPY.nav.link_library}</Link>
-					<Link className="nav-link" href="/dictionary">{COPY.nav.link_dictionary}</Link>
-					<Link
-						className="nav-link"
-						href="/practice"
-						prefetch={false}
-					>{COPY.nav.link_practice}</Link>
-					<Link className="nav-link" href="/pricing">{COPY.nav.link_pricing}</Link>
-					<Link className="nav-link" href="/contact">{COPY.nav.link_contact}</Link>
+					<Link className="nav-link" href="/library">
+						{COPY.nav.link_library}
+					</Link>
+					<Link className="nav-link" href="/dictionary">
+						{COPY.nav.link_dictionary}
+					</Link>
+					<Link className="nav-link" href="/practice" prefetch={false}>
+						{COPY.nav.link_practice}
+					</Link>
+					<Link className="nav-link" href="/pricing">
+						{COPY.nav.link_pricing}
+					</Link>
+					<Link className="nav-link" href="/contact">
+						{COPY.nav.link_contact}
+					</Link>
 				</nav>
 				<div className="hidden items-center gap-2 md:flex">
 					<ThemeToggle className="rounded-full" />
@@ -134,15 +139,21 @@ export function PublicNav() {
 								href="/dashboard"
 								prefetch={false}
 								className={buttonVariants({ size: "sm" })}
-							>{COPY.nav.link_dashboard}</Link>
+							>
+								{COPY.nav.link_dashboard}
+							</Link>
 						</>
 					) : (
 						<>
 							<Link
 								href="/login"
 								className={buttonVariants({ variant: "ghost", size: "sm" })}
-							>{COPY.nav.link_signin}</Link>
-							<Link href="/signup" className={buttonVariants({ size: "sm" })}>{COPY.nav.link_start_free}</Link>
+							>
+								{COPY.nav.link_signin}
+							</Link>
+							<Link href="/signup" className={buttonVariants({ size: "sm" })}>
+								{COPY.nav.link_start_free}
+							</Link>
 						</>
 					)}
 				</div>
@@ -258,7 +269,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 							aria-current={isActive("/admin") ? "page" : undefined}
 							className="nav-item"
 						>
-							<Shield className="size-5" aria-hidden />{COPY.nav.link_admin}</Link>
+							<Shield className="size-5" aria-hidden />
+							{COPY.nav.link_admin}
+						</Link>
 					) : null}
 				</nav>
 				<div className="mt-auto space-y-2">
@@ -346,12 +359,16 @@ export function OnboardingPrompt() {
 			<p className="flex-1 text-sm">
 				<strong>{COPY.nav.prompt_bold}</strong> {COPY.nav.prompt_after}
 			</p>
-			<Button size="sm" onClick={() => router.push("/onboarding")}>{COPY.nav.prompt_setup}</Button>
+			<Button size="sm" onClick={() => router.push("/onboarding")}>
+				{COPY.nav.prompt_setup}
+			</Button>
 			<Button
 				variant="ghost"
 				size="sm"
 				onClick={() => router.push("/placement")}
-			>{COPY.nav.prompt_placement}</Button>
+			>
+				{COPY.nav.prompt_placement}
+			</Button>
 		</div>
 	);
 }

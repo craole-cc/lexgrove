@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import { COPY } from "@/typescript/lib/content/copy";
 export const metadata: Metadata = {
 	title: COPY.privacy.meta_title,
-	description:
-		COPY.privacy.meta_description,
+	description: COPY.privacy.meta_description,
 };
 export default function PrivacyPage() {
 	return (
 		<main className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
-			<h1 className="font-display text-4xl font-semibold">{COPY.privacy.meta_title}</h1>
+			<h1 className="font-display text-4xl font-semibold">
+				{COPY.privacy.meta_title}
+			</h1>
 			<p className="mt-2 text-sm text-muted-foreground">
 				{COPY.privacy.updated_line}
 			</p>
@@ -18,37 +19,31 @@ export default function PrivacyPage() {
 				</p>
 				<h2>{COPY.privacy.collect_heading}</h2>
 				<p>
-					<strong>{COPY.privacy.account_bold}</strong> {COPY.privacy.account_text}
+					<strong>{COPY.privacy.account_bold}</strong>{" "}
+					{COPY.privacy.account_text}
 				</p>
 				<p>
-					<strong>{COPY.privacy.learning_bold}</strong> {COPY.privacy.learning_before} <em>{COPY.privacy.learning_em}</em> {COPY.privacy.learning_after}
+					<strong>{COPY.privacy.learning_bold}</strong>{" "}
+					{COPY.privacy.learning_before} <em>{COPY.privacy.learning_em}</em>{" "}
+					{COPY.privacy.learning_after}
 				</p>
 				<p>
-					<strong>{COPY.privacy.messages_bold}</strong> {COPY.privacy.messages_text}
+					<strong>{COPY.privacy.messages_bold}</strong>{" "}
+					{COPY.privacy.messages_text}
 				</p>
 				<p>
 					<strong>{COPY.privacy.ai_bold}</strong> {COPY.privacy.ai_text}
 				</p>
 				<h2>{COPY.privacy.nodont_heading}</h2>
-				<p>
-					{COPY.privacy.nodont_text}
-				</p>
+				<p>{COPY.privacy.nodont_text}</p>
 				<h2>{COPY.privacy.choices_heading}</h2>
-				<p>
-					{COPY.privacy.choices_text}
-				</p>
+				<p>{COPY.privacy.choices_text}</p>
 				<h2>{COPY.privacy.security_heading}</h2>
-				<p>
-					{COPY.privacy.security_text}
-				</p>
+				<p>{COPY.privacy.security_text}</p>
 				<h2>{COPY.privacy.children_heading}</h2>
-				<p>
-					{COPY.privacy.children_text}
-				</p>
+				<p>{COPY.privacy.children_text}</p>
 				<h2>{COPY.privacy.changes_heading}</h2>
-				<p>
-					{COPY.privacy.changes_text}
-				</p>
+				<p>{COPY.privacy.changes_text}</p>
 			</div>
 		</main>
 	);

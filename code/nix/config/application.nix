@@ -1,5 +1,0 @@
-{
-  expand,
-  application,
-}:
-expand application

@@ -1,14 +1,14 @@
 {
   config,
-  lib,
+  lix,
   pkgs,
   ...
 }: let
   mod = "python";
-  inherit (lib.attrsets) optionalAttrs;
-  inherit (lib.derivations) pkgsFrom;
-  inherit (lib.lists) elemAt;
-  inherit (lib.versions) splitVersion;
+  inherit (lix.attrsets) optionalAttrs;
+  inherit (lix.derivations) pkgsFrom;
+  inherit (lix.lists) elemAt;
+  inherit (lix.versions) splitVersion;
 
   toolchain = config.toolchain.${mod};
   python = {

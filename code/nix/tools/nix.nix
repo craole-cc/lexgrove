@@ -1,5 +1,5 @@
 {
-  lib,
+  lix,
   pkgs,
   config,
   configFile,
@@ -7,13 +7,13 @@
 }: let
   mod = "nix";
   inherit (config) application;
-  inherit (lib.attrsets) attrNames attrValues filterAttrs mapAttrsToList optionalAttrs isAttrs;
-  inherit (lib.derivations) pkgsFrom;
-  inherit (lib.lists) any filter foldl' concatMap genList groupBy optionals sort;
-  inherit (lib.meta) getExe;
-  inherit (lib.strings) asPath concatStringsSep optionalString print stringLength substring toUpper;
-  inherit (lib.trivial) max;
-  inherit (lib.trivial) writeTextFile;
+  inherit (lix.attrsets) attrNames attrValues filterAttrs mapAttrsToList optionalAttrs isAttrs;
+  inherit (lix.derivations) pkgsFrom;
+  inherit (lix.lists) any filter foldl' concatMap genList groupBy optionals sort;
+  inherit (lix.meta) getExe;
+  inherit (lix.strings) asPath concatStringsSep optionalString print stringLength substring toUpper;
+  inherit (lix.trivial) max;
+  inherit (lix.trivial) writeTextFile;
   inherit (pkgs.stdenv.hostPlatform) isLinux;
   configured = config.toolchain;
   shell.packages = pkgsFrom {
@@ -143,7 +143,7 @@
         (print.h1 "${application.name} Dev Environment")
       ]
       ++ concatMap (section width) (sort (left: right: left.domain < right.domain) sections)
-      ++ ["\"\"" (print.faint "" "Refer to configuration/${builtins.baseNameOf configFile} for details.")]
+      ++ ["\"\"" (print.faint "" "Refer to configuration/${baseNameOf configFile} for details.")]
     );
 
   shell.env =

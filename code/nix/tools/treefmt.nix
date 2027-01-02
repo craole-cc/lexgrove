@@ -1,7 +1,7 @@
 {
   config,
   inputs,
-  lib,
+  lix,
   packages ? {},
   paths,
   pkgs,
@@ -12,10 +12,10 @@
 }: let
   mod = "treefmt";
   inherit (inputs.${mod}.lib) evalModule;
-  inherit (lib.attrsets) attrNames genAttrs mapAttrs optionalAttrs recursiveUpdate;
-  inherit (lib.derivations) getCmd pkgsFrom;
-  inherit (lib.lists) optionals;
-  inherit (lib.trivial) importTOML runCommand writeShellScriptBin;
+  inherit (lix.attrsets) attrNames genAttrs mapAttrs optionalAttrs recursiveUpdate;
+  inherit (lix.derivations) getCmd pkgsFrom;
+  inherit (lix.lists) optionals;
+  inherit (lix.trivial) importTOML runCommand writeShellScriptBin;
   inherit (paths) root;
 
   rust.enable = (config.toolchain.rust.enable or true) && config.toolchain.rust ? topcoat && (config.toolchain.rust.topcoat.enable or true);

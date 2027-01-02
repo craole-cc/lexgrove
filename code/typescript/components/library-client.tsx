@@ -139,7 +139,9 @@ function WordCard({
 					onClick={() => {
 						if (!requireAuth(`/library/${w.id}`)) return;
 						onMarkKnown(w.id);
-						toast.success(fill(COPY.library.known_template, { headword: w.headword }));
+						toast.success(
+							fill(COPY.library.known_template, { headword: w.headword }),
+						);
 					}}
 				>
 					<Check aria-hidden />
@@ -151,7 +153,9 @@ function WordCard({
 						buttonVariants({ variant: "link", size: "sm" }),
 						"ml-auto",
 					)}
-				>{COPY.library.details_arrow}</Link>
+				>
+					{COPY.library.details_arrow}
+				</Link>
 			</div>
 		</article>
 	);
@@ -198,8 +202,10 @@ export function LibraryClient({
 				)
 			)
 				return false;
-			if (category === COPY.library.cat_phrasal && w.type !== "phrasal") return false;
-			if (category === COPY.library.cat_idioms && w.type !== "idiom") return false;
+			if (category === COPY.library.cat_phrasal && w.type !== "phrasal")
+				return false;
+			if (category === COPY.library.cat_idioms && w.type !== "idiom")
+				return false;
 			if (
 				category === COPY.library.cat_business &&
 				![
@@ -287,7 +293,9 @@ export function LibraryClient({
 						{state.myCollection.length})
 					</Link>
 				) : (
-					<Link href="/login?next=%2Fdashboard" className={buttonVariants()}>{COPY.library.signin_save}</Link>
+					<Link href="/login?next=%2Fdashboard" className={buttonVariants()}>
+						{COPY.library.signin_save}
+					</Link>
 				)}
 			</PageHeader>
 
@@ -296,7 +304,9 @@ export function LibraryClient({
 				<h2
 					id="collections-heading"
 					className="font-display text-xl font-semibold"
-				>{COPY.library.collections_heading}</h2>
+				>
+					{COPY.library.collections_heading}
+				</h2>
 				<div className="no-scrollbar mt-3 flex gap-3 overflow-x-auto pb-2">
 					{[
 						...COLLECTIONS,
@@ -341,12 +351,16 @@ export function LibraryClient({
 							href={`/study?collection=${activeCollection.id}`}
 							className={buttonVariants({ size: "sm" })}
 						>
-							<Play aria-hidden />{COPY.library.study_collection}</Link>
+							<Play aria-hidden />
+							{COPY.library.study_collection}
+						</Link>
 						<Button
 							size="sm"
 							variant="ghost"
 							onClick={() => setCollectionId("")}
-						>{COPY.library.show_all_words}</Button>
+						>
+							{COPY.library.show_all_words}
+						</Button>
 					</div>
 				) : null}
 			</section>
@@ -374,7 +388,9 @@ export function LibraryClient({
 							onClick={() => setShowFilters((v) => !v)}
 							aria-expanded={showFilters}
 						>
-							<SlidersHorizontal aria-hidden />{COPY.library.filters_button}</Button>
+							<SlidersHorizontal aria-hidden />
+							{COPY.library.filters_button}
+						</Button>
 						<fieldset
 							className="flex rounded-xl border border-border p-1"
 							aria-label={COPY.library.view_mode_aria}
@@ -536,7 +552,10 @@ export function LibraryClient({
 								<p className="truncate text-sm text-muted-foreground">
 									<Highlighted text={w.definition} query={query} />
 									{w.translations[nativeLang as LanguageCode]
-										? fill(COPY.library.translation_template, { lang: langLabel, text: w.translations[nativeLang as LanguageCode] ?? "" })
+										? fill(COPY.library.translation_template, {
+												lang: langLabel,
+												text: w.translations[nativeLang as LanguageCode] ?? "",
+											})
 										: ""}
 								</p>
 							</div>
@@ -546,14 +565,18 @@ export function LibraryClient({
 							<Link
 								href={`/library/${w.id}`}
 								className={buttonVariants({ variant: "ghost", size: "sm" })}
-							>{COPY.library.details}</Link>
+							>
+								{COPY.library.details}
+							</Link>
 						</li>
 					))}
 				</ul>
 			)}
 			<p className="mt-6 text-center text-xs text-muted-foreground">
 				{fill(COPY.library.trans_before_template, { lang: langLabel })}{" "}
-				<Link className="underline" href="/settings" prefetch={false}>{COPY.library.settings_link}</Link>{" "}
+				<Link className="underline" href="/settings" prefetch={false}>
+					{COPY.library.settings_link}
+				</Link>{" "}
 				{COPY.library.trans_after}
 			</p>
 		</main>

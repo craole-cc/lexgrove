@@ -403,7 +403,9 @@ export function StudyClient() {
 		const extra = correct
 			? undefined
 			: current?.type === "fill"
-				? fill(COPY.study.particle_hint_template, { headword: currentWord.headword })
+				? fill(COPY.study.particle_hint_template, {
+						headword: currentWord.headword,
+					})
 				: COPY.study.meaning_shown;
 		applyRating(rating, correct, title, feedbackBody(currentWord, extra));
 	}
@@ -431,7 +433,10 @@ export function StudyClient() {
 				currentWord,
 				ok
 					? undefined
-					: fill(COPY.study.listen_feedback_template, { typed: listenText.trim(), headword: currentWord.headword }),
+					: fill(COPY.study.listen_feedback_template, {
+							typed: listenText.trim(),
+							headword: currentWord.headword,
+						}),
 			),
 		);
 	}
@@ -450,7 +455,10 @@ export function StudyClient() {
 			rating,
 			ok,
 			ok ? COPY.study.builder_perfect : COPY.study.builder_wrong,
-			feedbackBody(currentWord, ok ? undefined : fill(COPY.study.correct_order_template, { sentence })),
+			feedbackBody(
+				currentWord,
+				ok ? undefined : fill(COPY.study.correct_order_template, { sentence }),
+			),
 		);
 	}
 
@@ -577,21 +585,28 @@ export function StudyClient() {
 						))}
 					</div>
 					<p className="mt-4 inline-flex items-center gap-1.5 text-sm text-muted-foreground">
-						<Flame className="size-4 text-primary" aria-hidden /> {COPY.study.streak_note}
+						<Flame className="size-4 text-primary" aria-hidden />{" "}
+						{COPY.study.streak_note}
 					</p>
 					<div className="mt-6 flex flex-wrap justify-center gap-3">
 						<Button size="lg" onClick={() => startSession(previewWords)}>
-							<RotateCcw aria-hidden />{COPY.study.study_again}</Button>
+							<RotateCcw aria-hidden />
+							{COPY.study.study_again}
+						</Button>
 						<Link
 							href="/dashboard"
 							className={buttonVariants({ variant: "outline", size: "lg" })}
 						>
-							<Home aria-hidden />{COPY.study.dash_link}</Link>
+							<Home aria-hidden />
+							{COPY.study.dash_link}
+						</Link>
 						<Link
 							href="/practice"
 							className={buttonVariants({ variant: "secondary", size: "lg" })}
 						>
-							<Play aria-hidden />{COPY.study.play_game}</Link>
+							<Play aria-hidden />
+							{COPY.study.play_game}
+						</Link>
 					</div>
 				</div>
 			</div>
@@ -604,7 +619,9 @@ export function StudyClient() {
 		return (
 			<div className="mx-auto max-w-3xl py-6">
 				<div className="flex items-center justify-between gap-3">
-					<h1 className="font-display text-3xl font-semibold sm:text-4xl">{COPY.study.session_heading}</h1>
+					<h1 className="font-display text-3xl font-semibold sm:text-4xl">
+						{COPY.study.session_heading}
+					</h1>
 					<span
 						className={cn(
 							"inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold",
@@ -622,11 +639,19 @@ export function StudyClient() {
 					</span>
 				</div>
 				<p className="mt-2 text-muted-foreground">
-					{COPY.study.intro_before}{" "}<kbd className="rounded bg-muted px-1.5">{COPY.study.kbd_space}</kbd> {COPY.study.flip_suffix}{" "}<kbd className="rounded bg-muted px-1.5">{COPY.study.kbd_rate}</kbd> {COPY.study.rate_suffix}{" "}<kbd className="rounded bg-muted px-1.5">{COPY.study.kbd_enter}</kbd> {COPY.study.next_suffix}
+					{COPY.study.intro_before}{" "}
+					<kbd className="rounded bg-muted px-1.5">{COPY.study.kbd_space}</kbd>{" "}
+					{COPY.study.flip_suffix}{" "}
+					<kbd className="rounded bg-muted px-1.5">{COPY.study.kbd_rate}</kbd>{" "}
+					{COPY.study.rate_suffix}{" "}
+					<kbd className="rounded bg-muted px-1.5">{COPY.study.kbd_enter}</kbd>{" "}
+					{COPY.study.next_suffix}
 				</p>
 				<div className="mt-6 grid gap-4 sm:grid-cols-2">
 					<div className="rounded-2xl border border-primary/40 bg-primary/5 p-6">
-						<p className="text-sm font-semibold text-primary">{COPY.study.today_session}</p>
+						<p className="text-sm font-semibold text-primary">
+							{COPY.study.today_session}
+						</p>
 						<p className="mt-2 font-display text-4xl font-bold">
 							{previewWords.length} cards
 						</p>
@@ -643,7 +668,9 @@ export function StudyClient() {
 							onClick={() => startSession(previewWords)}
 							disabled={!previewWords.length}
 						>
-							<Play aria-hidden />{COPY.study.start_today}</Button>
+							<Play aria-hidden />
+							{COPY.study.start_today}
+						</Button>
 					</div>
 					<div className="space-y-3">
 						{state.myCollection.length ? (
@@ -659,7 +686,9 @@ export function StudyClient() {
 								<span>
 									<strong>{COPY.study.my_collection}</strong>{" "}
 									<span className="text-sm text-muted-foreground">
-										{fill(COPY.study.saved_words_template, { count: state.myCollection.length })}
+										{fill(COPY.study.saved_words_template, {
+											count: state.myCollection.length,
+										})}
 									</span>
 								</span>
 								<ArrowRight className="size-4" aria-hidden />
@@ -671,7 +700,9 @@ export function StudyClient() {
 							>
 								<span>
 									<strong>{COPY.study.my_collection_empty}</strong>{" "}
-									<span className="text-sm text-muted-foreground">{COPY.study.my_collection_hint}</span>
+									<span className="text-sm text-muted-foreground">
+										{COPY.study.my_collection_hint}
+									</span>
 								</span>
 								<BookOpen className="size-4" aria-hidden />
 							</Link>
@@ -713,7 +744,9 @@ export function StudyClient() {
 						>
 							<span>
 								<strong>{COPY.study.sprint_title}</strong>{" "}
-								<span className="block text-xs text-muted-foreground">{COPY.study.sprint_text}</span>
+								<span className="block text-xs text-muted-foreground">
+									{COPY.study.sprint_text}
+								</span>
 							</span>
 							<ArrowRight className="size-4 shrink-0" aria-hidden />
 						</button>
@@ -756,9 +789,14 @@ export function StudyClient() {
 					onClick={() => router.push("/dashboard")}
 					className="inline-flex min-h-11 items-center gap-1.5 font-medium text-muted-foreground hover:text-primary"
 				>
-					<span aria-hidden>←</span>{COPY.study.end_save}</button>
+					<span aria-hidden>←</span>
+					{COPY.study.end_save}
+				</button>
 				<span className="font-medium" aria-live="polite">
-					{fill(COPY.study.card_counter_template, { current: Math.min(index + 1, queue.length), total: queue.length })}
+					{fill(COPY.study.card_counter_template, {
+						current: Math.min(index + 1, queue.length),
+						total: queue.length,
+					})}
 				</span>
 				<Badge>
 					{ROUND_TYPES.find((t) => t.id === current.type)?.label}
@@ -801,7 +839,9 @@ export function StudyClient() {
 									tabIndex={0}
 									aria-label={
 										flipped
-											? fill(COPY.study.answer_shown_template, { headword: word.headword })
+											? fill(COPY.study.answer_shown_template, {
+													headword: word.headword,
+												})
 											: COPY.study.flip_aria
 									}
 									onKeyDown={(e) => {
@@ -825,7 +865,9 @@ export function StudyClient() {
 										)}
 										<div className="mt-4 flex items-center gap-2">
 											<SpeakButton text={word.headword} />{" "}
-											<span className="text-sm text-muted-foreground">{COPY.study.reveal_hint}</span>
+											<span className="text-sm text-muted-foreground">
+												{COPY.study.reveal_hint}
+											</span>
 										</div>
 									</div>
 									<div className="flip-face flip-back absolute inset-0 flex flex-col items-center justify-center rounded-[1.75rem] border border-border bg-primary p-6 text-center text-primary-foreground shadow-[var(--shadow-soft)]">
@@ -860,17 +902,18 @@ export function StudyClient() {
 									onClick={() => setFlipped(true)}
 								>
 									{COPY.study.reveal_answer}{" "}
-									<span aria-hidden className="opacity-70">{COPY.study.space_paren}</span>
+									<span aria-hidden className="opacity-70">
+										{COPY.study.space_paren}
+									</span>
 								</Button>
 							) : null}
 							{flipped && !feedback ? (
-								<fieldset
-									className="mt-4"
-									aria-label={COPY.study.rating_aria}
-								>
+								<fieldset className="mt-4" aria-label={COPY.study.rating_aria}>
 									<p className="mb-2 text-center text-sm font-medium">
 										{COPY.study.rating_heading}{" "}
-										<span className="text-muted-foreground">{COPY.study.rating_keys}</span>
+										<span className="text-muted-foreground">
+											{COPY.study.rating_keys}
+										</span>
 									</p>
 									<div className="grid grid-cols-4 gap-2">
 										{ratingButtons.map(({ label, r, days }, i) => (
@@ -930,7 +973,9 @@ export function StudyClient() {
 						<div className="rounded-[1.75rem] border border-border bg-card p-6 shadow-[var(--shadow-soft)]">
 							<div className="flex items-start justify-between gap-2">
 								<div>
-									<p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{COPY.study.meaning_prompt}</p>
+									<p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+										{COPY.study.meaning_prompt}
+									</p>
 									<p className="mt-2 font-display text-4xl font-semibold">
 										{word.headword}
 									</p>
@@ -963,7 +1008,9 @@ export function StudyClient() {
 
 					{current.type === "listen" ? (
 						<div className="rounded-[1.75rem] border border-border bg-card p-6 text-center shadow-[var(--shadow-soft)]">
-							<p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{COPY.study.listen_heading}</p>
+							<p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+								{COPY.study.listen_heading}
+							</p>
 							<div className="mt-4 flex justify-center">
 								<SpeakButton
 									text={word.headword}
@@ -981,7 +1028,9 @@ export function StudyClient() {
 								}}
 								className="mt-5 flex gap-2"
 							>
-								<label htmlFor="listen-input" className="sr-only">{COPY.study.listen_label}</label>
+								<label htmlFor="listen-input" className="sr-only">
+									{COPY.study.listen_label}
+								</label>
 								<Input
 									ref={inputRef}
 									id="listen-input"
@@ -992,14 +1041,18 @@ export function StudyClient() {
 									disabled={Boolean(feedback)}
 									className="text-center text-lg"
 								/>
-								<Button type="submit" disabled={Boolean(feedback)}>{COPY.study.check}</Button>
+								<Button type="submit" disabled={Boolean(feedback)}>
+									{COPY.study.check}
+								</Button>
 							</form>
 						</div>
 					) : null}
 
 					{current.type === "builder" ? (
 						<div className="rounded-[1.75rem] border border-border bg-card p-6 shadow-[var(--shadow-soft)]">
-							<p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{COPY.study.builder_heading}</p>
+							<p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+								{COPY.study.builder_heading}
+							</p>
 							<p className="mt-1 text-sm text-muted-foreground">
 								Tap words in order, then check. ({word.headword})
 							</p>
@@ -1008,7 +1061,9 @@ export function StudyClient() {
 								aria-label={COPY.study.sentence_so_far_aria}
 							>
 								{builderUsed.length === 0 ? (
-									<span className="text-sm text-muted-foreground">{COPY.study.sentence_placeholder}</span>
+									<span className="text-sm text-muted-foreground">
+										{COPY.study.sentence_placeholder}
+									</span>
 								) : (
 									builderUsed.map((wi) => (
 										<button
@@ -1057,12 +1112,16 @@ export function StudyClient() {
 									className="flex-1"
 									onClick={() => checkBuilder(stretchSentence)}
 									disabled={Boolean(feedback) || !builderUsed.length}
-								>{COPY.study.check_sentence}</Button>
+								>
+									{COPY.study.check_sentence}
+								</Button>
 								<Button
 									variant="outline"
 									onClick={() => setBuilderUsed([])}
 									disabled={Boolean(feedback)}
-								>{COPY.study.clear}</Button>
+								>
+									{COPY.study.clear}
+								</Button>
 							</div>
 						</div>
 					) : null}
@@ -1096,15 +1155,15 @@ export function StudyClient() {
 						<span className="text-sm text-muted-foreground">
 							Rating {feedback.rating}/4 saved to your schedule.
 						</span>
-						<Button className="ml-auto" size="lg" onClick={advance}>{COPY.study.next}<ArrowRight aria-hidden />
+						<Button className="ml-auto" size="lg" onClick={advance}>
+							{COPY.study.next}
+							<ArrowRight aria-hidden />
 						</Button>
 					</div>
 				</motion.div>
 			) : null}
 			<p className="mt-4 text-center text-xs text-muted-foreground">
-				{online
-					? COPY.study.saved_device
-					: COPY.study.offline_saved}{" "}
+				{online ? COPY.study.saved_device : COPY.study.offline_saved}{" "}
 				{fill(COPY.study.reviewed_template, { count: records.length })}
 			</p>
 		</div>
@@ -1178,7 +1237,9 @@ function FillCard({
 	const [before, after] = sentence.split("___");
 	return (
 		<div className="rounded-[1.75rem] border border-border bg-card p-6 shadow-[var(--shadow-soft)]">
-			<p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{COPY.study.fill_heading}</p>
+			<p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+				{COPY.study.fill_heading}
+			</p>
 			<p className="mt-4 font-display text-2xl leading-snug">
 				{before}
 				<span

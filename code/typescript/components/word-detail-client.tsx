@@ -37,11 +37,15 @@ export function WordDetailClient({ id }: { id: string }) {
 	if (!word) {
 		return (
 			<main className="mx-auto max-w-3xl px-4 py-16 text-center">
-				<h1 className="font-display text-3xl font-semibold">{COPY.word_detail.not_found}</h1>
+				<h1 className="font-display text-3xl font-semibold">
+					{COPY.word_detail.not_found}
+				</h1>
 				<p className="mt-2 text-muted-foreground">
 					{COPY.word_detail.not_found_body}
 				</p>
-				<Link href="/library" className={cn(buttonVariants(), "mt-5")}>{COPY.word_detail.back_to_library}</Link>
+				<Link href="/library" className={cn(buttonVariants(), "mt-5")}>
+					{COPY.word_detail.back_to_library}
+				</Link>
 			</main>
 		);
 	}
@@ -102,7 +106,9 @@ export function WordDetailClient({ id }: { id: string }) {
 				href="/library"
 				className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-primary"
 			>
-				<ArrowLeft className="size-4" aria-hidden />{COPY.word_detail.back_to_library}</Link>
+				<ArrowLeft className="size-4" aria-hidden />
+				{COPY.word_detail.back_to_library}
+			</Link>
 			<div className="mt-4">
 				<div className="flex flex-wrap items-start justify-between gap-3">
 					<div>
@@ -148,7 +154,9 @@ export function WordDetailClient({ id }: { id: string }) {
 				<h2
 					id="meaning-heading"
 					className="text-sm font-semibold uppercase tracking-wide text-muted-foreground"
-				>{COPY.word_detail.meaning_heading}</h2>
+				>
+					{COPY.word_detail.meaning_heading}
+				</h2>
 				<p className="mt-2 font-display text-2xl leading-snug">
 					{word.definition}
 				</p>
@@ -193,7 +201,9 @@ export function WordDetailClient({ id }: { id: string }) {
 				<h2
 					id="examples-heading"
 					className="font-display text-xl font-semibold"
-				>{COPY.word_detail.examples_heading}</h2>
+				>
+					{COPY.word_detail.examples_heading}
+				</h2>
 				<ol className="mt-3 space-y-3">
 					{word.examples.map((ex, i) => (
 						<li
@@ -214,7 +224,9 @@ export function WordDetailClient({ id }: { id: string }) {
 						role="status"
 					>
 						<p className="flex items-center gap-2 text-sm font-semibold text-accent">
-							<Bot className="size-4" aria-hidden />{COPY.word_detail.extra_example}</p>
+							<Bot className="size-4" aria-hidden />
+							{COPY.word_detail.extra_example}
+						</p>
 						<div className="mt-2 flex items-start gap-3">
 							<p className="flex-1">“{aiText}”</p>
 							<SpeakButton text={aiText} />
@@ -226,7 +238,9 @@ export function WordDetailClient({ id }: { id: string }) {
 							disabled={aiLoading}
 							onClick={() => askAi("extra-example")}
 						>
-							<RefreshCw aria-hidden />{COPY.word_detail.another_one}</Button>
+							<RefreshCw aria-hidden />
+							{COPY.word_detail.another_one}
+						</Button>
 					</div>
 				) : null}
 			</section>
@@ -236,7 +250,9 @@ export function WordDetailClient({ id }: { id: string }) {
 					aria-labelledby="coll-heading"
 					className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)]"
 				>
-					<h2 id="coll-heading" className="font-display text-lg font-semibold">{COPY.word_detail.patterns_heading}</h2>
+					<h2 id="coll-heading" className="font-display text-lg font-semibold">
+						{COPY.word_detail.patterns_heading}
+					</h2>
 					<ul className="mt-3 space-y-1.5 text-sm">
 						{word.collocations.map((c) => (
 							<li key={c} className="flex gap-2">
@@ -256,7 +272,9 @@ export function WordDetailClient({ id }: { id: string }) {
 						id="usage-heading"
 						className="flex items-center gap-2 font-display text-lg font-semibold"
 					>
-						<Lightbulb className="size-5 text-warning" aria-hidden />{COPY.word_detail.usage_heading}</h2>
+						<Lightbulb className="size-5 text-warning" aria-hidden />
+						{COPY.word_detail.usage_heading}
+					</h2>
 					<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
 						{word.usageNote}
 					</p>
@@ -277,7 +295,9 @@ export function WordDetailClient({ id }: { id: string }) {
 					<h2
 						id="related-heading"
 						className="font-display text-lg font-semibold"
-					>{COPY.word_detail.related_heading}</h2>
+					>
+						{COPY.word_detail.related_heading}
+					</h2>
 					<div className="mt-3 flex flex-wrap gap-2">
 						{related.map((r) =>
 							r ? (
@@ -303,8 +323,11 @@ export function WordDetailClient({ id }: { id: string }) {
 					role="status"
 				>
 					<h2 className="flex items-center gap-2 font-display text-lg font-semibold">
-						<Bot className="size-5 text-accent" aria-hidden /> {COPY.word_detail.explain_cta}
-						{fill(COPY.word_detail.explain_for_template, { level: profile?.level ?? word.cefr })}
+						<Bot className="size-5 text-accent" aria-hidden />{" "}
+						{COPY.word_detail.explain_cta}
+						{fill(COPY.word_detail.explain_for_template, {
+							level: profile?.level ?? word.cefr,
+						})}
 					</h2>
 					<p className="mt-2 leading-relaxed">{aiText}</p>
 				</div>
@@ -328,7 +351,9 @@ export function WordDetailClient({ id }: { id: string }) {
 					) : (
 						<Bookmark aria-hidden />
 					)}
-					{inCollection ? COPY.word_detail.in_collection : COPY.word_detail.add_cta}
+					{inCollection
+						? COPY.word_detail.in_collection
+						: COPY.word_detail.add_cta}
 				</Button>
 				<Button
 					variant="secondary"
@@ -336,9 +361,7 @@ export function WordDetailClient({ id }: { id: string }) {
 					onClick={() => {
 						if (!requireAuth()) return;
 						markKnown(word.id);
-						toast.success(
-							COPY.word_detail.known_toast,
-						);
+						toast.success(COPY.word_detail.known_toast);
 					}}
 				>
 					<Check aria-hidden />
@@ -349,7 +372,9 @@ export function WordDetailClient({ id }: { id: string }) {
 					disabled={aiLoading}
 					onClick={() => askAi("explain")}
 				>
-					<Bot aria-hidden />{COPY.word_detail.explain_cta}</Button>
+					<Bot aria-hidden />
+					{COPY.word_detail.explain_cta}
+				</Button>
 				<Button
 					variant="outline"
 					disabled={aiLoading}
@@ -362,7 +387,9 @@ export function WordDetailClient({ id }: { id: string }) {
 					href={`/study?words=${word.id}`}
 					className={cn(buttonVariants({ variant: "secondary" }))}
 				>
-					<Play aria-hidden />{COPY.word_detail.study_cta}</Link>
+					<Play aria-hidden />
+					{COPY.word_detail.study_cta}
+				</Link>
 			</div>
 		</main>
 	);

@@ -147,7 +147,9 @@ function OnboardingInner() {
 			dailyMinutes,
 		});
 		if (!parsed.success) {
-			setError(parsed.error.issues[0]?.message ?? COPY.onboarding.complete_steps);
+			setError(
+				parsed.error.issues[0]?.message ?? COPY.onboarding.complete_steps,
+			);
 			return;
 		}
 		updateProfile({
@@ -163,7 +165,9 @@ function OnboardingInner() {
 
 	return (
 		<main className="mx-auto max-w-2xl px-4 py-10">
-			<p className="text-sm font-semibold text-primary">{fill(COPY.onboarding.step_of_template, { step: step + 1 })}</p>
+			<p className="text-sm font-semibold text-primary">
+				{fill(COPY.onboarding.step_of_template, { step: step + 1 })}
+			</p>
 			<Progress
 				value={((step + 1) / 4) * 100}
 				className="mt-2"
@@ -236,8 +240,12 @@ function OnboardingInner() {
 									aria-hidden
 								/>
 								<span>
-									<span className="block font-medium">{COPY.onboarding.english_only}</span>
-									<span className="text-sm text-muted-foreground">{COPY.onboarding.english_only_text}</span>
+									<span className="block font-medium">
+										{COPY.onboarding.english_only}
+									</span>
+									<span className="text-sm text-muted-foreground">
+										{COPY.onboarding.english_only_text}
+									</span>
 								</span>
 							</OptionCard>
 						</div>
@@ -273,7 +281,9 @@ function OnboardingInner() {
 								type="button"
 								className="font-semibold text-primary underline"
 								onClick={() => router.push("/placement")}
-							>{COPY.onboarding.take_test}</button>{" "}
+							>
+								{COPY.onboarding.take_test}
+							</button>{" "}
 							— it takes about two minutes and explains your result.
 						</p>
 					</div>
@@ -302,7 +312,9 @@ function OnboardingInner() {
 									<Target className="mx-auto size-6 text-primary" aria-hidden />
 									<span className="mt-2 block font-display text-3xl font-bold">
 										{m}
-										<span className="text-base font-normal">{COPY.onboarding.minutes_suffix}</span>
+										<span className="text-base font-normal">
+											{COPY.onboarding.minutes_suffix}
+										</span>
 									</span>
 									<span className="mt-1 block text-xs text-muted-foreground">
 										{m === 5

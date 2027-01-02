@@ -55,14 +55,16 @@ function PlacementInner() {
 
 	return (
 		<main className="mx-auto max-w-2xl px-4 py-10">
-			<h1 className="font-display text-3xl font-semibold sm:text-4xl">{COPY.placement_page.heading}</h1>
-			<p className="mt-2 text-muted-foreground">
-				{COPY.placement_page.intro}
-			</p>
+			<h1 className="font-display text-3xl font-semibold sm:text-4xl">
+				{COPY.placement_page.heading}
+			</h1>
+			<p className="mt-2 text-muted-foreground">{COPY.placement_page.intro}</p>
 			<Progress
 				value={(doneCount / PLACEMENT.length) * 100}
 				className="mt-5"
-				aria-label={fill(COPY.placement_page.answered_template, { done: doneCount })}
+				aria-label={fill(COPY.placement_page.answered_template, {
+					done: doneCount,
+				})}
 			/>
 			<p className="mt-2 text-sm text-muted-foreground" aria-live="polite">
 				{doneCount} of 10 answered
@@ -73,7 +75,9 @@ function PlacementInner() {
 					aria-labelledby="result-heading"
 					className="mt-8 rounded-2xl border border-primary/40 bg-primary/5 p-6"
 				>
-					<p className="text-sm font-semibold text-primary">{COPY.placement_page.result_heading}</p>
+					<p className="text-sm font-semibold text-primary">
+						{COPY.placement_page.result_heading}
+					</p>
 					<h2
 						id="result-heading"
 						className="mt-1 font-display text-5xl font-bold"
@@ -106,7 +110,9 @@ function PlacementInner() {
 								setAnswers(Array(PLACEMENT.length).fill(-1));
 							}}
 						>
-							<RotateCcw aria-hidden />{COPY.placement_page.retake}</Button>
+							<RotateCcw aria-hidden />
+							{COPY.placement_page.retake}
+						</Button>
 					</div>
 					<p className="mt-3 text-sm text-muted-foreground">
 						Your collection will now focus on {result.level} and just below —
@@ -134,7 +140,9 @@ function PlacementInner() {
 							<div
 								className="mt-3 grid gap-2 sm:grid-cols-2"
 								role="radiogroup"
-								aria-label={fill(COPY.placement_page.question_template, { n: i + 1 })}
+								aria-label={fill(COPY.placement_page.question_template, {
+									n: i + 1,
+								})}
 							>
 								{q.options.map((opt, oi) => {
 									const selected = answers[i] === oi;
@@ -207,12 +215,16 @@ function PlacementInner() {
 						size="lg"
 						onClick={submit}
 						disabled={doneCount < PLACEMENT.length}
-					>{COPY.placement_page.see_level}<ArrowRight aria-hidden />
+					>
+						{COPY.placement_page.see_level}
+						<ArrowRight aria-hidden />
 					</Button>
 					<Link
 						href="/onboarding"
 						className="text-sm font-medium text-primary hover:underline"
-					>{COPY.placement_page.choose_myself}</Link>
+					>
+						{COPY.placement_page.choose_myself}
+					</Link>
 				</div>
 			) : null}
 		</main>

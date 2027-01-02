@@ -14,11 +14,11 @@ export async function generateMetadata({
 	return {
 		title: fill(COPY.word_page.title_template, { headword: w.headword }),
 		description: fill(COPY.word_page.description_template, {
-				headword: w.headword,
-				cefr: w.cefr,
-				definition: w.definition,
-				example0: w.examples[0] ?? "",
-			}).slice(0, 160),
+			headword: w.headword,
+			cefr: w.cefr,
+			definition: w.definition,
+			example0: w.examples[0] ?? "",
+		}).slice(0, 160),
 		openGraph: {
 			title: fill(COPY.word_page.og_title_template, { headword: w.headword }),
 			description: w.definition,

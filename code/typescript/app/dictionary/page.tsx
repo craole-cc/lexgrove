@@ -6,8 +6,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
 	title: COPY.dictionary.meta_title,
-	description:
-		COPY.dictionary.meta_description,
+	description: COPY.dictionary.meta_description,
 };
 
 type TabParam = "plant" | "grow" | "reap";

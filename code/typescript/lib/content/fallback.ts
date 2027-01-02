@@ -38,7 +38,10 @@ export function fallbackExplain(word: WordEntry, level: string): string {
 	const tip =
 		word.type === "phrasal"
 			? word.separable
-				? fill(COPY.ai_fallback.separable_template, { first: word.headword.split(" ")[0] ?? "", rest: word.headword.split(" ").slice(1).join(" ") })
+				? fill(COPY.ai_fallback.separable_template, {
+						first: word.headword.split(" ")[0] ?? "",
+						rest: word.headword.split(" ").slice(1).join(" "),
+					})
 				: COPY.ai_fallback.inseparable_tip
 			: word.type === "idiom"
 				? COPY.ai_fallback.idiom_tip
@@ -57,13 +60,22 @@ export function fallbackExplain(word: WordEntry, level: string): string {
 
 export function fallbackSentence(word: WordEntry, level: string): string {
 	if (word.type === "idiom")
-		return word.examples[0] ?? fill(COPY.ai_fallback.idiom_fallback_template, { headword: word.headword });
+		return (
+			word.examples[0] ??
+			fill(COPY.ai_fallback.idiom_fallback_template, {
+				headword: word.headword,
+			})
+		);
 	if (word.type === "phrasal") {
 		const parts = word.headword.split(" ");
 		if (word.transitive === "intransitive" && !word.separable) {
 			return level === "A1" || level === "A2"
-				? fill(COPY.ai_fallback.sentence_intransitive_early, { headword: word.headword })
-				: fill(COPY.ai_fallback.sentence_intransitive_late, { headword: word.headword });
+				? fill(COPY.ai_fallback.sentence_intransitive_early, {
+						headword: word.headword,
+					})
+				: fill(COPY.ai_fallback.sentence_intransitive_late, {
+						headword: word.headword,
+					});
 		}
 		if (word.separable && parts.length >= 2) {
 			const rebuilt = `${parts[0]} it ${parts.slice(1).join(" ")}`;
@@ -72,17 +84,30 @@ export function fallbackSentence(word: WordEntry, level: string): string {
 				: fill(COPY.ai_fallback.sentence_separable_late, { rebuilt });
 		}
 		return level === "A1" || level === "A2"
-			? fill(COPY.ai_fallback.sentence_phrasal_early, { headword: word.headword })
-			: fill(COPY.ai_fallback.sentence_phrasal_late, { headword: word.headword });
+			? fill(COPY.ai_fallback.sentence_phrasal_early, {
+					headword: word.headword,
+				})
+			: fill(COPY.ai_fallback.sentence_phrasal_late, {
+					headword: word.headword,
+				});
 	}
 	if (word.pos === "verb" || word.pos === "modal verb")
-		return fill(COPY.ai_fallback.sentence_verb_template, { headword: word.headword });
+		return fill(COPY.ai_fallback.sentence_verb_template, {
+			headword: word.headword,
+		});
 	if (word.pos === "adjective")
-		return fill(COPY.ai_fallback.sentence_adjective_template, { headword: word.headword });
+		return fill(COPY.ai_fallback.sentence_adjective_template, {
+			headword: word.headword,
+		});
 	if (word.pos === "adverb")
-		return fill(COPY.ai_fallback.sentence_adverb_template, { headword: word.headword });
+		return fill(COPY.ai_fallback.sentence_adverb_template, {
+			headword: word.headword,
+		});
 	const art = articleFor(word.headword);
-	return fill(COPY.ai_fallback.sentence_noun_template, { article: art ? `${art} ` : "", headword: word.headword });
+	return fill(COPY.ai_fallback.sentence_noun_template, {
+		article: art ? `${art} ` : "",
+		headword: word.headword,
+	});
 }
 
 export function fallbackExtraExample(word: WordEntry): string {
@@ -100,12 +125,8 @@ export function fallbackCorrect(
 			corrected,
 			feedback: COPY.ai_fallback.empty_sentence_feedback,
 		};
-	if (/^\s/.test(sentence))
-		notes.push(COPY.ai_fallback.trimmed_spaces);
-	if (/\s{2,}/.test(sentence))
-		notes.push(
-			COPY.ai_fallback.double_spaces,
-		);
+	if (/^\s/.test(sentence)) notes.push(COPY.ai_fallback.trimmed_spaces);
+	if (/\s{2,}/.test(sentence)) notes.push(COPY.ai_fallback.double_spaces);
 
 	const replacements: [RegExp, string, string][] = [
 		[/\bi am\b/g, "I am", COPY.ai_fallback.apostrophe_i],
@@ -167,9 +188,7 @@ export function fallbackCorrect(
 		notes.push(COPY.ai_fallback.fullstop_note);
 	}
 	if (notes.length === 0) {
-		notes.push(
-			COPY.ai_fallback.correct_note,
-		);
+		notes.push(COPY.ai_fallback.correct_note);
 	} else {
 		notes.unshift(COPY.ai_fallback.polished_prefix);
 	}

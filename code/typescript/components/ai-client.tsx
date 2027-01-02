@@ -83,20 +83,14 @@ export function AiClient() {
 				}),
 			});
 			const data = await res.json().catch(() => ({}));
-			if (!res.ok)
-				throw new Error(
-					data.error ??
-						COPY.ai.unavailable,
-				);
+			if (!res.ok) throw new Error(data.error ?? COPY.ai.unavailable);
 			setResult(data.text ?? "");
 			setCorrected(data.corrected ?? "");
 			setSource(data.source ?? "");
 			setCapped(data.capped === true);
 			incrementAiUsage();
 		} catch (e) {
-			toast.error(
-				e instanceof Error ? e.message : COPY.ai.unreachable,
-			);
+			toast.error(e instanceof Error ? e.message : COPY.ai.unreachable);
 		} finally {
 			setLoading(false);
 		}
@@ -174,7 +168,9 @@ export function AiClient() {
 					<h2
 						id="wordpick-heading"
 						className="font-display text-lg font-semibold"
-					>{COPY.ai.step1_heading}</h2>
+					>
+						{COPY.ai.step1_heading}
+					</h2>
 					<div className="mt-3">
 						<Label htmlFor="ai-search">Search the library</Label>
 						<Input
@@ -213,7 +209,9 @@ export function AiClient() {
 							</li>
 						))}
 						{hits.length === 0 ? (
-							<li className="text-sm text-muted-foreground">{COPY.ai.no_matches}</li>
+							<li className="text-sm text-muted-foreground">
+								{COPY.ai.no_matches}
+							</li>
 						) : null}
 					</ul>
 					{selected ? (
@@ -231,7 +229,9 @@ export function AiClient() {
 							<Link
 								className="mt-2 inline-block font-semibold text-primary hover:underline"
 								href={`/library/${selected.id}`}
-							>{COPY.ai.open_word_page}</Link>
+							>
+								{COPY.ai.open_word_page}
+							</Link>
 						</div>
 					) : null}
 				</section>
@@ -245,11 +245,19 @@ export function AiClient() {
 							<h2
 								id="ai-action-heading"
 								className="font-display text-lg font-semibold"
-							>{COPY.ai.step2_heading}</h2>
+							>
+								{COPY.ai.step2_heading}
+							</h2>
 							<p className="mt-1 text-sm text-muted-foreground">
 								{tab === "explain"
-									? fill(COPY.ai.explain_prompt_template, { level: profile.level, headword: selected?.headword ?? "" })
-									: fill(COPY.ai.sentence_prompt_template, { level: profile.level, headword: selected?.headword ?? "" })}
+									? fill(COPY.ai.explain_prompt_template, {
+											level: profile.level,
+											headword: selected?.headword ?? "",
+										})
+									: fill(COPY.ai.sentence_prompt_template, {
+											level: profile.level,
+											headword: selected?.headword ?? "",
+										})}
 							</p>
 							<div className="mt-4 flex flex-wrap gap-2">
 								<Button
@@ -270,7 +278,9 @@ export function AiClient() {
 										disabled={loading}
 										onClick={() => ask(tab)}
 									>
-										<RefreshCw aria-hidden />{COPY.ai.another}</Button>
+										<RefreshCw aria-hidden />
+										{COPY.ai.another}
+									</Button>
 								) : null}
 							</div>
 						</>
@@ -289,7 +299,9 @@ export function AiClient() {
 									value={sentence}
 									onChange={(e) => setSentence(e.target.value)}
 									rows={3}
-									placeholder={fill(COPY.ai.sentence_placeholder_template, { headword: selected?.headword ?? "" })}
+									placeholder={fill(COPY.ai.sentence_placeholder_template, {
+										headword: selected?.headword ?? "",
+									})}
 								/>
 							</div>
 							<Button
@@ -335,10 +347,7 @@ export function AiClient() {
 								<>
 									<div className="mt-2 flex items-start gap-2">
 										<p className="flex-1 leading-relaxed">{result}</p>
-										<SpeakButton
-											text={result}
-											label={COPY.ai.listen_aria}
-										/>
+										<SpeakButton text={result} label={COPY.ai.listen_aria} />
 									</div>
 								</>
 							)}
@@ -350,18 +359,24 @@ export function AiClient() {
 										if (selected && !state.myCollection.includes(selected.id))
 											toggleMyCollection(selected.id);
 										setSavedMsg(
-											fill(COPY.ai.added_template, { headword: selected?.headword ?? "" }),
+											fill(COPY.ai.added_template, {
+												headword: selected?.headword ?? "",
+											}),
 										);
 									}}
 								>
-									<Check aria-hidden />{COPY.ai.add_cta}</Button>
+									<Check aria-hidden />
+									{COPY.ai.add_cta}
+								</Button>
 								<Button
 									size="sm"
 									variant="ghost"
 									onClick={() => ask(tab === "correct" ? "correct" : tab)}
 									disabled={loading}
 								>
-									<RefreshCw aria-hidden />{COPY.ai.ask_again}</Button>
+									<RefreshCw aria-hidden />
+									{COPY.ai.ask_again}
+								</Button>
 							</div>
 							{savedMsg ? (
 								<p role="status" className="mt-2 text-sm text-success">

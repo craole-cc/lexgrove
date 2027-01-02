@@ -17,7 +17,11 @@ const ACHIEVEMENT_META: {
 	{ id: "speed-20", icon: "Zap", check: (c) => c.bestSpeed >= 20 },
 	{ id: "speed-35", icon: "Bolt", check: (c) => c.bestSpeed >= 35 },
 	{ id: "sessions-20", icon: "BookOpen", check: (c) => c.sessions >= 20 },
-	{ id: "daily-5", icon: "CalendarCheck", check: (c) => c.dailyChallenges >= 5 },
+	{
+		id: "daily-5",
+		icon: "CalendarCheck",
+		check: (c) => c.dailyChallenges >= 5,
+	},
 ];
 
 export const ACHIEVEMENTS: AchievementDef[] = ACHIEVEMENT_META.map((m, i) => ({

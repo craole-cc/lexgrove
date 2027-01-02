@@ -1,5 +1,5 @@
 {lix, ...}: let
-  inherit (lix.lists) concatMap ;
+  inherit (lix.lists) concatMap;
 
   # Entry-file stems and extensions, highest precedence first. An entry file
   # is a stem × extension pair; precedence is by stem first, then extension

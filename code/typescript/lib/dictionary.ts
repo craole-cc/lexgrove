@@ -109,7 +109,11 @@ export function relatedGroups(
 		.map((id) => byId.get(id)?.headword)
 		.filter((h): h is string => Boolean(h));
 	const firstWord = word.headword.split(" ")[0];
-	if (family.length > 0) push(fill(COPY.dictionary_lib.more_with_template, { word: firstWord }), family);
+	if (family.length > 0)
+		push(
+			fill(COPY.dictionary_lib.more_with_template, { word: firstWord }),
+			family,
+		);
 
 	const parts = word.headword.split(" ");
 	const particle = parts[parts.length - 1];
@@ -130,7 +134,11 @@ export function relatedGroups(
 		.filter((w) => w.id !== word.id && w.topic === word.topic)
 		.slice(0, 8)
 		.map((w) => w.headword);
-	if (sameTopic.length > 0) push(fill(COPY.dictionary_lib.same_topic_template, { topic: word.topic }), sameTopic);
+	if (sameTopic.length > 0)
+		push(
+			fill(COPY.dictionary_lib.same_topic_template, { topic: word.topic }),
+			sameTopic,
+		);
 
 	const total = groups.reduce((n, g) => n + g.terms.length, 0);
 	if (total < 4) {

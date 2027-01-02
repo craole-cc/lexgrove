@@ -18,7 +18,12 @@ how_heading = "How Lexgrove works"
 how_lede = "Three simple steps, repeated for a few minutes a day, move words from “I have seen that” to “I can use that”."
 method_heading = "Built on how memory actually works"
 method_body = "Lexgrove does not rely on motivation alone. Every review time is calculated from your personal recall pattern, and every card type is chosen to strengthen a different kind of memory — recognition, production, listening and spelling."
-method_bullets = ["FSRS scheduling: stability-weighted intervals, not fixed rounds", "Immediate, specific feedback on every mistake", "Separability and register taught explicitly for phrasal verbs", "Daily goals from 5 minutes — consistency beats intensity"]
+method_bullets = [
+  "FSRS scheduling: stability-weighted intervals, not fixed rounds",
+  "Immediate, specific feedback on every mistake",
+  "Separability and register taught explicitly for phrasal verbs",
+  "Daily goals from 5 minutes — consistency beats intensity"
+]
 features_heading = "Everything you need, nothing you don’t"
 pricing_heading = "Simple pricing"
 pricing_lede = "Start free. Upgrade when you want more."
@@ -29,7 +34,12 @@ yearly_badge = "−40%"
 free_name = "Free"
 free_price = "$0"
 forever = "forever"
-free_features = ["Full library (580+ phrases)", "Spaced-repetition study, all 5 card types", "Daily challenge & speed round", "Progress stats and streaks"]
+free_features = [
+  "Full library (580+ phrases)",
+  "Spaced-repetition study, all 5 card types",
+  "Daily challenge & speed round",
+  "Progress stats and streaks"
+]
 free_cta = "Create free account"
 pro_badge = "Most popular"
 pro_name = "Pro"
@@ -37,7 +47,13 @@ pro_price_yearly = "$4.17"
 pro_price_monthly = "$6.99"
 per_month = "/month"
 billed_yearly = ", billed yearly"
-pro_features = ["Everything in Free", "Unlimited AI Coach practice", "Advanced statistics & exports", "Offline downloads for every collection", "Priority support"]
+pro_features = [
+  "Everything in Free",
+  "Unlimited AI Coach practice",
+  "Advanced statistics & exports",
+  "Offline downloads for every collection",
+  "Priority support"
+]
 pro_cta_trial = "Start 7-day free trial"
 pro_cta_join = "Join free — Pro soon"
 pro_note = "Payments are not switched on yet. Joining is free."
@@ -48,103 +64,103 @@ cta_primary = "Start free"
 cta_secondary = "Browse the library"
 
 [stats]
-phrasal = "Phrasal verbs"
-words_idioms = "Words & idioms"
-card_types = "Card types"
+  phrasal = "Phrasal verbs"
+  words_idioms = "Words & idioms"
+  card_types = "Card types"
 
 [[demo_cards]]
-front = "look after"
-type = "Phrasal verb · A2"
-back = "to take care of someone or something"
-example = "Can you look after my dog this weekend?"
-note = "Inseparable — keep it together: look after her."
+  front = "look after"
+  type = "Phrasal verb · A2"
+  back = "to take care of someone or something"
+  example = "Can you look after my dog this weekend?"
+  note = "Inseparable — keep it together: look after her."
 
 [[demo_cards]]
-front = "come up with"
-type = "Phrasal verb · B1"
-back = "to think of an idea or solution"
-example = "She came up with a brilliant idea."
-note = "She came up with it in seconds."
+  front = "come up with"
+  type = "Phrasal verb · B1"
+  back = "to think of an idea or solution"
+  example = "She came up with a brilliant idea."
+  note = "She came up with it in seconds."
 
 [[demo_cards]]
-front = "put off"
-type = "Phrasal verb · A2"
-back = "to postpone to a later time"
-example = "Do not put it off until tomorrow."
-note = "Separable — say “put it off”, not “put off it”."
+  front = "put off"
+  type = "Phrasal verb · A2"
+  back = "to postpone to a later time"
+  example = "Do not put it off until tomorrow."
+  note = "Separable — say “put it off”, not “put off it”."
 
 [[steps]]
-title = "Pick your collection"
-text = "Choose by goal — exams, work, travel or general English — and by level from A1 to C1. Over 580 phrases, each with audio, examples and translations in 8 languages."
+  title = "Pick your collection"
+  text = "Choose by goal — exams, work, travel or general English — and by level from A1 to C1. Over 580 phrases, each with audio, examples and translations in 8 languages."
 
 [[steps]]
-title = "Study in short bursts"
-text = "Flip cards, fill the particle, build sentences, listen and type. Five card types keep your brain active, and every answer explains itself when you get it wrong."
+  title = "Study in short bursts"
+  text = "Flip cards, fill the particle, build sentences, listen and type. Five card types keep your brain active, and every answer explains itself when you get it wrong."
 
 [[steps]]
-title = "Watch it stick"
-text = "Our FSRS scheduler revisits each word at the perfect moment. Track your streak, mastery and retention, and unlock badges as words become yours for good."
+  title = "Watch it stick"
+  text = "Our FSRS scheduler revisits each word at the perfect moment. Track your streak, mastery and retention, and unlock badges as words become yours for good."
 
 [[method_stats]]
-v = "5–20 min"
-l = "Daily goal you choose"
+  v = "5–20 min"
+  l = "Daily goal you choose"
 
 [[method_stats]]
-v = "{total}+"
-l = "Phrases with audio & examples"
+  v = "{total}+"
+  l = "Phrases with audio & examples"
 
 [[method_stats]]
-v = "24/7"
-l = "AI coach for extra practice"
+  v = "24/7"
+  l = "AI coach for extra practice"
 
 [[method_stats]]
-v = "Daily"
-l = "Challenge — same for everyone"
+  v = "Daily"
+  l = "Challenge — same for everyone"
 
 [[features]]
-title = "A library that grows with you"
-text = "Phrasal verbs, business English, travel, academic words, idioms and collocations — filtered by CEFR, part of speech and topic, with instant search."
+  title = "A library that grows with you"
+  text = "Phrasal verbs, business English, travel, academic words, idioms and collocations — filtered by CEFR, part of speech and topic, with instant search."
 
 [[features]]
-title = "Five ways to practise"
-text = "Flip cards, fill-in-the-blank, meaning match, listen-and-type and sentence builder — mixed in every session so practice is never passive."
+  title = "Five ways to practise"
+  text = "Flip cards, fill-in-the-blank, meaning match, listen-and-type and sentence builder — mixed in every session so practice is never passive."
 
 [[features]]
-title = "Speed round & builder"
-text = "Sixty seconds, as many phrasal verbs as you can. Plus a drag-and-drop particle builder. Every game feeds your spaced-repetition schedule."
+  title = "Speed round & builder"
+  text = "Sixty seconds, as many phrasal verbs as you can. Plus a drag-and-drop particle builder. Every game feeds your spaced-repetition schedule."
 
 [[features]]
-title = "AI Coach with a safety net"
-text = "Explain this word, write a sentence for my level, or get friendly correction on your own sentences. Works even without an AI key, with clear fallbacks."
+  title = "AI Coach with a safety net"
+  text = "Explain this word, write a sentence for my level, or get friendly correction on your own sentences. Works even without an AI key, with clear fallbacks."
 
 [[features]]
-title = "Progress you can see"
-text = "Streaks, heatmaps, 30-day charts, per-collection mastery and achievement badges — proof you are improving, especially on the days motivation dips."
+  title = "Progress you can see"
+  text = "Streaks, heatmaps, 30-day charts, per-collection mastery and achievement badges — proof you are improving, especially on the days motivation dips."
 
 [[features]]
-title = "Offline & on any device"
-text = "Install Lexgrove as an app, cache a collection, and study on the bus. Large tap targets and full keyboard support make sessions comfortable one-handed."
+  title = "Offline & on any device"
+  text = "Install Lexgrove as an app, cache a collection, and study on the bus. Large tap targets and full keyboard support make sessions comfortable one-handed."
 
 [[faqs]]
-q = "What is spaced repetition, and why does it work?"
-a = "Lexgrove schedules each word for review just before you are likely to forget it. This spacing effect is one of the most replicated findings in learning science: shorter, well-timed reviews beat long cramming sessions for long-term memory."
+  q = "What is spaced repetition, and why does it work?"
+  a = "Lexgrove schedules each word for review just before you are likely to forget it. This spacing effect is one of the most replicated findings in learning science: shorter, well-timed reviews beat long cramming sessions for long-term memory."
 
 [[faqs]]
-q = "Which level should I choose?"
-a = "Levels follow CEFR (A1–C1). If you are unsure, take the 2-minute placement test — it estimates your level and explains what each level means for your goals. You can change your level any time in Settings."
+  q = "Which level should I choose?"
+  a = "Levels follow CEFR (A1–C1). If you are unsure, take the 2-minute placement test — it estimates your level and explains what each level means for your goals. You can change your level any time in Settings."
 
 [[faqs]]
-q = "Do phrasal verbs really matter for exams and work?"
-a = "Yes. Phrasal verbs are everywhere in spoken English and in IELTS/TOEFL listening and speaking. Examiners also reward natural collocations, and Lexgrove teaches separability (put it off, not put off it) so you sound correct, not just understandable."
+  q = "Do phrasal verbs really matter for exams and work?"
+  a = "Yes. Phrasal verbs are everywhere in spoken English and in IELTS/TOEFL listening and speaking. Examiners also reward natural collocations, and Lexgrove teaches separability (put it off, not put off it) so you sound correct, not just understandable."
 
 [[faqs]]
-q = "Can I study offline?"
-a = "Yes. Open a collection once while online and your study session is cached. In the installed app (PWA) Lexgrove also works fully offline, and your progress syncs when you are back online in Supabase mode."
+  q = "Can I study offline?"
+  a = "Yes. Open a collection once while online and your study session is cached. In the installed app (PWA) Lexgrove also works fully offline, and your progress syncs when you are back online in Supabase mode."
 
 [[faqs]]
-q = "Is there an app for my phone?"
-a = "Lexgrove is a Progressive Web App: open it in your phone browser and choose “Add to Home Screen”. You get a full-screen app with offline study, no app-store download needed."
+  q = "Is there an app for my phone?"
+  a = "Lexgrove is a Progressive Web App: open it in your phone browser and choose “Add to Home Screen”. You get a full-screen app with offline study, no app-store download needed."
 
 [[faqs]]
-q = "What does Pro include, and can I cancel?"
-a = "Free covers the full library and core study system. Pro adds unlimited sessions, unlimited AI Coach practice (Free includes a daily AI allowance), advanced statistics and offline downloads. Billing is switched on with a feature flag; until then the Free plan is yours with no card required, and you can cancel any future subscription in two taps."
+  q = "What does Pro include, and can I cancel?"
+  a = "Free covers the full library and core study system. Pro adds unlimited sessions, unlimited AI Coach practice (Free includes a daily AI allowance), advanced statistics and offline downloads. Billing is switched on with a feature flag; until then the Free plan is yours with no card required, and you can cancel any future subscription in two taps."

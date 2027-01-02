@@ -19,37 +19,37 @@ skip = "Skip for now"
 build = "Build my collection"
 
 [[goals]]
-title = "Pass an exam"
-text = "IELTS, TOEFL or Cambridge — academic words and exam phrasal verbs."
+  title = "Pass an exam"
+  text = "IELTS, TOEFL or Cambridge — academic words and exam phrasal verbs."
 
 [[goals]]
-title = "Work in English"
-text = "Meetings, emails and polite professional phrases."
+  title = "Work in English"
+  text = "Meetings, emails and polite professional phrases."
 
 [[goals]]
-title = "Travel confidently"
-text = "Airports, hotels, directions and everyday small talk."
+  title = "Travel confidently"
+  text = "Airports, hotels, directions and everyday small talk."
 
 [[goals]]
-title = "General fluency"
-text = "Understand films, friends and daily life naturally."
+  title = "General fluency"
+  text = "Understand films, friends and daily life naturally."
 
 [[levels]]
-title = "A1 — Beginner"
-text = "I know basic words like hello, food and numbers."
+  title = "A1 — Beginner"
+  text = "I know basic words like hello, food and numbers."
 
 [[levels]]
-title = "A2 — Elementary"
-text = "I can handle simple conversations about daily life."
+  title = "A2 — Elementary"
+  text = "I can handle simple conversations about daily life."
 
 [[levels]]
-title = "B1 — Intermediate"
-text = "I can travel and discuss familiar topics with some ease."
+  title = "B1 — Intermediate"
+  text = "I can travel and discuss familiar topics with some ease."
 
 [[levels]]
-title = "B2 — Upper-intermediate"
-text = "I can work or study in English, with occasional searching for words."
+  title = "B2 — Upper-intermediate"
+  text = "I can work or study in English, with occasional searching for words."
 
 [[levels]]
-title = "C1 — Advanced"
-text = "I speak fluently and want precision, nuance and idioms."
+  title = "C1 — Advanced"
+  text = "I speak fluently and want precision, nuance and idioms."

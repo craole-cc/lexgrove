@@ -31,13 +31,15 @@ export default function NotFound() {
 			<p className="font-display text-7xl font-bold text-primary" aria-hidden>
 				404
 			</p>
-			<h1 className="mt-3 font-display text-3xl font-semibold">{COPY.notfound.heading}</h1>
-			<p className="mt-2 text-muted-foreground">
-				{COPY.notfound.body}
-			</p>
+			<h1 className="mt-3 font-display text-3xl font-semibold">
+				{COPY.notfound.heading}
+			</h1>
+			<p className="mt-2 text-muted-foreground">{COPY.notfound.body}</p>
 			<search>
 				<form onSubmit={submit} className="mx-auto mt-6 flex max-w-md gap-2">
-					<label htmlFor="nf-search" className="sr-only">{COPY.notfound.search_label}</label>
+					<label htmlFor="nf-search" className="sr-only">
+						{COPY.notfound.search_label}
+					</label>
 					<div className="relative flex-1">
 						<Search
 							className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
@@ -75,8 +77,12 @@ export default function NotFound() {
 				</ul>
 			) : null}
 			<div className="mt-6 flex justify-center gap-3">
-				<Link href="/" className={buttonVariants({ variant: "outline" })}>{COPY.notfound.back_home}</Link>
-				<Link href="/dashboard" prefetch={false} className={buttonVariants()}>{COPY.notfound.go_to_dashboard}</Link>
+				<Link href="/" className={buttonVariants({ variant: "outline" })}>
+					{COPY.notfound.back_home}
+				</Link>
+				<Link href="/dashboard" prefetch={false} className={buttonVariants()}>
+					{COPY.notfound.go_to_dashboard}
+				</Link>
 			</div>
 		</main>
 	);

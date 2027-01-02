@@ -50,10 +50,15 @@ export function LandingClient() {
 						transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
 					>
 						<p className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-xs font-semibold uppercase tracking-wide text-primary">
-							<Sparkles className="size-3.5" aria-hidden /> {COPY.home.hero_badge}
+							<Sparkles className="size-3.5" aria-hidden />{" "}
+							{COPY.home.hero_badge}
 						</p>
 						<h1 className="mt-5 font-display text-5xl font-semibold leading-[1.04] tracking-tight sm:text-6xl">
-							{COPY.home.hero_title_before}<span className="italic text-primary">{COPY.home.hero_title_emphasis}</span>{COPY.home.hero_title_after}
+							{COPY.home.hero_title_before}
+							<span className="italic text-primary">
+								{COPY.home.hero_title_emphasis}
+							</span>
+							{COPY.home.hero_title_after}
 						</h1>
 						<p className="mt-5 max-w-xl text-lg text-muted-foreground">
 							{COPY.home.hero_lede}
@@ -66,26 +71,34 @@ export function LandingClient() {
 								href="/placement"
 								prefetch={false}
 								className={buttonVariants({ variant: "outline", size: "lg" })}
-							>{COPY.home.hero_cta_secondary}</Link>
+							>
+								{COPY.home.hero_cta_secondary}
+							</Link>
 						</div>
 						<p className="mt-4 text-sm text-muted-foreground">
 							{COPY.home.hero_reassurance}
 						</p>
 						<dl className="mt-8 grid max-w-lg grid-cols-3 gap-4 text-center sm:text-left">
 							<div>
-								<dt className="text-xs uppercase tracking-wide text-muted-foreground">{COPY.home.stats.phrasal}</dt>
+								<dt className="text-xs uppercase tracking-wide text-muted-foreground">
+									{COPY.home.stats.phrasal}
+								</dt>
 								<dd className="font-display text-2xl font-bold">
 									{CONTENT_COUNTS.phrasal}+
 								</dd>
 							</div>
 							<div>
-								<dt className="text-xs uppercase tracking-wide text-muted-foreground">{COPY.home.stats.words_idioms}</dt>
+								<dt className="text-xs uppercase tracking-wide text-muted-foreground">
+									{COPY.home.stats.words_idioms}
+								</dt>
 								<dd className="font-display text-2xl font-bold">
 									{CONTENT_COUNTS.vocab + CONTENT_COUNTS.idioms}+
 								</dd>
 							</div>
 							<div>
-								<dt className="text-xs uppercase tracking-wide text-muted-foreground">{COPY.home.stats.card_types}</dt>
+								<dt className="text-xs uppercase tracking-wide text-muted-foreground">
+									{COPY.home.stats.card_types}
+								</dt>
 								<dd className="font-display text-2xl font-bold">5</dd>
 							</div>
 						</dl>
@@ -116,9 +129,7 @@ export function LandingClient() {
 									}
 								}}
 								aria-label={
-									flipped
-										? COPY.home.card_back_aria
-										: COPY.home.card_front_aria
+									flipped ? COPY.home.card_back_aria : COPY.home.card_front_aria
 								}
 							>
 								<div className="flip-face absolute inset-0 flex flex-col items-center justify-center rounded-[1.75rem] border border-border bg-card p-8 text-center shadow-[var(--shadow-soft)]">
@@ -128,7 +139,9 @@ export function LandingClient() {
 									<p className="mt-5 font-display text-5xl font-semibold">
 										{card.front}
 									</p>
-									<p className="mt-3 text-sm text-muted-foreground">{COPY.home.card_tap_hint}</p>
+									<p className="mt-3 text-sm text-muted-foreground">
+										{COPY.home.card_tap_hint}
+									</p>
 									<SpeakButton
 										text={card.front}
 										label={fill(COPY.home.listen_to, { text: card.front })}
@@ -153,9 +166,12 @@ export function LandingClient() {
 										setFlipped(false);
 									}}
 								>
-									<RotateCcw aria-hidden />{COPY.home.next_card}</Button>
+									<RotateCcw aria-hidden />
+									{COPY.home.next_card}
+								</Button>
 								<span className="flex items-center gap-1 text-sm font-medium text-muted-foreground">
-									<Flame className="size-4 text-primary" aria-hidden /> {COPY.home.live_preview}
+									<Flame className="size-4 text-primary" aria-hidden />{" "}
+									{COPY.home.live_preview}
 								</span>
 								<Volume2 className="size-5 text-muted-foreground" aria-hidden />
 							</div>
@@ -173,7 +189,9 @@ export function LandingClient() {
 					<h2
 						id="how-heading"
 						className="text-center font-display text-3xl font-semibold sm:text-4xl"
-					>{COPY.home.how_heading}</h2>
+					>
+						{COPY.home.how_heading}
+					</h2>
 					<p className="mx-auto mt-3 max-w-2xl text-center text-muted-foreground">
 						{COPY.home.how_lede}
 					</p>
@@ -234,7 +252,9 @@ export function LandingClient() {
 						<h2
 							id="method-heading"
 							className="font-display text-3xl font-semibold sm:text-4xl"
-						>{COPY.home.method_heading}</h2>
+						>
+							{COPY.home.method_heading}
+						</h2>
 						<p className="mt-3 text-muted-foreground">
 							{COPY.home.method_body}
 						</p>
@@ -254,7 +274,13 @@ export function LandingClient() {
 						<div className="grid grid-cols-2 gap-4">
 							{[
 								{ icon: Timer, ...COPY.home.method_stats[0] },
-								{ icon: Layers, v: fill(COPY.home.method_stats[1].v, { total: CONTENT_COUNTS.total }), l: COPY.home.method_stats[1].l },
+								{
+									icon: Layers,
+									v: fill(COPY.home.method_stats[1].v, {
+										total: CONTENT_COUNTS.total,
+									}),
+									l: COPY.home.method_stats[1].l,
+								},
 								{ icon: Bot, ...COPY.home.method_stats[2] },
 								{ icon: Flame, ...COPY.home.method_stats[3] },
 							].map((s) => (
@@ -281,7 +307,9 @@ export function LandingClient() {
 					<h2
 						id="features-heading"
 						className="text-center font-display text-3xl font-semibold sm:text-4xl"
-					>{COPY.home.features_heading}</h2>
+					>
+						{COPY.home.features_heading}
+					</h2>
 				</Reveal>
 				<div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
 					{[
@@ -341,8 +369,12 @@ export function LandingClient() {
 						<h2
 							id="pricing-heading"
 							className="text-center font-display text-3xl font-semibold sm:text-4xl"
-						>{COPY.home.pricing_heading}</h2>
-						<p className="mt-3 text-center text-muted-foreground">{COPY.home.pricing_lede}</p>
+						>
+							{COPY.home.pricing_heading}
+						</h2>
+						<p className="mt-3 text-center text-muted-foreground">
+							{COPY.home.pricing_lede}
+						</p>
 					</Reveal>
 					<fieldset
 						className="mt-6 flex items-center justify-center gap-3"
@@ -356,7 +388,9 @@ export function LandingClient() {
 								"min-h-11 rounded-full px-4 text-sm font-semibold",
 								!yearly ? "bg-primary text-primary-foreground" : "bg-muted",
 							)}
-						>{COPY.home.monthly}</button>
+						>
+							{COPY.home.monthly}
+						</button>
 						<button
 							type="button"
 							onClick={() => setYearly(true)}
@@ -366,12 +400,15 @@ export function LandingClient() {
 								yearly ? "bg-primary text-primary-foreground" : "bg-muted",
 							)}
 						>
-							{COPY.home.yearly} <span className="opacity-80">{COPY.home.yearly_badge}</span>
+							{COPY.home.yearly}{" "}
+							<span className="opacity-80">{COPY.home.yearly_badge}</span>
 						</button>
 					</fieldset>
 					<div className="mx-auto mt-8 grid max-w-3xl gap-5 md:grid-cols-2">
 						<article className="rounded-2xl border border-border bg-background p-6">
-							<h3 className="font-display text-xl font-semibold">{COPY.home.free_name}</h3>
+							<h3 className="font-display text-xl font-semibold">
+								{COPY.home.free_name}
+							</h3>
 							<p className="mt-2 font-display text-4xl font-bold">
 								{COPY.home.free_price}
 								<span className="text-base font-normal text-muted-foreground">
@@ -393,13 +430,21 @@ export function LandingClient() {
 									buttonVariants({ variant: "outline" }),
 									"mt-6 w-full",
 								)}
-							>{COPY.home.free_cta}</Link>
+							>
+								{COPY.home.free_cta}
+							</Link>
 						</article>
 						<article className="relative rounded-2xl border-2 border-primary bg-background p-6 shadow-[var(--shadow-soft)]">
-							<span className="absolute -top-3 right-4 rounded-full bg-primary px-3 py-1 text-xs font-bold text-primary-foreground">{COPY.home.pro_badge}</span>
-							<h3 className="font-display text-xl font-semibold">{COPY.home.pro_name}</h3>
+							<span className="absolute -top-3 right-4 rounded-full bg-primary px-3 py-1 text-xs font-bold text-primary-foreground">
+								{COPY.home.pro_badge}
+							</span>
+							<h3 className="font-display text-xl font-semibold">
+								{COPY.home.pro_name}
+							</h3>
 							<p className="mt-2 font-display text-4xl font-bold">
-								{yearly ? COPY.home.pro_price_yearly : COPY.home.pro_price_monthly}
+								{yearly
+									? COPY.home.pro_price_yearly
+									: COPY.home.pro_price_monthly}
 								<span className="text-base font-normal text-muted-foreground">
 									{" "}
 									/month{yearly ? COPY.home.billed_yearly : ""}
@@ -422,7 +467,9 @@ export function LandingClient() {
 									: COPY.home.pro_cta_join}
 							</Link>
 							{!FEATURES.billing ? (
-								<p className="mt-2 text-center text-xs text-muted-foreground">{COPY.home.pro_note}</p>
+								<p className="mt-2 text-center text-xs text-muted-foreground">
+									{COPY.home.pro_note}
+								</p>
 							) : null}
 						</article>
 					</div>
@@ -438,7 +485,9 @@ export function LandingClient() {
 					<h2
 						id="faq-heading"
 						className="text-center font-display text-3xl font-semibold sm:text-4xl"
-					>{COPY.home.faq_heading}</h2>
+					>
+						{COPY.home.faq_heading}
+					</h2>
 				</Reveal>
 				<Accordion type="single" collapsible className="mt-8">
 					{COPY.home.faqs.map((f, i) => (
@@ -453,7 +502,9 @@ export function LandingClient() {
 			<section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
 				<Reveal>
 					<div className="grain relative overflow-hidden rounded-[2rem] bg-primary px-6 py-12 text-center text-primary-foreground">
-						<h2 className="relative font-display text-3xl font-semibold sm:text-4xl">{COPY.home.cta_heading}</h2>
+						<h2 className="relative font-display text-3xl font-semibold sm:text-4xl">
+							{COPY.home.cta_heading}
+						</h2>
 						<p className="relative mx-auto mt-3 max-w-xl opacity-90">
 							{COPY.home.cta_body}
 						</p>
@@ -463,14 +514,18 @@ export function LandingClient() {
 								className={cn(
 									buttonVariants({ variant: "secondary", size: "lg" }),
 								)}
-							>{COPY.home.cta_primary}</Link>
+							>
+								{COPY.home.cta_primary}
+							</Link>
 							<Link
 								href="/library"
 								className={cn(
 									buttonVariants({ size: "lg" }),
 									"bg-transparent ring-2 ring-primary-foreground/70 hover:bg-white/10",
 								)}
-							>{COPY.home.cta_secondary}</Link>
+							>
+								{COPY.home.cta_secondary}
+							</Link>
 						</div>
 					</div>
 				</Reveal>

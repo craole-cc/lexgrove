@@ -169,18 +169,26 @@ export function PracticeClient() {
 					<span className="grid size-12 place-items-center rounded-xl bg-primary text-primary-foreground">
 						<Timer className="size-6" aria-hidden />
 					</span>
-					<h2 className="mt-3 font-display text-xl font-semibold">{COPY.practice.speed_title}</h2>
+					<h2 className="mt-3 font-display text-xl font-semibold">
+						{COPY.practice.speed_title}
+					</h2>
 					<p className="mt-1 text-sm text-muted-foreground">
-						{COPY.practice.speed_text_before} <strong className="text-foreground">{state.speedBest}</strong>{COPY.practice.hub_period}
+						{COPY.practice.speed_text_before}{" "}
+						<strong className="text-foreground">{state.speedBest}</strong>
+						{COPY.practice.hub_period}
 					</p>
 					<Button className="mt-4 w-full" onClick={() => setMode("speed")}>
-						<Play aria-hidden />{COPY.practice.speed_cta}</Button>
+						<Play aria-hidden />
+						{COPY.practice.speed_cta}
+					</Button>
 				</article>
 				<article className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)]">
 					<span className="grid size-12 place-items-center rounded-xl bg-accent text-accent-foreground">
 						<GripVertical className="size-6" aria-hidden />
 					</span>
-					<h2 className="mt-3 font-display text-xl font-semibold">{COPY.practice.builder_title}</h2>
+					<h2 className="mt-3 font-display text-xl font-semibold">
+						{COPY.practice.builder_title}
+					</h2>
 					<p className="mt-1 text-sm text-muted-foreground">
 						{COPY.practice.builder_text}
 					</p>
@@ -189,13 +197,17 @@ export function PracticeClient() {
 						variant="accent"
 						onClick={() => setMode("builder")}
 					>
-						<Play aria-hidden />{COPY.practice.builder_cta}</Button>
+						<Play aria-hidden />
+						{COPY.practice.builder_cta}
+					</Button>
 				</article>
 				<article className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)]">
 					<span className="grid size-12 place-items-center rounded-xl bg-warning text-white">
 						<CalendarCheck className="size-6" aria-hidden />
 					</span>
-					<h2 className="mt-3 font-display text-xl font-semibold">{COPY.practice.daily_title}</h2>
+					<h2 className="mt-3 font-display text-xl font-semibold">
+						{COPY.practice.daily_title}
+					</h2>
 					<p className="mt-1 text-sm text-muted-foreground">
 						Five fixed questions for everyone today ({todayKey}).{" "}
 						{todayResult ? (
@@ -313,15 +325,21 @@ function SpeedRound({
 				<span className="mx-auto grid size-16 place-items-center rounded-full bg-primary text-primary-foreground">
 					<Timer className="size-8" aria-hidden />
 				</span>
-				<h1 className="mt-4 font-display text-3xl font-semibold">{COPY.practice.speed_heading}</h1>
+				<h1 className="mt-4 font-display text-3xl font-semibold">
+					{COPY.practice.speed_heading}
+				</h1>
 				<p className="mt-2 text-muted-foreground">
-					{COPY.practice.speed_intro_before}{" "}
-					<strong>{best}</strong>{COPY.practice.speed_intro_after}
+					{COPY.practice.speed_intro_before} <strong>{best}</strong>
+					{COPY.practice.speed_intro_after}
 				</p>
 				<Button size="lg" className="mt-5" onClick={start}>
-					<Play aria-hidden />{COPY.practice.start}</Button>
+					<Play aria-hidden />
+					{COPY.practice.start}
+				</Button>
 				<div className="mt-3">
-					<Button variant="ghost" onClick={onExit}>{COPY.practice.back_to_practice}</Button>
+					<Button variant="ghost" onClick={onExit}>
+						{COPY.practice.back_to_practice}
+					</Button>
 				</div>
 			</div>
 		);
@@ -343,15 +361,21 @@ function SpeedRound({
 				</p>
 				<div className="mt-5 flex justify-center gap-3">
 					<Button size="lg" onClick={start}>
-						<RotateCcw aria-hidden />{COPY.practice.play_again}</Button>
-					<Button variant="outline" size="lg" onClick={onExit}>{COPY.practice.practice_hub}</Button>
+						<RotateCcw aria-hidden />
+						{COPY.practice.play_again}
+					</Button>
+					<Button variant="outline" size="lg" onClick={onExit}>
+						{COPY.practice.practice_hub}
+					</Button>
 				</div>
 			</div>
 		);
 	}
 	if (!q)
 		return (
-			<div className="py-10 text-center text-muted-foreground">{COPY.practice.preparing_questions}</div>
+			<div className="py-10 text-center text-muted-foreground">
+				{COPY.practice.preparing_questions}
+			</div>
 		);
 	return (
 		<div className="mx-auto max-w-2xl py-6">
@@ -362,14 +386,18 @@ function SpeedRound({
 						if (timerRef.current) clearInterval(timerRef.current);
 						onExit();
 					}}
-				>{COPY.practice.quit}</Button>
+				>
+					{COPY.practice.quit}
+				</Button>
 				<span
 					className={cn(
 						"inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-bold",
 						timeLeft <= 10 ? "bg-destructive/15 text-destructive" : "bg-muted",
 					)}
 					role="timer"
-					aria-label={fill(COPY.practice.seconds_left_template, { seconds: Math.ceil(timeLeft) })}
+					aria-label={fill(COPY.practice.seconds_left_template, {
+						seconds: Math.ceil(timeLeft),
+					})}
 				>
 					<Timer className="size-4" aria-hidden />
 					{timeLeft.toFixed(1)}s
@@ -399,7 +427,9 @@ function SpeedRound({
 				>
 					{q.kind === "fill" && q.sentence ? (
 						<>
-							<p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{COPY.practice.choose_particle}</p>
+							<p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+								{COPY.practice.choose_particle}
+							</p>
 							<p className="mt-3 font-display text-2xl leading-snug">
 								{q.sentence.split("___")[0]}
 								<span className="mx-1 border-b-4 border-primary px-2 text-primary">
@@ -410,7 +440,9 @@ function SpeedRound({
 						</>
 					) : (
 						<>
-							<p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{COPY.practice.meaning_prompt}</p>
+							<p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+								{COPY.practice.meaning_prompt}
+							</p>
 							<div className="mt-2 flex items-center gap-2">
 								<p className="font-display text-4xl font-semibold">
 									{q.word.headword}
@@ -442,7 +474,9 @@ function SpeedRound({
 						{last === true
 							? COPY.practice.correct_keep
 							: last === false
-								? fill(COPY.practice.wrong_answer_template, { answer: q.answer })
+								? fill(COPY.practice.wrong_answer_template, {
+										answer: q.answer,
+									})
 								: ""}
 					</p>
 				</motion.div>
@@ -503,8 +537,14 @@ function Builder({
 		recordReview(word.id, ok ? 3 : 1, ok, 4000, "builder");
 		setFeedback(
 			ok
-				? fill(COPY.practice.builder_correct_template, { headword: word.headword, definition: word.definition })
-				: fill(COPY.practice.builder_wrong_template, { headword: word.headword, definition: word.definition }),
+				? fill(COPY.practice.builder_correct_template, {
+						headword: word.headword,
+						definition: word.definition,
+					})
+				: fill(COPY.practice.builder_wrong_template, {
+						headword: word.headword,
+						definition: word.definition,
+					}),
 		);
 	}
 
@@ -523,7 +563,10 @@ function Builder({
 					<Trophy className="size-8" aria-hidden />
 				</span>
 				<h1 className="mt-4 font-display text-3xl font-semibold">
-					{fill(COPY.practice.builder_complete_template, { score, total: phrases.length })}
+					{fill(COPY.practice.builder_complete_template, {
+						score,
+						total: phrases.length,
+					})}
 				</h1>
 				<p className="mt-2 text-muted-foreground">
 					{COPY.practice.builder_complete_body}
@@ -540,15 +583,21 @@ function Builder({
 							setFeedback(null);
 						}}
 					>
-						<RotateCcw aria-hidden />{COPY.practice.new_round}</Button>
-					<Button variant="outline" size="lg" onClick={onExit}>{COPY.practice.practice_hub}</Button>
+						<RotateCcw aria-hidden />
+						{COPY.practice.new_round}
+					</Button>
+					<Button variant="outline" size="lg" onClick={onExit}>
+						{COPY.practice.practice_hub}
+					</Button>
 				</div>
 			</div>
 		);
 	}
 	if (!word || !sentence)
 		return (
-			<div className="py-10 text-center text-muted-foreground">{COPY.practice.preparing_phrases}</div>
+			<div className="py-10 text-center text-muted-foreground">
+				{COPY.practice.preparing_phrases}
+			</div>
 		);
 	const { verb } = verbAndParticle(word.headword);
 	const [before, after] = sentence.split("___");
@@ -556,19 +605,27 @@ function Builder({
 	return (
 		<div className="mx-auto max-w-2xl py-6">
 			<div className="flex items-center justify-between">
-				<Button variant="ghost" onClick={onExit}>{COPY.practice.builder_hub_back}</Button>
+				<Button variant="ghost" onClick={onExit}>
+					{COPY.practice.builder_hub_back}
+				</Button>
 				<Badge>
 					Phrase {round + 1} of {phrases.length} · Score {score}
 				</Badge>
 			</div>
 			<div className="mt-4 rounded-[1.75rem] border border-border bg-card p-6 shadow-[var(--shadow-soft)]">
-				<p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{COPY.practice.drag_instruction}</p>
+				<p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+					{COPY.practice.drag_instruction}
+				</p>
 				<p className="mt-4 font-display text-2xl leading-snug">
 					{before}
 					<button
 						type="button"
 						tabIndex={0}
-						aria-label={fill(COPY.practice.drop_zone_template, { state: placed ? fill(COPY.practice.placed_template, { particle: placed }) : COPY.practice.no_particle })}
+						aria-label={fill(COPY.practice.drop_zone_template, {
+							state: placed
+								? fill(COPY.practice.placed_template, { particle: placed })
+								: COPY.practice.no_particle,
+						})}
 						onDragOver={(e) => e.preventDefault()}
 						onDrop={(e) => {
 							e.preventDefault();
@@ -598,7 +655,11 @@ function Builder({
 					{after}
 				</p>
 				<p className="mt-2 text-sm text-muted-foreground">
-					{COPY.practice.base_verb} <strong className="text-foreground">{verb}</strong> · {fill(COPY.practice.meaning_hint_template, { definition: word.definition })}
+					{COPY.practice.base_verb}{" "}
+					<strong className="text-foreground">{verb}</strong> ·{" "}
+					{fill(COPY.practice.meaning_hint_template, {
+						definition: word.definition,
+					})}
 				</p>
 				{/* biome-ignore lint/a11y/useSemanticElements: fieldset would introduce default browser styling that conflicts with design */}
 				<div
@@ -732,9 +793,7 @@ function DailyChallenge({
 		navigator.clipboard
 			?.writeText(text)
 			.then(() => toast.success(COPY.practice.copied_toast))
-			.catch(() =>
-				toast.error(COPY.practice.copy_failed_toast),
-			);
+			.catch(() => toast.error(COPY.practice.copy_failed_toast));
 	}
 
 	async function shareResult(text: string) {
@@ -750,10 +809,16 @@ function DailyChallenge({
 	}
 
 	if (existing && !started) {
-		const text = fill(COPY.practice.share_template, { score: existing.score, total: existing.total, date: existing.date });
+		const text = fill(COPY.practice.share_template, {
+			score: existing.score,
+			total: existing.total,
+			date: existing.date,
+		});
 		return (
 			<div className="mx-auto max-w-xl py-8">
-				<Button variant="ghost" onClick={onExit}>{COPY.practice.builder_hub_back}</Button>
+				<Button variant="ghost" onClick={onExit}>
+					{COPY.practice.builder_hub_back}
+				</Button>
 				<ResultCard
 					date={todayKey}
 					score={existing.score}
@@ -764,11 +829,17 @@ function DailyChallenge({
 				</p>
 				<div className="mt-4 flex flex-wrap justify-center gap-3">
 					<Button onClick={() => copyResult(text)}>
-						<Copy aria-hidden />{COPY.practice.copy_result}</Button>
+						<Copy aria-hidden />
+						{COPY.practice.copy_result}
+					</Button>
 					<Button variant="secondary" onClick={() => shareResult(text)}>
-						<Share2 aria-hidden />{COPY.practice.share}</Button>
+						<Share2 aria-hidden />
+						{COPY.practice.share}
+					</Button>
 					<Button variant="outline" onClick={() => setStarted(true)}>
-						<RotateCcw aria-hidden />{COPY.practice.practise_again}</Button>
+						<RotateCcw aria-hidden />
+						{COPY.practice.practise_again}
+					</Button>
 				</div>
 			</div>
 		);
@@ -790,16 +861,24 @@ function DailyChallenge({
 						: COPY.practice.feeds_schedule_note}
 				</p>
 				<Button size="lg" className="mt-5" onClick={() => setStarted(true)}>
-					<Play aria-hidden />{COPY.practice.start_challenge}</Button>
+					<Play aria-hidden />
+					{COPY.practice.start_challenge}
+				</Button>
 				<div className="mt-3">
-					<Button variant="ghost" onClick={onExit}>{COPY.practice.back}</Button>
+					<Button variant="ghost" onClick={onExit}>
+						{COPY.practice.back}
+					</Button>
 				</div>
 			</div>
 		);
 	}
 
 	if (finished && savedScore !== null) {
-		const text = fill(COPY.practice.share_template, { score: savedScore, total: questions.length, date: todayKey });
+		const text = fill(COPY.practice.share_template, {
+			score: savedScore,
+			total: questions.length,
+			date: todayKey,
+		});
 		return (
 			<div className="mx-auto max-w-xl py-8">
 				<ResultCard
@@ -809,13 +888,21 @@ function DailyChallenge({
 				/>
 				<div className="mt-4 flex flex-wrap justify-center gap-3">
 					<Button onClick={() => copyResult(text)}>
-						<Copy aria-hidden />{COPY.practice.copy_result}</Button>
+						<Copy aria-hidden />
+						{COPY.practice.copy_result}
+					</Button>
 					<Button variant="secondary" onClick={() => shareResult(text)}>
-						<Share2 aria-hidden />{COPY.practice.share}</Button>
+						<Share2 aria-hidden />
+						{COPY.practice.share}
+					</Button>
 					<Button variant="outline" onClick={onExit}>
-						<Home aria-hidden />{COPY.practice.practice_hub}</Button>
+						<Home aria-hidden />
+						{COPY.practice.practice_hub}
+					</Button>
 				</div>
-				<p className="mt-3 text-center text-sm text-muted-foreground">{COPY.practice.saved_tomorrow}</p>
+				<p className="mt-3 text-center text-sm text-muted-foreground">
+					{COPY.practice.saved_tomorrow}
+				</p>
 			</div>
 		);
 	}
@@ -824,10 +911,17 @@ function DailyChallenge({
 		return (
 			<div className="mx-auto max-w-xl py-8 text-center" aria-live="polite">
 				<h1 className="font-display text-3xl font-semibold">
-					{fill(COPY.practice.practice_run_template, { score, total: questions.length })}
+					{fill(COPY.practice.practice_run_template, {
+						score,
+						total: questions.length,
+					})}
 				</h1>
-				<p className="mt-2 text-muted-foreground">{COPY.practice.saved_stands}</p>
-				<Button className="mt-4" onClick={onExit}>{COPY.practice.back_to_hub}</Button>
+				<p className="mt-2 text-muted-foreground">
+					{COPY.practice.saved_stands}
+				</p>
+				<Button className="mt-4" onClick={onExit}>
+					{COPY.practice.back_to_hub}
+				</Button>
 			</div>
 		);
 	}
@@ -879,7 +973,9 @@ function DailyChallenge({
 	return (
 		<div className="mx-auto max-w-2xl py-6">
 			<div className="flex items-center justify-between">
-				<Button variant="ghost" onClick={onExit}>{COPY.practice.quit}</Button>
+				<Button variant="ghost" onClick={onExit}>
+					{COPY.practice.quit}
+				</Button>
 				<Badge>
 					Daily · Q{idx + 1}/5 · {todayKey}
 				</Badge>
@@ -919,7 +1015,9 @@ function DailyChallenge({
 						</>
 					) : (
 						<>
-							<p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{COPY.practice.meaning_prompt}</p>
+							<p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+								{COPY.practice.meaning_prompt}
+							</p>
 							<div className="mt-2 flex items-center gap-2">
 								<p className="font-display text-4xl font-semibold">
 									{q.word.headword}
@@ -979,9 +1077,15 @@ function ResultCard({
 		<div
 			className="grain relative overflow-hidden rounded-[1.75rem] bg-primary p-8 text-center text-primary-foreground shadow-[var(--shadow-soft)]"
 			role="img"
-			aria-label={fill(COPY.practice.daily_result_aria_template, { score, total, date })}
+			aria-label={fill(COPY.practice.daily_result_aria_template, {
+				score,
+				total,
+				date,
+			})}
 		>
-			<p className="relative text-xs font-bold uppercase tracking-[0.2em] opacity-80">{COPY.practice.result_card_title}</p>
+			<p className="relative text-xs font-bold uppercase tracking-[0.2em] opacity-80">
+				{COPY.practice.result_card_title}
+			</p>
 			<p className="relative mt-3 font-display text-6xl font-bold">
 				{score}
 				<span className="text-3xl opacity-75">/{total}</span>

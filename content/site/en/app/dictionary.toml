@@ -1,6 +1,21 @@
 meta_title = "Dictionary — Give a word a little time"
 meta_description = "Start with a word and leave with a scene in your mind, its sound in your ear, and sentences of your own. Look up any English word in Lexgrove, with live that_word fallback."
-fallback_particles = ["for", "at", "up", "out", "into", "after", "back", "down", "off", "on", "over", "around", "away", "through"]
+fallback_particles = [
+  "for",
+  "at",
+  "up",
+  "out",
+  "into",
+  "after",
+  "back",
+  "down",
+  "off",
+  "on",
+  "over",
+  "around",
+  "away",
+  "through"
+]
 story_term_template = "{headword} — its story"
 origin_term = "Where it came from"
 eyebrow_phrasal = "phrasal verb · chunk it, don’t split it"
@@ -141,429 +156,453 @@ example_encounter_prefix = "Example encounter · "
 hear_it_label = "Hear it"
 
 [[journey_tabs]]
-id = "plant"
-label = "Plant it"
-hint = "picture it, then peek at the meaning"
+  id = "plant"
+  label = "Plant it"
+  hint = "picture it, then peek at the meaning"
 
 [[journey_tabs]]
-id = "grow"
-label = "Grow it"
-hint = "branches above, roots below"
+  id = "grow"
+  label = "Grow it"
+  hint = "branches above, roots below"
 
 [[journey_tabs]]
-id = "reap"
-label = "Reap it"
-hint = "hear it, watch it, say your own"
+  id = "reap"
+  label = "Reap it"
+  hint = "hear it, watch it, say your own"
 
 [[mission_steps]]
-id = "guess"
-label = "Guess from the scene"
+  id = "guess"
+  label = "Guess from the scene"
 
 [[mission_steps]]
-id = "listen"
-label = "Listen & repeat the sound"
+  id = "listen"
+  label = "Listen & repeat the sound"
 
 [[mission_steps]]
-id = "branches"
-label = "Explore its branches"
+  id = "branches"
+  label = "Explore its branches"
 
 [[mission_steps]]
-id = "sentence"
-label = "Say a sentence of your own"
+  id = "sentence"
+  label = "Say a sentence of your own"
 
 [[mission_steps]]
-id = "plant"
-label = "Plant it in your garden"
+  id = "plant"
+  label = "Plant it in your garden"
 
 [branch_labels]
-near = "near in meaning"
-contrast = "opposite / contrast"
-travels = "travels with it"
-family = "same family"
+  near = "near in meaning"
+  contrast = "opposite / contrast"
+  travels = "travels with it"
+  family = "same family"
 
 [level_phrases]
-a1a2 = "a word you can use today"
-b1 = "a word for everyday stories"
-b2 = "a word for stories and news"
-c1 = "a word for richer expression"
-fallback = "a word to grow with"
+  a1a2 = "a word you can use today"
+  b1 = "a word for everyday stories"
+  b2 = "a word for stories and news"
+  c1 = "a word for richer expression"
+  fallback = "a word to grow with"
 
 [[entries]]
-headword = "look after"
-sceneBefore = "Grandma "
-sceneAfter = " the children while their parents are at work."
-sceneAnswer = "looks after"
-hint = "Hint: the children are safe, fed and cared for."
-plainDef = "take care of someone or something"
-otherWords = ["care for", "watch over", "mind"]
-markedExample = "Can you look after my dog this weekend?"
-noticeTitle = "Keep the chunk together"
-noticeText = "Say the whole phrase, then the person: look after it — never “look it after”. Think of after as staying close beside someone."
-story = "Two small pieces, one big idea: look (watch) + after (follow behind, stay with) → stay near, and care."
-collocations = ["look after children", "look after it", "look after the garden", "look after someone you love"]
-examples = ["Can you look after my dog this weekend?", "My grandmother looks after the children."]
-richerExamples = ["After her surgery, Mara looked after her father until he could manage alone.", "Volunteers look after the community garden behind the library."]
-sceneType = "care"
-sceneCaption = "Care is not just looking. It is staying nearby — kettle on, door open, someone you trust in charge."
-builderSlots = [["I", "We", "Grandma"], ["look after", "looks after"], ["my little brother", "the neighbour’s cat", "our classroom plants"], ["every Saturday morning.", "when it rains.", "after school."]]
+  headword = "look after"
+  sceneBefore = "Grandma "
+  sceneAfter = " the children while their parents are at work."
+  sceneAnswer = "looks after"
+  hint = "Hint: the children are safe, fed and cared for."
+  plainDef = "take care of someone or something"
+  otherWords = ["care for", "watch over", "mind"]
+  markedExample = "Can you look after my dog this weekend?"
+  noticeTitle = "Keep the chunk together"
+  noticeText = "Say the whole phrase, then the person: look after it — never “look it after”. Think of after as staying close beside someone."
+  story = "Two small pieces, one big idea: look (watch) + after (follow behind, stay with) → stay near, and care."
+  collocations = ["look after children", "look after it", "look after the garden", "look after someone you love"]
+  examples = ["Can you look after my dog this weekend?", "My grandmother looks after the children."]
+  richerExamples = [
+    "After her surgery, Mara looked after her father until he could manage alone.",
+    "Volunteers look after the community garden behind the library."
+  ]
+  sceneType = "care"
+  sceneCaption = "Care is not just looking. It is staying nearby — kettle on, door open, someone you trust in charge."
+  builderSlots = [
+    ["I", "We", "Grandma"],
+    ["look after", "looks after"],
+    ["my little brother", "the neighbour’s cat", "our classroom plants"],
+    ["every Saturday morning.", "when it rains.", "after school."]
+  ]
 
-[[entries.titleParts]]
-id = "look-after-look"
-text = "look"
+  [[entries.titleParts]]
+    id = "look-after-look"
+    text = "look"
 
-[[entries.titleParts]]
-id = "look-after-after"
-text = "after"
-accent = true
+  [[entries.titleParts]]
+    id = "look-after-after"
+    text = "after"
+    accent = true
 
-[[entries.syllables]]
-form = "look"
-ipa = "lʊk"
+  [[entries.syllables]]
+    form = "look"
+    ipa = "lʊk"
 
-[[entries.syllables]]
-form = "after"
-ipa = "ˈɑːftər"
+  [[entries.syllables]]
+    form = "after"
+    ipa = "ˈɑːftər"
 
-[[entries.choices]]
-text = "looks after"
-correct = true
-say = "Yes — she’s taking care of them."
+  [[entries.choices]]
+    text = "looks after"
+    correct = true
+    say = "Yes — she’s taking care of them."
 
-[[entries.choices]]
-text = "looks for"
-correct = false
-say = "“Looks for” means she is searching for them. Who is caring for them, then?"
+  [[entries.choices]]
+    text = "looks for"
+    correct = false
+    say = "“Looks for” means she is searching for them. Who is caring for them, then?"
 
-[[entries.choices]]
-text = "looks at"
-correct = false
-say = "“Looks at” is just watching. Here, Grandma is responsible for them."
+  [[entries.choices]]
+    text = "looks at"
+    correct = false
+    say = "“Looks at” is just watching. Here, Grandma is responsible for them."
 
-[[entries.roots]]
-term = "look — to watch, to seek"
-note = "From Old English lōcian, to look or watch. The seeking eye is still inside the phrase."
-example = "Can you look after the children while I cook?"
+  [[entries.roots]]
+    term = "look — to watch, to seek"
+    note = "From Old English lōcian, to look or watch. The seeking eye is still inside the phrase."
+    example = "Can you look after the children while I cook?"
 
-[[entries.roots]]
-term = "after — behind, following"
-note = "From Old English æfter, behind or following. To look after someone is almost literally to keep your eye following them."
-example = "She looked after her brother all summer."
+  [[entries.roots]]
+    term = "after — behind, following"
+    note = "From Old English æfter, behind or following. To look after someone is almost literally to keep your eye following them."
+    example = "She looked after her brother all summer."
 
-[[entries.branches]]
-term = "take care of"
-kind = "near"
-note = "The all-round twin. Works for people, pets and plants, in almost any situation."
-example = "She takes care of her father since his surgery."
+  [[entries.branches]]
+    term = "take care of"
+    kind = "near"
+    note = "The all-round twin. Works for people, pets and plants, in almost any situation."
+    example = "She takes care of her father since his surgery."
 
-[[entries.branches]]
-term = "mind"
-kind = "near"
-note = "Very common in British English for looking after children or things — often for a short time."
-example = "Could you mind the shop while I’m out?"
+  [[entries.branches]]
+    term = "mind"
+    kind = "near"
+    note = "Very common in British English for looking after children or things — often for a short time."
+    example = "Could you mind the shop while I’m out?"
 
-[[entries.branches]]
-term = "watch over"
-kind = "near"
-note = "Protecting from a slight distance. Lovely for parents, luck, or a sleeping town."
-example = "The old lighthouse watches over the bay."
+  [[entries.branches]]
+    term = "watch over"
+    kind = "near"
+    note = "Protecting from a slight distance. Lovely for parents, luck, or a sleeping town."
+    example = "The old lighthouse watches over the bay."
 
-[[entries.branches]]
-term = "neglect"
-kind = "contrast"
-note = "The opposite: failing to give the care that is needed."
-example = "The garden was neglected while they travelled."
+  [[entries.branches]]
+    term = "neglect"
+    kind = "contrast"
+    note = "The opposite: failing to give the care that is needed."
+    example = "The garden was neglected while they travelled."
 
-[[entries.branches]]
-term = "ignore"
-kind = "contrast"
-note = "Choosing not to notice or act — care’s quiet opposite."
-example = "He felt ignored all evening."
+  [[entries.branches]]
+    term = "ignore"
+    kind = "contrast"
+    note = "Choosing not to notice or act — care’s quiet opposite."
+    example = "He felt ignored all evening."
 
-[[entries.branches]]
-term = "children"
-kind = "travels"
-note = "The classic companion: the person most often looked after."
-example = "She looks after children at the nursery."
+  [[entries.branches]]
+    term = "children"
+    kind = "travels"
+    note = "The classic companion: the person most often looked after."
+    example = "She looks after children at the nursery."
 
-[[entries.branches]]
-term = "the garden"
-kind = "travels"
-note = "Plants get looked after too — watered, weeded, tended."
-example = "He looks after the garden every morning."
+  [[entries.branches]]
+    term = "the garden"
+    kind = "travels"
+    note = "Plants get looked after too — watered, weeded, tended."
+    example = "He looks after the garden every morning."
 
-[[entries.branches]]
-term = "lookout"
-kind = "family"
-note = "Same family: a person watching carefully (on the lookout = watching for something)."
-example = "Keep a lookout for the postman."
+  [[entries.branches]]
+    term = "lookout"
+    kind = "family"
+    note = "Same family: a person watching carefully (on the lookout = watching for something)."
+    example = "Keep a lookout for the postman."
 
-[[entries.particles]]
-phrase = "look after"
-meaning = "take care of someone or something"
-example = "Can you look after my dog this weekend?"
+  [[entries.particles]]
+    phrase = "look after"
+    meaning = "take care of someone or something"
+    example = "Can you look after my dog this weekend?"
 
-[[entries.particles]]
-phrase = "look up"
-meaning = "search for information · admire someone"
-example = "I looked up the word in my dictionary."
+  [[entries.particles]]
+    phrase = "look up"
+    meaning = "search for information · admire someone"
+    example = "I looked up the word in my dictionary."
 
-[[entries.particles]]
-phrase = "look for"
-meaning = "try to find something"
-example = "She’s looking for her keys again."
+  [[entries.particles]]
+    phrase = "look for"
+    meaning = "try to find something"
+    example = "She’s looking for her keys again."
 
-[[entries.particles]]
-phrase = "look out"
-meaning = "be careful — danger nearby"
-example = "Look out! A cyclist is coming."
+  [[entries.particles]]
+    phrase = "look out"
+    meaning = "be careful — danger nearby"
+    example = "Look out! A cyclist is coming."
 
-[[entries.particles]]
-phrase = "look into"
-meaning = "investigate; find out more about"
-example = "The council will look into the problem."
-
-[[entries]]
-headword = "resilient"
-sceneBefore = "After the storm, the young tree bent… then stood tall again. It was "
-sceneAfter = "."
-sceneAnswer = "resilient"
-hint = "Hint: it bent, but it did not break — it recovered."
-plainDef = "able to become strong, healthy or happy again quickly after trouble"
-otherWords = ["flexible", "strong", "able to bounce back"]
-markedExample = "Children are often resilient in difficult times."
-noticeTitle = "Bending is allowed"
-noticeText = "Resilient doesn’t mean “never falls”. It means falls — and recovers. Trees, towns, minds and economies can all be resilient."
-story = "From Latin resilire — to leap back. Two thousand years later, the leap is still in the word."
-collocations = ["a resilient mind", "a resilient community", "a resilient economy", "resilient children"]
-examples = ["Children can be very resilient.", "The town is resilient after the flood."]
-richerExamples = ["A resilient economy doesn’t avoid shocks — it recovers from them.", "She stayed resilient through months of treatment, one small day at a time."]
-sceneType = "sapling"
-sceneCaption = "A sapling’s superpower is not stiff strength. It is the spring back."
-levelLabel = "B2 — a word for stories and news"
-builderSlots = [["After a hard week,", "This year,", "After the storm,"], ["I was resilient", "our town was resilient", "she stayed resilient"], ["because I rested,", "because neighbours helped,", "because she kept going,"], ["and asked for help.", "one day at a time.", "step by step."]]
-
-[[entries.titleParts]]
-id = "resilient-re"
-text = "re"
-
-[[entries.titleParts]]
-id = "resilient-sil"
-text = "sil"
-stress = true
-
-[[entries.titleParts]]
-id = "resilient-ient"
-text = "ient"
-
-[[entries.syllables]]
-form = "re"
-ipa = "rɪ"
-
-[[entries.syllables]]
-form = "sil"
-ipa = "ˈzɪl"
-
-[[entries.syllables]]
-form = "ient"
-ipa = "iənt"
-
-[[entries.choices]]
-text = "resilient"
-correct = true
-say = "Yes — it bent, but it came back strong."
-
-[[entries.choices]]
-text = "fragile"
-correct = false
-say = "“Fragile” means it breaks easily. This tree didn’t break."
-
-[[entries.choices]]
-text = "invisible"
-correct = false
-say = "We can see the tree fine. Think about what it did after the storm."
-
-[[entries.roots]]
-term = "re- — back, again"
-note = "The Latin prefix re- means back or again. The bounce inside resilient is a returning."
-example = "Resilient trees spring back after storms."
-
-[[entries.roots]]
-term = "silire — to leap"
-note = "Latin resilire (re- + salire, to leap): to leap back. The word began its life as a jump."
-example = "Resilience is a leap back, practised daily."
-
-[[entries.branches]]
-term = "flexible"
-kind = "near"
-note = "Bends without breaking — close cousin, more about shape than recovery."
-example = "Flexible plans survive busy weeks."
-
-[[entries.branches]]
-term = "adaptable"
-kind = "near"
-note = "Changes to fit new conditions — resilient in a moving world."
-example = "Adaptable learners try new strategies."
-
-[[entries.branches]]
-term = "strong"
-kind = "near"
-note = "The everyday neighbour: power that lasts. Resilient adds the comeback."
-example = "She stayed strong through a hard year."
-
-[[entries.branches]]
-term = "brittle"
-kind = "contrast"
-note = "Hard but snaps. The exact opposite strategy."
-example = "Old plastic becomes brittle in the sun."
-
-[[entries.branches]]
-term = "fragile"
-kind = "contrast"
-note = "Easily broken or harmed — handle with care."
-example = "The situation remains fragile."
-
-[[entries.branches]]
-term = "a resilient mind"
-kind = "travels"
-note = "For people: calm that recovers its balance."
-example = "A resilient mind treats setbacks as weather."
-
-[[entries.branches]]
-term = "a resilient economy"
-kind = "travels"
-note = "For systems: shocks happen, recovery follows."
-example = "Ports helped the economy stay resilient."
-
-[[entries.branches]]
-term = "resilience"
-kind = "family"
-note = "The noun form — the quality itself."
-example = "Resilience grows with practice, like a muscle."
-
-[entries.translations]
-es = "resiliente"
+  [[entries.particles]]
+    phrase = "look into"
+    meaning = "investigate; find out more about"
+    example = "The council will look into the problem."
 
 [[entries]]
-headword = "serendipity"
-sceneBefore = "We turned down the wrong street, found a tiny bookshop, and met old friends inside. Pure "
-sceneAfter = "!"
-sceneAnswer = "serendipity"
-hint = "Hint: happy + by accident + you found something wonderful."
-plainDef = "the luck of finding something delightful when you were not looking for it"
-otherWords = ["a happy accident", "luck", "a lucky find"]
-markedExample = "Finding that café was pure serendipity."
-noticeTitle = "Not just luck"
-noticeText = "Serendipity needs two ingredients: surprise and delight. A lost umbrella is luck; a lost umbrella that leads you to a street market is serendipity."
-story = "Coined from a Persian fairy tale about the Three Princes of Serendip, famous for fortunate discoveries they never sought."
-collocations = ["pure serendipity", "by serendipity", "a moment of serendipity"]
-examples = ["Finding that little café was pure serendipity.", "By serendipity, we met our old teacher on the train."]
-richerExamples = ["Science sometimes advances by serendipity — noticing what you were not looking for.", "Her career began by serendipity: a wrong address, a kind stranger, an open door."]
-sceneType = "door"
-sceneCaption = "The wrong street, the right door. Some words are souvenirs of such moments."
-levelLabel = "B2–C1 — a word for storytellers"
-builderSlots = [["Finding that café was", "Meeting you was", "Losing my umbrella led to"], ["pure serendipity", "sheer serendipity"], ["because we were lost", "because our train was late", "because we took the wrong street"], ["and very hungry.", "in the best way.", "and it made my day."]]
+  headword = "resilient"
+  sceneBefore = "After the storm, the young tree bent… then stood tall again. It was "
+  sceneAfter = "."
+  sceneAnswer = "resilient"
+  hint = "Hint: it bent, but it did not break — it recovered."
+  plainDef = "able to become strong, healthy or happy again quickly after trouble"
+  otherWords = ["flexible", "strong", "able to bounce back"]
+  markedExample = "Children are often resilient in difficult times."
+  noticeTitle = "Bending is allowed"
+  noticeText = "Resilient doesn’t mean “never falls”. It means falls — and recovers. Trees, towns, minds and economies can all be resilient."
+  story = "From Latin resilire — to leap back. Two thousand years later, the leap is still in the word."
+  collocations = ["a resilient mind", "a resilient community", "a resilient economy", "resilient children"]
+  examples = ["Children can be very resilient.", "The town is resilient after the flood."]
+  richerExamples = [
+    "A resilient economy doesn’t avoid shocks — it recovers from them.",
+    "She stayed resilient through months of treatment, one small day at a time."
+  ]
+  sceneType = "sapling"
+  sceneCaption = "A sapling’s superpower is not stiff strength. It is the spring back."
+  levelLabel = "B2 — a word for stories and news"
+  builderSlots = [
+    ["After a hard week,", "This year,", "After the storm,"],
+    ["I was resilient", "our town was resilient", "she stayed resilient"],
+    ["because I rested,", "because neighbours helped,", "because she kept going,"],
+    ["and asked for help.", "one day at a time.", "step by step."]
+  ]
 
-[[entries.titleParts]]
-id = "serendipity-seren"
-text = "seren"
+  [[entries.titleParts]]
+    id = "resilient-re"
+    text = "re"
 
-[[entries.titleParts]]
-id = "serendipity-dip"
-text = "dip"
-stress = true
+  [[entries.titleParts]]
+    id = "resilient-sil"
+    text = "sil"
+    stress = true
 
-[[entries.titleParts]]
-id = "serendipity-ity"
-text = "ity"
+  [[entries.titleParts]]
+    id = "resilient-ient"
+    text = "ient"
 
-[[entries.syllables]]
-form = "ser"
-ipa = "ˈser"
+  [[entries.syllables]]
+    form = "re"
+    ipa = "rɪ"
 
-[[entries.syllables]]
-form = "en"
-ipa = "ən"
+  [[entries.syllables]]
+    form = "sil"
+    ipa = "ˈzɪl"
 
-[[entries.syllables]]
-form = "dip"
-ipa = "ˈdɪp"
+  [[entries.syllables]]
+    form = "ient"
+    ipa = "iənt"
 
-[[entries.syllables]]
-form = "ity"
-ipa = "ɪti"
+  [[entries.choices]]
+    text = "resilient"
+    correct = true
+    say = "Yes — it bent, but it came back strong."
 
-[[entries.choices]]
-text = "serendipity"
-correct = true
-say = "Exactly — a happy discovery you weren’t even looking for."
+  [[entries.choices]]
+    text = "fragile"
+    correct = false
+    say = "“Fragile” means it breaks easily. This tree didn’t break."
 
-[[entries.choices]]
-text = "coincidence"
-correct = false
-say = "Close! A coincidence is just two events together. This one was also lucky and delightful."
+  [[entries.choices]]
+    text = "invisible"
+    correct = false
+    say = "We can see the tree fine. Think about what it did after the storm."
 
-[[entries.choices]]
-text = "destiny"
-correct = false
-say = "“Destiny” feels planned. This was the opposite — a lovely accident."
+  [[entries.roots]]
+    term = "re- — back, again"
+    note = "The Latin prefix re- means back or again. The bounce inside resilient is a returning."
+    example = "Resilient trees spring back after storms."
 
-[[entries.roots]]
-term = "Serendip — an old name for Sri Lanka"
-note = "Borrowed from the tale of the Three Princes of Serendip, lucky travellers famed for discovering what they never sought."
-example = "By serendipity, they found the little bookshop."
+  [[entries.roots]]
+    term = "silire — to leap"
+    note = "Latin resilire (re- + salire, to leap): to leap back. The word began its life as a jump."
+    example = "Resilience is a leap back, practised daily."
 
-[[entries.roots]]
-term = "-ity — the state of being…"
-note = "The ending -ity turns a quality into a noun: the state of being serendipitous."
-example = "Pure serendipity brought them together."
+  [[entries.branches]]
+    term = "flexible"
+    kind = "near"
+    note = "Bends without breaking — close cousin, more about shape than recovery."
+    example = "Flexible plans survive busy weeks."
 
-[[entries.branches]]
-term = "happy accident"
-kind = "near"
-note = "The everyday twin — same meaning, plainer clothes."
-example = "Meeting you was a happy accident."
+  [[entries.branches]]
+    term = "adaptable"
+    kind = "near"
+    note = "Changes to fit new conditions — resilient in a moving world."
+    example = "Adaptable learners try new strategies."
 
-[[entries.branches]]
-term = "chance meeting"
-kind = "near"
-note = "When the delight is meeting a person by luck."
-example = "A chance meeting changed her career."
+  [[entries.branches]]
+    term = "strong"
+    kind = "near"
+    note = "The everyday neighbour: power that lasts. Resilient adds the comeback."
+    example = "She stayed strong through a hard year."
 
-[[entries.branches]]
-term = "fluke"
-kind = "near"
-note = "Pure luck, often sporting — less about discovery, more about surprise."
-example = "His winning goal was a complete fluke."
+  [[entries.branches]]
+    term = "brittle"
+    kind = "contrast"
+    note = "Hard but snaps. The exact opposite strategy."
+    example = "Old plastic becomes brittle in the sun."
 
-[[entries.branches]]
-term = "providence"
-kind = "near"
-note = "Formal and old-fashioned: luck that arrives exactly when needed."
-example = "By providence, help arrived at dawn."
+  [[entries.branches]]
+    term = "fragile"
+    kind = "contrast"
+    note = "Easily broken or harmed — handle with care."
+    example = "The situation remains fragile."
 
-[[entries.branches]]
-term = "a plan"
-kind = "contrast"
-note = "Intended on purpose — serendipity’s opposite."
-example = "Nothing about the trip was a plan."
+  [[entries.branches]]
+    term = "a resilient mind"
+    kind = "travels"
+    note = "For people: calm that recovers its balance."
+    example = "A resilient mind treats setbacks as weather."
 
-[[entries.branches]]
-term = "pure serendipity"
-kind = "travels"
-note = "The classic pairing: pure + serendipity for maximum delight."
-example = "Sitting next to him was pure serendipity."
+  [[entries.branches]]
+    term = "a resilient economy"
+    kind = "travels"
+    note = "For systems: shocks happen, recovery follows."
+    example = "Ports helped the economy stay resilient."
 
-[[entries.branches]]
-term = "by serendipity"
-kind = "travels"
-note = "How it loves to travel in sentences: by serendipity, we found…"
-example = "By serendipity, they shared a taxi."
+  [[entries.branches]]
+    term = "resilience"
+    kind = "family"
+    note = "The noun form — the quality itself."
+    example = "Resilience grows with practice, like a muscle."
 
-[[entries.branches]]
-term = "serendipitous"
-kind = "family"
-note = "The adjective: describe the moment, meeting or discovery itself."
-example = "A serendipitous encounter at the airport."
+  [entries.translations]
+    es = "resiliente"
 
-[entries.translations]
-es = "casualidad afortunada"
+[[entries]]
+  headword = "serendipity"
+  sceneBefore = "We turned down the wrong street, found a tiny bookshop, and met old friends inside. Pure "
+  sceneAfter = "!"
+  sceneAnswer = "serendipity"
+  hint = "Hint: happy + by accident + you found something wonderful."
+  plainDef = "the luck of finding something delightful when you were not looking for it"
+  otherWords = ["a happy accident", "luck", "a lucky find"]
+  markedExample = "Finding that café was pure serendipity."
+  noticeTitle = "Not just luck"
+  noticeText = "Serendipity needs two ingredients: surprise and delight. A lost umbrella is luck; a lost umbrella that leads you to a street market is serendipity."
+  story = "Coined from a Persian fairy tale about the Three Princes of Serendip, famous for fortunate discoveries they never sought."
+  collocations = ["pure serendipity", "by serendipity", "a moment of serendipity"]
+  examples = ["Finding that little café was pure serendipity.", "By serendipity, we met our old teacher on the train."]
+  richerExamples = [
+    "Science sometimes advances by serendipity — noticing what you were not looking for.",
+    "Her career began by serendipity: a wrong address, a kind stranger, an open door."
+  ]
+  sceneType = "door"
+  sceneCaption = "The wrong street, the right door. Some words are souvenirs of such moments."
+  levelLabel = "B2–C1 — a word for storytellers"
+  builderSlots = [
+    ["Finding that café was", "Meeting you was", "Losing my umbrella led to"],
+    ["pure serendipity", "sheer serendipity"],
+    ["because we were lost", "because our train was late", "because we took the wrong street"],
+    ["and very hungry.", "in the best way.", "and it made my day."]
+  ]
+
+  [[entries.titleParts]]
+    id = "serendipity-seren"
+    text = "seren"
+
+  [[entries.titleParts]]
+    id = "serendipity-dip"
+    text = "dip"
+    stress = true
+
+  [[entries.titleParts]]
+    id = "serendipity-ity"
+    text = "ity"
+
+  [[entries.syllables]]
+    form = "ser"
+    ipa = "ˈser"
+
+  [[entries.syllables]]
+    form = "en"
+    ipa = "ən"
+
+  [[entries.syllables]]
+    form = "dip"
+    ipa = "ˈdɪp"
+
+  [[entries.syllables]]
+    form = "ity"
+    ipa = "ɪti"
+
+  [[entries.choices]]
+    text = "serendipity"
+    correct = true
+    say = "Exactly — a happy discovery you weren’t even looking for."
+
+  [[entries.choices]]
+    text = "coincidence"
+    correct = false
+    say = "Close! A coincidence is just two events together. This one was also lucky and delightful."
+
+  [[entries.choices]]
+    text = "destiny"
+    correct = false
+    say = "“Destiny” feels planned. This was the opposite — a lovely accident."
+
+  [[entries.roots]]
+    term = "Serendip — an old name for Sri Lanka"
+    note = "Borrowed from the tale of the Three Princes of Serendip, lucky travellers famed for discovering what they never sought."
+    example = "By serendipity, they found the little bookshop."
+
+  [[entries.roots]]
+    term = "-ity — the state of being…"
+    note = "The ending -ity turns a quality into a noun: the state of being serendipitous."
+    example = "Pure serendipity brought them together."
+
+  [[entries.branches]]
+    term = "happy accident"
+    kind = "near"
+    note = "The everyday twin — same meaning, plainer clothes."
+    example = "Meeting you was a happy accident."
+
+  [[entries.branches]]
+    term = "chance meeting"
+    kind = "near"
+    note = "When the delight is meeting a person by luck."
+    example = "A chance meeting changed her career."
+
+  [[entries.branches]]
+    term = "fluke"
+    kind = "near"
+    note = "Pure luck, often sporting — less about discovery, more about surprise."
+    example = "His winning goal was a complete fluke."
+
+  [[entries.branches]]
+    term = "providence"
+    kind = "near"
+    note = "Formal and old-fashioned: luck that arrives exactly when needed."
+    example = "By providence, help arrived at dawn."
+
+  [[entries.branches]]
+    term = "a plan"
+    kind = "contrast"
+    note = "Intended on purpose — serendipity’s opposite."
+    example = "Nothing about the trip was a plan."
+
+  [[entries.branches]]
+    term = "pure serendipity"
+    kind = "travels"
+    note = "The classic pairing: pure + serendipity for maximum delight."
+    example = "Sitting next to him was pure serendipity."
+
+  [[entries.branches]]
+    term = "by serendipity"
+    kind = "travels"
+    note = "How it loves to travel in sentences: by serendipity, we found…"
+    example = "By serendipity, they shared a taxi."
+
+  [[entries.branches]]
+    term = "serendipitous"
+    kind = "family"
+    note = "The adjective: describe the moment, meeting or discovery itself."
+    example = "A serendipitous encounter at the airport."
+
+  [entries.translations]
+    es = "casualidad afortunada"

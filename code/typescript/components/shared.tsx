@@ -170,44 +170,81 @@ export function Footer({ buildRevision = "" }: { buildRevision?: string }) {
 		<footer className="border-t border-border bg-card/60">
 			<div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-4">
 				<div>
-					<p className="font-display text-xl font-semibold">{COPY.shared.footer_brand}</p>
+					<p className="font-display text-xl font-semibold">
+						{COPY.shared.footer_brand}
+					</p>
 					<p className="mt-2 text-sm text-muted-foreground">
 						{COPY.shared.footer_tagline}
 					</p>
 				</div>
-				<nav aria-label={COPY.shared.nav_product_aria} className="space-y-2 text-sm">
+				<nav
+					aria-label={COPY.shared.nav_product_aria}
+					className="space-y-2 text-sm"
+				>
 					<p className="font-semibold">{COPY.shared.heading_product}</p>
-					<Link className="block hover:text-primary" href="/library">{COPY.shared.link_library}</Link>
-					<Link className="block hover:text-primary" href="/dictionary">{COPY.shared.link_dictionary}</Link>
+					<Link className="block hover:text-primary" href="/library">
+						{COPY.shared.link_library}
+					</Link>
+					<Link className="block hover:text-primary" href="/dictionary">
+						{COPY.shared.link_dictionary}
+					</Link>
 					<Link
 						className="block hover:text-primary"
 						href="/practice"
 						prefetch={false}
-					>{COPY.shared.link_practice}</Link>
-					<Link className="block hover:text-primary" href="/pricing">{COPY.shared.link_pricing}</Link>
+					>
+						{COPY.shared.link_practice}
+					</Link>
+					<Link className="block hover:text-primary" href="/pricing">
+						{COPY.shared.link_pricing}
+					</Link>
 				</nav>
-				<nav aria-label={COPY.shared.nav_company_aria} className="space-y-2 text-sm">
+				<nav
+					aria-label={COPY.shared.nav_company_aria}
+					className="space-y-2 text-sm"
+				>
 					<p className="font-semibold">{COPY.shared.heading_company}</p>
-					<Link className="block hover:text-primary" href="/contact">{COPY.shared.link_contact}</Link>
-					<Link className="block hover:text-primary" href="/privacy">{COPY.shared.link_privacy}</Link>
-					<Link className="block hover:text-primary" href="/terms">{COPY.shared.link_terms}</Link>
+					<Link className="block hover:text-primary" href="/contact">
+						{COPY.shared.link_contact}
+					</Link>
+					<Link className="block hover:text-primary" href="/privacy">
+						{COPY.shared.link_privacy}
+					</Link>
+					<Link className="block hover:text-primary" href="/terms">
+						{COPY.shared.link_terms}
+					</Link>
 				</nav>
-				<nav aria-label={COPY.shared.nav_account_aria} className="space-y-2 text-sm">
+				<nav
+					aria-label={COPY.shared.nav_account_aria}
+					className="space-y-2 text-sm"
+				>
 					<p className="font-semibold">{COPY.shared.heading_account}</p>
-					<Link className="block hover:text-primary" href="/login">{COPY.shared.link_signin}</Link>
+					<Link className="block hover:text-primary" href="/login">
+						{COPY.shared.link_signin}
+					</Link>
 					<Link
 						className="block hover:text-primary"
 						href="/dashboard"
 						prefetch={false}
-					>{COPY.shared.link_dashboard}</Link>
-					<Link className="block hover:text-primary" href="/offline">{COPY.shared.link_offline}</Link>
+					>
+						{COPY.shared.link_dashboard}
+					</Link>
+					<Link className="block hover:text-primary" href="/offline">
+						{COPY.shared.link_offline}
+					</Link>
 				</nav>
 			</div>
 			<p className="border-t border-border py-4 text-center text-xs text-muted-foreground">
-				{fill(COPY.shared.copyright_template, { year: new Date().getFullYear() })}
+				{fill(COPY.shared.copyright_template, {
+					year: new Date().getFullYear(),
+				})}
 				<span className="mt-1 block">
 					{fill(COPY.shared.version_template, { version: APP_VERSION })}
-					{buildRevision ? fill(COPY.shared.build_template, { rev: buildRevision.slice(0, 7) }) : ""}
+					{buildRevision
+						? fill(COPY.shared.build_template, {
+								rev: buildRevision.slice(0, 7),
+							})
+						: ""}
 				</span>
 			</p>
 		</footer>

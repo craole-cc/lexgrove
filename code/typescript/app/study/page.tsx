@@ -6,8 +6,7 @@ import { Skeleton } from "@/typescript/components/ui/controls";
 
 export const metadata: Metadata = {
 	title: COPY.study.meta_title,
-	description:
-		COPY.study.meta_description,
+	description: COPY.study.meta_description,
 };
 
 export default function StudyPage() {
@@ -16,7 +15,9 @@ export default function StudyPage() {
 			fallback={
 				<main className="mx-auto max-w-2xl px-4 py-10" aria-busy="true">
 					<Skeleton className="h-72 w-full" />
-					<p className="mt-3 text-sm text-muted-foreground">{COPY.study.preparing}</p>
+					<p className="mt-3 text-sm text-muted-foreground">
+						{COPY.study.preparing}
+					</p>
 				</main>
 			}
 		>

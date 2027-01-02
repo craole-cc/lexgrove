@@ -42,9 +42,7 @@ export default function ContactPage() {
 			const data = await res.json().catch(() => ({}));
 			if (!res.ok) {
 				if (data.fieldErrors) setErrors(data.fieldErrors);
-				toast.error(
-					data.error ?? COPY.contact.error_send,
-				);
+				toast.error(data.error ?? COPY.contact.error_send);
 				return;
 			}
 			addContactMessage({
@@ -74,7 +72,9 @@ export default function ContactPage() {
 					role="status"
 					className="rounded-2xl border border-success/40 bg-success/10 p-6 text-center"
 				>
-					<p className="font-display text-xl font-semibold">{COPY.contact.heading_done}</p>
+					<p className="font-display text-xl font-semibold">
+						{COPY.contact.heading_done}
+					</p>
 					<p className="mt-2 text-sm text-muted-foreground">
 						{COPY.contact.body_done}
 					</p>
@@ -82,7 +82,9 @@ export default function ContactPage() {
 						className="mt-4"
 						variant="outline"
 						onClick={() => setDone(false)}
-					>{COPY.contact.another}</Button>
+					>
+						{COPY.contact.another}
+					</Button>
 				</div>
 			) : (
 				<form

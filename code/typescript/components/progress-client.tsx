@@ -145,7 +145,9 @@ export function ProgressClient() {
 					aria-labelledby="p-chart"
 					className="rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-soft)] lg:col-span-3"
 				>
-					<h2 id="p-chart" className="font-display text-lg font-semibold">{COPY.progress.chart_title}</h2>
+					<h2 id="p-chart" className="font-display text-lg font-semibold">
+						{COPY.progress.chart_title}
+					</h2>
 					<ActivityChart data={series} />
 				</section>
 				<section
@@ -164,13 +166,19 @@ export function ProgressClient() {
 						]}
 					/>
 					<ul className="grid grid-cols-2 gap-1 text-sm">
-						<li>{COPY.progress.legend_new}{" "}<strong>{mastery.new}</strong>
+						<li>
+							{COPY.progress.legend_new} <strong>{mastery.new}</strong>
 						</li>
-						<li>{COPY.progress.legend_learning}{" "}<strong>{mastery.learning}</strong>
+						<li>
+							{COPY.progress.legend_learning}{" "}
+							<strong>{mastery.learning}</strong>
 						</li>
-						<li>{COPY.progress.legend_review}{" "}<strong>{mastery.review}</strong>
+						<li>
+							{COPY.progress.legend_review} <strong>{mastery.review}</strong>
 						</li>
-						<li>{COPY.progress.legend_mastered}{" "}<strong>{mastery.mastered}</strong>
+						<li>
+							{COPY.progress.legend_mastered}{" "}
+							<strong>{mastery.mastered}</strong>
 						</li>
 					</ul>
 				</section>
@@ -183,7 +191,9 @@ export function ProgressClient() {
 				<h2
 					id="collections-heading"
 					className="font-display text-lg font-semibold"
-				>{COPY.progress.mastery_by_collection}</h2>
+				>
+					{COPY.progress.mastery_by_collection}
+				</h2>
 				<div className="mt-3 space-y-3">
 					{perCollection.map(({ collection, counts, pct, total }) => (
 						<div
@@ -198,7 +208,10 @@ export function ProgressClient() {
 							</Link>
 							<Progress
 								value={pct}
-								aria-label={fill(COPY.progress.mastered_aria_template, { name: collection.name, pct })}
+								aria-label={fill(COPY.progress.mastered_aria_template, {
+									name: collection.name,
+									pct,
+								})}
 							/>
 							<span className="text-sm text-muted-foreground">
 								{counts.mastered} mastered · {counts.review} review ·{" "}
@@ -275,7 +288,9 @@ export function ProgressClient() {
 						<Link
 							className="font-semibold text-primary underline"
 							href="/study"
-						>{COPY.progress.start_session}</Link>
+						>
+							{COPY.progress.start_session}
+						</Link>
 					</p>
 				) : null}
 				<p className="sr-only">
@@ -294,7 +309,9 @@ export function ProgressClient() {
 					id="recent-heading"
 					className="flex items-center gap-2 font-display text-lg font-semibold"
 				>
-					<DlIcon className="size-4 text-muted-foreground" aria-hidden />{COPY.progress.recent_reviews}</h2>
+					<DlIcon className="size-4 text-muted-foreground" aria-hidden />
+					{COPY.progress.recent_reviews}
+				</h2>
 				{state.reviews.length === 0 ? (
 					<p className="mt-2 text-sm text-muted-foreground">
 						{COPY.progress.empty_reviews}

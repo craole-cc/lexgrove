@@ -5,8 +5,7 @@ import { COPY } from "@/typescript/lib/content/copy";
 import { Skeleton } from "@/typescript/components/ui/controls";
 export const metadata: Metadata = {
 	title: COPY.signup.meta_title,
-	description:
-		COPY.signup.meta_description,
+	description: COPY.signup.meta_description,
 };
 export default function SignupPage() {
 	return (

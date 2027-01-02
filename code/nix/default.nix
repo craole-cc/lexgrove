@@ -11,13 +11,8 @@
   inherit (libraries) lix;
   inherit (lix.attrsets) genAttrs collectAttrs;
 
-  # discovery =
-  #   (import ./config/discover.nix args)
-  #   (optionalAttrs (callingArgs ? configFile) {inherit (callingArgs) configFile;});
-  # inherit (discovery) configFile;
-
   config = import ./config (passthru // {inherit lix root;});
-  inherit (import ./tools args) toolchain;
+  toolchain = import ./tools args;
 
   collectTool = name: collectAttrs name toolchain;
 

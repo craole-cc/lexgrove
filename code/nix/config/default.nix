@@ -17,9 +17,7 @@
 
   defined = resolve discovery.configFile;
   derived =
-    {
-      paths = resolvePaths // {inherit (resolvePaths.__meta) stems;};
-    }
+    {paths = resolvePaths // {inherit (resolvePaths.__meta) stems;};}
     // genAttrs ["application" "toolchain"] (name: expand defined.${name});
 
   resolved = expand defined // derived;

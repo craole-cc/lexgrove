@@ -6,8 +6,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
 	title: COPY.library.meta_title,
-	description:
-		COPY.library.meta_description,
+	description: COPY.library.meta_description,
 };
 
 export default async function LibraryPage({

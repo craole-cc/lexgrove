@@ -41,15 +41,16 @@ const siteUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
 
 export const metadata: Metadata = {
 	metadataBase: new URL(siteUrl),
-	title: { default: COPY.layout.title_default, template: COPY.layout.title_template },
-	description:
-		COPY.layout.description,
+	title: {
+		default: COPY.layout.title_default,
+		template: COPY.layout.title_template,
+	},
+	description: COPY.layout.description,
 	keywords: [...COPY.layout.keywords],
-		authors: [{ name: COPY.layout.brand_name }],
+	authors: [{ name: COPY.layout.brand_name }],
 	openGraph: {
 		title: COPY.layout.title_default,
-		description:
-			COPY.layout.og_description,
+		description: COPY.layout.og_description,
 		url: siteUrl,
 		siteName: COPY.layout.brand_name,
 		type: "website",
@@ -58,8 +59,7 @@ export const metadata: Metadata = {
 	twitter: {
 		card: "summary_large_image",
 		title: COPY.layout.brand_name,
-		description:
-			COPY.layout.twitter_description,
+		description: COPY.layout.twitter_description,
 	},
 	robots: { index: true, follow: true },
 	manifest: "/manifest.webmanifest",
@@ -123,7 +123,9 @@ export default function RootLayout({
 				<a
 					href="#main"
 					className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-200 focus:rounded-xl focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
-				>{COPY.layout.skip_link}</a>
+				>
+					{COPY.layout.skip_link}
+				</a>
 				<StoreProvider>
 					<Chrome buildRevision={buildRevision}>
 						<div id="main">{children}</div>

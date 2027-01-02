@@ -3,18 +3,15 @@
   config,
   paths,
   ...
-} @ args: let
+} @ passthru: let
   inherit (lix.attrsets) attrNames filterAttrs genAttrs intersectAttrs mapAttrs;
   inherit (lix.filesystem) asPath;
   inherit (lix.lists) filter;
   inherit (lix.trivial) functionArgs pathExists;
-  moduleArgs =
-    args
-    // {
-      inherit toolchain;
-      lib = lix;
-    };
+  args = passthru // {inherit toolchain;};
+
   pathFor = name: asPath [paths.code.nix.tools "${name}.nix"];
+
   names =
     filter
     (name: pathExists (pathFor name))
@@ -26,9 +23,13 @@
     (genAttrs names pathFor);
 
   toolchain =
-    mapAttrs (_: path: let
-      module = import path;
-    in
-      module (intersectAttrs (functionArgs module) moduleArgs))
+    mapAttrs
+    (
+      _: path: let
+        module = import path;
+      in
+        module (intersectAttrs (functionArgs module) args)
+    )
     modules;
-in {inherit toolchain;}
+in
+  toolchain

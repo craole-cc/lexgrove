@@ -108,7 +108,9 @@ export function AdminClient() {
 	const [csvRows, setCsvRows] = useState<CsvRow[]>([]);
 	const [collectionName, setCollectionName] = useState("");
 	const [collectionDesc, setCollectionDesc] = useState("");
-	const [collectionCategory, setCollectionCategory] = useState<string>(COPY.admin.cat_phrasal);
+	const [collectionCategory, setCollectionCategory] = useState<string>(
+		COPY.admin.cat_phrasal,
+	);
 	const [collectionSearch, setCollectionSearch] = useState("");
 	const [collectionWordIds, setCollectionWordIds] = useState<string[]>([]);
 
@@ -155,11 +157,13 @@ export function AdminClient() {
 		return (
 			<div className="mx-auto max-w-xl py-10 text-center">
 				<ShieldAlert className="mx-auto size-12 text-warning" aria-hidden />
-				<h1 className="mt-3 font-display text-3xl font-semibold">{COPY.admin.admins_only}</h1>
+				<h1 className="mt-3 font-display text-3xl font-semibold">
+					{COPY.admin.admins_only}
+				</h1>
 				<p className="mt-2 text-muted-foreground">
 					The admin area is protected by role (Supabase{" "}
-					<code>{COPY.admin.role_note}</code> + Row Level Security in hosted mode). Your
-					account ({profile.email}) is a learner account.
+					<code>{COPY.admin.role_note}</code> + Row Level Security in hosted
+					mode). Your account ({profile.email}) is a learner account.
 				</p>
 				<Button
 					className="mt-5"
@@ -169,7 +173,9 @@ export function AdminClient() {
 							"lg-role=admin; path=/; max-age=2592000; samesite=lax";
 						toast.success(COPY.admin.demo_signed);
 					}}
-				>{COPY.admin.demo_continue}</Button>
+				>
+					{COPY.admin.demo_continue}
+				</Button>
 			</div>
 		);
 	}
@@ -218,9 +224,7 @@ export function AdminClient() {
 				...(existing?.examples?.filter((x) => x !== d.example) ?? []),
 			].slice(0, 2),
 			collocations: existing?.collocations ?? [d.headword],
-			usageNote:
-				existing?.usageNote ??
-				COPY.admin.default_usage_note,
+			usageNote: existing?.usageNote ?? COPY.admin.default_usage_note,
 			synonyms: existing?.synonyms ?? [],
 			origin: existing?.origin,
 			published: d.published,
@@ -230,7 +234,10 @@ export function AdminClient() {
 		else addCustomWord(word);
 		toast.success(
 			editingId
-				? fill(COPY.admin.updated_template, { headword: word.headword, state: word.published ? "" : COPY.admin.unpublished_suffix })
+				? fill(COPY.admin.updated_template, {
+						headword: word.headword,
+						state: word.published ? "" : COPY.admin.unpublished_suffix,
+					})
 				: fill(COPY.admin.created_template, { headword: word.headword }),
 		);
 		setEditingId(null);
@@ -263,18 +270,13 @@ export function AdminClient() {
 			errors: validateCsvRow(r),
 		}));
 		setCsvRows(parsed);
-		if (!parsed.length)
-			toast.error(
-				COPY.admin.csv_empty,
-			);
+		if (!parsed.length) toast.error(COPY.admin.csv_empty);
 	}
 
 	function commitCsv() {
 		const valid = csvRows.filter((r) => r.errors.length === 0);
 		if (!valid.length) {
-			toast.error(
-				COPY.admin.csv_no_valid,
-			);
+			toast.error(COPY.admin.csv_no_valid);
 			return;
 		}
 		let added = 0;
@@ -301,7 +303,9 @@ export function AdminClient() {
 					: "B1",
 				topic: r.topic || "general",
 				isPhrasal: headword.includes(" "),
-				examples: [r.example || fill(COPY.admin.csv_example_template, { headword })],
+				examples: [
+					r.example || fill(COPY.admin.csv_example_template, { headword }),
+				],
 				collocations: [headword],
 				usageNote: COPY.admin.csv_usage_note,
 				synonyms: [],
@@ -312,8 +316,13 @@ export function AdminClient() {
 		}
 		toast.success(
 			added === 1
-				? fill(COPY.admin.imported_one_template, { skipped: csvRows.length - added })
-				: fill(COPY.admin.imported_many_template, { added, skipped: csvRows.length - added }),
+				? fill(COPY.admin.imported_one_template, {
+						skipped: csvRows.length - added,
+					})
+				: fill(COPY.admin.imported_many_template, {
+						added,
+						skipped: csvRows.length - added,
+					}),
 		);
 		setCsvRows([]);
 		setCsvText("");
@@ -338,7 +347,10 @@ export function AdminClient() {
 			icon: "BookOpen",
 		});
 		toast.success(
-			fill(COPY.admin.collection_created_template, { name: collectionName.trim(), count: collectionWordIds.length }),
+			fill(COPY.admin.collection_created_template, {
+				name: collectionName.trim(),
+				count: collectionWordIds.length,
+			}),
 		);
 		setCollectionName("");
 		setCollectionDesc("");
@@ -369,7 +381,9 @@ export function AdminClient() {
 						icon: BookOpen,
 						v: adminWords.length,
 						l: "words in library",
-						s: fill(COPY.admin.added_here_template, { count: state.customWords.length }),
+						s: fill(COPY.admin.added_here_template, {
+							count: state.customWords.length,
+						}),
 					},
 					{
 						icon: Users,
@@ -417,7 +431,9 @@ export function AdminClient() {
 					<h2
 						id="missed-heading"
 						className="font-display text-lg font-semibold"
-					>{COPY.admin.most_missed}</h2>
+					>
+						{COPY.admin.most_missed}
+					</h2>
 					<ul className="mt-2 flex flex-wrap gap-2">
 						{mostMissed.map(({ word, n }) =>
 							word ? (
@@ -577,7 +593,9 @@ export function AdminClient() {
 										setEditingId(null);
 										setForm({ ...emptyForm });
 									}}
-								>{COPY.admin.cancel_edit}</Button>
+								>
+									{COPY.admin.cancel_edit}
+								</Button>
 							) : null}
 						</div>
 					</form>
@@ -591,12 +609,13 @@ export function AdminClient() {
 						id="csv-heading"
 						className="flex items-center gap-2 font-display text-xl font-semibold"
 					>
-						<Upload className="size-5 text-primary" aria-hidden />{COPY.admin.csv_heading}</h2>
+						<Upload className="size-5 text-primary" aria-hidden />
+						{COPY.admin.csv_heading}
+					</h2>
 					<p className="mt-2 text-sm text-muted-foreground">
-						Columns:{" "}
-						<code>{COPY.admin.csv_hint}</code>{" "}
-						(only headword and definition are required). You will preview and
-						validate before anything is committed.
+						Columns: <code>{COPY.admin.csv_hint}</code> (only headword and
+						definition are required). You will preview and validate before
+						anything is committed.
 					</p>
 					<div className="mt-3 space-y-2">
 						<div>
@@ -621,7 +640,9 @@ export function AdminClient() {
 								placeholder={COPY.admin.csv_placeholder}
 							/>
 						</div>
-						<Button variant="secondary" onClick={() => previewCsv(csvText)}>{COPY.admin.preview_validate}</Button>
+						<Button variant="secondary" onClick={() => previewCsv(csvText)}>
+							{COPY.admin.preview_validate}
+						</Button>
 					</div>
 					{csvRows.length ? (
 						<div className="mt-4">
@@ -664,7 +685,9 @@ export function AdminClient() {
 									</tbody>
 								</table>
 							</div>
-							<Button className="mt-3" onClick={commitCsv}>{COPY.admin.commit_rows}</Button>
+							<Button className="mt-3" onClick={commitCsv}>
+								{COPY.admin.commit_rows}
+							</Button>
 						</div>
 					) : null}
 				</section>
@@ -677,14 +700,18 @@ export function AdminClient() {
 				<h2
 					id="collection-heading"
 					className="font-display text-xl font-semibold"
-				>{COPY.admin.create_collection_heading}</h2>
+				>
+					{COPY.admin.create_collection_heading}
+				</h2>
 				<form
 					onSubmit={saveCollection}
 					className="mt-4 grid gap-4 lg:grid-cols-2"
 				>
 					<div className="space-y-3">
 						<div>
-							<Label htmlFor="collection-name">{COPY.admin.collection_name_label}</Label>
+							<Label htmlFor="collection-name">
+								{COPY.admin.collection_name_label}
+							</Label>
 							<Input
 								id="collection-name"
 								value={collectionName}
@@ -693,7 +720,9 @@ export function AdminClient() {
 							/>
 						</div>
 						<div>
-							<Label htmlFor="collection-desc">{COPY.admin.description_label}</Label>
+							<Label htmlFor="collection-desc">
+								{COPY.admin.description_label}
+							</Label>
 							<Input
 								id="collection-desc"
 								value={collectionDesc}
@@ -702,13 +731,21 @@ export function AdminClient() {
 							/>
 						</div>
 						<div>
-							<Label htmlFor="collection-cat">{COPY.admin.category_label}</Label>
+							<Label htmlFor="collection-cat">
+								{COPY.admin.category_label}
+							</Label>
 							<Select
 								id="collection-cat"
 								value={collectionCategory}
 								onChange={(e) => setCollectionCategory(e.target.value)}
 							>
-								{[COPY.admin.cat_phrasal, COPY.admin.cat_business, COPY.admin.cat_travel, COPY.admin.cat_academic, COPY.admin.cat_idioms, COPY.admin.cat_collocations,
+								{[
+									COPY.admin.cat_phrasal,
+									COPY.admin.cat_business,
+									COPY.admin.cat_travel,
+									COPY.admin.cat_academic,
+									COPY.admin.cat_idioms,
+									COPY.admin.cat_collocations,
 								].map((c) => (
 									<option key={c}>{c}</option>
 								))}
@@ -717,7 +754,9 @@ export function AdminClient() {
 					</div>
 					<div>
 						<Label htmlFor="collection-search">
-							{fill(COPY.admin.add_words_label_template, { count: collectionWordIds.length })}
+							{fill(COPY.admin.add_words_label_template, {
+								count: collectionWordIds.length,
+							})}
 						</Label>
 						<Input
 							id="collection-search"
@@ -748,7 +787,9 @@ export function AdminClient() {
 												onClick={() =>
 													setCollectionWordIds((prev) => [...prev, w.id])
 												}
-											>{COPY.admin.add_button}</Button>
+											>
+												{COPY.admin.add_button}
+											</Button>
 										)}
 									</li>
 								))}
@@ -768,7 +809,9 @@ export function AdminClient() {
 												)
 											}
 											className="rounded-full bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground"
-											aria-label={fill(COPY.admin.remove_aria_template, { headword: w.headword })}
+											aria-label={fill(COPY.admin.remove_aria_template, {
+												headword: w.headword,
+											})}
 										>
 											{w.headword} ×
 										</button>
@@ -777,8 +820,12 @@ export function AdminClient() {
 							</div>
 						) : null}
 						<Button className="mt-4" type="submit">
-							<Plus aria-hidden />{COPY.admin.create_collection_button}</Button>
-						<p className="mt-2 text-xs text-muted-foreground">{COPY.admin.create_collection_note}</p>
+							<Plus aria-hidden />
+							{COPY.admin.create_collection_button}
+						</Button>
+						<p className="mt-2 text-xs text-muted-foreground">
+							{COPY.admin.create_collection_note}
+						</p>
 					</div>
 				</form>
 			</section>
@@ -792,7 +839,9 @@ export function AdminClient() {
 						Words ({adminWords.length})
 					</h2>
 					<div className="w-full max-w-xs">
-						<Label htmlFor="admin-search" className="sr-only">{COPY.admin.search_words_heading}</Label>
+						<Label htmlFor="admin-search" className="sr-only">
+							{COPY.admin.search_words_heading}
+						</Label>
 						<Input
 							id="admin-search"
 							value={search}
@@ -828,7 +877,9 @@ export function AdminClient() {
 									</td>
 									<td className="px-3 py-2">
 										{w.published ? (
-											<Badge className="bg-success/15 text-success border-success/30">{COPY.admin.live}</Badge>
+											<Badge className="bg-success/15 text-success border-success/30">
+												{COPY.admin.live}
+											</Badge>
 										) : (
 											<Badge>{COPY.admin.draft}</Badge>
 										)}
@@ -840,12 +891,16 @@ export function AdminClient() {
 												variant="outline"
 												onClick={() => editWord(w)}
 											>
-												<Pencil aria-hidden />{COPY.admin.edit}</Button>
+												<Pencil aria-hidden />
+												{COPY.admin.edit}
+											</Button>
 											<Button
 												size="sm"
 												variant="ghost"
 												onClick={() => setDeleteTarget(w)}
-												aria-label={fill(COPY.admin.delete_aria_template, { headword: w.headword })}
+												aria-label={fill(COPY.admin.delete_aria_template, {
+													headword: w.headword,
+												})}
 											>
 												<Trash2 aria-hidden />
 											</Button>
@@ -885,11 +940,17 @@ export function AdminClient() {
 							onClick={() => {
 								if (deleteTarget) {
 									deleteWord(deleteTarget.id);
-									toast.success(fill(COPY.admin.deleted_template, { headword: deleteTarget.headword }));
+									toast.success(
+										fill(COPY.admin.deleted_template, {
+											headword: deleteTarget.headword,
+										}),
+									);
 								}
 								setDeleteTarget(null);
 							}}
-						>{COPY.admin.delete_word_button}</Button>
+						>
+							{COPY.admin.delete_word_button}
+						</Button>
 					</div>
 				</DialogContent>
 			</Dialog>

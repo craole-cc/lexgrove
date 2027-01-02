@@ -1,10 +1,10 @@
 {
   config,
-  lib,
+  lix,
   pkgs,
 }: let
   mod = "supabase";
-  inherit (lib.derivations) pkgsFrom;
+  inherit (lix.derivations) pkgsFrom;
   supabase = {
     config = config.toolchain.${mod};
     resolved = pkgsFrom {

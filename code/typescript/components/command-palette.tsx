@@ -84,9 +84,21 @@ export function CommandPalette() {
 						</p>
 						{[
 							{ label: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
-							{ label: COPY.command_palette.page_study, href: "/study", icon: Play },
-							{ label: COPY.command_palette.page_library, href: "/library", icon: BookOpen },
-							{ label: COPY.command_palette.page_practice, href: "/practice", icon: Zap },
+							{
+								label: COPY.command_palette.page_study,
+								href: "/study",
+								icon: Play,
+							},
+							{
+								label: COPY.command_palette.page_library,
+								href: "/library",
+								icon: BookOpen,
+							},
+							{
+								label: COPY.command_palette.page_practice,
+								href: "/practice",
+								icon: Zap,
+							},
 							{ label: "AI Coach", href: "/ai", icon: Bot },
 							{ label: "Settings", href: "/settings", icon: SettingsIcon },
 						].map((item) => (
@@ -103,7 +115,9 @@ export function CommandPalette() {
 								{item.label}
 							</button>
 						))}
-						<p className="px-2 pb-1 pt-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{COPY.command_palette.words_heading}</p>
+						<p className="px-2 pb-1 pt-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+							{COPY.command_palette.words_heading}
+						</p>
 						{hits.length === 0 ? (
 							<p className="px-3 py-2 text-sm text-muted-foreground">
 								No words match “{query}”.

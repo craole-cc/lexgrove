@@ -1,21 +1,21 @@
 {
   config,
   configFile,
-  pkgs,
-  lib,
-  revision,
+  lix,
   paths,
+  pkgs,
+  revision,
 }: let
   lang = "typescript";
-  inherit (lib.attrsets) optionalAttrs;
-  inherit (lib.derivations) pkgsFrom;
-  inherit (lib.lists) any head length take;
-  inherit (lib.meta) getExe;
-  inherit (lib.sources) cleanSourceWith;
-  inherit (lib.strings) hasPrefix removePrefix;
-  inherit (lib.versions) splitVersion;
-  inherit (lib.trivial) importJSON mkDerivation runtimeShell;
   inherit (config) application;
+  inherit (lix.attrsets) optionalAttrs;
+  inherit (lix.derivations) pkgsFrom;
+  inherit (lix.lists) any head length take;
+  inherit (lix.meta) getExe;
+  inherit (lix.sources) cleanSourceWith;
+  inherit (lix.strings) hasPrefix removePrefix;
+  inherit (lix.trivial) importJSON mkDerivation runtimeShell;
+  inherit (lix.versions) splitVersion;
 
   home = paths.code.${lang} or {};
   src = home.root;
@@ -54,7 +54,7 @@
       inherit (resolved.records.pnpm) package;
     in
       if (pnpm.manifest.packageManager or null) != "pnpm@${pnpm.version}"
-      then throw "package.json packageManager must match pnpm@${pnpm.version} from configuration/${builtins.baseNameOf configFile}"
+      then throw "package.json packageManager must match pnpm@${pnpm.version} from configuration/${baseNameOf configFile}"
       else validateVersion "pnpm" pnpm.version package;
     root = src;
     dependencies = pkgs.fetchPnpmDeps {

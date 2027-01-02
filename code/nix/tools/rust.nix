@@ -1,15 +1,15 @@
 {
   config,
   inputs,
-  lib,
+  lix,
   paths,
   pkgs,
 }: let
   mod = "rust";
-  inherit (lib.attrsets) attrValues filterAttrs mapAttrs optionalAttrs;
-  inherit (lib.derivations) getCmd pkgsFrom;
-  inherit (lib.filesystem) asPath;
-  inherit (lib.trivial) importTOML writeShellScriptBin;
+  inherit (lix.attrsets) attrValues filterAttrs mapAttrs optionalAttrs;
+  inherit (lix.derivations) getCmd pkgsFrom;
+  inherit (lix.filesystem) asPath;
+  inherit (lix.trivial) importTOML writeShellScriptBin;
 
   rust = {
     config = config.toolchain.${mod};

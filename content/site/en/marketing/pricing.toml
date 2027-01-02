@@ -23,46 +23,46 @@ foot_link = "contact page"
 foot_after = "."
 
 [[rows]]
-label = "Vocabulary library (580+ phrases)"
-free = true
-pro = true
+  label = "Vocabulary library (580+ phrases)"
+  free = true
+  pro = true
 
 [[rows]]
-label = "Spaced-repetition study — all 5 card types"
-free = true
-pro = true
+  label = "Spaced-repetition study — all 5 card types"
+  free = true
+  pro = true
 
 [[rows]]
-label = "Daily challenge & speed round"
-free = true
-pro = true
+  label = "Daily challenge & speed round"
+  free = true
+  pro = true
 
 [[rows]]
-label = "Progress statistics & streaks"
-free = true
-pro = true
+  label = "Progress statistics & streaks"
+  free = true
+  pro = true
 
 [[rows]]
-label = "AI Coach (explain, examples, correction)"
-free = "Limited"
-pro = "Unlimited"
+  label = "AI Coach (explain, examples, correction)"
+  free = "Limited"
+  pro = "Unlimited"
 
 [[rows]]
-label = "Advanced statistics & per-collection mastery"
-free = "Basic"
-pro = true
+  label = "Advanced statistics & per-collection mastery"
+  free = "Basic"
+  pro = true
 
 [[rows]]
-label = "CSV export of your progress"
-free = false
-pro = true
+  label = "CSV export of your progress"
+  free = false
+  pro = true
 
 [[rows]]
-label = "Offline downloads for every collection"
-free = false
-pro = true
+  label = "Offline downloads for every collection"
+  free = false
+  pro = true
 
 [[rows]]
-label = "Priority support"
-free = false
-pro = true
+  label = "Priority support"
+  free = false
+  pro = true
