@@ -16,6 +16,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import { PageHeader, SpeakButton } from "@/typescript/components/shared";
+import { COPY, fill } from "@/typescript/lib/content/copy";
 import { Button } from "@/typescript/components/ui/button";
 import { Badge } from "@/typescript/components/ui/card";
 import { hashString, seededShuffle } from "@/typescript/lib/content/answers";
@@ -160,52 +161,41 @@ export function PracticeClient() {
 	return (
 		<div>
 			<PageHeader
-				title="Practice modes"
-				subtitle="Short games that still count: every answer feeds your spaced-repetition schedule."
+				title={COPY.practice.modes_title}
+				subtitle={COPY.practice.modes_subtitle}
 			/>
 			<div className="grid gap-4 md:grid-cols-3">
 				<article className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)]">
 					<span className="grid size-12 place-items-center rounded-xl bg-primary text-primary-foreground">
 						<Timer className="size-6" aria-hidden />
 					</span>
-					<h2 className="mt-3 font-display text-xl font-semibold">
-						Speed Round
-					</h2>
+					<h2 className="mt-3 font-display text-xl font-semibold">{COPY.practice.speed_title}</h2>
 					<p className="mt-1 text-sm text-muted-foreground">
-						60 seconds. As many phrasal-verb questions as you can. Personal
-						best: <strong className="text-foreground">{state.speedBest}</strong>
-						.
+						{COPY.practice.speed_text_before} <strong className="text-foreground">{state.speedBest}</strong>{COPY.practice.hub_period}
 					</p>
 					<Button className="mt-4 w-full" onClick={() => setMode("speed")}>
-						<Play aria-hidden /> Start 60-second round
-					</Button>
+						<Play aria-hidden />{COPY.practice.speed_cta}</Button>
 				</article>
 				<article className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)]">
 					<span className="grid size-12 place-items-center rounded-xl bg-accent text-accent-foreground">
 						<GripVertical className="size-6" aria-hidden />
 					</span>
-					<h2 className="mt-3 font-display text-xl font-semibold">
-						Phrasal Verb Builder
-					</h2>
+					<h2 className="mt-3 font-display text-xl font-semibold">{COPY.practice.builder_title}</h2>
 					<p className="mt-1 text-sm text-muted-foreground">
-						Drag the right particle onto the verb to make a real phrasal verb —
-						six phrases per round.
+						{COPY.practice.builder_text}
 					</p>
 					<Button
 						className="mt-4 w-full"
 						variant="accent"
 						onClick={() => setMode("builder")}
 					>
-						<Play aria-hidden /> Build phrases
-					</Button>
+						<Play aria-hidden />{COPY.practice.builder_cta}</Button>
 				</article>
 				<article className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)]">
 					<span className="grid size-12 place-items-center rounded-xl bg-warning text-white">
 						<CalendarCheck className="size-6" aria-hidden />
 					</span>
-					<h2 className="mt-3 font-display text-xl font-semibold">
-						Daily Challenge
-					</h2>
+					<h2 className="mt-3 font-display text-xl font-semibold">{COPY.practice.daily_title}</h2>
 					<p className="mt-1 text-sm text-muted-foreground">
 						Five fixed questions for everyone today ({todayKey}).{" "}
 						{todayResult ? (
@@ -217,7 +207,7 @@ export function PracticeClient() {
 								.
 							</>
 						) : (
-							"Not played yet today."
+							COPY.practice.daily_not_played
 						)}
 					</p>
 					<Button
@@ -226,14 +216,12 @@ export function PracticeClient() {
 						onClick={() => setMode("daily")}
 					>
 						<Play aria-hidden />{" "}
-						{todayResult ? "View my result card" : "Play today’s challenge"}
+						{todayResult ? COPY.practice.daily_view : COPY.practice.daily_play}
 					</Button>
 				</article>
 			</div>
 			<p className="mt-5 rounded-xl bg-muted px-4 py-3 text-sm text-muted-foreground">
-				Tip: wrong answers in games are logged as “Again” and correct ones as
-				“Good”, so games move words in your schedule too — practice truly is
-				never wasted.
+				{COPY.practice.hub_tip}
 			</p>
 		</div>
 	);
@@ -325,21 +313,15 @@ function SpeedRound({
 				<span className="mx-auto grid size-16 place-items-center rounded-full bg-primary text-primary-foreground">
 					<Timer className="size-8" aria-hidden />
 				</span>
-				<h1 className="mt-4 font-display text-3xl font-semibold">
-					Speed Round — 60 seconds
-				</h1>
+				<h1 className="mt-4 font-display text-3xl font-semibold">{COPY.practice.speed_heading}</h1>
 				<p className="mt-2 text-muted-foreground">
-					Meaning and particle questions from phrasal verbs. Personal best:{" "}
-					<strong>{best}</strong>. Trust your first instinct — there is no
-					penalty beyond the clock.
+					{COPY.practice.speed_intro_before}{" "}
+					<strong>{best}</strong>{COPY.practice.speed_intro_after}
 				</p>
 				<Button size="lg" className="mt-5" onClick={start}>
-					<Play aria-hidden /> Start
-				</Button>
+					<Play aria-hidden />{COPY.practice.start}</Button>
 				<div className="mt-3">
-					<Button variant="ghost" onClick={onExit}>
-						Back to practice
-					</Button>
+					<Button variant="ghost" onClick={onExit}>{COPY.practice.back_to_practice}</Button>
 				</div>
 			</div>
 		);
@@ -357,24 +339,19 @@ function SpeedRound({
 				<p className="mt-2 text-muted-foreground">
 					{answered} answered · {acc}% correct · Personal best:{" "}
 					<strong>{Math.max(best, score)}</strong>
-					{score >= best && score > 0 ? " — new best!" : ""}
+					{score >= best && score > 0 ? COPY.practice.new_best_suffix : ""}
 				</p>
 				<div className="mt-5 flex justify-center gap-3">
 					<Button size="lg" onClick={start}>
-						<RotateCcw aria-hidden /> Play again
-					</Button>
-					<Button variant="outline" size="lg" onClick={onExit}>
-						Practice hub
-					</Button>
+						<RotateCcw aria-hidden />{COPY.practice.play_again}</Button>
+					<Button variant="outline" size="lg" onClick={onExit}>{COPY.practice.practice_hub}</Button>
 				</div>
 			</div>
 		);
 	}
 	if (!q)
 		return (
-			<div className="py-10 text-center text-muted-foreground">
-				Preparing questions…
-			</div>
+			<div className="py-10 text-center text-muted-foreground">{COPY.practice.preparing_questions}</div>
 		);
 	return (
 		<div className="mx-auto max-w-2xl py-6">
@@ -385,16 +362,14 @@ function SpeedRound({
 						if (timerRef.current) clearInterval(timerRef.current);
 						onExit();
 					}}
-				>
-					← Quit
-				</Button>
+				>{COPY.practice.quit}</Button>
 				<span
 					className={cn(
 						"inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-bold",
 						timeLeft <= 10 ? "bg-destructive/15 text-destructive" : "bg-muted",
 					)}
 					role="timer"
-					aria-label={`${Math.ceil(timeLeft)} seconds left`}
+					aria-label={fill(COPY.practice.seconds_left_template, { seconds: Math.ceil(timeLeft) })}
 				>
 					<Timer className="size-4" aria-hidden />
 					{timeLeft.toFixed(1)}s
@@ -406,7 +381,7 @@ function SpeedRound({
 				role="progressbar"
 				aria-valuenow={Math.round(timeLeft)}
 				aria-valuemax={60}
-				aria-label="Time remaining"
+				aria-label={COPY.practice.time_remaining_aria}
 			>
 				<div
 					className="h-full bg-primary transition-[width] duration-100"
@@ -424,9 +399,7 @@ function SpeedRound({
 				>
 					{q.kind === "fill" && q.sentence ? (
 						<>
-							<p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-								Choose the particle
-							</p>
+							<p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{COPY.practice.choose_particle}</p>
 							<p className="mt-3 font-display text-2xl leading-snug">
 								{q.sentence.split("___")[0]}
 								<span className="mx-1 border-b-4 border-primary px-2 text-primary">
@@ -437,9 +410,7 @@ function SpeedRound({
 						</>
 					) : (
 						<>
-							<p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-								What does this mean?
-							</p>
+							<p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{COPY.practice.meaning_prompt}</p>
 							<div className="mt-2 flex items-center gap-2">
 								<p className="font-display text-4xl font-semibold">
 									{q.word.headword}
@@ -469,9 +440,9 @@ function SpeedRound({
 					</div>
 					<p aria-live="polite" className="mt-3 min-h-6 text-sm font-semibold">
 						{last === true
-							? "✓ Correct — keep going!"
+							? COPY.practice.correct_keep
 							: last === false
-								? `✗ The answer was “${q.answer}”.`
+								? fill(COPY.practice.wrong_answer_template, { answer: q.answer })
 								: ""}
 					</p>
 				</motion.div>
@@ -532,8 +503,8 @@ function Builder({
 		recordReview(word.id, ok ? 3 : 1, ok, 4000, "builder");
 		setFeedback(
 			ok
-				? `Correct — “${word.headword}” means ${word.definition}.`
-				: `Not quite. It is “${word.headword}”: ${word.definition}.`,
+				? fill(COPY.practice.builder_correct_template, { headword: word.headword, definition: word.definition })
+				: fill(COPY.practice.builder_wrong_template, { headword: word.headword, definition: word.definition }),
 		);
 	}
 
@@ -552,11 +523,10 @@ function Builder({
 					<Trophy className="size-8" aria-hidden />
 				</span>
 				<h1 className="mt-4 font-display text-3xl font-semibold">
-					Builder complete — {score}/{phrases.length}
+					{fill(COPY.practice.builder_complete_template, { score, total: phrases.length })}
 				</h1>
 				<p className="mt-2 text-muted-foreground">
-					Those particles, and the reviews they created, are now in your
-					schedule.
+					{COPY.practice.builder_complete_body}
 				</p>
 				<div className="mt-5 flex justify-center gap-3">
 					<Button
@@ -570,20 +540,15 @@ function Builder({
 							setFeedback(null);
 						}}
 					>
-						<RotateCcw aria-hidden /> New round
-					</Button>
-					<Button variant="outline" size="lg" onClick={onExit}>
-						Practice hub
-					</Button>
+						<RotateCcw aria-hidden />{COPY.practice.new_round}</Button>
+					<Button variant="outline" size="lg" onClick={onExit}>{COPY.practice.practice_hub}</Button>
 				</div>
 			</div>
 		);
 	}
 	if (!word || !sentence)
 		return (
-			<div className="py-10 text-center text-muted-foreground">
-				Preparing phrases…
-			</div>
+			<div className="py-10 text-center text-muted-foreground">{COPY.practice.preparing_phrases}</div>
 		);
 	const { verb } = verbAndParticle(word.headword);
 	const [before, after] = sentence.split("___");
@@ -591,23 +556,19 @@ function Builder({
 	return (
 		<div className="mx-auto max-w-2xl py-6">
 			<div className="flex items-center justify-between">
-				<Button variant="ghost" onClick={onExit}>
-					← Practice hub
-				</Button>
+				<Button variant="ghost" onClick={onExit}>{COPY.practice.builder_hub_back}</Button>
 				<Badge>
 					Phrase {round + 1} of {phrases.length} · Score {score}
 				</Badge>
 			</div>
 			<div className="mt-4 rounded-[1.75rem] border border-border bg-card p-6 shadow-[var(--shadow-soft)]">
-				<p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-					Drag a particle onto the verb — or tap a chip, then tap the slot
-				</p>
+				<p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{COPY.practice.drag_instruction}</p>
 				<p className="mt-4 font-display text-2xl leading-snug">
 					{before}
 					<button
 						type="button"
 						tabIndex={0}
-						aria-label={`Drop zone. ${placed ? `Placed particle ${placed}` : "No particle placed yet"}`}
+						aria-label={fill(COPY.practice.drop_zone_template, { state: placed ? fill(COPY.practice.placed_template, { particle: placed }) : COPY.practice.no_particle })}
 						onDragOver={(e) => e.preventDefault()}
 						onDrop={(e) => {
 							e.preventDefault();
@@ -637,14 +598,13 @@ function Builder({
 					{after}
 				</p>
 				<p className="mt-2 text-sm text-muted-foreground">
-					Base verb: <strong className="text-foreground">{verb}</strong> ·
-					Meaning hint: “{word.definition}”
+					{COPY.practice.base_verb} <strong className="text-foreground">{verb}</strong> · {fill(COPY.practice.meaning_hint_template, { definition: word.definition })}
 				</p>
 				{/* biome-ignore lint/a11y/useSemanticElements: fieldset would introduce default browser styling that conflicts with design */}
 				<div
 					className="mt-5 flex flex-wrap gap-2.5"
 					role="group"
-					aria-label="Particle chips"
+					aria-label={COPY.practice.particle_chips_aria}
 				>
 					{chips.map((chip) => (
 						<button
@@ -771,9 +731,9 @@ function DailyChallenge({
 	function copyResult(text: string) {
 		navigator.clipboard
 			?.writeText(text)
-			.then(() => toast.success("Result copied — paste it anywhere to share."))
+			.then(() => toast.success(COPY.practice.copied_toast))
 			.catch(() =>
-				toast.error("Copy failed — select the result text manually."),
+				toast.error(COPY.practice.copy_failed_toast),
 			);
 	}
 
@@ -790,31 +750,25 @@ function DailyChallenge({
 	}
 
 	if (existing && !started) {
-		const text = `I scored ${existing.score}/${existing.total} on the Lexgrove Daily Challenge (${existing.date}). Can you beat it?`;
+		const text = fill(COPY.practice.share_template, { score: existing.score, total: existing.total, date: existing.date });
 		return (
 			<div className="mx-auto max-w-xl py-8">
-				<Button variant="ghost" onClick={onExit}>
-					← Practice hub
-				</Button>
+				<Button variant="ghost" onClick={onExit}>{COPY.practice.builder_hub_back}</Button>
 				<ResultCard
 					date={todayKey}
 					score={existing.score}
 					total={existing.total}
 				/>
 				<p className="mt-3 text-center text-sm text-muted-foreground">
-					Completed today. Come back tomorrow for a fresh set — everyone gets
-					the same five questions.
+					{COPY.practice.existing_done_note}
 				</p>
 				<div className="mt-4 flex flex-wrap justify-center gap-3">
 					<Button onClick={() => copyResult(text)}>
-						<Copy aria-hidden /> Copy result
-					</Button>
+						<Copy aria-hidden />{COPY.practice.copy_result}</Button>
 					<Button variant="secondary" onClick={() => shareResult(text)}>
-						<Share2 aria-hidden /> Share
-					</Button>
+						<Share2 aria-hidden />{COPY.practice.share}</Button>
 					<Button variant="outline" onClick={() => setStarted(true)}>
-						<RotateCcw aria-hidden /> Practise again (not saved)
-					</Button>
+						<RotateCcw aria-hidden />{COPY.practice.practise_again}</Button>
 				</div>
 			</div>
 		);
@@ -827,29 +781,25 @@ function DailyChallenge({
 					<CalendarCheck className="size-8" aria-hidden />
 				</span>
 				<h1 className="mt-4 font-display text-3xl font-semibold">
-					Daily Challenge — {todayKey}
+					{fill(COPY.practice.daily_heading_template, { date: todayKey })}
 				</h1>
 				<p className="mt-2 text-muted-foreground">
-					Five questions. Identical for every Lexgrove learner today, so scores
-					are honestly comparable.{" "}
+					{COPY.practice.daily_intro_before}{" "}
 					{existing
-						? "This run is practice only and will not overwrite today’s saved result."
-						: "Your result feeds your spaced-repetition schedule too."}
+						? COPY.practice.practice_only_note
+						: COPY.practice.feeds_schedule_note}
 				</p>
 				<Button size="lg" className="mt-5" onClick={() => setStarted(true)}>
-					<Play aria-hidden /> Start challenge
-				</Button>
+					<Play aria-hidden />{COPY.practice.start_challenge}</Button>
 				<div className="mt-3">
-					<Button variant="ghost" onClick={onExit}>
-						Back
-					</Button>
+					<Button variant="ghost" onClick={onExit}>{COPY.practice.back}</Button>
 				</div>
 			</div>
 		);
 	}
 
 	if (finished && savedScore !== null) {
-		const text = `I scored ${savedScore}/${questions.length} on the Lexgrove Daily Challenge (${todayKey}). Can you beat it?`;
+		const text = fill(COPY.practice.share_template, { score: savedScore, total: questions.length, date: todayKey });
 		return (
 			<div className="mx-auto max-w-xl py-8">
 				<ResultCard
@@ -859,18 +809,13 @@ function DailyChallenge({
 				/>
 				<div className="mt-4 flex flex-wrap justify-center gap-3">
 					<Button onClick={() => copyResult(text)}>
-						<Copy aria-hidden /> Copy result
-					</Button>
+						<Copy aria-hidden />{COPY.practice.copy_result}</Button>
 					<Button variant="secondary" onClick={() => shareResult(text)}>
-						<Share2 aria-hidden /> Share
-					</Button>
+						<Share2 aria-hidden />{COPY.practice.share}</Button>
 					<Button variant="outline" onClick={onExit}>
-						<Home aria-hidden /> Practice hub
-					</Button>
+						<Home aria-hidden />{COPY.practice.practice_hub}</Button>
 				</div>
-				<p className="mt-3 text-center text-sm text-muted-foreground">
-					Saved. See you tomorrow for a new set.
-				</p>
+				<p className="mt-3 text-center text-sm text-muted-foreground">{COPY.practice.saved_tomorrow}</p>
 			</div>
 		);
 	}
@@ -879,14 +824,10 @@ function DailyChallenge({
 		return (
 			<div className="mx-auto max-w-xl py-8 text-center" aria-live="polite">
 				<h1 className="font-display text-3xl font-semibold">
-					Practice run complete — {score}/{questions.length}
+					{fill(COPY.practice.practice_run_template, { score, total: questions.length })}
 				</h1>
-				<p className="mt-2 text-muted-foreground">
-					Your saved result for today stands. Tomorrow brings a new challenge.
-				</p>
-				<Button className="mt-4" onClick={onExit}>
-					Back to practice hub
-				</Button>
+				<p className="mt-2 text-muted-foreground">{COPY.practice.saved_stands}</p>
+				<Button className="mt-4" onClick={onExit}>{COPY.practice.back_to_hub}</Button>
 			</div>
 		);
 	}
@@ -938,9 +879,7 @@ function DailyChallenge({
 	return (
 		<div className="mx-auto max-w-2xl py-6">
 			<div className="flex items-center justify-between">
-				<Button variant="ghost" onClick={onExit}>
-					← Quit
-				</Button>
+				<Button variant="ghost" onClick={onExit}>{COPY.practice.quit}</Button>
 				<Badge>
 					Daily · Q{idx + 1}/5 · {todayKey}
 				</Badge>
@@ -950,7 +889,7 @@ function DailyChallenge({
 				role="progressbar"
 				aria-valuenow={(idx / 5) * 100}
 				aria-valuemax={100}
-				aria-label="Daily challenge progress"
+				aria-label={COPY.practice.daily_progress_aria}
 			>
 				<div
 					className="h-full bg-warning transition-all"
@@ -980,9 +919,7 @@ function DailyChallenge({
 						</>
 					) : (
 						<>
-							<p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-								What does this mean?
-							</p>
+							<p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{COPY.practice.meaning_prompt}</p>
 							<div className="mt-2 flex items-center gap-2">
 								<p className="font-display text-4xl font-semibold">
 									{q.word.headword}
@@ -1042,11 +979,9 @@ function ResultCard({
 		<div
 			className="grain relative overflow-hidden rounded-[1.75rem] bg-primary p-8 text-center text-primary-foreground shadow-[var(--shadow-soft)]"
 			role="img"
-			aria-label={`Daily challenge result: ${score} out of ${total} on ${date}`}
+			aria-label={fill(COPY.practice.daily_result_aria_template, { score, total, date })}
 		>
-			<p className="relative text-xs font-bold uppercase tracking-[0.2em] opacity-80">
-				Lexgrove Daily Challenge
-			</p>
+			<p className="relative text-xs font-bold uppercase tracking-[0.2em] opacity-80">{COPY.practice.result_card_title}</p>
 			<p className="relative mt-3 font-display text-6xl font-bold">
 				{score}
 				<span className="text-3xl opacity-75">/{total}</span>
@@ -1056,13 +991,13 @@ function ResultCard({
 			</div>
 			<p className="relative mt-3 text-sm opacity-90">
 				{pct >= 80
-					? "Outstanding — that is real fluency showing."
+					? COPY.practice.result_outstanding
 					: pct >= 60
-						? "Solid work. A few phrases to revisit tomorrow."
-						: "Good effort — those tricky ones are now in your review schedule."}
+						? COPY.practice.result_solid
+						: COPY.practice.result_good}
 			</p>
 			<p className="relative mt-1 text-xs opacity-70">
-				{date} · Same 5 questions for everyone today
+				{fill(COPY.practice.same_questions_template, { date })}
 			</p>
 			<div className="relative mt-4 flex justify-center gap-1" aria-hidden>
 				{Array.from({ length: total }, (_, i) => ({
