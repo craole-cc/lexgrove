@@ -1,0 +1,55 @@
+step_goal = "What is your goal?"
+step_language = "Which language do you speak at home?"
+step_level = "How would you describe your English now?"
+step_time = "How much time can you study each day?"
+complete_steps = "Please complete all steps."
+ready = "Your personal collection is ready."
+progress_template = "Onboarding progress {step} of 4"
+step_of_template = "Step {step} of 4"
+language_note = "We will show translations in this language on every word card. You can change it later in Settings."
+native_label = "Native language"
+english_only = "English only"
+english_only_text = "No translations — definitions in simple English"
+current_level = "Current level"
+take_test = "Take the 10-question placement test"
+daily_target = "Daily study target"
+minutes_suffix = " min"
+daily_note = "Short daily practice beats one long weekly session. You can change this any time."
+skip = "Skip for now"
+build = "Build my collection"
+
+[[goals]]
+title = "Pass an exam"
+text = "IELTS, TOEFL or Cambridge — academic words and exam phrasal verbs."
+
+[[goals]]
+title = "Work in English"
+text = "Meetings, emails and polite professional phrases."
+
+[[goals]]
+title = "Travel confidently"
+text = "Airports, hotels, directions and everyday small talk."
+
+[[goals]]
+title = "General fluency"
+text = "Understand films, friends and daily life naturally."
+
+[[levels]]
+title = "A1 — Beginner"
+text = "I know basic words like hello, food and numbers."
+
+[[levels]]
+title = "A2 — Elementary"
+text = "I can handle simple conversations about daily life."
+
+[[levels]]
+title = "B1 — Intermediate"
+text = "I can travel and discuss familiar topics with some ease."
+
+[[levels]]
+title = "B2 — Upper-intermediate"
+text = "I can work or study in English, with occasional searching for words."
+
+[[levels]]
+title = "C1 — Advanced"
+text = "I speak fluently and want precision, nuance and idioms."

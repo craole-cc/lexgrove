@@ -369,7 +369,45 @@ export const COPY_EN = {
 	},
 	"library": {
 		"meta_title": "Vocabulary Library — Phrasal Verbs, Words & Idioms",
-		"meta_description": "Browse 580+ English phrases by CEFR level, part of speech and topic. Audio, examples, translations in 8 languages, and one-tap study collections."
+		"meta_description": "Browse 580+ English phrases by CEFR level, part of speech and topic. Audio, examples, translations in 8 languages, and one-tap study collections.",
+		"cat_all": "All",
+		"cat_phrasal": "Phrasal verbs",
+		"cat_business": "Business English",
+		"cat_travel": "Travel",
+		"cat_academic": "Academic words",
+		"cat_idioms": "Idioms",
+		"cat_collocations": "Everyday collocations",
+		"removed_toast": "Removed from My Collection",
+		"added_toast": "Added to My Collection",
+		"known_template": "“{headword}” marked as known.",
+		"details_arrow": "Details →",
+		"details": "Details",
+		"page_title": "Vocabulary library",
+		"page_subtitle": "Phrasal verbs, core words and idioms from A1 to C1 — with audio, examples and translations. Search instantly, filter by level, then add words to your personal collection.",
+		"signin_save": "Sign in to save words",
+		"collections_heading": "Collections",
+		"study_collection": "Study this collection",
+		"show_all_words": "Show all words",
+		"search_placeholder": "Search words or meanings… e.g. postpone, put off",
+		"search_aria": "Search words",
+		"filters_button": "Filters",
+		"view_mode_aria": "View mode",
+		"grid_aria": "Grid view",
+		"list_aria": "List view",
+		"categories_aria": "Categories",
+		"cefr_label": "CEFR level",
+		"all_levels": "All levels",
+		"pos_label": "Part of speech",
+		"all_pos": "All parts of speech",
+		"topic_label": "Topic",
+		"all_topics": "All topics",
+		"empty_title": "No words match those filters",
+		"empty_body": "Try a shorter search, or clear the filters to see the full library again. Your perfect word is in here somewhere.",
+		"empty_action": "Clear all filters",
+		"translation_template": " · {lang}: {text}",
+		"settings_link": "Settings",
+		"trans_before_template": "Translations shown in {lang}. Change your language in",
+		"trans_after": "— we cover Spanish, Portuguese, French, German, Arabic, Chinese, Japanese and Russian for core vocabulary."
 	},
 	"loading_page": {
 		"sr_text": "Loading Lexgrove…",
@@ -378,6 +416,38 @@ export const COPY_EN = {
 	"login": {
 		"meta_title": "Sign in",
 		"meta_description": "Sign in to Lexgrove with a magic link or Google."
+	},
+	"messages": {
+		"appName": "Lexgrove",
+		"tagline": "Grow your words.",
+		"nav": {
+			"library": "Library",
+			"dashboard": "Dashboard",
+			"study": "Study",
+			"practice": "Practice",
+			"progress": "Progress",
+			"settings": "Settings",
+			"ai": "AI Coach",
+			"admin": "Admin"
+		},
+		"study": {
+			"again": "Again",
+			"hard": "Hard",
+			"good": "Good",
+			"easy": "Easy",
+			"reveal": "Reveal answer",
+			"next": "Next"
+		},
+		"common": {
+			"signIn": "Sign in",
+			"signUp": "Create account",
+			"signOut": "Sign out",
+			"continue": "Continue",
+			"cancel": "Cancel",
+			"save": "Save changes",
+			"delete": "Delete",
+			"loading": "Loading…"
+		}
 	},
 	"nav": {
 		"logo_aria": "Lexgrove home",
@@ -449,6 +519,200 @@ export const COPY_EN = {
 			"come up with",
 			"put off"
 		]
+	},
+	"onboarding": {
+		"step_goal": "What is your goal?",
+		"step_language": "Which language do you speak at home?",
+		"step_level": "How would you describe your English now?",
+		"step_time": "How much time can you study each day?",
+		"complete_steps": "Please complete all steps.",
+		"ready": "Your personal collection is ready.",
+		"progress_template": "Onboarding progress {step} of 4",
+		"step_of_template": "Step {step} of 4",
+		"language_note": "We will show translations in this language on every word card. You can change it later in Settings.",
+		"native_label": "Native language",
+		"english_only": "English only",
+		"english_only_text": "No translations — definitions in simple English",
+		"current_level": "Current level",
+		"take_test": "Take the 10-question placement test",
+		"daily_target": "Daily study target",
+		"minutes_suffix": " min",
+		"daily_note": "Short daily practice beats one long weekly session. You can change this any time.",
+		"skip": "Skip for now",
+		"build": "Build my collection",
+		"goals": [
+			{
+				"title": "Pass an exam",
+				"text": "IELTS, TOEFL or Cambridge — academic words and exam phrasal verbs."
+			},
+			{
+				"title": "Work in English",
+				"text": "Meetings, emails and polite professional phrases."
+			},
+			{
+				"title": "Travel confidently",
+				"text": "Airports, hotels, directions and everyday small talk."
+			},
+			{
+				"title": "General fluency",
+				"text": "Understand films, friends and daily life naturally."
+			}
+		],
+		"levels": [
+			{
+				"title": "A1 — Beginner",
+				"text": "I know basic words like hello, food and numbers."
+			},
+			{
+				"title": "A2 — Elementary",
+				"text": "I can handle simple conversations about daily life."
+			},
+			{
+				"title": "B1 — Intermediate",
+				"text": "I can travel and discuss familiar topics with some ease."
+			},
+			{
+				"title": "B2 — Upper-intermediate",
+				"text": "I can work or study in English, with occasional searching for words."
+			},
+			{
+				"title": "C1 — Advanced",
+				"text": "I speak fluently and want precision, nuance and idioms."
+			}
+		]
+	},
+	"placement_page": {
+		"answer_first": "Please answer every question first.",
+		"saved_template": "Level saved: {level}. Your collection has been adjusted.",
+		"answered_template": "{done} of 10 answered",
+		"question_template": "Question {n}",
+		"heading": "Placement test",
+		"intro": "10 questions from A1 to C1 — about two minutes. Answer honestly; guessing high only makes your collection too hard. There are no penalties here.",
+		"result_heading": "Your estimated level",
+		"retake": "Retake test",
+		"see_level": "See my level",
+		"choose_myself": "I’d rather choose my level myself"
+	},
+	"placement_test": {
+		"questions": [
+			{
+				"skill": "Grammar",
+				"prompt": "She ___ to school by bus every day.",
+				"options": [
+					"go",
+					"goes",
+					"going",
+					"gone"
+				],
+				"explanation": "With “she” in the present simple, we add -s: she goes. This pattern is A1 grammar."
+			},
+			{
+				"skill": "Vocabulary",
+				"prompt": "What does “tired” mean?",
+				"options": [
+					"hungry",
+					"needing rest",
+					"angry",
+					"ready"
+				],
+				"explanation": "“Tired” means you need sleep or rest. Everyday adjectives like this are A1 core vocabulary."
+			},
+			{
+				"skill": "Grammar",
+				"prompt": "I have lived here ___ 2020.",
+				"options": [
+					"for",
+					"since",
+					"from",
+					"at"
+				],
+				"explanation": "We use “since + a starting point in time” (since 2020) with the present perfect. “For” is used with a duration (for five years)."
+			},
+			{
+				"skill": "Phrasal verbs",
+				"prompt": "Please put ___ your coat, it is cold outside.",
+				"options": [
+					"off",
+					"up",
+					"on",
+					"down"
+				],
+				"explanation": "“Put on” means to dress yourself in clothes. It is separable: put your coat on / put it on."
+			},
+			{
+				"skill": "Grammar",
+				"prompt": "If it rains tomorrow, we ___ at home.",
+				"options": [
+					"would stay",
+					"stay yesterday",
+					"will stay",
+					"stayed"
+				],
+				"explanation": "Real future condition: If + present simple, will + verb. First conditional is core B1."
+			},
+			{
+				"skill": "Vocabulary",
+				"prompt": "Which word is closest in meaning to “difficult to understand”? (vocabulary)",
+				"options": [
+					"simple",
+					"ancient",
+					"brief",
+					"complex"
+				],
+				"explanation": "“Complex” means made of many parts and hard to understand fully — common B2 word, taught from B1."
+			},
+			{
+				"skill": "Grammar",
+				"prompt": "The report ___ by the team yesterday.",
+				"options": [
+					"wrote",
+					"was written",
+					"has writing",
+					"writing"
+				],
+				"explanation": "The report receives the action, so we need the passive: was written. Passive forms are a B2 milestone."
+			},
+			{
+				"skill": "Phrasal verbs",
+				"prompt": "We had to put ___ the meeting until Friday.",
+				"options": [
+					"off",
+					"on",
+					"up with",
+					"down"
+				],
+				"explanation": "“Put off” means to postpone. Note the pronoun rule: put it off, not put off it."
+			},
+			{
+				"skill": "Linking words",
+				"prompt": "___ the rain, the outdoor concert continued.",
+				"options": [
+					"Although",
+					"Despite",
+					"Because",
+					"Unless"
+				],
+				"explanation": "“Despite” is followed by a noun phrase (despite the rain). “Although” needs a clause. This contrast is typical C1 writing."
+			},
+			{
+				"skill": "Vocabulary",
+				"prompt": "His argument was not ___: he kept changing his position.",
+				"options": [
+					"consistent",
+					"accurate in time",
+					"essential",
+					"adequate"
+				],
+				"explanation": "“Consistent” means always behaving in the same way without contradiction — advanced academic vocabulary."
+			}
+		],
+		"level_info": {
+			"A1": "Beginner: you can handle everyday expressions and very simple sentences, introduce yourself, and ask basic questions.",
+			"A2": "Elementary: you can manage simple, routine tasks and communicate about familiar topics like family, shopping and local geography.",
+			"B1": "Intermediate: you can deal with most travel situations, describe experiences and opinions, and understand the main points of clear speech.",
+			"B2": "Upper-intermediate: you can interact fluently with native speakers, argue a viewpoint, and understand complex text on concrete and abstract topics.",
+			"C1": "Advanced: you can express ideas fluently without searching for words, use language flexibly for social and professional purposes, and produce well-structured detailed text."
+		}
 	},
 	"practice": {
 		"meta_title": "Practice Games",
@@ -650,6 +914,18 @@ export const COPY_EN = {
 				"body": "Questions about these terms: use the contact page and choose “Other”."
 			}
 		]
+	},
+	"validation": {
+		"name_required": "Please enter your name",
+		"email_required": "Please enter a valid email address",
+		"message_required": "Please write at least 10 characters",
+		"headword_required": "Headword is required",
+		"definition_required": "Definition is required",
+		"time_format": "Use HH:mm",
+		"csv_headword": "Missing headword",
+		"csv_definition": "Missing definition",
+		"csv_cefr": "CEFR must be A1–C1",
+		"csv_example": "Example too short"
 	},
 	"word_detail": {
 		"not_found": "Word not found",

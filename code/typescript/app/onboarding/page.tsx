@@ -20,60 +20,61 @@ import { LANGUAGES } from "@/typescript/generated/content";
 import { useStore } from "@/typescript/lib/store";
 import type { Cefr } from "@/typescript/generated/content/types";
 import { cn } from "@/typescript/lib/utils";
+import { COPY, fill } from "@/typescript/lib/content/copy";
 import { onboardingSchema } from "@/typescript/lib/validation";
 
 const GOALS = [
 	{
 		id: "exam",
 		icon: GraduationCap,
-		title: "Pass an exam",
-		text: "IELTS, TOEFL or Cambridge — academic words and exam phrasal verbs.",
+		title: COPY.onboarding.goals[0].title,
+		text: COPY.onboarding.goals[0].text,
 	},
 	{
 		id: "work",
 		icon: Briefcase,
-		title: "Work in English",
-		text: "Meetings, emails and polite professional phrases.",
+		title: COPY.onboarding.goals[1].title,
+		text: COPY.onboarding.goals[1].text,
 	},
 	{
 		id: "travel",
 		icon: Plane,
-		title: "Travel confidently",
-		text: "Airports, hotels, directions and everyday small talk.",
+		title: COPY.onboarding.goals[2].title,
+		text: COPY.onboarding.goals[2].text,
 	},
 	{
 		id: "general",
 		icon: User,
-		title: "General fluency",
-		text: "Understand films, friends and daily life naturally.",
+		title: COPY.onboarding.goals[3].title,
+		text: COPY.onboarding.goals[3].text,
 	},
 ] as const;
 
 const LEVELS: { id: Cefr; title: string; text: string }[] = [
 	{
 		id: "A1",
-		title: "A1 — Beginner",
-		text: "I know basic words like hello, food and numbers.",
+		title: COPY.onboarding.levels[0].title,
+		text: COPY.onboarding.levels[0].text,
 	},
 	{
 		id: "A2",
-		title: "A2 — Elementary",
-		text: "I can handle simple conversations about daily life.",
+		title: COPY.onboarding.levels[1].title,
+		text: COPY.onboarding.levels[1].text,
 	},
 	{
 		id: "B1",
-		title: "B1 — Intermediate",
-		text: "I can travel and discuss familiar topics with some ease.",
+		title: COPY.onboarding.levels[2].title,
+		text: COPY.onboarding.levels[2].text,
 	},
 	{
 		id: "B2",
-		title: "B2 — Upper-intermediate",
-		text: "I can work or study in English, with occasional searching for words.",
+		title: COPY.onboarding.levels[3].title,
+		text: COPY.onboarding.levels[3].text,
 	},
 	{
 		id: "C1",
-		title: "C1 — Advanced",
-		text: "I speak fluently and want precision, nuance and idioms.",
+		title: COPY.onboarding.levels[4].title,
+		text: COPY.onboarding.levels[4].text,
 	},
 ];
 
@@ -126,10 +127,10 @@ function OnboardingInner() {
 	const [error, setError] = useState("");
 
 	const titles = [
-		"What is your goal?",
-		"Which language do you speak at home?",
-		"How would you describe your English now?",
-		"How much time can you study each day?",
+		COPY.onboarding.step_goal,
+		COPY.onboarding.step_language,
+		COPY.onboarding.step_level,
+		COPY.onboarding.step_time,
 	];
 	const canContinue = step !== 0 || !!goal;
 
@@ -146,7 +147,7 @@ function OnboardingInner() {
 			dailyMinutes,
 		});
 		if (!parsed.success) {
-			setError(parsed.error.issues[0]?.message ?? "Please complete all steps.");
+			setError(parsed.error.issues[0]?.message ?? COPY.onboarding.complete_steps);
 			return;
 		}
 		updateProfile({
@@ -156,17 +157,17 @@ function OnboardingInner() {
 			dailyMinutes,
 			onboarded: true,
 		});
-		toast.success("Your personal collection is ready.");
+		toast.success(COPY.onboarding.ready);
 		router.push("/dashboard");
 	}
 
 	return (
 		<main className="mx-auto max-w-2xl px-4 py-10">
-			<p className="text-sm font-semibold text-primary">Step {step + 1} of 4</p>
+			<p className="text-sm font-semibold text-primary">{fill(COPY.onboarding.step_of_template, { step: step + 1 })}</p>
 			<Progress
 				value={((step + 1) / 4) * 100}
 				className="mt-2"
-				aria-label={`Onboarding progress ${step + 1} of 4`}
+				aria-label={fill(COPY.onboarding.progress_template, { step: step + 1 })}
 			/>
 			<h1 className="mt-6 font-display text-3xl font-semibold sm:text-4xl">
 				{titles[step]}
@@ -206,13 +207,12 @@ function OnboardingInner() {
 				{step === 1 ? (
 					<div>
 						<p className="text-sm text-muted-foreground">
-							We will show translations in this language on every word card. You
-							can change it later in Settings.
+							{COPY.onboarding.language_note}
 						</p>
 						<div
 							className="mt-4 grid gap-3 sm:grid-cols-2"
 							role="radiogroup"
-							aria-label="Native language"
+							aria-label={COPY.onboarding.native_label}
 						>
 							{LANGUAGES.map((l) => (
 								<OptionCard
@@ -236,10 +236,8 @@ function OnboardingInner() {
 									aria-hidden
 								/>
 								<span>
-									<span className="block font-medium">English only</span>
-									<span className="text-sm text-muted-foreground">
-										No translations — definitions in simple English
-									</span>
+									<span className="block font-medium">{COPY.onboarding.english_only}</span>
+									<span className="text-sm text-muted-foreground">{COPY.onboarding.english_only_text}</span>
 								</span>
 							</OptionCard>
 						</div>
@@ -250,7 +248,7 @@ function OnboardingInner() {
 					<div
 						className="space-y-3"
 						role="radiogroup"
-						aria-label="Current level"
+						aria-label={COPY.onboarding.current_level}
 					>
 						{LEVELS.map((l) => (
 							<OptionCard
@@ -275,9 +273,7 @@ function OnboardingInner() {
 								type="button"
 								className="font-semibold text-primary underline"
 								onClick={() => router.push("/placement")}
-							>
-								Take the 10-question placement test
-							</button>{" "}
+							>{COPY.onboarding.take_test}</button>{" "}
 							— it takes about two minutes and explains your result.
 						</p>
 					</div>
@@ -288,7 +284,7 @@ function OnboardingInner() {
 						<div
 							className="grid gap-3 sm:grid-cols-3"
 							role="radiogroup"
-							aria-label="Daily study target"
+							aria-label={COPY.onboarding.daily_target}
 						>
 							{([5, 10, 20] as const).map((m) => (
 								<button
@@ -306,7 +302,7 @@ function OnboardingInner() {
 									<Target className="mx-auto size-6 text-primary" aria-hidden />
 									<span className="mt-2 block font-display text-3xl font-bold">
 										{m}
-										<span className="text-base font-normal"> min</span>
+										<span className="text-base font-normal">{COPY.onboarding.minutes_suffix}</span>
 									</span>
 									<span className="mt-1 block text-xs text-muted-foreground">
 										{m === 5
@@ -319,8 +315,7 @@ function OnboardingInner() {
 							))}
 						</div>
 						<p className="mt-4 text-sm text-muted-foreground">
-							Short daily practice beats one long weekly session. You can change
-							this any time.
+							{COPY.onboarding.daily_note}
 						</p>
 					</div>
 				) : null}
@@ -334,10 +329,10 @@ function OnboardingInner() {
 					}
 				>
 					<ArrowLeft aria-hidden />
-					{step > 0 ? "Back" : "Skip for now"}
+					{step > 0 ? "Back" : COPY.onboarding.skip}
 				</Button>
 				<Button onClick={next} disabled={!canContinue}>
-					{step === 3 ? "Build my collection" : "Continue"}{" "}
+					{step === 3 ? COPY.onboarding.build : "Continue"}{" "}
 					<ArrowRight aria-hidden />
 				</Button>
 			</div>

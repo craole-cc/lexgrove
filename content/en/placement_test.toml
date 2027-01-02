@@ -1,0 +1,66 @@
+[[questions]]
+skill = "Grammar"
+prompt = "She ___ to school by bus every day."
+options = ["go", "goes", "going", "gone"]
+explanation = "With “she” in the present simple, we add -s: she goes. This pattern is A1 grammar."
+
+[[questions]]
+skill = "Vocabulary"
+prompt = "What does “tired” mean?"
+options = ["hungry", "needing rest", "angry", "ready"]
+explanation = "“Tired” means you need sleep or rest. Everyday adjectives like this are A1 core vocabulary."
+
+[[questions]]
+skill = "Grammar"
+prompt = "I have lived here ___ 2020."
+options = ["for", "since", "from", "at"]
+explanation = "We use “since + a starting point in time” (since 2020) with the present perfect. “For” is used with a duration (for five years)."
+
+[[questions]]
+skill = "Phrasal verbs"
+prompt = "Please put ___ your coat, it is cold outside."
+options = ["off", "up", "on", "down"]
+explanation = "“Put on” means to dress yourself in clothes. It is separable: put your coat on / put it on."
+
+[[questions]]
+skill = "Grammar"
+prompt = "If it rains tomorrow, we ___ at home."
+options = ["would stay", "stay yesterday", "will stay", "stayed"]
+explanation = "Real future condition: If + present simple, will + verb. First conditional is core B1."
+
+[[questions]]
+skill = "Vocabulary"
+prompt = "Which word is closest in meaning to “difficult to understand”? (vocabulary)"
+options = ["simple", "ancient", "brief", "complex"]
+explanation = "“Complex” means made of many parts and hard to understand fully — common B2 word, taught from B1."
+
+[[questions]]
+skill = "Grammar"
+prompt = "The report ___ by the team yesterday."
+options = ["wrote", "was written", "has writing", "writing"]
+explanation = "The report receives the action, so we need the passive: was written. Passive forms are a B2 milestone."
+
+[[questions]]
+skill = "Phrasal verbs"
+prompt = "We had to put ___ the meeting until Friday."
+options = ["off", "on", "up with", "down"]
+explanation = "“Put off” means to postpone. Note the pronoun rule: put it off, not put off it."
+
+[[questions]]
+skill = "Linking words"
+prompt = "___ the rain, the outdoor concert continued."
+options = ["Although", "Despite", "Because", "Unless"]
+explanation = "“Despite” is followed by a noun phrase (despite the rain). “Although” needs a clause. This contrast is typical C1 writing."
+
+[[questions]]
+skill = "Vocabulary"
+prompt = "His argument was not ___: he kept changing his position."
+options = ["consistent", "accurate in time", "essential", "adequate"]
+explanation = "“Consistent” means always behaving in the same way without contradiction — advanced academic vocabulary."
+
+[level_info]
+A1 = "Beginner: you can handle everyday expressions and very simple sentences, introduce yourself, and ask basic questions."
+A2 = "Elementary: you can manage simple, routine tasks and communicate about familiar topics like family, shopping and local geography."
+B1 = "Intermediate: you can deal with most travel situations, describe experiences and opinions, and understand the main points of clear speech."
+B2 = "Upper-intermediate: you can interact fluently with native speakers, argue a viewpoint, and understand complex text on concrete and abstract topics."
+C1 = "Advanced: you can express ideas fluently without searching for words, use language flexibly for social and professional purposes, and produce well-structured detailed text."
