@@ -1,5 +1,5 @@
 /**
- * Site copy accessors. The wording itself lives in content/<locale>/*.toml
+ * Site copy accessors. The wording itself lives in content/site/<locale>/<group>/*.toml
  * and is generated into generated/content/copy.ts by the content
  * generator; this hand-written module re-exports it and provides the
  * {placeholder} interpolation used by templated strings, so components

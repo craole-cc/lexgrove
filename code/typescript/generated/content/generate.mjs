@@ -12,7 +12,7 @@
  *   code/typescript/generated/content/types.ts       (types derived from the schemas;
  *                                         LanguageCode from the registry)
  *   code/typescript/generated/content/collections.ts (COLLECTIONS, membership assembled)
- *   code/typescript/generated/content/copy.ts          (COPY from content/<locale>/*.toml)
+ *   code/typescript/generated/content/copy.ts          (COPY from content/site/<locale>/<group>/*.toml)
  *   code/typescript/generated/database/generated-seed.sql                             (catalogue data for Postgres;
  *                                                  applied by code/typescript/generated/database/apply-seed.mjs)
  *   code/typescript/generated/content/index.ts       (loader: merges per-language maps
@@ -573,7 +573,7 @@ const seedSql = buildSeedSql();
 const seedPath = path.join(here, "..", "database", "generated-seed.sql");
 
 
-// ---- Copy: content/<locale>/*.toml (site wording) ---------------------------
+// ---- Copy: content/site/<locale>/<group>/*.toml (site wording) -------------
 
 const COPY_KEY = /^[A-Za-z][A-Za-z0-9_]*$/;
 
@@ -610,31 +610,59 @@ function copyKeyPaths(value, prefix, out) {
 	return out;
 }
 
-const copyLocales = existsSync(contentDir)
-	? readdirSync(contentDir, { withFileTypes: true })
+// Copy stems are the TOML file names, whatever group folder
+// (content/site/<locale>/<group>/) they live in; a stem may appear
+// only once per locale — duplicates fail the build.
+const copySiteDir = path.join(contentDir, "site");
+const copyLocales = existsSync(copySiteDir)
+	? readdirSync(copySiteDir, { withFileTypes: true })
 			.filter((e) => e.isDirectory() && /^[a-z]{2}$/.test(e.name))
 			.map((e) => e.name)
 			.sort()
 	: [];
+
+function collectCopyFiles(dir, rel) {
+	const found = [];
+	const entries = readdirSync(dir, { withFileTypes: true }).sort((a, b) =>
+		a.name < b.name ? -1 : a.name > b.name ? 1 : 0,
+	);
+	for (const entry of entries) {
+		const entryRel = `${rel}/${entry.name}`;
+		if (entry.isDirectory()) {
+			found.push(...collectCopyFiles(path.join(dir, entry.name), entryRel));
+		} else if (entry.isFile() && entry.name.endsWith(".toml")) {
+			found.push({ rel: entryRel, full: path.join(dir, entry.name) });
+		}
+	}
+	return found;
+}
+
 const copyByLocale = {};
 for (const locale of copyLocales) {
-	const dir = path.join(contentDir, locale);
+	const dir = path.join(copySiteDir, locale);
 	const copy = {};
-	const files = readdirSync(dir).filter((f) => f.endsWith(".toml")).sort();
-	for (const file of files) {
-		const stem = file.slice(0, -".toml".length);
-		const rel = `${locale}/${file}`;
+	const seen = new Map();
+	const files = collectCopyFiles(dir, `site/${locale}`)
+		.map((f) => ({ ...f, stem: path.basename(f.rel, ".toml") }))
+		.sort((a, b) =>
+			a.stem < b.stem ? -1 : a.stem > b.stem ? 1 : a.rel < b.rel ? -1 : a.rel > b.rel ? 1 : 0,
+		);
+	for (const { rel, full, stem } of files) {
 		if (!COPY_KEY.test(stem)) {
 			fail(rel, `copy file stem "${stem}" is not a valid identifier`);
 			continue;
 		}
-		if (stem in copy) {
-			fail(rel, `duplicate copy section "${stem}"`);
+		if (seen.has(stem)) {
+			fail(
+				rel,
+				`duplicate copy section "${stem}" (already defined in ${seen.get(stem)})`,
+			);
 			continue;
 		}
+		seen.set(stem, rel);
 		let doc;
 		try {
-			doc = parse(readFileSync(path.join(dir, file), "utf8"));
+			doc = parse(readFileSync(full, "utf8"));
 		} catch (e) {
 			fail(rel, `cannot read/parse (${e.message})`);
 			continue;
@@ -651,10 +679,10 @@ if (copyDefaultLocale) {
 		if (locale === copyDefaultLocale) continue;
 		const got = copyKeyPaths(copyByLocale[locale], "", new Set());
 		for (const k of wanted) {
-			if (!got.has(k)) fail(`content/${locale}`, `missing copy key "${k}" (present in ${copyDefaultLocale})`);
+			if (!got.has(k)) fail(`content/site/${locale}`, `missing copy key "${k}" (present in ${copyDefaultLocale})`);
 		}
 		for (const k of got) {
-			if (!wanted.has(k)) fail(`content/${locale}`, `extra copy key "${k}" (not in ${copyDefaultLocale})`);
+			if (!wanted.has(k)) fail(`content/site/${locale}`, `extra copy key "${k}" (not in ${copyDefaultLocale})`);
 		}
 	}
 }
