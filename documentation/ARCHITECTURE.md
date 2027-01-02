@@ -9,7 +9,7 @@ same authored content and database contract, while owning their own code and gen
 ```text
 assets/                         Authored content, style tokens and fonts
 database/schema.sql             Shared PostgreSQL schema
-.config/mod.toml           Master config: identity + sources (modular config in .config/)
+.config/main.toml           Master config: identity + sources (modular config in .config/)
 documentation/                  Project guides and implementation documentation
 src/next/                       Next.js app, tests and JavaScript package
   app/                          App Router pages and API routes

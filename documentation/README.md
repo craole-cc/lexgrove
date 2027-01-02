@@ -13,7 +13,7 @@ next.dep
 next.dev
 ```
 
-The development URL comes from `toolchain.next.development` in `.config/mod.toml`. Run `.menu` inside the shell to list
+The development URL comes from `toolchain.next.development` in `.config/main.toml`. Run `.menu` inside the shell to list
 available commands. Direnv users can allow `.envrc` instead of entering the shell manually.
 
 Demo mode works without credentials. For hosted services or live AI, copy `.env.example` to `.env`, uncomment the values

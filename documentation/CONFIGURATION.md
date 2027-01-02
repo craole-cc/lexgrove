@@ -21,7 +21,7 @@ build-time loaders.
 ## Master File (Bootstrap Anchor)
 
 Every toolchain first locates the master file by walking up from its working directory to the first ancestor whose
-`.config/` folder holds an entry file (by the precedence in Entry Files below; `mod.toml` in this repository). That
+`.config/` folder holds an entry file (by the precedence in Entry Files below; `main.toml` in this repository). That
 fixed folder, the entry names, the schema keys below, and the template variables are the only hardcoding in the whole
 design — everything else is data.
 
@@ -76,8 +76,9 @@ arrays replace wholesale.
 
 ### Entry files
 
-Any configuration folder may carry an entry file, selected by name with the precedence `_.toml` > `mod.toml` >
-`index.toml` > `default.toml`; the first one present is the folder's entry and the rest are not entries. The entry file:
+Any configuration folder may carry an entry file, selected by name with the precedence `main.toml` > `_.toml` >
+`mod.toml` > `index.toml` > `default.toml`; the first one present is the folder's entry and the rest are not entries.
+The entry file:
 
 - merges at the folder's own key path (never at a stem key), holding the folder's own scalars — this replaces the former
   sibling pattern where `.config/toolchain/next.toml` merged at `toolchain.next`; the file now lives at
@@ -116,12 +117,12 @@ package builds see committed layers only.
 
 ## Implementation Status
 
-- `.config/mod.toml` holds the `[application]` identity and the default `sources` list; the former root `config.toml` is
-  split into keys-as-folders files under `.config/` and deleted.
+- `.config/main.toml` holds the `[application]` identity and the default `sources` list; the former root `config.toml`
+  is split into keys-as-folders files under `.config/` and deleted.
 - Per-directory entry files are implemented in all three resolvers: each folder's first entry file by precedence
-  (`_.toml` > `mod.toml` > `index.toml` > `default.toml`) merges at the folder's key path and may declare its own
-  `sources`; the former sibling `<key>.toml` files now live inside their folders as `mod.toml`. The JS resolver unit
-  tests cover precedence, stem fallback for losing entry names, and per-folder `sources` inclusion and order.
+  (`main.toml` > `_.toml` > `mod.toml` > `index.toml` > `default.toml`) merges at the folder's key path and may declare
+  its own `sources`; the former sibling `<key>.toml` files now live inside their folders as `mod.toml`. The JS resolver
+  unit tests cover precedence, stem fallback for losing entry names, and per-folder `sources` inclusion and order.
 - All three resolvers (Nix `src/nix/config/resolve.nix`, Rust `configuration/build.rs`, JS
   `src/next/scripts/resolve-config.mjs`) implement the same expansion, key-path wrapping and deep merge. Equivalence
   with the old single file is covered by the Rust generated-values test (merged snapshot) and the JS resolver unit

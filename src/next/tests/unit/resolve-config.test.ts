@@ -24,6 +24,7 @@ write("config.local.toml", '[shared]\nvalue = "local"\n');
 write(".config/app.toml", 'name = "folder"\n');
 write(".config/app/extra.toml", "deep = true\n");
 write(".config/shared.toml", 'value = "folder"\nfolder_only = "yes"\n');
+write(".config/tool/main.toml", 'level = "main"\nmain_only = true\n');
 write(".config/tool/_.toml", 'level = "underscore"\nown = true\n');
 write(".config/tool/mod.toml", 'level = "mod"\n');
 write(
@@ -69,10 +70,13 @@ describe("loadProjectConfig", () => {
 
 	it("honours per-directory entry files and their sources", () => {
 		const { config, layers } = loadProjectConfig(startDir);
-		// _.toml outranks mod.toml as tool's entry; the losing mod.toml is an
-		// ordinary stem layer at tool.mod.
-		expect(config.tool.level).toBe("underscore");
-		expect(config.tool.own).toBe(true);
+		// main.toml outranks _.toml as tool's entry; the losing entry-named
+		// files are ordinary stem layers (tool.mod, tool._).
+		expect(config.tool.level).toBe("main");
+		expect(config.tool.main_only).toBe(true);
+		expect(config.tool.own).toBeUndefined();
+		expect(config.tool._.level).toBe("underscore");
+		expect(config.tool._.own).toBe(true);
 		expect(config.tool.mod.level).toBe("mod");
 		// sub's entry sources (highest first: b above a) govern inclusion and
 		// order: c.toml is excluded and the directive itself is not merged.
@@ -83,6 +87,7 @@ describe("loadProjectConfig", () => {
 		expect(config.tool.sub.sources).toBeUndefined();
 		// index.toml is an acceptable entry name too.
 		expect(config.idx.k).toBe("index");
+		expect(layers).toContain(path.join(configDir, "tool", "main.toml"));
 		expect(layers).toContain(path.join(configDir, "tool", "_.toml"));
 		expect(layers).not.toContain(path.join(configDir, "tool", "sub", "c.toml"));
 	});

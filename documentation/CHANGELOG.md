@@ -16,6 +16,9 @@ earlier release history has not been reconstructed.
 - Added per-directory configuration entry files (`_.toml`, `mod.toml`, `index.toml`, `default.toml` by precedence): a
   folder's entry holds its own values at the folder's key path and may declare its own `sources` list, honoured by the
   Nix, Rust and Next.js loaders; the eleven sibling `<key>.toml` files moved inside their folders as `mod.toml`.
+- Added `main.toml` as the highest-precedence configuration entry name and renamed the master file to
+  `.config/main.toml`; all five entry names (`main.toml`, `_.toml`, `mod.toml`, `index.toml`, `default.toml`) are
+  recognised in every config folder by the Nix, Rust and Next.js loaders.
 
 ### Changed
 

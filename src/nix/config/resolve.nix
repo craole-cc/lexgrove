@@ -7,7 +7,7 @@
   # Per-directory entry-point filenames, highest precedence first. The first
   # one present in a folder is that folder's entry: it merges at the folder's
   # key path. Other entry-named files are ordinary stem layers.
-  entryNames = ["_.toml" "mod.toml" "index.toml" "default.toml"];
+  entryNames = ["main.toml" "_.toml" "mod.toml" "index.toml" "default.toml"];
 
   parseFile = path: let
     format = extensionOf path;

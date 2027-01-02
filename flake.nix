@@ -33,7 +33,9 @@
         (import ./src/nix {
           inherit self system;
           configFile =
-            if builtins.pathExists ./.config/_.toml
+            if builtins.pathExists ./.config/main.toml
+            then ./.config/main.toml
+            else if builtins.pathExists ./.config/_.toml
             then ./.config/_.toml
             else if builtins.pathExists ./.config/mod.toml
             then ./.config/mod.toml

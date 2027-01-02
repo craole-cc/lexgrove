@@ -6,7 +6,9 @@
   lib ? pkgs.lib or (import <nixpkgs/lib>),
   root ? self.outPath or ../../.,
   configFile ?
-    if builtins.pathExists (root + "/.config/_.toml")
+    if builtins.pathExists (root + "/.config/main.toml")
+    then root + "/.config/main.toml"
+    else if builtins.pathExists (root + "/.config/_.toml")
     then root + "/.config/_.toml"
     else if builtins.pathExists (root + "/.config/mod.toml")
     then root + "/.config/mod.toml"

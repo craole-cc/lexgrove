@@ -103,7 +103,7 @@ fn lookup<'a>(config: &'a Value, keys: &[&str]) -> &'a Value {
 /// Per-directory entry-point filenames, highest precedence first. The first
 /// one present in a folder is that folder's entry: it merges at the folder's
 /// key path. Other entry-named files are ordinary stem layers.
-const ENTRY_NAMES: [&str; 4] = ["_.toml", "mod.toml", "index.toml", "default.toml"];
+const ENTRY_NAMES: [&str; 5] = ["main.toml", "_.toml", "mod.toml", "index.toml", "default.toml"];
 
 fn resolve_layers(root: &Path) -> (Value, Vec<PathBuf>) {
   let config_dir = root.join(".config");
@@ -113,7 +113,7 @@ fn resolve_layers(root: &Path) -> (Value, Vec<PathBuf>) {
     .find(|path| path.is_file())
     .unwrap_or_else(|| {
       panic!(
-        "no configuration entry file (_.toml, mod.toml, index.toml, default.toml) in {}",
+        "no configuration entry file (main.toml, _.toml, mod.toml, index.toml, default.toml) in {}",
         config_dir.display()
       )
     });
