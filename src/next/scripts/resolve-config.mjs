@@ -6,7 +6,7 @@ import { parse as parseToml } from "smol-toml";
  * Layered project configuration resolution (see documentation/CONFIGURATION.md).
  *
  * The master file is the `.config` folder's entry file, found by walking up
- * from `startDir` (entry names by precedence: `_.toml`, `mod.toml`,
+ * from `startDir` (entry names by precedence: `main.toml`, `_.toml`, `mod.toml`,
  * `index.toml`, `default.toml`). It seeds the merged result and lists
  * `config.sources` highest-priority first, PATH-like. File entries merge at
  * the root; folder entries expand recursively. Within any folder, the entry
@@ -25,7 +25,7 @@ const SUPPORTED_EXTENSIONS = new Set([".toml", ".jsonc", ".json"]);
 // Per-directory entry-point filenames, highest precedence first. The
 // first one present in a folder is that folder's entry: it merges at
 // the folder's key path. Other entry-named files are ordinary stem layers.
-const ENTRY_NAMES = ["_.toml", "mod.toml", "index.toml", "default.toml"];
+const ENTRY_NAMES = ["main.toml", "_.toml", "mod.toml", "index.toml", "default.toml"];
 
 export function findMaster(startDir) {
 	let dir = path.resolve(startDir);
