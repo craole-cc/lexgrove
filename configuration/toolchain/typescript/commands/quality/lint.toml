@@ -1,0 +1,3 @@
+cmd = "pnpm --dir {paths.code.typescript} lint"
+help = "lint JavaScript and TypeScript"
+root = true

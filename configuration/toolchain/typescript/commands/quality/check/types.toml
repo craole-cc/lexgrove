@@ -1,0 +1,3 @@
+cmd = "pnpm --dir {paths.code.typescript} typecheck"
+help = "check TypeScript types"
+root = true

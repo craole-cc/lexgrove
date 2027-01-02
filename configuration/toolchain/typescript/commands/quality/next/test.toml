@@ -1,3 +1,0 @@
-cmd = "pnpm --dir {paths.code.typescript.next} test"
-help = "test the Next.js workspace"
-root = true

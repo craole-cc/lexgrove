@@ -1,0 +1,3 @@
+cmd = "pnpm --dir {paths.code.typescript} styles:generate"
+help = "regenerate styles"
+root = true

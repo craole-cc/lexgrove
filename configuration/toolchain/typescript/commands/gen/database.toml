@@ -1,0 +1,3 @@
+cmd = "pnpm --dir {paths.code.typescript} db:seed"
+help = "apply generated-seed.sql to Postgres"
+root = true

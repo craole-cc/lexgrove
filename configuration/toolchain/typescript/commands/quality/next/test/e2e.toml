@@ -1,3 +1,0 @@
-cmd = "pnpm --dir {paths.code.typescript.next} test:e2e"
-help = "test end-to-end with Playwright"
-root = true

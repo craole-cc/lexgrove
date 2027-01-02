@@ -61,3 +61,7 @@ earlier release history has not been reconstructed.
   `typescript.next.*`, app target `typescript.next`; settings moved to `toolchain.typescript.next`, commands to
   `toolchain.typescript.commands.*.next.*`), and added the `code/dart/` placeholder (`flutter/` for the future Flutter
   app). Layout-only: app code, generated outputs and behaviour are unchanged apart from paths.
+- Flattened `code/typescript/next/` to `code/typescript/` and dropped the `next` framework nesting from the toolchain:
+  settings and commands now live directly under `typescript` (aliases `typescript.dev`, `typescript.test`,
+  `typescript.check.types`, ...; `paths.code.typescript` datum; stage target `typescript`, with
+  `--typescript-next`/`--next` and the `typescript.next` app name kept as legacy aliases).

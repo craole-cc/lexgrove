@@ -37,10 +37,7 @@ fn main() {
       "AI_LIMIT_PERIOD",
       &["application", "features", "ai-tutor", "limit", "period"],
     ),
-    (
-      "DEFAULT_NEXT_HOST",
-      &["toolchain", "typescript", "next", "development", "host"],
-    ),
+    ("DEFAULT_NEXT_HOST", &["toolchain", "typescript", "development", "host"]),
     ("DEFAULT_RUST_HOST", &["toolchain", "rust", "development", "host"]),
   ] {
     let value = lookup(&config, keys)
@@ -67,7 +64,7 @@ fn main() {
     ),
     (
       "DEFAULT_NEXT_PORT",
-      &["toolchain", "typescript", "next", "development", "port"],
+      &["toolchain", "typescript", "development", "port"],
       "u16",
     ),
     (
@@ -285,7 +282,7 @@ fn supported_layer(path: &Path) -> bool {
   )
 }
 
-/// Wrap a layer value at its key path: `["toolchain", "typescript", "next"]` + value ->
+/// Wrap a layer value at its key path: `["toolchain", "typescript"]` + value ->
 /// `{toolchain = {next = value}}`.
 fn wrap_parts(parts: &[String], value: Value) -> Value {
   let mut wrapped = value;

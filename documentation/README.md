@@ -9,12 +9,12 @@ From the repository root, enter the Nix development shell and install the app's 
 
 ```bash
 nix develop
-typescript.next.dep
-typescript.next.dev
+typescript.dep
+typescript.dev
 ```
 
-The development URL comes from `toolchain.typescript.next.development` in `configuration/main.toml`. Run `.menu` inside
-the shell to list available commands. Direnv users can allow `.envrc` instead of entering the shell manually.
+The development URL comes from `toolchain.typescript.development` in `configuration/main.toml`. Run `.menu` inside the
+shell to list available commands. Direnv users can allow `.envrc` instead of entering the shell manually.
 
 Demo mode works without credentials. For hosted services or live AI, copy `.env.example` to `.env`, uncomment the values
 you need and keep them private. Application defaults, including the AI provider and model, live in the layered
@@ -27,19 +27,19 @@ configuration in the top-level `configuration/` folder.
 - [Contributing](CONTRIBUTING.md): setup, generation, tests and workflows.
 - [Agent Guidance](AGENTS.md): repository-specific instructions for agents.
 - [Changelog](CHANGELOG.md): changes since the last recorded release.
-- [Next.js Database Setup](typescript/next/database.md): schema and seed setup.
+- [Next.js Database Setup](typescript/database.md): schema and seed setup.
 
 ## Common Commands
 
 These commands run inside `nix develop`:
 
 ```bash
-typescript.next.dev             # start the Next.js development server
-typescript.next.test            # run unit tests
-typescript.next.test.e2e        # run browser tests
-typescript.next.check.types     # check TypeScript
-typescript.next.content         # regenerate content and the database seed
-typescript.next.styles          # regenerate styles
+typescript.dev             # start the Next.js development server
+typescript.test            # run unit tests
+typescript.test.e2e        # run browser tests
+typescript.check.types     # check TypeScript
+typescript.content         # regenerate content and the database seed
+typescript.styles          # regenerate styles
 rust.check.test      # test the Rust workspace
 ```
 

@@ -1,0 +1,3 @@
+cmd = "pnpm --dir {paths.code.typescript} dev"
+help = "start the Next.js dev server"
+root = true

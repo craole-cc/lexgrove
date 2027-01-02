@@ -1,3 +1,0 @@
-cmd = "pnpm --dir {paths.code.typescript.next} test:watch"
-help = "run unit tests in watch mode"
-root = true

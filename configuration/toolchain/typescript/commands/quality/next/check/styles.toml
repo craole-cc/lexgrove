@@ -1,3 +1,0 @@
-cmd = "pnpm --dir {paths.code.typescript.next} styles:check"
-help = "check generated styles are current"
-root = true
