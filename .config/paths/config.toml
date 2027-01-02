@@ -1,4 +1,3 @@
-app = ".config/main.toml"
 biome = ".biome.jsonc"
 direnv = ".envrc"
 env = ".env"
