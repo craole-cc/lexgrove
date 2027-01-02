@@ -103,7 +103,28 @@ fn lookup<'a>(config: &'a Value, keys: &[&str]) -> &'a Value {
 /// Per-directory entry-point filenames, highest precedence first. The first
 /// one present in a folder is that folder's entry: it merges at the folder's
 /// key path. Other entry-named files are ordinary stem layers.
-const ENTRY_NAMES: [&str; 5] = ["main.toml", "_.toml", "mod.toml", "index.toml", "default.toml"];
+const ENTRY_NAMES: [&str; 20] = [
+  "main.toml",
+  "main.jsonc",
+  "main.json",
+  "main.yaml",
+  "_.toml",
+  "_.jsonc",
+  "_.json",
+  "_.yaml",
+  "mod.toml",
+  "mod.jsonc",
+  "mod.json",
+  "mod.yaml",
+  "index.toml",
+  "index.jsonc",
+  "index.json",
+  "index.yaml",
+  "default.toml",
+  "default.jsonc",
+  "default.json",
+  "default.yaml",
+];
 
 fn resolve_layers(root: &Path) -> (Value, Vec<PathBuf>) {
   let config_dir = root.join(".config");
@@ -113,7 +134,7 @@ fn resolve_layers(root: &Path) -> (Value, Vec<PathBuf>) {
     .find(|path| path.is_file())
     .unwrap_or_else(|| {
       panic!(
-        "no configuration entry file (main.toml, _.toml, mod.toml, index.toml, default.toml) in {}",
+        "no configuration entry file (main, _, mod, index, default) x (toml, jsonc, json, yaml) in {}",
         config_dir.display()
       )
     });
@@ -258,7 +279,7 @@ fn normalize_relative(item: &str) -> Option<Vec<String>> {
 fn supported_layer(path: &Path) -> bool {
   matches!(
     path.extension().and_then(|extension| extension.to_str()),
-    Some("toml" | "jsonc")
+    Some("toml" | "jsonc" | "json" | "yaml")
   )
 }
 
@@ -283,6 +304,16 @@ fn parse_layer_file(path: &Path) -> Value {
       let json: serde_json::Value = serde_json::from_str(&cleaned)
         .unwrap_or_else(|error| panic!("parse configuration layer {}: {error}", path.display()));
       json_to_toml_value(json)
+    }
+    Some("json") => {
+      let json: serde_json::Value = serde_json::from_str(&source)
+        .unwrap_or_else(|error| panic!("parse configuration layer {}: {error}", path.display()));
+      json_to_toml_value(json)
+    }
+    Some("yaml") => {
+      let yaml: serde_yaml::Value = serde_yaml::from_str(&source)
+        .unwrap_or_else(|error| panic!("parse configuration layer {}: {error}", path.display()));
+      yaml_to_toml_value(yaml)
     }
     _ => {
       toml::from_str(&source).unwrap_or_else(|error| panic!("parse configuration layer {}: {error}", path.display()))
@@ -321,6 +352,39 @@ fn json_to_toml_value(json: serde_json::Value) -> Value {
         .map(|(key, value)| (key, json_to_toml_value(value)))
         .collect(),
     ),
+  }
+}
+
+fn yaml_to_toml_value(value: serde_yaml::Value) -> Value {
+  match value {
+    serde_yaml::Value::Null => Value::Table(toml::Table::new()),
+    other => yaml_value(other),
+  }
+}
+
+fn yaml_value(value: serde_yaml::Value) -> Value {
+  match value {
+    serde_yaml::Value::Null => {
+      panic!("YAML configuration layer contains null, which TOML cannot represent")
+    }
+    serde_yaml::Value::Bool(value) => Value::Boolean(value),
+    serde_yaml::Value::Number(value) => value
+      .as_i64()
+      .map_or_else(|| Value::Float(value.as_f64().expect("YAML number")), Value::Integer),
+    serde_yaml::Value::String(value) => Value::String(value),
+    serde_yaml::Value::Sequence(values) => Value::Array(values.into_iter().map(yaml_value).collect()),
+    serde_yaml::Value::Mapping(values) => Value::Table(
+      values
+        .into_iter()
+        .map(|(key, value)| {
+          let serde_yaml::Value::String(key) = key else {
+            panic!("YAML configuration keys must be strings")
+          };
+          (key, yaml_value(value))
+        })
+        .collect(),
+    ),
+    serde_yaml::Value::Tagged(tagged) => yaml_value(tagged.value),
   }
 }
 

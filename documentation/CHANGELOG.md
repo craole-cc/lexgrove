@@ -41,3 +41,6 @@ earlier release history has not been reconstructed.
   path value; the `paths.config.app` setting was removed.
 - The Nix configuration resolver now inherits its helpers from the `lib` namespaces instead of calling `builtins`
   directly.
+- Unified config entry discovery across all loaders: entry stems (`main`, `_`, `mod`, `index`, `default`) by extension
+  (`toml`, `jsonc`, `json`, `yaml`) in every folder, with Nix master discovery in `src/nix/config/discover.nix`; Rust
+  and Next.js now parse YAML too.

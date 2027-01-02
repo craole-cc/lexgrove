@@ -1,13 +1,14 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { parse as parseToml } from "smol-toml";
+import { parse as parseYaml } from "yaml";
 
 /**
  * Layered project configuration resolution (see documentation/CONFIGURATION.md).
  *
  * The master file is the `.config` folder's entry file, found by walking up
- * from `startDir` (entry names by precedence: `main.toml`, `_.toml`, `mod.toml`,
- * `index.toml`, `default.toml`). It seeds the merged result and lists
+ * from `startDir` (entry names by precedence: `main`/`_`/`mod`/`index`/`default` ×
+ * `toml`/`jsonc`/`json`/`yaml`). It seeds the merged result and lists
  * `config.sources` highest-priority first, PATH-like. File entries merge at
  * the root; folder entries expand recursively. Within any folder, the entry
  * file merges at the folder's key path and every other TOML/JSONC file
@@ -20,12 +21,16 @@ import { parse as parseToml } from "smol-toml";
  * merge recursively, scalars and arrays replace.
  */
 
-const SUPPORTED_EXTENSIONS = new Set([".toml", ".jsonc", ".json"]);
+const SUPPORTED_EXTENSIONS = new Set([".toml", ".jsonc", ".json", ".yaml"]);
 
 // Per-directory entry-point filenames, highest precedence first. The
 // first one present in a folder is that folder's entry: it merges at
 // the folder's key path. Other entry-named files are ordinary stem layers.
-const ENTRY_NAMES = ["main.toml", "_.toml", "mod.toml", "index.toml", "default.toml"];
+const ENTRY_STEMS = ["main", "_", "mod", "index", "default"];
+const ENTRY_EXTENSIONS = ["toml", "jsonc", "json", "yaml"];
+const ENTRY_NAMES = ENTRY_STEMS.flatMap((stem) =>
+	ENTRY_EXTENSIONS.map((extension) => `${stem}.${extension}`),
+);
 
 export function findMaster(startDir) {
 	let dir = path.resolve(startDir);
@@ -112,6 +117,7 @@ function parseLayerFile(file) {
 	if (ext === ".jsonc" || ext === ".json") {
 		return JSON.parse(stripTrailingCommas(stripJsonComments(text)));
 	}
+	if (ext === ".yaml") return parseYaml(text) ?? {};
 	throw new Error(`unsupported configuration format: ${file}`);
 }
 
