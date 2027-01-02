@@ -1,0 +1,34 @@
+[grove]
+  label = "Grove Green"
+  light = { bg = "grove", fg = "white" }
+  dark = { bg = "sprout", fg = "midnight" }
+
+[terracotta]
+  label = "Terracotta"
+  light = { bg = "terracotta", fg = "white" }
+  dark = { bg = "terracotta-300", fg = "midnight" }
+
+[forest]
+  label = "Forest"
+  light = { bg = "forest", fg = "white" }
+  dark = { bg = "forest-300", fg = "midnight" }
+
+[ocean]
+  label = "Ocean"
+  light = { bg = "ocean", fg = "white" }
+  dark = { bg = "ocean-300", fg = "midnight" }
+
+[berry]
+  label = "Berry"
+  light = { bg = "berry", fg = "white" }
+  dark = { bg = "berry-300", fg = "midnight" }
+
+[amber]
+  label = "Amber"
+  light = { bg = "amber", fg = "white" }
+  dark = { bg = "amber-300", fg = "midnight" }
+
+[teal]
+  label = "Teal"
+  light = { bg = "teal", fg = "white" }
+  dark = { bg = "teal-300", fg = "midnight" }

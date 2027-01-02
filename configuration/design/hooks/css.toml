@@ -1,0 +1,3 @@
+output = "dist/tokens.css"
+rem_per_step = 0.25
+radius_rem_per_step = 0.25

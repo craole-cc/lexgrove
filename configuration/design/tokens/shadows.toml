@@ -1,0 +1,15 @@
+[soft.light]
+x = 0
+y = 8
+blur = 30
+spread = 0
+color = "ink"
+alpha = 0.10
+
+[soft.dark]
+x = 0
+y = 8
+blur = 30
+spread = 0
+color = "black"
+alpha = 0.35

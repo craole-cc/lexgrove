@@ -1,9 +1,0 @@
-# styles/web/shadows.toml
-#
-# Web-specific mappings: CSS box-shadow (elevation) values per theme for
-# the abstract "soft" elevation step. Box-shadow syntax is a web idiom;
-# styles/tui and styles/gui will define their own elevation mappings for
-# the same step later.
-
-[shadows]
-  soft = { light = "0 8px 30px rgb(30 51 37 / 0.10)", dark = "0 8px 30px rgb(0 0 0 / 0.35)" }
