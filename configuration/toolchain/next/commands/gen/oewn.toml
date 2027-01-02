@@ -1,3 +1,3 @@
-cmd = "node src/next/generated/database/import-oewn.mjs"
+cmd = "node code/next/generated/database/import-oewn.mjs"
 help = "import the local Open English WordNet corpus (SQLite)"
 root = true

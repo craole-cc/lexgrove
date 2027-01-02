@@ -12,25 +12,25 @@ configuration/main.toml         Master config: identity + sources (modular confi
 content/                        Authored content sources
 database/schema.sql             Shared PostgreSQL schema
 documentation/                  Project guides and implementation documentation
-src/next/                       Next.js app, tests and JavaScript package
+code/next/                      Next.js app, tests and JavaScript package
   app/                          App Router pages and API routes
   components/                   User interface components
   lib/                          Client state, scheduling and application logic
   generated/                    Content, styles and database seed for Next.js
   tests/                        Vitest and Playwright tests
-src/rust/                       Cargo workspace and development scripts
-src/nix/                        Nix configuration, toolkits and development shell
+code/rust/                      Cargo workspace and development scripts
+code/nix/                       Nix configuration, toolkits and development shell
 styles/                         Authored style tokens
 ```
 
-`flake.nix` is the Nix entry point. The JavaScript package, lockfile and `node_modules` live under `src/next`. The Rust
-workspace manifest, lockfile and build output live under `src/rust`.
+`flake.nix` is the Nix entry point. The JavaScript package, lockfile and `node_modules` live under `code/next`. The Rust
+workspace manifest, lockfile and build output live under `code/rust`.
 
 ## Content And Styles
 
 `content/` and `styles/` are the authored sources. The Next.js content generator validates the content and emits
 TypeScript modules and a PostgreSQL seed. The style generator emits CSS and TypeScript theme data. The outputs and
-generators live in `src/next/generated`; edit the authored sources and regenerate rather than editing generated files.
+generators live in `code/next/generated`; edit the authored sources and regenerate rather than editing generated files.
 Freshness checks compare the outputs with the generators.
 
 The shared assets are available to the Next.js package through its `#assets/*` (fonts) and `#content/*` import mappings.
@@ -68,9 +68,9 @@ Layered resolution (master file, ordered sources, precedence) is specified in [C
 
 ## Toolchains And Workflow
 
-Nix provides the development shell and packages through `src/nix`. The shell commands are defined in
+Nix provides the development shell and packages through `code/nix`. The shell commands are defined in
 `configuration/toolchain/`; `.menu` lists the enabled commands. Configuration is parsed and grounded under
-`src/nix/config`; toolkit modules under `src/nix/tools` build the shell, packages and checks from it. Supabase CLI
+`code/nix/config`; toolkit modules under `code/nix/tools` build the shell, packages and checks from it. Supabase CLI
 configuration is separate from private project credentials.
 
 The Rust `scripts` crate provides `rust.stage` and `rust.deploy`. These commands perform Git and network operations;

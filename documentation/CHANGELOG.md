@@ -47,3 +47,5 @@ earlier release history has not been reconstructed.
 - Lifted configuration out of the hidden `.config/` folder to the top-level `configuration/` folder, and authored
   content and style tokens from `assets/content/`/`assets/styles/` to top-level `content/`/`styles/` (`assets/fonts/`
   stays); loaders, generators, import mappings and documentation follow the new layout.
+- Renamed the top-level `src/` directory to `code/` (`code/next`, `code/nix`, `code/rust`, `code/python`);
+  `paths.code.root` now points at `code`, and crate-internal `src/` directories are unchanged.

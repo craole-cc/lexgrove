@@ -30,7 +30,7 @@
   outputs = {self, ...} @ inputs:
     inputs.utils.lib.eachDefaultSystem (
       system:
-        (import ./src/nix {
+        (import ./code/nix {
           inherit self system;
           inputs = {
             inherit (inputs) treefmt rust;
