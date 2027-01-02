@@ -101,7 +101,7 @@ fn lookup<'a>(config: &'a Value, keys: &[&str]) -> &'a Value {
 }
 
 fn resolve_layers(root: &Path) -> (Value, Vec<PathBuf>) {
-  let master_path = root.join(".config").join("main.toml");
+  let master_path = root.join(".config").join("mod.toml");
   let master_dir = master_path.parent().expect("master directory");
   println!("cargo:rerun-if-changed={}", master_path.display());
   let master = parse_layer_file(&master_path);
