@@ -1,11 +1,11 @@
 {
-  lib,
+  lix,
   pkgs,
   ...
 }: let
-  inherit (pkgs.lib.trivial) importJSON importTOML;
-  inherit (lib.filesystem) pathOf resolveConfigFile;
-  inherit (lib.strings) escapeShellArg hasSuffix;
+  inherit (lix.filesystem) pathOf resolveConfigFile;
+  inherit (lix.strings) escapeShellArg hasSuffix;
+  inherit (lix.trivial) importJSON importTOML;
 
   importJSON' = path:
     if hasSuffix ".jsonc" (toString path)

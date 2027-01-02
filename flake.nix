@@ -28,14 +28,12 @@
   };
 
   outputs = {self, ...} @ inputs:
-    inputs.utils.lib.eachDefaultSystem (
-      system:
-        (import ./code/nix {
-          inherit self system;
-          inputs = {
-            inherit (inputs) treefmt rust;
-            nix = inputs.nixpkgs;
-          };
-        }).outputs
-    );
+    inputs.utils.lib.eachDefaultSystem (system:
+      (import ./code/nix {
+        inherit self system;
+        inputs = {
+          inherit (inputs) treefmt rust;
+          nix = inputs.nixpkgs;
+        };
+      }).outputs);
 }

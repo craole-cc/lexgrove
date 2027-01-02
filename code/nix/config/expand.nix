@@ -1,11 +1,11 @@
 {
-  lib,
-  paths,
+  lix,
+  stems,
   ...
 }: let
-  inherit (lib.attrsets) attrNames isAttrs mapAttrs;
-  inherit (lib.lists) concatMap filter isList;
-  inherit (lib.strings) isString replaceStrings;
+  inherit (lix.attrsets) attrNames isAttrs mapAttrs;
+  inherit (lix.lists) concatMap filter isList;
+  inherit (lix.strings) isString replaceStrings;
   flatten = prefix: tree:
     concatMap (name: let
       value = tree.${name};
@@ -18,7 +18,7 @@
       then flatten key value
       else [{inherit key value;}])
     (attrNames tree);
-  entries = filter (entry: entry.key != "paths") (flatten "paths" paths);
+  entries = filter (entry: entry.key != "paths") (flatten "paths" stems);
   expand = replaceStrings (map (entry: "{${entry.key}}") entries) (map (entry: entry.value) entries);
   walk = value:
     if isString value

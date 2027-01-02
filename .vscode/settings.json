@@ -1,3 +1,4 @@
 {
-	"rust-analyzer.linkedProjects": ["code/rust/Cargo.toml"]
+	"rust-analyzer.linkedProjects": ["code/rust/Cargo.toml"],
+	"python.terminal.useEnvFile": true
 }

@@ -1,10 +1,7 @@
-{
-  lib,
-  pkgs,
-}: let
-  inherit (lib.attrsets) isAttrs;
-  inherit (lib.lists) filter isList optionals toList;
-  inherit (pkgs.stdenv.hostPlatform) isDarwin isLinux;
+{lix, ...}: let
+  inherit (lix.attrsets) isAttrs;
+  inherit (lix.lists) filter isList optionals toList;
+  inherit (lix.types) isDarwin isLinux;
 
   forDarwin = list: optionals isDarwin list;
   forLinux = list: optionals isLinux list;

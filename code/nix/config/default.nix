@@ -1,33 +1,37 @@
-{configFile, ...} @ args: let
-  resolve = import ./resolve.nix args;
-  raw = resolve configFile;
+{lix, ...} @ passthru: let
+  inherit (lix.attrsets) genAttrs recursiveUpdate;
 
-  resolvedPaths = import ./paths.nix (args // {stems = raw.paths;});
-
-  paths = resolvedPaths // {stems = resolvedPaths.__meta.stems;};
-
-  expand = import ./core.nix (args // {paths = paths.stems;});
-  load = name:
-    import ./${name}.nix {
-      inherit expand;
-      "${name}" = raw.${name};
-    };
-  application = load "application";
-  toolchain = load "toolchain";
-
-  # toolchain = import ./toolchain.nix {
-  #   inherit expand;
-  #   inherit (raw) toolchain;
-  # };
-  config =
-    (expand raw)
+  args =
+    passthru
     // {
-      inherit application toolchain;
-      inherit paths;
+      lix = recursiveUpdate lix {
+        config = {inherit discovery entries expand resolve resolvePaths;};
+      };
     };
-  __meta = {
-    parsed = config;
-    resolved = {inherit config paths;};
-  };
+
+  discovery = import ./discover.nix args;
+  entries = import ./entry.nix args;
+  expand = import ./expand.nix (args // {inherit (derived.paths) stems;});
+  resolvePaths = import ./paths.nix (args // {inherit (defined) paths;});
+  resolve = import ./resolve.nix args;
+
+  defined = resolve discovery.configFile;
+  derived =
+    {
+      paths = let
+        resolved = resolvePaths defined.paths;
+      in
+        resolved // {inherit (resolved.__meta) stems;};
+    }
+    // genAttrs ["application" "toolchain"] (name: expand defined.${name});
+
+  resolved = expand defined // derived;
 in
-  config // {inherit __meta;}
+  resolved
+  // {
+    __meta = {
+      inherit defined;
+      derived = resolved;
+      passthru = args;
+    };
+  }

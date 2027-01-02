@@ -1,13 +1,13 @@
 {
-  lib,
+  lix,
   pkgs,
 }: {
-  inherit (lib.attrs) isAttrs isDerivation;
-  inherit (lib.filesystem) isPath;
-  inherit (lib.lists) isList;
-  inherit (lib.options) isOption;
-  inherit (lib.strings) isString isConvertibleWithToString isStringLike isStorePath isValidPosixName;
-  inherit (lib.trivial) isBool isFunction isInt isFloat isInOldestRelease;
-  inherit (lib.types) isOptionType isType;
+  inherit (lix.attrs) isAttrs isDerivation;
+  inherit (lix.filesystem) isPath;
+  inherit (lix.lists) isList;
+  inherit (lix.options) isOption;
+  inherit (lix.strings) isString isConvertibleWithToString isStringLike isStorePath isValidPosixName;
+  inherit (lix.trivial) isBool isFunction isInt isFloat isInOldestRelease;
+  inherit (lix.types) isOptionType isType;
   inherit (pkgs.stdenv.hostname) isLinux isDarwin;
 }

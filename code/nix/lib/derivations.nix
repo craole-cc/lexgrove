@@ -1,15 +1,15 @@
 {
-  lib,
+  lix,
   pkgs,
 }: let
-  inherit (lib.attrsets) attrNames attrValues filterAttrs genAttrs getAttrFromPath getBin hasAttrByPath isAttrs mapAttrs mapAttrs' mergeSafe nameValuePair optionalAttrs;
-  inherit (lib.debug) withContext;
-  inherit (lib.filesystem) readDir;
-  inherit (lib.lists) elem filter findFirst last optionals toList unique;
-  inherit (lib.meta) getExe';
-  inherit (lib.strings) concatStringsSep hasPrefix hasSuffix isString removeSuffix concat;
-  inherit (lib.trivial) functionArgs unsafeDiscardStringContext;
-  inherit (lib.versions) getVersion;
+  inherit (lix.attrsets) attrNames attrValues filterAttrs genAttrs getAttrFromPath getBin hasAttrByPath isAttrs mapAttrs mapAttrs' mergeSafe nameValuePair optionalAttrs;
+  inherit (lix.debug) withContext;
+  inherit (lix.filesystem) readDir;
+  inherit (lix.lists) elem filter findFirst last optionals toList unique;
+  inherit (lix.meta) getExe';
+  inherit (lix.strings) concatStringsSep hasPrefix hasSuffix isString removeSuffix concat;
+  inherit (lix.trivial) functionArgs unsafeDiscardStringContext;
+  inherit (lix.versions) getVersion;
 
   fromInputs = {
     inputs,
@@ -243,7 +243,7 @@
               inherit (init) inputs;
               source = src.outPath or null;
               builders = {inherit (init.source.legacy) applyPatches;};
-              libraries = lib;
+              libraries = lix; #TODO: Is this right?
             };
 
         src =

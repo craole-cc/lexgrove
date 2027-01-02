@@ -1,59 +1,41 @@
 {
-  lib,
+  lix,
   root,
+  configBase ? root + "/configuration",
   ...
 }: let
-  inherit
-    (lib.lists)
-    concatMap
-    filter
-    findFirst
-    head
-    last
-    map
-    ;
-  inherit (lib.strings) hasPrefix;
-  inherit (lib.trivial) pathExists;
-  inherit (import ./entry.nix {inherit lib;}) extensions names;
+  inherit (lix.config.entries) extensions names;
+  inherit (lix.lists) concatMap filter findFirst head last;
+  inherit (lix.strings) hasPrefix isPath unsafeDiscardStringContext;
+  inherit (lix.trivial) pathExists;
 
   # `root` may be a path or an absolute string (for example `self.outPath`,
   # a context-carrying string); always produce a path so downstream
   # directory walks stay path-typed. Discarding the string context is what
   # allows appending it to `/` (path literals never carry this problem).
   mkConfigPath = name: ext: let
-    rel = "/configuration/${name}.${ext}";
+    stem = "/${configBase}/${name}.${ext}";
   in
-    if builtins.isPath root
-    then root + rel
+    if isPath root
+    then root + stem
     else if hasPrefix "/" root
-    then /. + "${builtins.unsafeDiscardStringContext root}${rel}"
-    else root + rel;
+    then /. + "${unsafeDiscardStringContext root}${stem}"
+    else root + stem;
 
   candidates = concatMap (name: map (mkConfigPath name) extensions) names;
-
   fallback = mkConfigPath (last names) (head extensions);
-
   discovered = findFirst pathExists fallback candidates;
 in
   {
     configFile ? discovered,
     ...
-  }: let
+  }: {
+    inherit configFile configBase;
     __meta = {
-      inherit
-        names
-        extensions
-        candidates
-        fallback
-        discovered
-        ;
-
+      inherit candidates discovered extensions fallback names;
       available = filter pathExists candidates;
-
       selected = configFile;
-
       exists = pathExists configFile;
-
       overridden = configFile != discovered;
     };
-  in {inherit configFile __meta;}
+  }

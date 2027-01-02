@@ -1,16 +1,14 @@
-{
-  lib,
-  pkgs,
-}: let
-  inherit (lib.attrsets) attrByPath isDerivation;
-  inherit (lib.lists) asList findFirst head isList length optionals take;
-  inherit (lib.strings) concatStringsSep hasPrefix isString match removePrefix;
-  inherit (lib.versions) splitVersion;
+{lix, ...}: let
+  inherit (lix.attrsets) attrByPath isDerivation;
+  inherit (lix.lists) asList findFirst head isList length optionals take;
+  inherit (lix.strings) concatStringsSep hasPrefix isString match removePrefix;
+  inherit (lix.versions) splitVersion;
   concat = concatStringsSep;
   getVersion' = {
     name,
     package,
     version,
+    pkgs,
     ...
   }: let
     resolved =

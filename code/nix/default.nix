@@ -6,19 +6,17 @@
   lib ? pkgs.lib or (import <nixpkgs/lib>),
   root ? self.outPath or ../../.,
   ...
-} @ callingArgs: let
-  lix = import ./lib {inherit config system inputs pkgs lib;};
-  inherit (lix.attrsets) genAttrs collectAttrs optionalAttrs;
+} @ passthru: let
+  libraries = import ./lib {inherit config system inputs pkgs lib;};
+  inherit (libraries) lix;
+  inherit (lix.attrsets) genAttrs collectAttrs;
 
-  discovery =
-    (import ./config/discover.nix {
-      lib = lix;
-      inherit root;
-    })
-    (optionalAttrs (callingArgs ? configFile) {inherit (callingArgs) configFile;});
-  inherit (discovery) configFile;
+  # discovery =
+  #   (import ./config/discover.nix args)
+  #   (optionalAttrs (callingArgs ? configFile) {inherit (callingArgs) configFile;});
+  # inherit (discovery) configFile;
 
-  config = import ./config args;
+  config = import ./config (passthru // args);
   inherit (import ./tools args) toolchain;
 
   collectTool = name: collectAttrs name toolchain;
@@ -31,11 +29,12 @@
     }
     // genAttrs ["apps" "checks" "packages"] collectTool;
 
-  args = {
-    inherit config configFile root toolchain inputs outputs pkgs self system;
-    inherit (config) paths;
-    lib = lix;
-    revision = self.shortRev or (self.dirtyShortRev or (self.rev or "unknown"));
-  };
+  args =
+    libraries
+    // {
+      inherit config inputs libraries outputs pkgs root self system toolchain;
+      inherit (config) paths;
+      revision = self.shortRev or (self.dirtyShortRev or (self.rev or "unknown"));
+    };
 in
   args

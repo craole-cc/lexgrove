@@ -1,6 +1,6 @@
-{lib, ...}: let
-  inherit (lib.filesystem) extensionOf;
-  inherit (lib.trivial.importers) formats;
+{lix, ...}: let
+  inherit (lix.filesystem) extensionOf;
+  inherit (lix.trivial.importers) formats;
 in
   path: let
     format = extensionOf path;

@@ -1,6 +1,6 @@
-{lib}: let
-  inherit (lib.attrsets) attrNames foldlAttrs isAttrs optionalAttrs recursiveUpdateUntil;
-  inherit (lib.lists) foldl' isList;
+{lix}: let
+  inherit (lix.attrsets) attrNames foldlAttrs isAttrs optionalAttrs recursiveUpdateUntil;
+  inherit (lix.lists) foldl' isList;
 
   attrsOrEmpty = value: optionalAttrs (isAttrs value) value;
 

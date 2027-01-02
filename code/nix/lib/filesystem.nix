@@ -1,10 +1,10 @@
-{lib}: let
-  inherit (lib.attrsets) mapAttrs isAttrs;
-  inherit (lib.debug) withContext;
-  inherit (lib.filesystem) isPath;
-  inherit (lib.lists) filter flatten head toList;
-  inherit (lib.strings) concatStringsSep hasPrefix hasSuffix isString match readFile removeSuffix trim;
-  inherit (lib.trivial) pathExists;
+{lix}: let
+  inherit (lix.attrsets) mapAttrs isAttrs;
+  inherit (lix.debug) withContext;
+  inherit (lix.filesystem) isPath;
+  inherit (lix.lists) filter flatten head toList;
+  inherit (lix.strings) concatStringsSep hasPrefix hasSuffix isString match readFile removeSuffix trim;
+  inherit (lix.trivial) pathExists;
 
   # Join path-like values with slashes, ignoring nulls.
   asPath = stems: let

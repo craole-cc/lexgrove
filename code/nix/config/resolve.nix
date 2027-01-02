@@ -1,16 +1,11 @@
-{lib, ...}: let
-  inherit (lib.attrsets) attrNames hasAttr recursiveUpdate removeAttrs;
-  inherit (lib.filesystem) baseNameOf dirOf extensionOf readDir;
-  inherit (lib.lists) concatLists elemAt filter foldl' genList head isList length map tail;
-  inherit (lib.strings) hasPrefix isString match removeSuffix splitString;
-  inherit (lib.trivial) pathExists;
-  inherit (lib.trivial.importers) formats;
-
-  # Per-directory entry-point filenames, highest precedence first (shared
-  # stem/extension lists in entry.nix). The first one present in a folder is
-  # that folder's entry: it merges at the folder's key path. Other
-  # entry-named files are ordinary stem layers.
-  entryNames = (import ./entry.nix {inherit lib;}).filenames;
+{lix, ...}: let
+  inherit (lix.attrsets) attrNames hasAttr recursiveUpdate;
+  inherit (lix.filesystem) extensionOf readDir;
+  inherit (lix.lists) concatLists elemAt filter foldl' genList head isList length tail;
+  inherit (lix.strings) isString match removeSuffix splitString;
+  inherit (lix.trivial) pathExists;
+  inherit (lix.trivial.importers) formats;
+  inherit (lix.config.entries) filenames;
 
   parseFile = path: let
     format = extensionOf path;
@@ -61,7 +56,7 @@
   expandDir = masterFile: dir: prefix: let
     entries = readDir dir;
     names = attrNames entries;
-    presentEntries = filter (name: entries ? ${name} && entries.${name} == "regular") entryNames;
+    presentEntries = filter (name: entries ? ${name} && entries.${name} == "regular") filenames;
     entryName =
       if presentEntries == []
       then null

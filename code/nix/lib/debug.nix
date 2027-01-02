@@ -1,6 +1,6 @@
-{lib, ...}: let
-  inherit (lib.debug) addErrorContext;
-  inherit (lib.asserts) assertMsg;
+{lix, ...}: let
+  inherit (lix.debug) addErrorContext;
+  inherit (lix.asserts) assertMsg;
 
   assertMsgFn = {
     name,

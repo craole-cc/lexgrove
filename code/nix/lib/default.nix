@@ -8,15 +8,12 @@
   inherit (lib.attrsets) genAttrs intersectAttrs mapAttrs recursiveUpdate;
   inherit (lib.trivial) functionArgs;
 
-  extended = lib // modules;
+  lix = lib // modules;
 
   extend = type: dependencies: let
     module = import ./${type}.nix;
     args =
-      {
-        inherit pkgs;
-        lib = extended;
-      }
+      {inherit pkgs lix;}
       // genAttrs dependencies (name: modules.${name});
   in
     recursiveUpdate (lib.${type} or {}) (
@@ -34,5 +31,4 @@
     types = [];
     versions = [];
   };
-in
-  extended
+in {inherit lix lib;}

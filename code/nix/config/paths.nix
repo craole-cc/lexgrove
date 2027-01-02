@@ -1,11 +1,11 @@
 {
-  lib,
+  lix,
   root,
-  stems,
+  paths,
   ...
 }: let
-  inherit (lib.attrsets) isAttrs mapAttrs;
-  inherit (lib.filesystem) asPath mkPaths;
+  inherit (lix.attrsets) isAttrs mapAttrs;
+  inherit (lix.filesystem) asPath mkPaths;
 
   resolve = parent: tree: let
     join = parent: child:
@@ -23,7 +23,7 @@
       then resolve here value
       else join here value)
     (removeAttrs tree ["root"]);
-  relative = resolve "" stems;
+  relative = resolve "" paths;
 in
   (mkPaths {
     inherit root;
