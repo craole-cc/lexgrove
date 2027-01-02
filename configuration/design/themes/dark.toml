@@ -1,10 +1,10 @@
-page    = { bg = "midnight", fg = "bone" }
-card    = { bg = "pine", fg = "bone" }
-muted   = { bg = "moss", fg = "mist" }
+page = { bg = "midnight", fg = "bone" }
+card = { bg = "pine", fg = "bone" }
+muted = { bg = "moss", fg = "mist" }
 primary = { bg = "sprout", fg = "midnight" }
-accent  = { bg = "gold", fg = "umber" }
-border  = { color = "bone", alpha = 0.13 }
-ring    = "sprout"
+accent = { bg = "gold", fg = "umber" }
+border = { color = "bone", alpha = 0.13 }
+ring = "sprout"
 success = "leaf"
 warning = "gold"
 destructive = "coral"

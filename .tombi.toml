@@ -34,3 +34,7 @@
   goto-type-definition.enabled = true
   hover.enabled = true
   workspace-diagnostic.enabled = true
+
+[[schemas]]
+  path = "schemas/toolchain-pin.schema.json"
+  include = ["configuration/toolchain/python/uv.toml"]
