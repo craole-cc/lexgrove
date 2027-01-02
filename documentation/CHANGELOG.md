@@ -37,3 +37,5 @@ earlier release history has not been reconstructed.
 - Kept private credentials and host details in `.env`, with setup guidance in `.env.example`.
 - Updated the architecture guide to distinguish current local-first behaviour from planned shared-database and Rust app
   work.
+- Shell help now refers to the actual `.config/` entry file in use (for example `.config/main.toml`) instead of a stored
+  path value; the `paths.config.app` setting was removed.
