@@ -28,11 +28,11 @@ next.oewn   # downloads english-wordnet-2025-json.zip from en-word.net and rebui
 ```
 
 The dictionary route (`src/next/app/api/dictionary`) reads the corpus server-side with `node:sqlite` (`LEX_OEWN_PATH`
-overrides the location; the name derives from `application.env_prefix` in `config.toml`, and legacy `LEXGROVE_OEWN_PATH`
-is still honoured) and normalises senses into the same shape as the live fallback. Curated Lexgrove entries remain the
-primary source in the UI; OEWN is consulted only for words the curated collection does not have, and the that_word live
-proxy remains the fallback when the corpus is absent or has no exact lemma. Re-running `next.oewn` replaces the corpus
-atomically; the `meta` table records the edition, source URL and import time.
+overrides the location; the name derives from `application.env_prefix` in `config.toml`) and normalises senses into the
+same shape as the live fallback. Curated Lexgrove entries remain the primary source in the UI; OEWN is consulted only
+for words the curated collection does not have, and the that_word live proxy remains the fallback when the corpus is
+absent or has no exact lemma. Re-running `next.oewn` replaces the corpus atomically; the `meta` table records the
+edition, source URL and import time.
 
 To avoid rebuilding the corpus for every clone, keep one shared copy in a sibling `temp/` directory
 (`../temp/oewn.sqlite` from the repository root) and either symlink it to `database/oewn.sqlite` or point

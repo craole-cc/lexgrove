@@ -162,17 +162,17 @@ describe("resolveOewnDbPath", () => {
 			resolveOewnDbPath({
 				APP_ENV_PREFIX: "PRO",
 				PRO_OEWN_PATH: "/tmp/pro.sqlite",
-				LEXGROVE_OEWN_PATH: "/tmp/legacy.sqlite",
 			}),
 		).toBe("/tmp/pro.sqlite");
 	});
 
-	it("honours the legacy LEXGROVE_OEWN_PATH fallback", () => {
-		expect(
-			resolveOewnDbPath({
-				APP_ENV_PREFIX: "LEX",
-				LEXGROVE_OEWN_PATH: "/tmp/legacy.sqlite",
-			}),
-		).toBe("/tmp/legacy.sqlite");
+	it("only honours the name derived for the configured prefix", () => {
+		const resolved = resolveOewnDbPath({
+			APP_ENV_PREFIX: "PRO",
+			LEX_OEWN_PATH: "/tmp/wrong-prefix.sqlite",
+			OEWN_PATH: "/tmp/bare.sqlite",
+		});
+		expect(resolved).not.toBe("/tmp/wrong-prefix.sqlite");
+		expect(resolved).not.toBe("/tmp/bare.sqlite");
 	});
 });

@@ -3,8 +3,7 @@
 //!
 //! App target resolution, highest precedence first:
 //!   1. `--next` / `--rust` / `--app NAME`
-//!   2. `$<env_prefix>_APP` (`application.env_prefix` in `config.toml`, read via the `configuration` crate), then
-//!      legacy `$LEXGROVE_APP`
+//!   2. `$<env_prefix>_APP` (`application.env_prefix` in `config.toml`, read via the `configuration` crate)
 //!   3. built-in default: `next`
 
 use crate::commands::__internal::prelude::*;
@@ -154,12 +153,7 @@ fn serve_app(app: AppTarget, server_args: &[String]) -> Result<()> {
 
 /// Run the `stage` command.
 pub(crate) fn run(args: &StageArgs) -> Result<()> {
-  let app = resolve_app(
-    args.app_selection.explicit(),
-    configuration::env("APP")
-      .ok()
-      .or_else(|| configuration::external("LEXGROVE_APP").ok()),
-  )?;
+  let app = resolve_app(args.app_selection.explicit(), configuration::env("APP").ok())?;
   let serve = !args.no_serve;
 
   let root = git::repo_root()?;

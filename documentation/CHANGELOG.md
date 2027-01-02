@@ -24,8 +24,7 @@ earlier release history has not been reconstructed.
 - Documented sharing one Open English WordNet corpus between clones via a sibling `temp/` directory, with throwaway
   clones kept there and cleaned up regularly.
 - Derived app-prefixed environment variable names from `application.env_prefix` in `config.toml` in both apps
-  (`next.config.ts` injects the prefix for Next.js, as the Rust `configuration` crate already did), with legacy
-  `LEXGROVE_*` names still honoured during transition.
+  (`next.config.ts` injects the prefix for Next.js, as the Rust `configuration` crate already did).
 - Kept private credentials and host details in `.env`, with setup guidance in `.env.example`.
 - Updated the architecture guide to distinguish current local-first behaviour from planned shared-database and Rust app
   work.
