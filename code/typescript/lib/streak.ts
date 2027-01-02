@@ -1,4 +1,5 @@
 /** Timezone-aware streak + day helpers. Day keys use Intl with an explicit time zone. */
+import { COPY } from "@/typescript/lib/content/copy";
 
 export function dayKey(date: Date, timeZone: string): string {
 	try {
@@ -51,11 +52,11 @@ export function calculateStreak(
 }
 
 export function greetingForHour(hour: number): string {
-	if (hour < 5) return "Still up";
-	if (hour < 12) return "Good morning";
-	if (hour < 17) return "Good afternoon";
-	if (hour < 22) return "Good evening";
-	return "Good evening";
+	if (hour < 5) return COPY.streak.still_up;
+	if (hour < 12) return COPY.streak.morning;
+	if (hour < 17) return COPY.streak.afternoon;
+	if (hour < 22) return COPY.streak.evening;
+	return COPY.streak.evening;
 }
 
 export function lastNDays(endKey: string, n: number): string[] {

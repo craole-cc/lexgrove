@@ -45,35 +45,17 @@ import {
 } from "@/typescript/lib/dictionary";
 import { useAllWords, useStore } from "@/typescript/lib/store";
 import { cn } from "@/typescript/lib/utils";
+import { COPY } from "@/typescript/lib/content/copy";
 
 type JourneyTab = "plant" | "grow" | "reap";
 type MissionStep = "guess" | "listen" | "branches" | "sentence" | "plant";
 type SceneType = "care" | "sapling" | "door" | "sprout";
 
-const JOURNEY_TABS: { id: JourneyTab; label: string; hint: string }[] = [
-	{
-		id: "plant",
-		label: "Plant it",
-		hint: "picture it, then peek at the meaning",
-	},
-	{ id: "grow", label: "Grow it", hint: "branches above, roots below" },
-	{ id: "reap", label: "Reap it", hint: "hear it, watch it, say your own" },
-];
-
-const MISSION_STEPS: { id: MissionStep; label: string }[] = [
-	{ id: "guess", label: "Guess from the scene" },
-	{ id: "listen", label: "Listen & repeat the sound" },
-	{ id: "branches", label: "Explore its branches" },
-	{ id: "sentence", label: "Say a sentence of your own" },
-	{ id: "plant", label: "Plant it in your garden" },
-];
-
-const BRANCH_LABELS: Record<BranchKind, string> = {
-	near: "near in meaning",
-	contrast: "opposite / contrast",
-	travels: "travels with it",
-	family: "same family",
-};
+const JOURNEY_TABS: readonly { id: JourneyTab; label: string; hint: string }[] =
+	COPY.dictionary.journey_tabs;
+const MISSION_STEPS: readonly { id: MissionStep; label: string }[] =
+	COPY.dictionary.mission_steps;
+const BRANCH_LABELS: Record<BranchKind, string> = COPY.dictionary.branch_labels;
 
 const BRANCH_POSITIONS = [
 	{ x: 19, y: 20 },
@@ -86,23 +68,7 @@ const BRANCH_POSITIONS = [
 	{ x: 78, y: 82 },
 ];
 
-const FALLBACK_PARTICLES = [
-	"for",
-	"at",
-	"up",
-	"out",
-	"into",
-	"after",
-	"back",
-	"down",
-	"off",
-	"on",
-	"over",
-	"around",
-	"away",
-	"through",
-];
-
+const FALLBACK_PARTICLES: readonly string[] = COPY.dictionary.fallback_particles;
 const PARTICLE_WORDS = new Set(FALLBACK_PARTICLES);
 const LIVE_GARDEN_KEY = "lexgrove-dictionary-garden";
 const GARDEN_DOTS = Array.from({ length: 12 }, (_, i) => ({
@@ -196,427 +162,9 @@ type LiveState =
 	| { status: "ready"; query: string; data: LiveDictionaryResponse }
 	| { status: "error"; query: string; message: string };
 
-const CURATED: Record<string, CuratedEncounter> = {
-	"look after": {
-		titleParts: [
-			{ id: "look-after-look", text: "look" },
-			{ id: "look-after-after", text: "after", accent: true },
-		],
-		syllables: [
-			{ form: "look", ipa: "lʊk" },
-			{ form: "after", ipa: "ˈɑːftər" },
-		],
-		sceneBefore: "Grandma ",
-		sceneAfter: " the children while their parents are at work.",
-		sceneAnswer: "looks after",
-		choices: [
-			{
-				text: "looks after",
-				correct: true,
-				say: "Yes — she’s taking care of them.",
-			},
-			{
-				text: "looks for",
-				correct: false,
-				say: "“Looks for” means she is searching for them. Who is caring for them, then?",
-			},
-			{
-				text: "looks at",
-				correct: false,
-				say: "“Looks at” is just watching. Here, Grandma is responsible for them.",
-			},
-		],
-		hint: "Hint: the children are safe, fed and cared for.",
-		plainDef: "take care of someone or something",
-		otherWords: ["care for", "watch over", "mind"],
-		markedExample: "Can you look after my dog this weekend?",
-		noticeTitle: "Keep the chunk together",
-		noticeText:
-			"Say the whole phrase, then the person: look after it — never “look it after”. Think of after as staying close beside someone.",
-		story:
-			"Two small pieces, one big idea: look (watch) + after (follow behind, stay with) → stay near, and care.",
-		collocations: [
-			"look after children",
-			"look after it",
-			"look after the garden",
-			"look after someone you love",
-		],
-		roots: [
-			{
-				term: "look — to watch, to seek",
-				note: "From Old English lōcian, to look or watch. The seeking eye is still inside the phrase.",
-				example: "Can you look after the children while I cook?",
-			},
-			{
-				term: "after — behind, following",
-				note: "From Old English æfter, behind or following. To look after someone is almost literally to keep your eye following them.",
-				example: "She looked after her brother all summer.",
-			},
-		],
-		branches: [
-			{
-				term: "take care of",
-				kind: "near",
-				note: "The all-round twin. Works for people, pets and plants, in almost any situation.",
-				example: "She takes care of her father since his surgery.",
-			},
-			{
-				term: "mind",
-				kind: "near",
-				note: "Very common in British English for looking after children or things — often for a short time.",
-				example: "Could you mind the shop while I’m out?",
-			},
-			{
-				term: "watch over",
-				kind: "near",
-				note: "Protecting from a slight distance. Lovely for parents, luck, or a sleeping town.",
-				example: "The old lighthouse watches over the bay.",
-			},
-			{
-				term: "neglect",
-				kind: "contrast",
-				note: "The opposite: failing to give the care that is needed.",
-				example: "The garden was neglected while they travelled.",
-			},
-			{
-				term: "ignore",
-				kind: "contrast",
-				note: "Choosing not to notice or act — care’s quiet opposite.",
-				example: "He felt ignored all evening.",
-			},
-			{
-				term: "children",
-				kind: "travels",
-				note: "The classic companion: the person most often looked after.",
-				example: "She looks after children at the nursery.",
-			},
-			{
-				term: "the garden",
-				kind: "travels",
-				note: "Plants get looked after too — watered, weeded, tended.",
-				example: "He looks after the garden every morning.",
-			},
-			{
-				term: "lookout",
-				kind: "family",
-				note: "Same family: a person watching carefully (on the lookout = watching for something).",
-				example: "Keep a lookout for the postman.",
-			},
-		],
-		particles: [
-			{
-				phrase: "look after",
-				meaning: "take care of someone or something",
-				example: "Can you look after my dog this weekend?",
-			},
-			{
-				phrase: "look up",
-				meaning: "search for information · admire someone",
-				example: "I looked up the word in my dictionary.",
-			},
-			{
-				phrase: "look for",
-				meaning: "try to find something",
-				example: "She’s looking for her keys again.",
-			},
-			{
-				phrase: "look out",
-				meaning: "be careful — danger nearby",
-				example: "Look out! A cyclist is coming.",
-			},
-			{
-				phrase: "look into",
-				meaning: "investigate; find out more about",
-				example: "The council will look into the problem.",
-			},
-		],
-		examples: [
-			"Can you look after my dog this weekend?",
-			"My grandmother looks after the children.",
-		],
-		richerExamples: [
-			"After her surgery, Mara looked after her father until he could manage alone.",
-			"Volunteers look after the community garden behind the library.",
-		],
-		sceneType: "care",
-		sceneCaption:
-			"Care is not just looking. It is staying nearby — kettle on, door open, someone you trust in charge.",
-		builderSlots: [
-			["I", "We", "Grandma"],
-			["look after", "looks after"],
-			["my little brother", "the neighbour’s cat", "our classroom plants"],
-			["every Saturday morning.", "when it rains.", "after school."],
-		],
-	},
-	resilient: {
-		titleParts: [
-			{ id: "resilient-re", text: "re" },
-			{ id: "resilient-sil", text: "sil", stress: true },
-			{ id: "resilient-ient", text: "ient" },
-		],
-		syllables: [
-			{ form: "re", ipa: "rɪ" },
-			{ form: "sil", ipa: "ˈzɪl" },
-			{ form: "ient", ipa: "iənt" },
-		],
-		sceneBefore:
-			"After the storm, the young tree bent… then stood tall again. It was ",
-		sceneAfter: ".",
-		sceneAnswer: "resilient",
-		choices: [
-			{
-				text: "resilient",
-				correct: true,
-				say: "Yes — it bent, but it came back strong.",
-			},
-			{
-				text: "fragile",
-				correct: false,
-				say: "“Fragile” means it breaks easily. This tree didn’t break.",
-			},
-			{
-				text: "invisible",
-				correct: false,
-				say: "We can see the tree fine. Think about what it did after the storm.",
-			},
-		],
-		hint: "Hint: it bent, but it did not break — it recovered.",
-		plainDef:
-			"able to become strong, healthy or happy again quickly after trouble",
-		otherWords: ["flexible", "strong", "able to bounce back"],
-		markedExample: "Children are often resilient in difficult times.",
-		noticeTitle: "Bending is allowed",
-		noticeText:
-			"Resilient doesn’t mean “never falls”. It means falls — and recovers. Trees, towns, minds and economies can all be resilient.",
-		story:
-			"From Latin resilire — to leap back. Two thousand years later, the leap is still in the word.",
-		collocations: [
-			"a resilient mind",
-			"a resilient community",
-			"a resilient economy",
-			"resilient children",
-		],
-		roots: [
-			{
-				term: "re- — back, again",
-				note: "The Latin prefix re- means back or again. The bounce inside resilient is a returning.",
-				example: "Resilient trees spring back after storms.",
-			},
-			{
-				term: "silire — to leap",
-				note: "Latin resilire (re- + salire, to leap): to leap back. The word began its life as a jump.",
-				example: "Resilience is a leap back, practised daily.",
-			},
-		],
-		branches: [
-			{
-				term: "flexible",
-				kind: "near",
-				note: "Bends without breaking — close cousin, more about shape than recovery.",
-				example: "Flexible plans survive busy weeks.",
-			},
-			{
-				term: "adaptable",
-				kind: "near",
-				note: "Changes to fit new conditions — resilient in a moving world.",
-				example: "Adaptable learners try new strategies.",
-			},
-			{
-				term: "strong",
-				kind: "near",
-				note: "The everyday neighbour: power that lasts. Resilient adds the comeback.",
-				example: "She stayed strong through a hard year.",
-			},
-			{
-				term: "brittle",
-				kind: "contrast",
-				note: "Hard but snaps. The exact opposite strategy.",
-				example: "Old plastic becomes brittle in the sun.",
-			},
-			{
-				term: "fragile",
-				kind: "contrast",
-				note: "Easily broken or harmed — handle with care.",
-				example: "The situation remains fragile.",
-			},
-			{
-				term: "a resilient mind",
-				kind: "travels",
-				note: "For people: calm that recovers its balance.",
-				example: "A resilient mind treats setbacks as weather.",
-			},
-			{
-				term: "a resilient economy",
-				kind: "travels",
-				note: "For systems: shocks happen, recovery follows.",
-				example: "Ports helped the economy stay resilient.",
-			},
-			{
-				term: "resilience",
-				kind: "family",
-				note: "The noun form — the quality itself.",
-				example: "Resilience grows with practice, like a muscle.",
-			},
-		],
-		examples: [
-			"Children can be very resilient.",
-			"The town is resilient after the flood.",
-		],
-		richerExamples: [
-			"A resilient economy doesn’t avoid shocks — it recovers from them.",
-			"She stayed resilient through months of treatment, one small day at a time.",
-		],
-		sceneType: "sapling",
-		sceneCaption:
-			"A sapling’s superpower is not stiff strength. It is the spring back.",
-		translations: { es: "resiliente" },
-		levelLabel: "B2 — a word for stories and news",
-		builderSlots: [
-			["After a hard week,", "This year,", "After the storm,"],
-			["I was resilient", "our town was resilient", "she stayed resilient"],
-			[
-				"because I rested,",
-				"because neighbours helped,",
-				"because she kept going,",
-			],
-			["and asked for help.", "one day at a time.", "step by step."],
-		],
-	},
-	serendipity: {
-		titleParts: [
-			{ id: "serendipity-seren", text: "seren" },
-			{ id: "serendipity-dip", text: "dip", stress: true },
-			{ id: "serendipity-ity", text: "ity" },
-		],
-		syllables: [
-			{ form: "ser", ipa: "ˈser" },
-			{ form: "en", ipa: "ən" },
-			{ form: "dip", ipa: "ˈdɪp" },
-			{ form: "ity", ipa: "ɪti" },
-		],
-		sceneBefore:
-			"We turned down the wrong street, found a tiny bookshop, and met old friends inside. Pure ",
-		sceneAfter: "!",
-		sceneAnswer: "serendipity",
-		choices: [
-			{
-				text: "serendipity",
-				correct: true,
-				say: "Exactly — a happy discovery you weren’t even looking for.",
-			},
-			{
-				text: "coincidence",
-				correct: false,
-				say: "Close! A coincidence is just two events together. This one was also lucky and delightful.",
-			},
-			{
-				text: "destiny",
-				correct: false,
-				say: "“Destiny” feels planned. This was the opposite — a lovely accident.",
-			},
-		],
-		hint: "Hint: happy + by accident + you found something wonderful.",
-		plainDef:
-			"the luck of finding something delightful when you were not looking for it",
-		otherWords: ["a happy accident", "luck", "a lucky find"],
-		markedExample: "Finding that café was pure serendipity.",
-		noticeTitle: "Not just luck",
-		noticeText:
-			"Serendipity needs two ingredients: surprise and delight. A lost umbrella is luck; a lost umbrella that leads you to a street market is serendipity.",
-		story:
-			"Coined from a Persian fairy tale about the Three Princes of Serendip, famous for fortunate discoveries they never sought.",
-		collocations: [
-			"pure serendipity",
-			"by serendipity",
-			"a moment of serendipity",
-		],
-		roots: [
-			{
-				term: "Serendip — an old name for Sri Lanka",
-				note: "Borrowed from the tale of the Three Princes of Serendip, lucky travellers famed for discovering what they never sought.",
-				example: "By serendipity, they found the little bookshop.",
-			},
-			{
-				term: "-ity — the state of being…",
-				note: "The ending -ity turns a quality into a noun: the state of being serendipitous.",
-				example: "Pure serendipity brought them together.",
-			},
-		],
-		branches: [
-			{
-				term: "happy accident",
-				kind: "near",
-				note: "The everyday twin — same meaning, plainer clothes.",
-				example: "Meeting you was a happy accident.",
-			},
-			{
-				term: "chance meeting",
-				kind: "near",
-				note: "When the delight is meeting a person by luck.",
-				example: "A chance meeting changed her career.",
-			},
-			{
-				term: "fluke",
-				kind: "near",
-				note: "Pure luck, often sporting — less about discovery, more about surprise.",
-				example: "His winning goal was a complete fluke.",
-			},
-			{
-				term: "providence",
-				kind: "near",
-				note: "Formal and old-fashioned: luck that arrives exactly when needed.",
-				example: "By providence, help arrived at dawn.",
-			},
-			{
-				term: "a plan",
-				kind: "contrast",
-				note: "Intended on purpose — serendipity’s opposite.",
-				example: "Nothing about the trip was a plan.",
-			},
-			{
-				term: "pure serendipity",
-				kind: "travels",
-				note: "The classic pairing: pure + serendipity for maximum delight.",
-				example: "Sitting next to him was pure serendipity.",
-			},
-			{
-				term: "by serendipity",
-				kind: "travels",
-				note: "How it loves to travel in sentences: by serendipity, we found…",
-				example: "By serendipity, they shared a taxi.",
-			},
-			{
-				term: "serendipitous",
-				kind: "family",
-				note: "The adjective: describe the moment, meeting or discovery itself.",
-				example: "A serendipitous encounter at the airport.",
-			},
-		],
-		examples: [
-			"Finding that little café was pure serendipity.",
-			"By serendipity, we met our old teacher on the train.",
-		],
-		richerExamples: [
-			"Science sometimes advances by serendipity — noticing what you were not looking for.",
-			"Her career began by serendipity: a wrong address, a kind stranger, an open door.",
-		],
-		sceneType: "door",
-		sceneCaption:
-			"The wrong street, the right door. Some words are souvenirs of such moments.",
-		translations: { es: "casualidad afortunada" },
-		levelLabel: "B2–C1 — a word for storytellers",
-		builderSlots: [
-			["Finding that café was", "Meeting you was", "Losing my umbrella led to"],
-			["pure serendipity", "sheer serendipity"],
-			[
-				"because we were lost",
-				"because our train was late",
-				"because we took the wrong street",
-			],
-			["and very hungry.", "in the best way.", "and it made my day."],
-		],
-	},
-};
+const CURATED = Object.fromEntries(
+	COPY.dictionary.entries.map((e) => [e.headword, e]),
+) as unknown as Record<string, CuratedEncounter>;
 
 function uniqueStrings(values: string[]): string[] {
 	const seen = new Set<string>();
@@ -637,18 +185,19 @@ function firstClause(text: string): string {
 }
 
 function levelPhrase(cefr: string): string {
+	const p = COPY.dictionary.level_phrases;
 	switch (cefr) {
 		case "A1":
 		case "A2":
-			return "a word you can use today";
+			return p.a1a2;
 		case "B1":
-			return "a word for everyday stories";
+			return p.b1;
 		case "B2":
-			return "a word for stories and news";
+			return p.b2;
 		case "C1":
-			return "a word for richer expression";
+			return p.c1;
 		default:
-			return "a word to grow with";
+			return p.fallback;
 	}
 }
 
