@@ -1,3 +1,0 @@
-cmd = "pnpm --dir {paths.code.next} content:check"
-help = "check generated content is current"
-root = true

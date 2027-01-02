@@ -13,7 +13,7 @@ content/                        Authored content sources
 data/external/                    Raw upstream datasets (gitignored)
 data/internal/                    Schema, seeds, queries + built SQLite artifacts
 documentation/                  Project guides and implementation documentation
-code/next/                      Next.js app, tests and JavaScript package
+code/typescript/next/           Next.js app, tests and JavaScript package
   app/                          App Router pages and API routes
   components/                   User interface components
   lib/                          Client state, scheduling and application logic
@@ -24,8 +24,8 @@ code/nix/                       Nix configuration, toolkits and development shel
 styles/                         Design tokens + platform adapters (web/)
 ```
 
-`flake.nix` is the Nix entry point. The JavaScript package, lockfile and `node_modules` live under `code/next`. The Rust
-workspace manifest, lockfile and build output live under `code/rust`.
+`flake.nix` is the Nix entry point. The JavaScript package, lockfile and `node_modules` live under
+`code/typescript/next`. The Rust workspace manifest, lockfile and build output live under `code/rust`.
 
 ## Content And Styles
 
@@ -33,8 +33,9 @@ workspace manifest, lockfile and build output live under `code/rust`.
 TypeScript modules and a PostgreSQL seed. Language-agnostic style tokens live in `styles/tokens/` (`colors.toml`,
 `type.toml`, `spacing.toml`); only web-specific mappings (CSS box-shadows) live in `styles/web/`, with `styles/tui/` and
 `styles/gui/` reserved for later platform adapters. The style generator -- the web adapter today -- emits CSS and
-TypeScript theme data from both layers. The outputs and generators live in `code/next/generated`; edit the authored
-sources and regenerate rather than editing generated files. Freshness checks compare the outputs with the generators.
+TypeScript theme data from both layers. The outputs and generators live in `code/typescript/next/generated`; edit the
+authored sources and regenerate rather than editing generated files. Freshness checks compare the outputs with the
+generators.
 
 The shared assets are available to the Next.js package through its `#assets/*` (fonts) and `#content/*` import mappings.
 A future Rust app may produce its own content, styles and database artefacts from the same sources. Cross-implementation
@@ -57,7 +58,7 @@ learner progress: a cross-device sync contract, conflict handling and a Rust dat
 Both implementations are intended to use the same logical database and schema for a given environment. Development,
 staging and production should use separate databases. There is no Supabase CLI migration project in this repository yet;
 installing the CLI does not apply the schema or establish migration history. See
-[Next.js Database Setup](next/database.md) for current setup.
+[Next.js Database Setup](typescript/next/database.md) for current setup.
 
 ## Configuration And Secrets
 

@@ -1,0 +1,3 @@
+cmd = "node code/typescript/next/generated/database/import-oewn.mjs"
+help = "import the local Open English WordNet corpus (SQLite)"
+root = true

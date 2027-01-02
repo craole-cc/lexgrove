@@ -1,0 +1,3 @@
+cmd = "pnpm --dir {paths.code.typescript.next} content:generate"
+help = "regenerate content"
+root = true

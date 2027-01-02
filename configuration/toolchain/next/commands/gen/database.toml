@@ -1,3 +1,0 @@
-cmd = "pnpm --dir {paths.code.next} db:seed"
-help = "apply generated-seed.sql to Postgres"
-root = true

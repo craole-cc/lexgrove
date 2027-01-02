@@ -1,3 +1,0 @@
-cmd = "pnpm --dir {paths.code.next} install"
-help = "install JavaScript dependencies"
-root = true

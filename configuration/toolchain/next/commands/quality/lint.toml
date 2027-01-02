@@ -1,3 +1,0 @@
-cmd = "pnpm --dir {paths.code.next} lint"
-help = "lint JavaScript and TypeScript"
-root = true

@@ -1,3 +1,0 @@
-cmd = "pnpm --dir {paths.code.next} content:generate"
-help = "regenerate content"
-root = true

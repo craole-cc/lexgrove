@@ -33,7 +33,7 @@
         openssh = null;
         tokei = null;
       }
-      // optionalAttrs (isLinux && toolchain ? next) {chromium = null;};
+      // optionalAttrs (isLinux && toolchain ? typescript) {chromium = null;};
   };
 
   enabled = filterAttrs (_: value: value.enable or true) configured;
@@ -149,7 +149,7 @@
   shell.env =
     optionalAttrs (toolchain ? next) {NEXT_TELEMETRY_DISABLED = "1";}
     // (toolchain.supabase.env or {})
-    // optionalAttrs (isLinux && toolchain ? next) {
+    // optionalAttrs (isLinux && toolchain ? typescript) {
       PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH = getExe shell.packages.records.chromium.package;
     };
 
@@ -169,8 +169,8 @@
       packages =
         shell.packages.packages
         ++ [menu info]
-        ++ optionals (toolchain ? next && toolchain.next ? nodejs) [toolchain.next.nodejs]
-        ++ optionals (toolchain ? next && toolchain.next ? pnpm) [toolchain.next.pnpm]
+        ++ optionals (toolchain ? typescript && toolchain.typescript ? nodejs) [toolchain.typescript.nodejs]
+        ++ optionals (toolchain ? typescript && toolchain.typescript ? pnpm) [toolchain.typescript.pnpm]
         ++ attrValues (toolchain.treefmt.packages or {})
         ++ attrValues (toolchain.python.packages or {})
         ++ attrValues (toolchain.supabase.packages or {})
