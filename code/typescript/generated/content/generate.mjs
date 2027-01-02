@@ -584,7 +584,9 @@ function validateCopyValue(at, value) {
 		return;
 	}
 	if (Array.isArray(value)) {
-		value.forEach((item, i) => validateCopyValue(`${at}[${i}]`, item));
+		value.forEach((item, i) => {
+			validateCopyValue(`${at}[${i}]`, item);
+		});
 		return;
 	}
 	if (value !== null && typeof value === "object") {
@@ -599,7 +601,9 @@ function validateCopyValue(at, value) {
 
 function copyKeyPaths(value, prefix, out) {
 	if (Array.isArray(value)) {
-		value.forEach((item, i) => copyKeyPaths(item, `${prefix}[${i}]`, out));
+		value.forEach((item, i) => {
+			copyKeyPaths(item, `${prefix}[${i}]`, out);
+		});
 	} else if (value !== null && typeof value === "object") {
 		for (const k of Object.keys(value)) {
 			copyKeyPaths(value[k], prefix ? `${prefix}.${k}` : k, out);
