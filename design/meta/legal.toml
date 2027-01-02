@@ -1,0 +1,18 @@
+[copyright]
+  holder = "Craig 'Craole' Cole"
+  year = { start = 2026 }
+
+[license]
+  code = "AGPL-3.0"
+  assets = ""        # logos and brand artwork
+
+[trademark]
+  notice = ""
+
+[fonts]
+  inter = { license = "OFL-1.1" }
+  fraunces = { license = "OFL-1.1" }
+
+[policies]
+  privacy = ""  # path or URL
+  terms = ""
