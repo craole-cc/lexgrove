@@ -13,6 +13,9 @@ earlier release history has not been reconstructed.
 - Added contributor and agent guidance for the current repository layout.
 - Added a local Open English WordNet 2025 corpus (`database/oewn.sqlite`, built by `next.oewn`) as the primary
   dictionary source for words outside the curated collection; the that_word live lookup remains a fallback.
+- Added per-directory configuration entry files (`_.toml`, `mod.toml`, `index.toml`, `default.toml` by precedence): a
+  folder's entry holds its own values at the folder's key path and may declare its own `sources` list, honoured by the
+  Nix, Rust and Next.js loaders; the eleven sibling `<key>.toml` files moved inside their folders as `mod.toml`.
 
 ### Changed
 

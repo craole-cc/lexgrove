@@ -100,9 +100,24 @@ fn lookup<'a>(config: &'a Value, keys: &[&str]) -> &'a Value {
   })
 }
 
+/// Per-directory entry-point filenames, highest precedence first. The first
+/// one present in a folder is that folder's entry: it merges at the folder's
+/// key path. Other entry-named files are ordinary stem layers.
+const ENTRY_NAMES: [&str; 4] = ["_.toml", "mod.toml", "index.toml", "default.toml"];
+
 fn resolve_layers(root: &Path) -> (Value, Vec<PathBuf>) {
-  let master_path = root.join(".config").join("mod.toml");
-  let master_dir = master_path.parent().expect("master directory");
+  let config_dir = root.join(".config");
+  let master_path = ENTRY_NAMES
+    .iter()
+    .map(|name| config_dir.join(name))
+    .find(|path| path.is_file())
+    .unwrap_or_else(|| {
+      panic!(
+        "no configuration entry file (_.toml, mod.toml, index.toml, default.toml) in {}",
+        config_dir.display()
+      )
+    });
+  let master_dir = master_path.parent().expect("master directory").to_path_buf();
   println!("cargo:rerun-if-changed={}", master_path.display());
   let master = parse_layer_file(&master_path);
   let sources: Vec<String> = master
@@ -128,16 +143,7 @@ fn resolve_layers(root: &Path) -> (Value, Vec<PathBuf>) {
       continue;
     }
     if path.is_dir() {
-      let mut files = Vec::new();
-      collect_files(&path, &mut files);
-      for file in files {
-        if file == master_path {
-          continue;
-        }
-        println!("cargo:rerun-if-changed={}", file.display());
-        layer_paths.push(file.clone());
-        merge_value(&mut merged, wrap_layer(&path, &file));
-      }
+      expand_dir(&master_path, &path, Vec::new(), &mut merged, &mut layer_paths);
     } else {
       println!("cargo:rerun-if-changed={}", path.display());
       layer_paths.push(path.clone());
@@ -147,47 +153,125 @@ fn resolve_layers(root: &Path) -> (Value, Vec<PathBuf>) {
   (merged, layer_paths)
 }
 
-fn collect_files(dir: &Path, out: &mut Vec<PathBuf>) {
+/// Expand one folder into wrapped layers, lowest first. The folder's entry
+/// file (first by `ENTRY_NAMES` precedence) merges at the folder's key path;
+/// when it declares `sources`, that list (highest first, entries relative to
+/// the folder) governs which files merge at the folder's key path and in
+/// what order, instead of the alphabetical-all expansion.
+fn expand_dir(master_path: &Path, dir: &Path, prefix: Vec<String>, merged: &mut Value, layer_paths: &mut Vec<PathBuf>) {
   let mut entries: Vec<PathBuf> = fs::read_dir(dir)
     .unwrap_or_else(|error| panic!("read configuration directory {}: {error}", dir.display()))
     .map(|entry| entry.expect("read configuration entry").path())
     .collect();
   entries.sort_by(|a, b| a.file_name().cmp(&b.file_name()));
-  for entry in entries {
-    if entry.is_dir() {
-      collect_files(&entry, out);
-    } else if matches!(entry.extension().and_then(|e| e.to_str()), Some("toml" | "jsonc")) {
-      out.push(entry);
+  let entry_path = ENTRY_NAMES
+    .iter()
+    .map(|name| dir.join(name))
+    .find(|path| path.is_file());
+  let mut own_sources: Option<Vec<String>> = None;
+  if let Some(entry) = entry_path.clone().filter(|path| path.as_path() != master_path) {
+    let mut content = parse_layer_file(&entry);
+    if let Some(list) = content.get("sources").and_then(Value::as_array) {
+      own_sources = Some(
+        list
+          .iter()
+          .filter_map(|item| item.as_str().map(ToOwned::to_owned))
+          .collect(),
+      );
+      if let Value::Table(table) = &mut content {
+        table.remove("sources");
+      }
+    }
+    println!("cargo:rerun-if-changed={}", entry.display());
+    layer_paths.push(entry);
+    merge_value(merged, wrap_parts(&prefix, content));
+  }
+  if let Some(listed) = own_sources {
+    for item in listed.iter().rev() {
+      if item.contains('{') {
+        continue;
+      }
+      let Some(rel_parts) = normalize_relative(item) else {
+        continue;
+      };
+      if rel_parts.is_empty() {
+        continue;
+      }
+      let target = rel_parts.iter().fold(dir.to_path_buf(), |acc, part| acc.join(part));
+      if !target.exists() {
+        continue;
+      }
+      if target.is_dir() {
+        let mut sub_prefix = prefix.clone();
+        sub_prefix.extend(rel_parts);
+        expand_dir(master_path, &target, sub_prefix, merged, layer_paths);
+      } else if supported_layer(&target) && Some(&target) != entry_path.as_ref() && target.as_path() != master_path {
+        println!("cargo:rerun-if-changed={}", target.display());
+        layer_paths.push(target.clone());
+        merge_value(merged, wrap_parts(&prefix, parse_layer_file(&target)));
+      }
+    }
+    return;
+  }
+  for child in entries {
+    if child.is_dir() {
+      let mut sub_prefix = prefix.clone();
+      sub_prefix.push(
+        child
+          .file_name()
+          .expect("configuration entry name")
+          .to_string_lossy()
+          .into_owned(),
+      );
+      expand_dir(master_path, &child, sub_prefix, merged, layer_paths);
+    } else if supported_layer(&child) && Some(&child) != entry_path.as_ref() && child.as_path() != master_path {
+      println!("cargo:rerun-if-changed={}", child.display());
+      layer_paths.push(child.clone());
+      let mut parts = prefix.clone();
+      parts.push(
+        child
+          .file_stem()
+          .expect("configuration layer stem")
+          .to_string_lossy()
+          .into_owned(),
+      );
+      merge_value(merged, wrap_parts(&parts, parse_layer_file(&child)));
     }
   }
 }
 
-/// A folder file's key path is its directory path below the folder plus its
-/// file stem: `toolchain/next/commands.toml` -> `toolchain.next.commands`.
-fn wrap_layer(folder: &Path, file: &Path) -> Value {
-  let relative = file.strip_prefix(folder).expect("layer file inside its folder");
+/// Lexically normalise a relative entry path; `None` if it escapes its folder.
+fn normalize_relative(item: &str) -> Option<Vec<String>> {
   let mut parts: Vec<String> = Vec::new();
-  if let Some(parent) = relative.parent() {
-    for component in parent.components() {
-      if let std::path::Component::Normal(part) = component {
-        parts.push(part.to_string_lossy().into_owned());
+  for segment in item.split('/') {
+    match segment {
+      "" | "." => {}
+      ".." => {
+        parts.pop()?;
       }
+      other => parts.push(other.to_string()),
     }
   }
-  parts.push(
-    file
-      .file_stem()
-      .expect("layer file stem")
-      .to_string_lossy()
-      .into_owned(),
-  );
-  let mut value = parse_layer_file(file);
+  Some(parts)
+}
+
+fn supported_layer(path: &Path) -> bool {
+  matches!(
+    path.extension().and_then(|extension| extension.to_str()),
+    Some("toml" | "jsonc")
+  )
+}
+
+/// Wrap a layer value at its key path: `["toolchain", "next"]` + value ->
+/// `{toolchain = {next = value}}`.
+fn wrap_parts(parts: &[String], value: Value) -> Value {
+  let mut wrapped = value;
   for part in parts.iter().rev() {
     let mut table = toml::Table::new();
-    table.insert(part.clone(), value);
-    value = Value::Table(table);
+    table.insert(part.clone(), wrapped);
+    wrapped = Value::Table(table);
   }
-  value
+  wrapped
 }
 
 fn parse_layer_file(path: &Path) -> Value {
