@@ -1907,7 +1907,7 @@ export function DictionaryClient({
 					<h1 className="dict-title">{COPY.dictionary.hero_title_line1}<br />
 						<em>{COPY.dictionary.hero_title_line2}</em>
 					</h1>
-					<p className="max-w-xl text-[17px] leading-relaxed text-muted-foreground">{COPY.dictionary.hero_kicker}<br />{COPY.dictionary.hero_leave_with}<b className="text-foreground">{COPY.dictionary.hero_chip_scene}</b>,{" "}
+					<p className="max-w-xl text-[17px] leading-relaxed text-muted-foreground">{COPY.dictionary.hero_kicker}<br />{COPY.dictionary.hero_leave_with}{" "}<b className="text-foreground">{COPY.dictionary.hero_chip_scene}</b>,{" "}
 						<b className="text-foreground">{COPY.dictionary.hero_chip_sound}</b>, and{" "}
 						<b className="text-foreground">{COPY.dictionary.hero_chip_sentences}</b>.
 						<br />{COPY.dictionary.hero_close}</p>
@@ -1983,7 +1983,7 @@ export function DictionaryClient({
 							{COPY.dictionary.inside_chip_branches}
 						</span>
 					</div>
-					<p className="text-[15px] leading-relaxed text-muted-foreground">{COPY.dictionary.try_with}<b className="text-foreground">{COPY.dictionary.chip_resilient}</b>{COPY.dictionary.try_with_after}
+					<p className="text-[15px] leading-relaxed text-muted-foreground">{COPY.dictionary.try_with}{" "}<b className="text-foreground">{COPY.dictionary.chip_resilient}</b>{COPY.dictionary.try_with_after}
 					</p>
 					<button
 						type="button"
