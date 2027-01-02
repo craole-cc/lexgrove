@@ -7,7 +7,7 @@ same authored content and database contract, while owning their own code and gen
 ## Repository Layout
 
 ```text
-assets/fonts/                   Fonts
+design/assets/                  Brand assets (fonts)
 configuration/main.toml         Master config: identity + sources (modular config in configuration/)
 content/                        Authored content sources
 data/external/                    Raw upstream datasets (gitignored)
@@ -21,7 +21,7 @@ code/typescript/                Next.js app, tests and JavaScript package
   tests/                        Vitest and Playwright tests
 code/rust/                      Cargo workspace and development scripts
 code/nix/                       Nix configuration, toolkits and development shell
-configuration/design/           Design tokens, themes + hooks
+design/           Design tokens, themes + hooks
 ```
 
 `flake.nix` is the Nix entry point. The JavaScript package, lockfile and `node_modules` live under `code/typescript`.
@@ -29,8 +29,8 @@ The Rust workspace manifest, lockfile and build output live under `code/rust`.
 
 ## Content And Styles
 
-`content/` and `configuration/design/` are the authored sources. The Next.js content generator validates the content and
-emits TypeScript modules and a PostgreSQL seed. The design system is truly platform-agnostic: flat named color tokens,
+`content/` and `design/` are the authored sources. The Next.js content generator validates the content and emits
+TypeScript modules and a PostgreSQL seed. The design system is truly platform-agnostic: flat named color tokens,
 unitless scale steps (spacing, radius, border, z), motion values, structured shadows and font stacks in `tokens/`;
 semantic `light`/`dark` themes and selectable accents in `themes/` referencing those tokens; and per-output adapter
 settings in `hooks/` (today the CSS hook's rem-per-step). The styles generator is the web/CSS adapter: it resolves the
@@ -39,9 +39,10 @@ TypeScript hooks declare future adapters for the same tokens. The outputs and ge
 `code/typescript/generated`; edit the authored sources and regenerate rather than editing generated files. Freshness
 checks compare the outputs with the generators.
 
-The shared assets are available to the Next.js package through its `#assets/*` (fonts) and `#content/*` import mappings.
-A future Rust app may produce its own content, design and database artefacts from the same sources. Cross-implementation
-seed equivalence and deployment ownership have not yet been implemented.
+The shared authored content is available to the Next.js package through its `#content/*` import mapping; fonts are
+referenced directly from `design/assets/fonts/`. A future Rust app may produce its own content, design and database
+artefacts from the same sources. Cross-implementation seed equivalence and deployment ownership have not yet been
+implemented.
 
 ## State And Database
 

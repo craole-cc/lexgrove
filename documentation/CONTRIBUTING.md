@@ -19,9 +19,8 @@ Use `.menu` to see the shell commands. Outside the shell, prefix commands with `
 ## Make Changes
 
 Read [Architecture](ARCHITECTURE.md) before changing a boundary shared by the implementations. Make content and style
-edits in `content/`, `styles/` or `assets/fonts/`; regenerate the Next.js outputs with `typescript.content` or
-`typescript.styles`. The content command also regenerates the Next.js database seed. Do not edit generated artefacts by
-hand.
+edits in `content/` or `design/`; regenerate the Next.js outputs with `typescript.content` or `typescript.styles`. The
+content command also regenerates the Next.js database seed. Do not edit generated artefacts by hand.
 
 `data/internal/schema.sql` is the retained Postgres/Supabase schema, deferred in favour of SQLite as the canonical local
 store (see [Database Setup](typescript/database.md)). A Supabase CLI project and migration history have not been set up;

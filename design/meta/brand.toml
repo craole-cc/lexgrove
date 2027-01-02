@@ -7,7 +7,7 @@ tagline = "Grow your vocabulary"  # placeholder
   long = ""
 
 [voice]
-  tone = ["encouraging", "clear", "unpretentious"] 
+  tone = ["encouraging", "clear", "unpretentious"]
   avoid = []
 
 [logo]
