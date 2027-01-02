@@ -2,7 +2,28 @@
 
 use std::path::Path;
 
-const ENTRY_NAMES: [&str; 5] = ["main.toml", "_.toml", "mod.toml", "index.toml", "default.toml"];
+const ENTRY_NAMES: [&str; 20] = [
+  "main.toml",
+  "main.jsonc",
+  "main.json",
+  "main.yaml",
+  "_.toml",
+  "_.jsonc",
+  "_.json",
+  "_.yaml",
+  "mod.toml",
+  "mod.jsonc",
+  "mod.json",
+  "mod.yaml",
+  "index.toml",
+  "index.jsonc",
+  "index.json",
+  "index.yaml",
+  "default.toml",
+  "default.jsonc",
+  "default.json",
+  "default.yaml",
+];
 
 pub fn find_root(start: &Path) -> Option<&Path> {
   start.ancestors().find(|dir| {
@@ -47,6 +68,9 @@ mod tests {
     assert_eq!(find_root(&nested), Some(root.as_path()));
     fs::remove_file(root.join(".config/_.toml")).unwrap();
     fs::write(root.join(".config/main.toml"), "").unwrap();
+    assert_eq!(find_root(&nested), Some(root.as_path()));
+    fs::remove_file(root.join(".config/main.toml")).unwrap();
+    fs::write(root.join(".config/main.yaml"), "").unwrap();
     assert_eq!(find_root(&nested), Some(root.as_path()));
     fs::remove_dir_all(root).unwrap();
   }

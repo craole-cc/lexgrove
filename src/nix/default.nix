@@ -5,20 +5,18 @@
   pkgs ? import (inputs.nix or <nixpkgs>) {inherit system;},
   lib ? pkgs.lib or (import <nixpkgs/lib>),
   root ? self.outPath or ../../.,
-  configFile ?
-    if builtins.pathExists (root + "/.config/main.toml")
-    then root + "/.config/main.toml"
-    else if builtins.pathExists (root + "/.config/_.toml")
-    then root + "/.config/_.toml"
-    else if builtins.pathExists (root + "/.config/mod.toml")
-    then root + "/.config/mod.toml"
-    else if builtins.pathExists (root + "/.config/index.toml")
-    then root + "/.config/index.toml"
-    else root + "/.config/default.toml",
   ...
-}: let
+} @ callingArgs: let
   lix = import ./lib {inherit config system inputs pkgs lib;};
-  inherit (lix.attrsets) genAttrs collectAttrs;
+  inherit (lix.attrsets) genAttrs collectAttrs optionalAttrs;
+
+  discovery =
+    (import ./config/discover.nix {
+      lib = lix;
+      inherit root;
+    })
+    (optionalAttrs (callingArgs ? configFile) {inherit (callingArgs) configFile;});
+  inherit (discovery) configFile;
 
   config = import ./config args;
   inherit (import ./tools args) toolchain;

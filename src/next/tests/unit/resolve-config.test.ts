@@ -35,6 +35,9 @@ write(".config/tool/sub/a.toml", 'v = "a"\nonly_a = 1\n');
 write(".config/tool/sub/b.toml", 'v = "b"\n');
 write(".config/tool/sub/c.toml", 'v = "c"\n');
 write(".config/idx/index.toml", 'k = "index"\n');
+write(".config/yamltest/main.yaml", "level: yamlmain\n");
+write(".config/yamltest/_.toml", 'level = "underscore"\n');
+write(".config/yamltest/data.yaml", "x: 1\nnested:\n  ok: true\n");
 
 const startDir = path.join(root, "nested", "deep");
 mkdirSync(startDir, { recursive: true });
@@ -87,6 +90,12 @@ describe("loadProjectConfig", () => {
 		expect(config.tool.sub.sources).toBeUndefined();
 		// index.toml is an acceptable entry name too.
 		expect(config.idx.k).toBe("index");
+		// main.yaml beats _.toml (stem precedence beats extension), and YAML
+		// files parse in entry and stem positions alike.
+		expect(config.yamltest.level).toBe("yamlmain");
+		expect(config.yamltest._.level).toBe("underscore");
+		expect(config.yamltest.data.x).toBe(1);
+		expect(config.yamltest.data.nested.ok).toBe(true);
 		expect(layers).toContain(path.join(configDir, "tool", "main.toml"));
 		expect(layers).toContain(path.join(configDir, "tool", "_.toml"));
 		expect(layers).not.toContain(path.join(configDir, "tool", "sub", "c.toml"));

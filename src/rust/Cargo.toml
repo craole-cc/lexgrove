@@ -37,6 +37,9 @@
     [workspace.dependencies.serde_json]
       version = "1"
 
+    [workspace.dependencies.serde_yaml]
+      version = "0.9"
+
     [workspace.dependencies.syn]
       version = "3.0.15"
       features = ["full"]

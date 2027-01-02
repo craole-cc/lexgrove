@@ -32,16 +32,6 @@
       system:
         (import ./src/nix {
           inherit self system;
-          configFile =
-            if builtins.pathExists ./.config/main.toml
-            then ./.config/main.toml
-            else if builtins.pathExists ./.config/_.toml
-            then ./.config/_.toml
-            else if builtins.pathExists ./.config/mod.toml
-            then ./.config/mod.toml
-            else if builtins.pathExists ./.config/index.toml
-            then ./.config/index.toml
-            else ./.config/default.toml;
           inputs = {
             inherit (inputs) treefmt rust;
             nix = inputs.nixpkgs;

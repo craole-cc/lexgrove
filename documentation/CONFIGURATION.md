@@ -76,9 +76,9 @@ arrays replace wholesale.
 
 ### Entry files
 
-Any configuration folder may carry an entry file, selected by name with the precedence `main.toml` > `_.toml` >
-`mod.toml` > `index.toml` > `default.toml`; the first one present is the folder's entry and the rest are not entries.
-The entry file:
+Any configuration folder may carry an entry file, selected by stem and extension: `main` > `_` > `mod` > `index` >
+`default`, then `toml` > `jsonc` > `json` > `yaml` (so `main.yaml` beats `_.toml`); the first one present is the
+folder's entry and the rest are not entries. The entry file:
 
 - merges at the folder's own key path (never at a stem key), holding the folder's own scalars — this replaces the former
   sibling pattern where `.config/toolchain/next.toml` merged at `toolchain.next`; the file now lives at
@@ -94,9 +94,9 @@ Entry-named files that lose the precedence race are ordinary files: they merge a
 (`.config/toolchain/rust/default.toml` merges at `toolchain.rust.default`; it is not an entry while
 `.config/toolchain/rust/mod.toml` exists).
 
-Supported formats in folder expansion and file entries: TOML and JSONC. Nix already parses both
-(`src/nix/lib/trivial.nix` converts JSONC via `json5`); YAML exists in the same Nix `formats` map but stays out of the
-default list until Rust and Next.js parse it too, keeping the three toolchains in parity.
+Supported formats in folder expansion and file entries: TOML, JSONC, JSON and YAML, parsed by all three toolchains (Nix
+via `src/nix/lib/trivial.nix`, which converts JSONC via `json5` and YAML via `yq`). Entry files and the master file may
+use any of these extensions; precedence is by entry stem first, then extension.
 
 ## Per-Toolchain Notes
 
@@ -119,14 +119,16 @@ package builds see committed layers only.
 
 - `.config/main.toml` holds the `[application]` identity and the default `sources` list; the former root `config.toml`
   is split into keys-as-folders files under `.config/` and deleted.
-- Per-directory entry files are implemented in all three resolvers: each folder's first entry file by precedence
-  (`main.toml` > `_.toml` > `mod.toml` > `index.toml` > `default.toml`) merges at the folder's key path and may declare
-  its own `sources`; the former sibling `<key>.toml` files now live inside their folders as `mod.toml`. The JS resolver
-  unit tests cover precedence, stem fallback for losing entry names, and per-folder `sources` inclusion and order.
+- Per-directory entry files are implemented in all three resolvers: each folder's first entry file by precedence (`main` >
+  `_` > `mod` > `index` > `default`, then `toml` > `jsonc` > `json` > `yaml`) merges at the folder's key path and may
+  declare its own `sources`; the former sibling `<key>.toml` files now live inside their folders as `mod.toml`. The JS
+  resolver unit tests cover precedence, stem fallback for losing entry names, and per-folder `sources` inclusion and
+  order.
 - All three resolvers (Nix `src/nix/config/resolve.nix`, Rust `configuration/build.rs`, JS
   `src/next/scripts/resolve-config.mjs`) implement the same expansion, key-path wrapping and deep merge. Equivalence
   with the old single file is covered by the Rust generated-values test (merged snapshot) and the JS resolver unit
-  tests; the Nix dev shell menu and banner exercise the merged toolchain config.
+  tests; the Nix dev shell menu and banner exercise the merged toolchain config. Master-file discovery for Nix lives in
+  `src/nix/config/discover.nix`, over the shared stem/extension lists in `src/nix/config/entry.nix`.
 - Runtime-only layers (templated XDG/system sources) and installed-binary discovery remain future work (see Open
   Questions).
 

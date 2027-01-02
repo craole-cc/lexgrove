@@ -6,10 +6,11 @@
   inherit (lib.trivial) pathExists;
   inherit (lib.trivial.importers) formats;
 
-  # Per-directory entry-point filenames, highest precedence first. The first
-  # one present in a folder is that folder's entry: it merges at the folder's
-  # key path. Other entry-named files are ordinary stem layers.
-  entryNames = ["main.toml" "_.toml" "mod.toml" "index.toml" "default.toml"];
+  # Per-directory entry-point filenames, highest precedence first (shared
+  # stem/extension lists in entry.nix). The first one present in a folder is
+  # that folder's entry: it merges at the folder's key path. Other
+  # entry-named files are ordinary stem layers.
+  entryNames = (import ./entry.nix {inherit lib;}).filenames;
 
   parseFile = path: let
     format = extensionOf path;
@@ -20,8 +21,8 @@
   supported = path: hasAttr (extensionOf path) formats;
 
   isDirectory = p: let
-    parent = dirOf (toString p);
-    name = baseNameOf (toString p);
+    parent = dirOf p;
+    name = baseNameOf p;
     entries = readDir parent;
   in
     entries ? ${name} && entries.${name} == "directory";
@@ -31,7 +32,7 @@
     then value
     else {${head parts} = wrapParts (tail parts) value;};
 
-  stemOf = file: removeSuffix ".${extensionOf file}" (baseNameOf (toString file));
+  stemOf = file: removeSuffix ".${extensionOf file}" (baseNameOf file);
 
   popLast = list: genList (i: elemAt list i) (length list - 1);
 
