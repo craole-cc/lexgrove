@@ -11,11 +11,11 @@ export type { Accent } from "../../generated/styles/generated-accents";
  * - Grove Green: no override -- the mode-aware theme palettes apply
  *   (--primary differs per light/dark).
  * - Other known accents: [data-accent="<slug>"] CSS blocks generated
- *   from styles (see generated.css).
+ *   from the design tokens (see generated.css).
  * - Unknown hex (e.g. a future accent): inline --primary/--ring vars.
  */
 export const GROVE_ACCENT =
-	ACCENTS.find((a) => a.slug === "grove-green")?.hex ?? ACCENTS[0].hex;
+	ACCENTS.find((a) => a.slug === "grove")?.hex ?? ACCENTS[0].hex;
 
 export function applyThemeMode(theme: "light" | "dark" | "system"): void {
 	const root = document.documentElement;
@@ -37,7 +37,7 @@ export function applyAccent(hex: string): void {
 		root.style.setProperty("--ring", hex);
 		return;
 	}
-	if (match.slug === "grove-green") {
+	if (match.slug === "grove") {
 		delete root.dataset.accent;
 		return;
 	}

@@ -65,3 +65,8 @@ earlier release history has not been reconstructed.
   settings and commands now live directly under `typescript` (aliases `typescript.dev`, `typescript.test`,
   `typescript.check.types`, ...; `paths.code.typescript` datum; stage target `typescript`, with
   `--typescript-next`/`--next` and the `typescript.next` app name kept as legacy aliases).
+- Rewired the styles generator to the new `configuration/design/` system (flat hex color tokens, unitless scales,
+  motion, structured shadows, font stacks; `light`/`dark` semantic themes and accents as token references; per-output
+  `hooks/`, with the CSS hook driving rem conversion) and renamed the shell commands to `typescript.design` /
+  `typescript.check.design`. The generator is now the web/CSS adapter over those tokens; the stale `paths.styles` datum
+  is removed, and dark-mode accent blocks now use each accent's dark `bg` token.
