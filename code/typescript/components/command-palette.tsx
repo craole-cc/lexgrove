@@ -65,7 +65,7 @@ export function CommandPalette() {
 				onKeyDown={(e) => e.stopPropagation()}
 				role="dialog"
 				aria-modal="true"
-				aria-label="Search Lexgrove"
+				aria-label={COPY.command_palette.search_aria}
 			>
 				<Command label="Search">
 					<div className="flex items-center border-b border-border px-4">

@@ -259,7 +259,8 @@ export const COPY_EN = {
 		"page_study": "Study session",
 		"page_library": "Vocabulary library",
 		"page_practice": "Practice games",
-		"words_heading": "Words"
+		"words_heading": "Words",
+		"search_aria": "Search Lexgrove"
 	},
 	"contact": {
 		"error_send": "Could not send your message. Please try again.",
