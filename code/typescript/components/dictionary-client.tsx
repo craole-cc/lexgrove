@@ -45,7 +45,7 @@ import {
 } from "@/typescript/lib/dictionary";
 import { useAllWords, useStore } from "@/typescript/lib/store";
 import { cn } from "@/typescript/lib/utils";
-import { COPY } from "@/typescript/lib/content/copy";
+import { COPY, fill } from "@/typescript/lib/content/copy";
 
 type JourneyTab = "plant" | "grow" | "reap";
 type MissionStep = "guess" | "listen" | "branches" | "sentence" | "plant";
@@ -433,7 +433,7 @@ function buildEncounter(args: {
 		(local?.origin
 			? [
 					{
-						term: `${headword} — its story`,
+						term: fill(COPY.dictionary.story_term_template, { headword }),
 						note: local.origin,
 						example: examples[0],
 					},
@@ -441,7 +441,7 @@ function buildEncounter(args: {
 			: live && live.etymology.length > 0
 				? [
 						{
-							term: "Where it came from",
+							term: COPY.dictionary.origin_term,
 							note: live.etymology.join(" "),
 							example: examples[0],
 						},
@@ -451,11 +451,11 @@ function buildEncounter(args: {
 	const firstPos = local?.pos ?? live?.senses[0]?.partOfSpeech ?? "";
 	const eyebrow = local
 		? local.isPhrasal
-			? "phrasal verb · chunk it, don’t split it"
+			? COPY.dictionary.eyebrow_phrasal
 			: `${local.pos} · ${local.topic}`
 		: firstPos
-			? `${firstPos} · live entry`
-			: "live entry";
+			? fill(COPY.dictionary.eyebrow_live_template, { pos: firstPos })
+			: COPY.dictionary.eyebrow_live;
 
 	return {
 		key: normalizeQuery(headword),
@@ -471,7 +471,7 @@ function buildEncounter(args: {
 			curated?.levelLabel ??
 			(local
 				? `${local.cefr} — ${levelPhrase(local.cefr)}`
-				: "Live entry — wider English, just a search away"),
+				: COPY.dictionary.live_level_label),
 		definition,
 		definitions,
 		otherWords,
@@ -501,7 +501,7 @@ function buildEncounter(args: {
 		sceneCaption: curated?.sceneCaption,
 		builderSlots: curated?.builderSlots,
 		sourceNote: live
-			? "Live entry from that_word. Lexgrove-authored entries appear first when available."
+			? COPY.dictionary.live_entry_note
 			: undefined,
 		local,
 		live,
@@ -593,7 +593,7 @@ function SceneArt({ type }: { type: SceneType }) {
 			<svg
 				viewBox="0 0 520 300"
 				role="img"
-				aria-label="Illustrated sapling scene"
+				aria-label={COPY.dictionary.scene_sapling_aria}
 				className="h-auto w-full"
 			>
 				<rect width="520" height="300" fill="#FBF6E4" />
@@ -638,7 +638,7 @@ function SceneArt({ type }: { type: SceneType }) {
 			<svg
 				viewBox="0 0 520 300"
 				role="img"
-				aria-label="Illustrated doorway scene"
+				aria-label={COPY.dictionary.scene_door_aria}
 				className="h-auto w-full"
 			>
 				<rect width="520" height="300" fill="#FBF6E4" />
@@ -673,7 +673,7 @@ function SceneArt({ type }: { type: SceneType }) {
 			<svg
 				viewBox="0 0 520 300"
 				role="img"
-				aria-label="Illustrated care scene"
+				aria-label={COPY.dictionary.scene_care_aria}
 				className="h-auto w-full"
 			>
 				<rect width="520" height="300" fill="#FBF6E4" />
@@ -727,7 +727,7 @@ function SceneArt({ type }: { type: SceneType }) {
 		<svg
 			viewBox="0 0 520 300"
 			role="img"
-			aria-label="Illustrated sprout scene"
+			aria-label={COPY.dictionary.scene_sprout_aria}
 			className="h-auto w-full"
 		>
 			<rect width="520" height="300" fill="#FBF6E4" />
@@ -791,7 +791,7 @@ function PlantPanel({
 			setWrongCount((c) => c + 1);
 			setFeedback(
 				choice.say ??
-					"Not quite. Read the scene again and think about what is happening.",
+					COPY.dictionary.wrong_guess,
 			);
 		}
 	}
@@ -805,12 +805,9 @@ function PlantPanel({
 	return (
 		<div className="grid gap-5 lg:grid-cols-[1.12fr_0.88fr]">
 			<div className="dict-card">
-				<h3 className="font-display text-2xl font-semibold tracking-tight">
-					First, picture the scene
-				</h3>
+				<h3 className="font-display text-2xl font-semibold tracking-tight">{COPY.dictionary.picture_scene_heading}</h3>
 				<p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-					Words learned from a guess + a picture stick better than words read in
-					a list. Have a go — there are no wrong ways to start.
+					{COPY.dictionary.picture_scene_body}
 				</p>
 				{model.sceneBlank ? (
 					<p className="mt-4 font-display text-xl leading-relaxed">
@@ -872,9 +869,7 @@ function PlantPanel({
 							type="button"
 							onClick={reveal}
 							className="text-sm font-bold text-[var(--primary)] underline-offset-4 hover:underline"
-						>
-							Show the meaning
-						</button>
+						>{COPY.dictionary.show_meaning}</button>
 					</div>
 				) : null}
 
@@ -929,7 +924,7 @@ function PlantPanel({
 						) : null}
 						{model.story ? (
 							<div className="mt-4 rounded-r-2xl border-l-4 border-[var(--primary)] bg-[var(--muted)] p-4">
-								<b>The word’s story</b>
+								<b>{COPY.dictionary.story_heading}</b>
 								<p className="mt-1 text-sm leading-relaxed text-muted-foreground">
 									{model.story}
 								</p>
@@ -937,9 +932,7 @@ function PlantPanel({
 						) : null}
 						{model.collocations.length > 0 ? (
 							<div className="mt-5">
-								<p className="text-[11px] font-extrabold uppercase tracking-[0.1em] text-muted-foreground">
-									It travels with
-								</p>
+								<p className="text-[11px] font-extrabold uppercase tracking-[0.1em] text-muted-foreground">{COPY.dictionary.travels_with}</p>
 								<div className="mt-2 flex flex-wrap gap-2">
 									{model.collocations.map((c) => (
 										<button
@@ -962,8 +955,8 @@ function PlantPanel({
 								className="rounded-full border border-[var(--border)] bg-[var(--card)] px-4 py-2 text-sm font-bold text-[var(--primary)] transition hover:bg-[var(--muted)]"
 							>
 								{showTranslation
-									? "Hide the translation"
-									: "Peek at the translation"}
+									? COPY.dictionary.hide_translation
+									: COPY.dictionary.peek_translation}
 							</button>
 							{showTranslation ? (
 								translationText ? (
@@ -981,14 +974,12 @@ function PlantPanel({
 									</span>
 								)
 							) : (
-								<span className="text-sm text-muted-foreground">
-									A crutch, not a home.
-								</span>
+								<span className="text-sm text-muted-foreground">{COPY.dictionary.crutch_note}</span>
 							)}
 						</div>
 						{showTranslation ? (
 							<div className="mt-3 max-w-xs">
-								<Label htmlFor="dict-lang">Translation language</Label>
+								<Label htmlFor="dict-lang">{COPY.dictionary.translation_language_label}</Label>
 								<Select
 									id="dict-lang"
 									value={lang}
@@ -1017,17 +1008,12 @@ function PlantPanel({
 				</div>
 				<p className="mt-2 text-center text-sm italic leading-relaxed text-muted-foreground">
 					{model.sceneCaption ??
-						`Notice how “${model.headword}” works in this sentence.`}
+						fill(COPY.dictionary.notice_caption_template, { headword: model.headword })}
 				</p>
 				<div className="dict-card mt-4">
-					<h3 className="font-display text-lg font-semibold">
-						Why guess first?
-					</h3>
+					<h3 className="font-display text-lg font-semibold">{COPY.dictionary.why_guess_heading}</h3>
 					<p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-						Your brain keeps what it works a little for. One small effort now
-						beats reading the answer five times — and “planting” the word brings
-						it back in a short practice later, right when you’re about to forget
-						it.
+						{COPY.dictionary.why_guess_body}
 					</p>
 				</div>
 			</div>
@@ -1061,7 +1047,7 @@ function GrowPanel({
 		? {
 				term: firstBranch.term,
 				kindLabel: BRANCH_LABELS[firstBranch.kind],
-				note: firstBranch.note ?? `A close neighbour for “${model.headword}”.`,
+				note: firstBranch.note ?? fill(COPY.dictionary.neighbour_template, { headword: model.headword }),
 				example: firstBranch.example,
 			}
 		: model.roots[0]
@@ -1085,7 +1071,7 @@ function GrowPanel({
 		setInspector({
 			term: branch.term,
 			kindLabel: BRANCH_LABELS[branch.kind],
-			note: branch.note ?? `A close neighbour for “${model.headword}”.`,
+			note: branch.note ?? fill(COPY.dictionary.neighbour_template, { headword: model.headword }),
 			example: branch.example,
 		});
 		onBranches();
@@ -1103,11 +1089,7 @@ function GrowPanel({
 
 	return (
 		<div>
-			<p className="mb-4 text-[15px] leading-relaxed text-muted-foreground">
-				Words grow through their branches, not as lists. Tap any neighbouring
-				branch to feel the difference between close meanings — that noticing is
-				where real vocabulary grows.
-			</p>
+			<p className="mb-4 text-[15px] leading-relaxed text-muted-foreground">{COPY.dictionary.branches_note}</p>
 			<div className="grid gap-5 lg:grid-cols-[1.15fr_0.85fr]">
 				<div>
 					<div className="dict-map">
@@ -1159,14 +1141,10 @@ function GrowPanel({
 							<div className="font-display text-lg font-bold leading-tight">
 								{model.headword}
 							</div>
-							<div className="text-[9px] font-extrabold uppercase tracking-[0.14em] opacity-80">
-								The word you met
-							</div>
+							<div className="text-[9px] font-extrabold uppercase tracking-[0.14em] opacity-80">{COPY.dictionary.word_you_met}</div>
 						</div>
 						{visibleBranches.length === 0 ? (
-							<p className="absolute inset-x-6 bottom-5 text-center text-sm text-muted-foreground">
-								No branches mapped for this entry yet.
-							</p>
+							<p className="absolute inset-x-6 bottom-5 text-center text-sm text-muted-foreground">{COPY.dictionary.no_branches}</p>
 						) : null}
 					</div>
 					<div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
@@ -1189,9 +1167,7 @@ function GrowPanel({
 					</div>
 					{model.roots.length > 0 ? (
 						<div className="dict-roots">
-							<p className="mb-2.5 text-[11px] font-extrabold uppercase tracking-[0.13em] text-[#8a6b42] dark:text-[#d9a45f]">
-								Below the surface · its roots
-							</p>
+							<p className="mb-2.5 text-[11px] font-extrabold uppercase tracking-[0.13em] text-[#8a6b42] dark:text-[#d9a45f]">{COPY.dictionary.roots_heading}</p>
 							<div className="flex flex-wrap gap-2">
 								{model.roots.map((root) => (
 									<button
@@ -1229,7 +1205,7 @@ function GrowPanel({
 					) : null}
 					<div className="mt-4 flex flex-wrap gap-2">
 						<ListenPill
-							label="Hear it"
+							label={COPY.dictionary.hear_it_label}
 							text={inspector?.term ?? model.headword}
 							onSpeak={onSpeak}
 						/>
@@ -1240,22 +1216,16 @@ function GrowPanel({
 								type="button"
 								variant="outline"
 								onClick={() => onLookup(inspectorWord.headword)}
-							>
-								Look it up
-							</Button>
+							>{COPY.dictionary.look_it_up}</Button>
 						) : null}
 					</div>
 				</div>
 			</div>
 			{model.particles.length > 1 && particle ? (
 				<div className="dict-card mt-5">
-					<h3 className="font-display text-2xl font-semibold tracking-tight">
-						The particle playground
-					</h3>
+					<h3 className="font-display text-2xl font-semibold tracking-tight">{COPY.dictionary.particle_heading}</h3>
 					<p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-						Same little verb, different particles, different worlds. Swap one
-						ending and watch the meaning morph — this is how phrasal verbs stop
-						being scary.
+						{COPY.dictionary.particle_body}
 					</p>
 					<div className="mt-3 flex flex-wrap gap-2">
 						{model.particles.map((p, i) => (
@@ -1289,7 +1259,7 @@ function GrowPanel({
 							) : null}
 						</p>
 						<ListenPill
-							label="Hear it"
+							label={COPY.dictionary.hear_it_label}
 							text={particle.phrase}
 							onSpeak={onSpeak}
 						/>
@@ -1326,12 +1296,8 @@ function ReapPanel({
 		<div className="grid gap-5 lg:grid-cols-[1.3fr_0.7fr]">
 			<div>
 				<div className="dict-card">
-					<h3 className="font-display text-2xl font-semibold tracking-tight">
-						See it at work
-					</h3>
-					<p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-						Everyday sentences first. Richer ones when you’re ready.
-					</p>
+					<h3 className="font-display text-2xl font-semibold tracking-tight">{COPY.dictionary.see_at_work}</h3>
+					<p className="mt-1 text-sm leading-relaxed text-muted-foreground">{COPY.dictionary.examples_intro}</p>
 					<div className="mt-3 inline-flex rounded-full border border-[var(--border)] bg-[var(--muted)] p-1">
 						{(["everyday", "richer"] as const).map((value) => (
 							<button
@@ -1360,7 +1326,7 @@ function ReapPanel({
 									<button
 										type="button"
 										onClick={() => onSpeak(ex)}
-										aria-label={`Listen: ${ex}`}
+										aria-label={fill(COPY.dictionary.listen_example_template, { example: ex })}
 										className="grid size-10 shrink-0 place-items-center rounded-full border border-[var(--border)] bg-[var(--card)] text-[var(--primary)] transition hover:bg-[var(--muted)]"
 									>
 										<Volume2 aria-hidden className="size-4" />
@@ -1369,9 +1335,7 @@ function ReapPanel({
 							))}
 						</ul>
 					) : (
-						<p className="mt-3 text-sm text-muted-foreground">
-							No example sentences for this entry yet.
-						</p>
+						<p className="mt-3 text-sm text-muted-foreground">{COPY.dictionary.no_examples}</p>
 					)}
 					{audioPhonetics.length > 0 ? (
 						<div className="mt-5 space-y-3">
@@ -1404,9 +1368,7 @@ function ReapPanel({
 								<span className="block font-bold">
 									Hear “{model.headword}” in real clips
 								</span>
-								<span className="block text-sm opacity-75">
-									Real speakers · YouGlish
-								</span>
+								<span className="block text-sm opacity-75">{COPY.dictionary.youglish_heading}</span>
 							</span>
 							<Clapperboard aria-hidden className="size-6 shrink-0" />
 						</a>
@@ -1416,12 +1378,8 @@ function ReapPanel({
 								className="dict-video-card bg-[#f7df95] text-[#25322f]"
 							>
 								<span>
-									<span className="block font-bold">
-										Open the full Lexgrove entry
-									</span>
-									<span className="block text-sm opacity-75">
-										Collocations, usage and study
-									</span>
+									<span className="block font-bold">{COPY.dictionary.open_full_entry}</span>
+									<span className="block text-sm opacity-75">{COPY.dictionary.open_full_entry_sub}</span>
 								</span>
 								<ExternalLink aria-hidden className="size-5 shrink-0" />
 							</Link>
@@ -1433,30 +1391,22 @@ function ReapPanel({
 								className="dict-video-card bg-[#f7df95] text-[#25322f]"
 							>
 								<span>
-									<span className="block font-bold">
-										Open the that_word entry
-									</span>
-									<span className="block text-sm opacity-75">
-										Full live entry
-									</span>
+									<span className="block font-bold">{COPY.dictionary.open_tword}</span>
+									<span className="block text-sm opacity-75">{COPY.dictionary.open_tword_sub}</span>
 								</span>
 								<ExternalLink aria-hidden className="size-5 shrink-0" />
 							</a>
 						)}
 					</div>
 					<p className="mt-3 text-xs text-muted-foreground">
-						Video clips open on YouGlish, where real speakers use the word in
-						context.
+						{COPY.dictionary.youglish_note}
 					</p>
 				</div>
 
 				<div className="dict-card mt-5">
-					<h3 className="font-display text-2xl font-semibold tracking-tight">
-						Make it yours
-					</h3>
+					<h3 className="font-display text-2xl font-semibold tracking-tight">{COPY.dictionary.make_it_yours}</h3>
 					<p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-						A sentence you build yourself is a memory hook no dictionary can
-						give you. Tap the pieces, then say it out loud.
+						{COPY.dictionary.make_it_yours_body}
 					</p>
 					{model.builderSlots ? (
 						<CuratedBuilder
@@ -1477,11 +1427,9 @@ function ReapPanel({
 			</div>
 			<div>
 				<div className="dict-card">
-					<h3 className="font-display text-xl font-semibold tracking-tight">
-						Today’s little mission
-					</h3>
+					<h3 className="font-display text-xl font-semibold tracking-tight">{COPY.dictionary.mission_heading}</h3>
 					<p className="mt-1 text-sm text-muted-foreground">
-						Five tiny moves. Each one makes the word more yours.
+						{COPY.dictionary.mission_sub}
 					</p>
 					<ul className="dict-mission mt-3">
 						{MISSION_STEPS.map((step) => (
@@ -1499,7 +1447,7 @@ function ReapPanel({
 						aria-valuemin={0}
 						aria-valuemax={5}
 						aria-valuenow={doneCount}
-						aria-label="Mission progress"
+						aria-label={COPY.dictionary.mission_aria}
 					>
 						<div
 							className="h-full rounded-full bg-[var(--primary)] transition-all duration-500"
@@ -1508,19 +1456,15 @@ function ReapPanel({
 					</div>
 					<p className="mt-2 text-sm text-muted-foreground" aria-live="polite">
 						{doneCount === MISSION_STEPS.length
-							? "All five — this word is planted and growing."
-							: `${doneCount} of 5 — start with the scene. No timers, no red pens.`}
+							? COPY.dictionary.mission_done
+							: fill(COPY.dictionary.now_mission_template, { done: doneCount })}
 					</p>
 				</div>
 				<div className="dict-card mt-4">
-					<h3 className="font-display text-lg font-semibold">
-						Growing, not memorising
-					</h3>
+					<h3 className="font-display text-lg font-semibold">{COPY.dictionary.growing_heading}</h3>
 					<p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-						Planted words come back in short, friendly practice sessions — a
-						little like watering. You’ll meet{" "}
-						<b className="text-foreground">{model.headword}</b> again just
-						before it would fade, inside a real sentence, not a test.
+						{COPY.dictionary.growing_before}little like watering. You’ll meet{" "}
+						<b className="text-foreground">{model.headword}</b> {COPY.dictionary.growing_after}
 					</p>
 				</div>
 			</div>
@@ -1599,7 +1543,7 @@ function CuratedBuilder({
 			</div>
 			<div className="mt-4 flex flex-wrap gap-2">
 				<ListenPill
-					label="Say my sentence"
+					label={COPY.dictionary.say_sentence_label}
 					text={sentence}
 					onSpeak={(text, slow) => {
 						onSpeak(text, slow);
@@ -1652,7 +1596,7 @@ function FreeBuilder({
 	function saySentence() {
 		if (!valid) {
 			setFeedback(
-				`Add “${model.headword}” and a few more words so the sentence is really yours.`,
+				fill(COPY.dictionary.add_words_template, { headword: model.headword }),
 			);
 			return;
 		}
@@ -1673,14 +1617,12 @@ function FreeBuilder({
 					setSentence(e.target.value);
 					setFeedback("");
 				}}
-				placeholder={`I … ${model.headword} … because …`}
+				placeholder={fill(COPY.dictionary.sentence_placeholder_template, { headword: model.headword })}
 				className="mt-1.5 min-h-20"
 			/>
 			{bank.length > 0 ? (
 				<div className="mt-3">
-					<p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
-						Helpful pieces
-					</p>
+					<p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">{COPY.dictionary.helpful_pieces}</p>
 					<div className="mt-2 flex flex-wrap gap-2">
 						{bank.map((term) => (
 							<button
@@ -1703,7 +1645,7 @@ function FreeBuilder({
 			</p>
 			<div className="mt-2 flex flex-wrap gap-2">
 				<ListenPill
-					label="Say my sentence"
+					label={COPY.dictionary.say_sentence_label}
 					text={sentence}
 					onSpeak={() => saySentence()}
 				/>
@@ -1836,7 +1778,7 @@ export function DictionaryClient({
 					status: "error",
 					query: term,
 					message:
-						e instanceof Error ? e.message : "Could not load that entry.",
+						e instanceof Error ? e.message : COPY.dictionary.load_error_toast,
 				});
 			});
 		return () => ctrl.abort();
@@ -1889,7 +1831,7 @@ export function DictionaryClient({
 	function speakText(text: string, slow = false) {
 		markMission("listen");
 		if (typeof window === "undefined" || !("speechSynthesis" in window)) {
-			toast.error("Speech is not supported in this browser.");
+			toast.error(COPY.dictionary.speech_unsupported);
 			return;
 		}
 		try {
@@ -1903,7 +1845,7 @@ export function DictionaryClient({
 			window.speechSynthesis.cancel();
 			window.speechSynthesis.speak(utterance);
 		} catch {
-			toast.error("Audio isn’t available right now.");
+			toast.error(COPY.dictionary.audio_unavailable);
 		}
 	}
 
@@ -1933,8 +1875,8 @@ export function DictionaryClient({
 			if (!wasPlanted) markMission("plant");
 			toast.success(
 				wasPlanted
-					? `Removed “${model.headword}” from your garden`
-					: `Planted “${model.headword}” — it will return in practice, just in time`,
+					? fill(COPY.dictionary.removed_template, { headword: model.headword })
+					: fill(COPY.dictionary.planted_template, { headword: model.headword }),
 			);
 			return;
 		}
@@ -1946,8 +1888,8 @@ export function DictionaryClient({
 		if (!wasPlanted) markMission("plant");
 		toast.success(
 			wasPlanted
-				? `Removed “${model.headword}” from your garden`
-				: `Planted “${model.headword}” in your dictionary garden`,
+				? fill(COPY.dictionary.removed_template, { headword: model.headword })
+				: fill(COPY.dictionary.planted_garden_template, { headword: model.headword }),
 		);
 	}
 
@@ -1961,21 +1903,14 @@ export function DictionaryClient({
 		<main className="mx-auto w-full max-w-6xl px-4 pb-16 pt-8 sm:px-6">
 			<section className="grid items-stretch gap-6 lg:grid-cols-[1.08fr_0.92fr]">
 				<div>
-					<p className="dict-eyebrow">For curious language learners</p>
-					<h1 className="dict-title">
-						Give a word a little time.
-						<br />
-						<em>Watch it come to life.</em>
+					<p className="dict-eyebrow">{COPY.dictionary.hero_eyebrow}</p>
+					<h1 className="dict-title">{COPY.dictionary.hero_title_line1}<br />
+						<em>{COPY.dictionary.hero_title_line2}</em>
 					</h1>
-					<p className="max-w-xl text-[17px] leading-relaxed text-muted-foreground">
-						Start with a word.
-						<br />
-						Leave with a <b className="text-foreground">scene in your mind</b>,{" "}
-						<b className="text-foreground">its sound in your ear</b>, and{" "}
-						<b className="text-foreground">sentences of your own</b>.
-						<br />
-						That’s how words take root and your vocabulary grows.
-					</p>
+					<p className="max-w-xl text-[17px] leading-relaxed text-muted-foreground">{COPY.dictionary.hero_kicker}<br />{COPY.dictionary.hero_leave_with}<b className="text-foreground">{COPY.dictionary.hero_chip_scene}</b>,{" "}
+						<b className="text-foreground">{COPY.dictionary.hero_chip_sound}</b>, and{" "}
+						<b className="text-foreground">{COPY.dictionary.hero_chip_sentences}</b>.
+						<br />{COPY.dictionary.hero_close}</p>
 					<form
 						onSubmit={(e) => {
 							e.preventDefault();
@@ -1983,9 +1918,7 @@ export function DictionaryClient({
 						}}
 						className="mt-6 flex max-w-xl gap-2.5"
 					>
-						<label htmlFor="dict-q" className="sr-only">
-							Search for a word
-						</label>
+						<label htmlFor="dict-q" className="sr-only">{COPY.dictionary.search_label_sr}</label>
 						<div className="relative flex-1">
 							<Search
 								aria-hidden
@@ -1996,7 +1929,7 @@ export function DictionaryClient({
 								list="lexgrove-headwords"
 								value={input}
 								onChange={(e) => setInput(e.target.value)}
-								placeholder="Wondering about a word? Try “resilient”…"
+								placeholder={COPY.dictionary.search_placeholder}
 								autoComplete="off"
 								className="h-14 rounded-full pl-11 text-base shadow-[var(--shadow-soft)]"
 							/>
@@ -2009,77 +1942,54 @@ export function DictionaryClient({
 						<Button
 							type="submit"
 							className="h-14 shrink-0 rounded-full px-6 text-base"
-						>
-							Look it up
-						</Button>
+						>{COPY.dictionary.look_it_up}</Button>
 					</form>
 					<div className="mt-4 flex flex-wrap gap-2">
 						<button
 							type="button"
 							className="dict-chip"
 							onClick={() => lookup("look after")}
-						>
-							look after
-						</button>
+						>{COPY.dictionary.chip_look_after}</button>
 						<button
 							type="button"
 							className="dict-chip"
 							onClick={() => lookup("resilient")}
-						>
-							resilient
-						</button>
+						>{COPY.dictionary.chip_resilient}</button>
 						<button
 							type="button"
 							className="dict-chip"
 							onClick={() => lookup("serendipity")}
-						>
-							serendipity
-						</button>
+						>{COPY.dictionary.chip_serendipity}</button>
 						<button
 							type="button"
 							className="dict-chip"
 							onClick={() => randomWord(model?.headword)}
-						>
-							Surprise me ↻
-						</button>
+						>{COPY.dictionary.surprise_me}</button>
 					</div>
 				</div>
 				<aside
 					className="dict-card relative flex flex-col gap-3 overflow-hidden"
-					aria-label="Inside the dictionary"
+					aria-label={COPY.dictionary.inside_aria}
 				>
-					<span className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[var(--warning)]">
-						Inside the dictionary
-					</span>
-					<h2 className="font-display text-3xl font-semibold leading-tight tracking-tight">
-						The whole word,
-						<br />
-						around your search.
-					</h2>
+					<span className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[var(--warning)]">{COPY.dictionary.inside_aria}</span>
+					<h2 className="font-display text-3xl font-semibold leading-tight tracking-tight">{COPY.dictionary.inside_heading_before}<br />{COPY.dictionary.inside_heading_after}</h2>
 					<p className="text-[15px] leading-relaxed text-muted-foreground">
-						Senses in plain English, the word’s story, neighbours and opposites,
-						real voices — wrapped around whichever word you came looking for.
+						{COPY.dictionary.inside_body}
 					</p>
 					<div className="flex flex-wrap gap-2">
-						<span className="dict-mini-chip">plain-English senses</span>
-						<span className="dict-mini-chip dict-mini-chip--sun">
-							word stories
-						</span>
+						<span className="dict-mini-chip">{COPY.dictionary.inside_chip_senses}</span>
+						<span className="dict-mini-chip dict-mini-chip--sun">{COPY.dictionary.inside_chip_stories}</span>
 						<span className="dict-mini-chip dict-mini-chip--peach">
-							branches &amp; roots · real voices
+							{COPY.dictionary.inside_chip_branches}
 						</span>
 					</div>
-					<p className="text-[15px] leading-relaxed text-muted-foreground">
-						Try it with <b className="text-foreground">resilient</b>: guess from
-						the scene, and the meaning will feel earned.
+					<p className="text-[15px] leading-relaxed text-muted-foreground">{COPY.dictionary.try_with}<b className="text-foreground">{COPY.dictionary.chip_resilient}</b>{COPY.dictionary.try_with_after}
 					</p>
 					<button
 						type="button"
 						onClick={() => lookup("resilient")}
 						className="self-start text-sm font-extrabold text-[var(--primary)] underline-offset-4 hover:underline"
-					>
-						See a full entry: resilient ↓
-					</button>
+					>{COPY.dictionary.see_full_entry}</button>
 					<div className="mt-auto flex items-center gap-3 border-t border-dashed border-[var(--border)] pt-4">
 						<span className="flex shrink-0 gap-1.5" aria-hidden>
 							{GARDEN_DOTS.map((dot) => (
@@ -2094,11 +2004,10 @@ export function DictionaryClient({
 							{gardenCount > 0 ? (
 								<>
 									<b className="text-foreground">{gardenCount}</b>{" "}
-									{gardenCount === 1 ? "word" : "words"} in your garden —
-									planted words return in practice, just in time.
+									{gardenCount === 1 ? COPY.dictionary.garden_word : COPY.dictionary.garden_words} {COPY.dictionary.garden_tail}
 								</>
 							) : (
-								"Plant a word and it will come back in practice, just in time."
+								COPY.dictionary.plant_hint
 							)}
 						</span>
 					</div>
@@ -2108,11 +2017,11 @@ export function DictionaryClient({
 			{view === "ready" && model ? (
 				<section
 					className="dict-card mt-6 overflow-hidden !p-0"
-					aria-label="Word encounter"
+					aria-label={COPY.dictionary.encounter_aria}
 				>
 					<div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] px-5 py-4 sm:px-6">
 						<p className="text-[13px] font-semibold text-muted-foreground">
-							{isExampleOnly ? "Example encounter · " : "You’re exploring · "}
+							{isExampleOnly ? COPY.dictionary.example_encounter_prefix : COPY.dictionary.exploring_template}
 							<b className="text-foreground">{model.headword}</b> ·{" "}
 							{model.levelLabel}
 						</p>
@@ -2122,15 +2031,14 @@ export function DictionaryClient({
 								variant="outline"
 								onClick={() => randomWord(model.headword)}
 							>
-								<RefreshCw aria-hidden /> Another word
-							</Button>
+								<RefreshCw aria-hidden />{COPY.dictionary.another_word}</Button>
 							<Button
 								type="button"
 								onClick={togglePlant}
 								variant={planted ? "accent" : "default"}
 								aria-pressed={planted}
 							>
-								<Sprout aria-hidden /> {planted ? "Planted" : "Plant this word"}
+								<Sprout aria-hidden /> {planted ? COPY.dictionary.planted_label : COPY.dictionary.plant_this}
 							</Button>
 						</div>
 					</div>
@@ -2160,12 +2068,12 @@ export function DictionaryClient({
 						</p>
 						<div className="mt-4 flex flex-wrap items-center justify-center gap-2">
 							<ListenPill
-								label="Listen"
+								label={COPY.dictionary.listen_label}
 								text={model.headword}
 								onSpeak={speakText}
 							/>
 							<ListenPill
-								label="Slower"
+								label={COPY.dictionary.slower_label}
 								text={model.headword}
 								slow
 								onSpeak={speakText}
@@ -2192,7 +2100,7 @@ export function DictionaryClient({
 					<div
 						className="dict-journey"
 						role="tablist"
-						aria-label="Word encounter steps"
+						aria-label={COPY.dictionary.steps_aria}
 					>
 						{JOURNEY_TABS.map((journeyTab, i) => (
 							<button
@@ -2267,41 +2175,34 @@ export function DictionaryClient({
 				</section>
 			) : view === "loading" ? (
 				<StatusPanel
-					title={`Looking up “${term}”…`}
-					text="Checking that_word (tword.craole.cc) for a live entry."
+					title={fill(COPY.dictionary.loading_template, { term })}
+					text={COPY.dictionary.loading_note}
 				/>
 			) : view === "error" ? (
-				<StatusPanel title="Could not load that entry" text={liveError}>
-					<Button type="button" onClick={retryLive}>
-						Try again
-					</Button>
+				<StatusPanel title={COPY.dictionary.load_error_title} text={liveError}>
+					<Button type="button" onClick={retryLive}>{COPY.dictionary.try_again}</Button>
 				</StatusPanel>
 			) : (
 				<StatusPanel
-					title={`No entry for “${term}” yet`}
-					text="It is not in Lexgrove or that_word yet. Try another word, look in the vocabulary library, or hear real speakers on YouGlish."
+					title={fill(COPY.dictionary.no_entry_template, { term })}
+					text={COPY.dictionary.no_entry_body}
 				>
 					<Button type="button" onClick={() => randomWord(term)}>
-						<RefreshCw aria-hidden /> Surprise me
-					</Button>
+						<RefreshCw aria-hidden />{COPY.dictionary.surprise_me_plain}</Button>
 					<a
 						href={youglishUrl(term)}
 						target="_blank"
 						rel="noreferrer noopener"
 						className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border bg-card px-5 text-sm font-semibold transition hover:bg-muted"
 					>
-						<Clapperboard aria-hidden className="size-4" /> Hear it on YouGlish
-					</a>
+						<Clapperboard aria-hidden className="size-4" />{COPY.dictionary.youglish_link}</a>
 				</StatusPanel>
 			)}
 
 			<section className="mt-12">
-				<h2 className="font-display text-3xl font-semibold tracking-tight">
-					Keep wandering
-				</h2>
+				<h2 className="font-display text-3xl font-semibold tracking-tight">{COPY.dictionary.keep_wandering}</h2>
 				<p className="mt-1 text-muted-foreground">
-					Curiosity is a curriculum. Follow a particle, a feeling, or a scene —
-					every path is a good one.
+					{COPY.dictionary.keep_wandering_body}
 				</p>
 				<div className="mt-5 grid gap-4 md:grid-cols-3">
 					<button
@@ -2309,104 +2210,66 @@ export function DictionaryClient({
 						onClick={() => lookup("look after")}
 						className="dict-card text-left transition hover:-translate-y-0.5 hover:border-[var(--primary)]"
 					>
-						<span className="text-[11px] font-extrabold uppercase tracking-[0.13em] text-[var(--warning)]">
-							By particle
-						</span>
-						<h3 className="mt-1 font-display text-xl font-semibold">
-							Words that end in “after”
-						</h3>
+						<span className="text-[11px] font-extrabold uppercase tracking-[0.13em] text-[var(--warning)]">{COPY.dictionary.by_particle}</span>
+						<h3 className="mt-1 font-display text-xl font-semibold">{COPY.dictionary.by_particle_title}</h3>
 						<p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-							look after, take after, run after, go after — one small ending,
-							one family of meanings about following and caring.
+							{COPY.dictionary.by_particle_body}
 						</p>
-						<span className="mt-3 block text-sm font-bold text-[var(--primary)]">
-							Start with look after →
-						</span>
+						<span className="mt-3 block text-sm font-bold text-[var(--primary)]">{COPY.dictionary.by_particle_cta}</span>
 					</button>
 					<button
 						type="button"
 						onClick={() => lookup("resilient")}
 						className="dict-card text-left transition hover:-translate-y-0.5 hover:border-[var(--primary)]"
 					>
-						<span className="text-[11px] font-extrabold uppercase tracking-[0.13em] text-[var(--warning)]">
-							By feeling
-						</span>
-						<h3 className="mt-1 font-display text-xl font-semibold">
-							Words for bouncing back
-						</h3>
+						<span className="text-[11px] font-extrabold uppercase tracking-[0.13em] text-[var(--warning)]">{COPY.dictionary.by_feeling}</span>
+						<h3 className="mt-1 font-display text-xl font-semibold">{COPY.dictionary.by_feeling_title}</h3>
 						<p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-							resilient, adaptable, hopeful, tough — feelings with names, for
-							hard weeks and new beginnings.
+							{COPY.dictionary.by_feeling_body}
 						</p>
-						<span className="mt-3 block text-sm font-bold text-[var(--primary)]">
-							Start with resilient →
-						</span>
+						<span className="mt-3 block text-sm font-bold text-[var(--primary)]">{COPY.dictionary.by_feeling_cta}</span>
 					</button>
 					<button
 						type="button"
 						onClick={() => lookup("serendipity")}
 						className="dict-card text-left transition hover:-translate-y-0.5 hover:border-[var(--primary)]"
 					>
-						<span className="text-[11px] font-extrabold uppercase tracking-[0.13em] text-[var(--warning)]">
-							By scene
-						</span>
-						<h3 className="mt-1 font-display text-xl font-semibold">
-							Happy accidents &amp; discoveries
-						</h3>
+						<span className="text-[11px] font-extrabold uppercase tracking-[0.13em] text-[var(--warning)]">{COPY.dictionary.by_scene}</span>
+						<h3 className="mt-1 font-display text-xl font-semibold">{COPY.dictionary.by_scene_title}</h3>
 						<p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-							serendipity, chance, a lucky find — names for the good surprises
-							that make a language feel alive.
+							{COPY.dictionary.by_scene_body}
 						</p>
-						<span className="mt-3 block text-sm font-bold text-[var(--primary)]">
-							Start with serendipity →
-						</span>
+						<span className="mt-3 block text-sm font-bold text-[var(--primary)]">{COPY.dictionary.by_scene_cta}</span>
 					</button>
 				</div>
 			</section>
 
 			<section className="mt-12">
-				<h2 className="font-display text-3xl font-semibold tracking-tight">
-					Why it works
-				</h2>
-				<p className="mt-1 text-muted-foreground">
-					Not another word list. A small, kind engine for remembering.
-				</p>
+				<h2 className="font-display text-3xl font-semibold tracking-tight">{COPY.dictionary.why_heading}</h2>
+				<p className="mt-1 text-muted-foreground">{COPY.dictionary.why_sub}</p>
 				<div className="mt-5 grid gap-4 md:grid-cols-3">
 					<div className="dict-card !bg-[var(--accent)] !text-[#25322f]">
-						<h3 className="font-display text-xl font-semibold">
-							Context before translation
-						</h3>
+						<h3 className="font-display text-xl font-semibold">{COPY.dictionary.why_context_title}</h3>
 						<p className="mt-1 text-sm leading-relaxed opacity-80">
-							A scene, a guess, a picture — then the meaning. Translation stays
-							available, but it stops being the first step, so English starts to
-							think in English.
+							{COPY.dictionary.why_context_body}
 						</p>
 					</div>
 					<div className="dict-card !bg-[#c4e2d2] !text-[#25322f]">
-						<h3 className="font-display text-xl font-semibold">
-							Connections stick
-						</h3>
+						<h3 className="font-display text-xl font-semibold">{COPY.dictionary.why_connections_title}</h3>
 						<p className="mt-1 text-sm leading-relaxed opacity-80">
-							Near-synonyms, opposites, companions and word families turn one
-							lookup into a small growing plant. Learners remember the branches,
-							not the isolated word.
+							{COPY.dictionary.why_connections_body}
 						</p>
 					</div>
 					<div className="dict-card !bg-[#f3c7a6] !text-[#25322f]">
-						<h3 className="font-display text-xl font-semibold">
-							Your sentence, your memory
-						</h3>
+						<h3 className="font-display text-xl font-semibold">{COPY.dictionary.why_sentence_title}</h3>
 						<p className="mt-1 text-sm leading-relaxed opacity-80">
-							Hear it from real speakers, then say it about your own life.
-							Personal sentences are the strongest memory hooks we know — and
-							the most fun.
+							{COPY.dictionary.why_sentence_body}
 						</p>
 					</div>
 				</div>
 				<p className="mt-6 text-[13px] leading-relaxed text-muted-foreground">
-					{langMeta ? `Translation language: ${langMeta.label}. ` : ""}
-					Lexgrove-authored entries appear first; live entries come from
-					that_word for wider coverage.
+					{langMeta ? fill(COPY.dictionary.translate_note_template, { label: langMeta.label }) : ""}
+					{COPY.dictionary.lexgrove_first_note}
 				</p>
 			</section>
 		</main>
