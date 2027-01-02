@@ -1,4 +1,5 @@
-//! Shared application defaults generated from the repository's `config.toml`.
+//! Shared application defaults generated from the repository's layered configuration
+//! (`.config/main.toml` and its sources).
 //!
 //! Defaults are embedded at build time; environment variables are read at runtime.
 

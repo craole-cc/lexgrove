@@ -1,6 +1,6 @@
 {configFile, ...} @ args: let
-  parse = import ./parse.nix args;
-  raw = parse configFile;
+  resolve = import ./resolve.nix args;
+  raw = resolve configFile;
 
   resolvedPaths = import ./paths.nix (args // {stems = raw.paths;});
 

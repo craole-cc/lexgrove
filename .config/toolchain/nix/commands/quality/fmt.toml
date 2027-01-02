@@ -1,0 +1,2 @@
+cmd = "nix fmt"
+help = "format the project tree"

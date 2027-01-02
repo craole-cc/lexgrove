@@ -1,0 +1,3 @@
+cmd = "supabase status"
+help = "show local Supabase service status"
+root = true

@@ -1,0 +1,2 @@
+cmd = "gitui"
+help = "open gitui to commit and push"

@@ -1,0 +1,3 @@
+cmd = "direnv reload"
+help = "reload the flake"
+aliases = [".reload"]

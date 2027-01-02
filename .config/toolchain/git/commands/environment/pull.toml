@@ -1,0 +1,3 @@
+cmd = "git pull --ff-only"
+help = "pull in remote changes"
+after = "nix.reload"

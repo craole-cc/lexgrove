@@ -1,0 +1,5 @@
+root = "rust"
+cargo = "Cargo.toml"
+rustfmt = ".rustfmt.toml"
+rust_analyzer = ".rust-analyzer.toml"
+scripts = "scripts"

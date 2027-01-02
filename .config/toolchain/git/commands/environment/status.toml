@@ -1,0 +1,3 @@
+cmd = "git fetch origin; git status --short"
+help = "fetch and show repository status"
+aliases = [".fetch"]

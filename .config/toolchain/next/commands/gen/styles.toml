@@ -1,0 +1,3 @@
+cmd = "pnpm --dir {paths.code.next} styles:generate"
+help = "regenerate styles"
+root = true

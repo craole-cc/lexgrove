@@ -1,11 +1,9 @@
 import path from "node:path";
-import { readFileSync } from "node:fs";
-import { parse } from "smol-toml";
 import { defineConfig, devices } from "@playwright/test";
+import { loadProjectConfig } from "./scripts/resolve-config.mjs";
 
 const development = (
-	parse(readFileSync(path.resolve(__dirname, "../../config.toml"), "utf8"))
-		.toolchain as {
+	loadProjectConfig(__dirname).config.toolchain as {
 		next: { development: { host: string; port: string | number } };
 	}
 ).next.development;

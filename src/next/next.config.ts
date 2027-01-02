@@ -1,7 +1,6 @@
 import path from "node:path";
-import { readFileSync } from "node:fs";
-import { parse } from "smol-toml";
 import { fileURLToPath } from "node:url";
+import { loadProjectConfig } from "./scripts/resolve-config.mjs";
 import type { NextConfig } from "next";
 
 // This app lives in src/next inside a repo-root workspace: pin both roots
@@ -38,9 +37,7 @@ for (let pass = 0; pass < 2; pass++) {
 	}
 }
 
-const projectConfig = parse(
-	readFileSync(path.join(repoRoot, "config.toml"), "utf8"),
-);
+const projectConfig = loadProjectConfig(projectDir).config;
 const development = (
 	projectConfig.toolchain as {
 		next: { development: { host: string; port: string | number } };
@@ -69,7 +66,7 @@ if (aiTutor.limit.period !== "day") {
 
 const nextConfig: NextConfig = {
 	env: {
-		// Derived from application.env_prefix in config.toml at build time,
+		// Derived from application.env_prefix in the master config at build time,
 		// mirroring the Rust configuration crate's ENV_PREFIX: server code
 		// looks up app-prefixed variables as `${APP_ENV_PREFIX}_<NAME>`.
 		APP_ENV_PREFIX: application.env_prefix,

@@ -1,0 +1,3 @@
+cmd = "cargo clippy --manifest-path {paths.code.rust.cargo} --workspace --all-targets"
+help = "lint all Rust workspace targets"
+root = true

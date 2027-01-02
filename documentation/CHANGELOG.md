@@ -9,7 +9,7 @@ earlier release history has not been reconstructed.
 
 - Added a Supabase CLI toolchain and commands to inspect its version, local status and migrations.
 - Documented the planned layered configuration resolution design (`.config/main.toml` master file, PATH-like sources
-  list) in [Configuration](CONFIGURATION.md); not yet implemented.
+  list) in [Configuration](CONFIGURATION.md) — implemented across the Nix, Rust and Next.js loaders.
 - Added contributor and agent guidance for the current repository layout.
 - Added a local Open English WordNet 2025 corpus (`database/oewn.sqlite`, built by `next.oewn`) as the primary
   dictionary source for words outside the curated collection; the that_word live lookup remains a fallback.
@@ -19,13 +19,14 @@ earlier release history has not been reconstructed.
 - Moved the Next.js package, tests, tooling configuration and generated content, styles and database seed under
   `src/next`.
 - Moved the Rust workspace and Nix toolkits under `src/rust` and `src/nix`.
-- Centralised non-private application and toolchain defaults in `config.toml`, including the AI tutor provider, model
-  and request limit.
-- Renamed the configuration file from `.app.toml` to `config.toml` and refactored Nix configuration loading under
-  `src/nix/config`; shell messages now derive the filename from `config.paths.config.app`.
+- Centralised non-private application and toolchain defaults in `.config/`, including the AI tutor provider, model and
+  request limit.
+- Renamed the configuration file from `.app.toml` to `config.toml`, refactored Nix configuration loading under
+  `src/nix/config`, and modularised all configuration into `.config/` (keys as folders) behind the `.config/main.toml`
+  master sources list; shell messages now derive the filename from `config.paths.config.app`.
 - Documented sharing one Open English WordNet corpus between clones via a sibling `temp/` directory, with throwaway
   clones kept there and cleaned up regularly.
-- Derived app-prefixed environment variable names from `application.env_prefix` in `config.toml` in both apps
+- Derived app-prefixed environment variable names from `application.env_prefix` in the master config in both apps
   (`next.config.ts` injects the prefix for Next.js, as the Rust `configuration` crate already did).
 - Kept private credentials and host details in `.env`, with setup guidance in `.env.example`.
 - Updated the architecture guide to distinguish current local-first behaviour from planned shared-database and Rust app
