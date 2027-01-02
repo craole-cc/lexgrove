@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
+import { COPY } from "@/typescript/lib/content/copy";
 
-export const alt = "Lexgrove — Grow your words.";
+export const alt = COPY.og_image.alt;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -26,9 +27,7 @@ export default function OpengraphImage() {
 					color: "#3F7D4A",
 					textTransform: "uppercase",
 				}}
-			>
-				Lexgrove
-			</div>
+			>{COPY.og_image.brand}</div>
 			<div
 				style={{
 					fontSize: 72,
@@ -36,9 +35,7 @@ export default function OpengraphImage() {
 					marginTop: 18,
 					maxWidth: 900,
 				}}
-			>
-				Grow your words.
-			</div>
+			>{COPY.og_image.tagline}</div>
 			<div
 				style={{
 					fontSize: 30,
@@ -46,11 +43,9 @@ export default function OpengraphImage() {
 					color: "#5F7261",
 					fontFamily: "Helvetica, Arial, sans-serif",
 				}}
-			>
-				Phrasal verbs · Vocabulary · Spaced repetition · A1–C1
-			</div>
+			>{COPY.og_image.subline}</div>
 			<div style={{ display: "flex", gap: 12, marginTop: 36 }}>
-				{["look after", "come up with", "put off"].map((w) => (
+				{COPY.og_image.chips.map((w) => (
 					<div
 						key={w}
 						style={{

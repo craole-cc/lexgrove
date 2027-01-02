@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { DictionaryClient } from "@/typescript/components/dictionary-client";
+import { COPY } from "@/typescript/lib/content/copy";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-	title: "Dictionary — Give a word a little time",
+	title: COPY.dictionary.meta_title,
 	description:
-		"Start with a word and leave with a scene in your mind, its sound in your ear, and sentences of your own. Look up any English word in Lexgrove, with live that_word fallback.",
+		COPY.dictionary.meta_description,
 };
 
 type TabParam = "plant" | "grow" | "reap";

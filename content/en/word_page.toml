@@ -1,0 +1,3 @@
+title_template = "{headword} — meaning, examples & audio"
+description_template = "{headword} ({cefr}): {definition}. {example0}"
+og_title_template = "{headword} · Lexgrove"

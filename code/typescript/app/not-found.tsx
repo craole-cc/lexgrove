@@ -7,6 +7,7 @@ import { Highlighted } from "@/typescript/components/shared";
 import { Button, buttonVariants } from "@/typescript/components/ui/button";
 import { Input } from "@/typescript/components/ui/controls";
 import { ALL_WORDS } from "@/typescript/generated/content";
+import { COPY } from "@/typescript/lib/content/copy";
 
 export default function NotFound() {
 	const [q, setQ] = useState("");
@@ -30,18 +31,13 @@ export default function NotFound() {
 			<p className="font-display text-7xl font-bold text-primary" aria-hidden>
 				404
 			</p>
-			<h1 className="mt-3 font-display text-3xl font-semibold">
-				That page wandered off.
-			</h1>
+			<h1 className="mt-3 font-display text-3xl font-semibold">{COPY.notfound.heading}</h1>
 			<p className="mt-2 text-muted-foreground">
-				The page you wanted does not exist — but the word you need probably
-				does. Search the library:
+				{COPY.notfound.body}
 			</p>
 			<search>
 				<form onSubmit={submit} className="mx-auto mt-6 flex max-w-md gap-2">
-					<label htmlFor="nf-search" className="sr-only">
-						Search words
-					</label>
+					<label htmlFor="nf-search" className="sr-only">{COPY.notfound.search_label}</label>
 					<div className="relative flex-1">
 						<Search
 							className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
@@ -51,12 +47,12 @@ export default function NotFound() {
 							id="nf-search"
 							value={q}
 							onChange={(e) => setQ(e.target.value)}
-							placeholder="Search words, e.g. put off…"
+							placeholder={COPY.notfound.search_placeholder}
 							className="pl-9"
 							autoComplete="off"
 						/>
 					</div>
-					<Button type="submit">Search</Button>
+					<Button type="submit">{COPY.notfound.search_button}</Button>
 				</form>
 			</search>
 			{hits.length > 0 ? (
@@ -79,12 +75,8 @@ export default function NotFound() {
 				</ul>
 			) : null}
 			<div className="mt-6 flex justify-center gap-3">
-				<Link href="/" className={buttonVariants({ variant: "outline" })}>
-					Back home
-				</Link>
-				<Link href="/dashboard" prefetch={false} className={buttonVariants()}>
-					Go to dashboard
-				</Link>
+				<Link href="/" className={buttonVariants({ variant: "outline" })}>{COPY.notfound.back_home}</Link>
+				<Link href="/dashboard" prefetch={false} className={buttonVariants()}>{COPY.notfound.go_to_dashboard}</Link>
 			</div>
 		</main>
 	);

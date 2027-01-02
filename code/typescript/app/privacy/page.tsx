@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { COPY } from "@/typescript/lib/content/copy";
 export const metadata: Metadata = {
-	title: "Privacy Policy",
+	title: COPY.privacy.meta_title,
 	description:
-		"How Lexgrove handles your account, learning progress and messages.",
+		COPY.privacy.meta_description,
 };
 export default function PrivacyPage() {
 	return (

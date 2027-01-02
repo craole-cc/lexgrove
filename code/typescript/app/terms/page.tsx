@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { COPY } from "@/typescript/lib/content/copy";
 export const metadata: Metadata = {
-	title: "Terms of Service",
-	description: "The terms for using Lexgrove.",
+	title: COPY.terms.meta_title,
+	description: COPY.terms.meta_description,
 };
 export default function TermsPage() {
 	return (

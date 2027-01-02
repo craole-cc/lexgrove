@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { AuthForm } from "@/typescript/components/auth-form";
+import { COPY } from "@/typescript/lib/content/copy";
 import { Skeleton } from "@/typescript/components/ui/controls";
 export const metadata: Metadata = {
-	title: "Create free account",
+	title: COPY.signup.meta_title,
 	description:
-		"Create a free Lexgrove account and start growing your vocabulary in five minutes a day.",
+		COPY.signup.meta_description,
 };
 export default function SignupPage() {
 	return (

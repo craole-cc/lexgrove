@@ -11,6 +11,7 @@ import {
 	Textarea,
 } from "@/typescript/components/ui/controls";
 import { useStore } from "@/typescript/lib/store";
+import { COPY } from "@/typescript/lib/content/copy";
 
 export default function ContactPage() {
 	const { addContactMessage, profile } = useStore();
@@ -42,7 +43,7 @@ export default function ContactPage() {
 			if (!res.ok) {
 				if (data.fieldErrors) setErrors(data.fieldErrors);
 				toast.error(
-					data.error ?? "Could not send your message. Please try again.",
+					data.error ?? COPY.contact.error_send,
 				);
 				return;
 			}
@@ -53,10 +54,10 @@ export default function ContactPage() {
 				at: new Date().toISOString(),
 			});
 			setDone(true);
-			toast.success("Message sent — we usually reply within two working days.");
+			toast.success(COPY.contact.success);
 			setForm({ name: "", email: "", topic: "general", message: "" });
 		} catch {
-			toast.error("Network error. Your message was not sent.");
+			toast.error(COPY.contact.error_network);
 		} finally {
 			setSending(false);
 		}
@@ -65,28 +66,23 @@ export default function ContactPage() {
 	return (
 		<main className="mx-auto max-w-2xl px-4 py-12 sm:px-6">
 			<PageHeader
-				title="Contact us"
-				subtitle="Questions, corrections to a definition, or a request about your data — send a message and a human will reply."
+				title={COPY.contact.page_title}
+				subtitle={COPY.contact.page_subtitle}
 			/>
 			{done ? (
 				<div
 					role="status"
 					className="rounded-2xl border border-success/40 bg-success/10 p-6 text-center"
 				>
-					<p className="font-display text-xl font-semibold">
-						Thank you — message received.
-					</p>
+					<p className="font-display text-xl font-semibold">{COPY.contact.heading_done}</p>
 					<p className="mt-2 text-sm text-muted-foreground">
-						We have stored it securely. If you included your email, expect a
-						reply within two working days.
+						{COPY.contact.body_done}
 					</p>
 					<Button
 						className="mt-4"
 						variant="outline"
 						onClick={() => setDone(false)}
-					>
-						Send another message
-					</Button>
+					>{COPY.contact.another}</Button>
 				</div>
 			) : (
 				<form
@@ -96,7 +92,7 @@ export default function ContactPage() {
 				>
 					<div className="grid gap-4 sm:grid-cols-2">
 						<div>
-							<Label htmlFor="c-name">Your name</Label>
+							<Label htmlFor="c-name">{COPY.contact.name_label}</Label>
 							<Input
 								id="c-name"
 								value={form.name}
@@ -112,7 +108,7 @@ export default function ContactPage() {
 							) : null}
 						</div>
 						<div>
-							<Label htmlFor="c-email">Email</Label>
+							<Label htmlFor="c-email">{COPY.contact.email_label}</Label>
 							<Input
 								id="c-email"
 								type="email"
@@ -130,29 +126,27 @@ export default function ContactPage() {
 						</div>
 					</div>
 					<div>
-						<Label htmlFor="c-topic">Topic</Label>
+						<Label htmlFor="c-topic">{COPY.contact.topic_label}</Label>
 						<Select
 							id="c-topic"
 							value={form.topic}
 							onChange={(e) => setForm({ ...form, topic: e.target.value })}
 						>
-							<option value="general">General question</option>
-							<option value="support">Help with my account or progress</option>
-							<option value="content">
-								Content correction (a word or example looks wrong)
-							</option>
-							<option value="privacy">Privacy / my data</option>
-							<option value="other">Other</option>
+							<option value="general">{COPY.contact.topics[0]}</option>
+							<option value="support">{COPY.contact.topics[1]}</option>
+							<option value="content">{COPY.contact.topics[2]}</option>
+							<option value="privacy">{COPY.contact.topics[3]}</option>
+							<option value="other">{COPY.contact.topics[4]}</option>
 						</Select>
 					</div>
 					<div>
-						<Label htmlFor="c-message">Message</Label>
+						<Label htmlFor="c-message">{COPY.contact.message_label}</Label>
 						<Textarea
 							id="c-message"
 							value={form.message}
 							onChange={(e) => setForm({ ...form, message: e.target.value })}
 							rows={6}
-							placeholder="Write your message (at least 10 characters)…"
+							placeholder={COPY.contact.message_placeholder}
 							aria-invalid={Boolean(errors.message)}
 							aria-describedby={errors.message ? "e-msg" : undefined}
 						/>
@@ -164,14 +158,14 @@ export default function ContactPage() {
 					</div>
 					<Button type="submit" disabled={sending} className="w-full sm:w-auto">
 						<Send aria-hidden />
-						{sending ? "Sending…" : "Send message"}
+						{sending ? COPY.contact.sending : COPY.contact.submit}
 					</Button>
 					<p className="text-xs text-muted-foreground">
-						This form is rate-limited and validated on the server. See our{" "}
+						{COPY.contact.note_before}{" "}
 						<a className="underline" href="/privacy">
-							privacy policy
+							{COPY.contact.note_link}
 						</a>{" "}
-						for how messages are handled.
+						{COPY.contact.note_after}
 					</p>
 				</form>
 			)}

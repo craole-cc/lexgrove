@@ -3,11 +3,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { buttonVariants } from "@/typescript/components/ui/button";
 import { FEATURES } from "@/typescript/lib/features";
+import { COPY } from "@/typescript/lib/content/copy";
 
 export const metadata: Metadata = {
-	title: "Pricing",
+	title: COPY.pricing.meta_title,
 	description:
-		"Lexgrove Free is free forever, including a daily AI Coach allowance. Pro adds unlimited AI practice, advanced statistics, exports and offline downloads.",
+		COPY.pricing.meta_description,
 };
 
 const ROWS: [string, boolean | string, boolean | string][] = [

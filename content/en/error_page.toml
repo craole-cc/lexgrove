@@ -1,0 +1,5 @@
+heading = "Something went wrong"
+body = "Sorry about that. Your saved progress is safe on this device. Try again, or head home and come back in a moment."
+reference = "Reference: {digest}"
+try_again = "Try again"
+go_home = "Go home"
