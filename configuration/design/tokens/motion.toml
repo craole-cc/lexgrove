@@ -1,10 +1,10 @@
 [duration]  # milliseconds
-instant = 0
-fast = 120
-normal = 200
-slow = 320
+  instant = 0
+  fast = 120
+  normal = 200
+  slow = 320
 
-[easing]    # cubic-bezier control points
-standard = [0.2, 0.0, 0.0, 1.0]
-entrance = [0.0, 0.0, 0.2, 1.0]
-exit = [0.4, 0.0, 1.0, 1.0]
+[easing]  # cubic-bezier control points
+  standard = [0.2, 0.0, 0.0, 1.0]
+  entrance = [0.0, 0.0, 0.2, 1.0]
+  exit = [0.4, 0.0, 1.0, 1.0]

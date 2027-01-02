@@ -22,7 +22,7 @@ fn main() {
       manifest_dir.display()
     )
   });
-  let (config, _layer_paths) = resolve_layers(&root);
+  let (config, _layer_paths) = resolve_layers(root);
   let mut output = String::new();
   let mut names = Vec::new();
   for (name, keys) in [
@@ -148,13 +148,12 @@ fn resolve_layers(root: &Path) -> (Value, Vec<PathBuf>) {
     .get("config")
     .and_then(|config| config.get("sources"))
     .and_then(Value::as_array)
-    .map(|entries| {
+    .map_or_default(|entries| {
       entries
         .iter()
         .filter_map(|entry| entry.as_str().map(ToOwned::to_owned))
         .collect()
-    })
-    .unwrap_or_default();
+    });
   let mut merged = master;
   let mut layer_paths = vec![master_path.clone()];
   for entry in sources.iter().rev() {
@@ -167,7 +166,7 @@ fn resolve_layers(root: &Path) -> (Value, Vec<PathBuf>) {
       continue;
     }
     if path.is_dir() {
-      expand_dir(&master_path, &path, Vec::new(), &mut merged, &mut layer_paths);
+      expand_dir(&master_path, &path, &[], &mut merged, &mut layer_paths);
     } else {
       println!("cargo:rerun-if-changed={}", path.display());
       layer_paths.push(path.clone());
@@ -182,7 +181,7 @@ fn resolve_layers(root: &Path) -> (Value, Vec<PathBuf>) {
 /// when it declares `sources`, that list (highest first, entries relative to
 /// the folder) governs which files merge at the folder's key path and in
 /// what order, instead of the alphabetical-all expansion.
-fn expand_dir(master_path: &Path, dir: &Path, prefix: Vec<String>, merged: &mut Value, layer_paths: &mut Vec<PathBuf>) {
+fn expand_dir(master_path: &Path, dir: &Path, prefix: &[String], merged: &mut Value, layer_paths: &mut Vec<PathBuf>) {
   let mut entries: Vec<PathBuf> = fs::read_dir(dir)
     .unwrap_or_else(|error| panic!("read configuration directory {}: {error}", dir.display()))
     .map(|entry| entry.expect("read configuration entry").path())
@@ -208,7 +207,7 @@ fn expand_dir(master_path: &Path, dir: &Path, prefix: Vec<String>, merged: &mut 
     }
     println!("cargo:rerun-if-changed={}", entry.display());
     layer_paths.push(entry);
-    merge_value(merged, wrap_parts(&prefix, content));
+    merge_value(merged, wrap_parts(prefix, content));
   }
   if let Some(listed) = own_sources {
     for item in listed.iter().rev() {
@@ -226,20 +225,20 @@ fn expand_dir(master_path: &Path, dir: &Path, prefix: Vec<String>, merged: &mut 
         continue;
       }
       if target.is_dir() {
-        let mut sub_prefix = prefix.clone();
+        let mut sub_prefix = prefix.to_owned();
         sub_prefix.extend(rel_parts);
-        expand_dir(master_path, &target, sub_prefix, merged, layer_paths);
+        expand_dir(master_path, &target, &sub_prefix, merged, layer_paths);
       } else if supported_layer(&target) && Some(&target) != entry_path.as_ref() && target.as_path() != master_path {
         println!("cargo:rerun-if-changed={}", target.display());
         layer_paths.push(target.clone());
-        merge_value(merged, wrap_parts(&prefix, parse_layer_file(&target)));
+        merge_value(merged, wrap_parts(prefix, parse_layer_file(&target)));
       }
     }
     return;
   }
   for child in entries {
     if child.is_dir() {
-      let mut sub_prefix = prefix.clone();
+      let mut sub_prefix = prefix.to_owned();
       sub_prefix.push(
         child
           .file_name()
@@ -247,11 +246,11 @@ fn expand_dir(master_path: &Path, dir: &Path, prefix: Vec<String>, merged: &mut 
           .to_string_lossy()
           .into_owned(),
       );
-      expand_dir(master_path, &child, sub_prefix, merged, layer_paths);
+      expand_dir(master_path, &child, &sub_prefix, merged, layer_paths);
     } else if supported_layer(&child) && Some(&child) != entry_path.as_ref() && child.as_path() != master_path {
       println!("cargo:rerun-if-changed={}", child.display());
       layer_paths.push(child.clone());
-      let mut parts = prefix.clone();
+      let mut parts = prefix.to_owned();
       parts.push(
         child
           .file_stem()
@@ -465,7 +464,7 @@ fn strip_trailing_commas(source: &str) -> String {
     }
     if c == ',' {
       let next = chars[index + 1..].iter().find(|next| !next.is_whitespace());
-      if matches!(next, Some(']') | Some('}')) {
+      if matches!(next, Some(']' | '}')) {
         continue;
       }
     }

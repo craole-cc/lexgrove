@@ -1,10 +1,10 @@
-page    = { bg = "paper", fg = "ink" }
-card    = { bg = "cream", fg = "ink" }
-muted   = { bg = "sand", fg = "sage" }
+page = { bg = "paper", fg = "ink" }
+card = { bg = "cream", fg = "ink" }
+muted = { bg = "sand", fg = "sage" }
 primary = { bg = "grove", fg = "white" }
-accent  = { bg = "honey", fg = "bark" }
-border  = { color = "ink", alpha = 0.14 }
-ring    = "grove"
+accent = { bg = "honey", fg = "bark" }
+border = { color = "ink", alpha = 0.14 }
+ring = "grove"
 success = "fern"
 warning = "amber"
 destructive = "brick"

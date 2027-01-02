@@ -1,0 +1,11 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"title": "Lexgrove toolchain version pin",
+	"description": "Version (and enable) pins for toolchain modules, e.g. configuration/toolchain/python/uv.toml. Associated from .tombi.toml so the built-in uv.toml schema does not reject the pin.",
+	"type": "object",
+	"properties": {
+		"version": { "type": "string" },
+		"enable": { "type": "boolean" }
+	},
+	"additionalProperties": true
+}

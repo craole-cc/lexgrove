@@ -3,5 +3,6 @@
 
 [default.extend-words]
   abandone = "abandone"
+  ratatui = "ratatui"
   ser = "ser"
   tru = "tru"
