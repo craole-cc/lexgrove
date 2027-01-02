@@ -9,7 +9,7 @@ import { lookupOewn, OEWN_SOURCE } from "./oewn";
 
 /**
  * Dictionary lookup for words outside Lexgrove's own corpus. Primary
- * source is the local Open English WordNet corpus (database/oewn.sqlite,
+ * source is the local Open English WordNet corpus (data/internal/oewn.sqlite,
  * built by `next.oewn`); when it is missing or has no exact lemma, falls
  * back to proxying that_word's `/search/data` JSON server-side (avoids
  * CORS, keeps the browser off that_word's rate limiter) and normalising

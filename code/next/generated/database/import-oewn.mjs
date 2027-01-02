@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Builds the local Open English WordNet corpus at database/oewn.sqlite —
+ * Builds the local Open English WordNet corpus at data/internal/oewn.sqlite —
  * the primary dictionary source for words outside Lexgrove's curated
  * collection (see code/next/app/api/dictionary/route.ts).
  *
@@ -13,8 +13,11 @@
  * the pure transforms can be unit-tested without it.
  *
  * Usage: node code/next/generated/database/import-oewn.mjs [--edition=2025|2025-plus] [--from=<zip path>] [--out=<path>]
+ *
+ * Raw upstream dumps are cached unmodified in data/external/ (gitignored)
+ * and reused on re-runs; built SQLite corpora belong in data/internal/.
  */
-import { readFileSync, renameSync, rmSync, statSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { inflateRawSync } from "node:zlib";
@@ -232,12 +235,15 @@ async function defaultOutPath() {
 	try {
 		const { loadProjectConfig } = await import("../../scripts/resolve-config.mjs");
 		const config = loadProjectConfig(repoRoot).config;
-		const db = config?.paths?.db;
-		if (db?.root && db?.oewn) return path.join(repoRoot, db.root, db.oewn);
+		const data = config?.paths?.data;
+		const db = data?.internal;
+		if (data?.root && db?.root && db?.oewn) {
+			return path.join(repoRoot, data.root, db.root, db.oewn);
+		}
 	} catch {
 		// Fall through to the conventional location.
 	}
-	return path.join(repoRoot, "database", "oewn.sqlite");
+	return path.join(repoRoot, "data", "internal", "oewn.sqlite");
 }
 
 async function main() {
@@ -257,12 +263,23 @@ async function main() {
 	if (typeof args.from === "string") {
 		buffer = readFileSync(path.resolve(repoRoot, args.from));
 	} else {
-		console.log(`Downloading ${sourceUrl} ...`);
-		const res = await fetch(sourceUrl, {
-			headers: { "User-Agent": "Lexgrove-OEWN-Import/1.0 (+https://github.com/craole-cc/lexgrove)" },
-		});
-		if (!res.ok) throw new Error(`download failed (${res.status} ${res.statusText})`);
-		buffer = Buffer.from(await res.arrayBuffer());
+		// Raw upstream dumps live unmodified in data/external/ (gitignored)
+		// and are reused on re-runs; only built artifacts go elsewhere.
+		const rawDir = path.join(repoRoot, "data", "external");
+		const rawPath = path.join(rawDir, fileName);
+		if (existsSync(rawPath)) {
+			console.log(`Using cached raw dump ${path.relative(repoRoot, rawPath)} ...`);
+			buffer = readFileSync(rawPath);
+		} else {
+			console.log(`Downloading ${sourceUrl} ...`);
+			const res = await fetch(sourceUrl, {
+				headers: { "User-Agent": "Lexgrove-OEWN-Import/1.0 (+https://github.com/craole-cc/lexgrove)" },
+			});
+			if (!res.ok) throw new Error(`download failed (${res.status} ${res.statusText})`);
+			buffer = Buffer.from(await res.arrayBuffer());
+			mkdirSync(rawDir, { recursive: true });
+			writeFileSync(rawPath, buffer);
+		}
 	}
 	const raw = readZipEntries(buffer);
 	const files = new Map();

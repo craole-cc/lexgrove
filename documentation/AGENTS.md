@@ -14,8 +14,9 @@ distinguish build, activation and live-service evidence.
 
 - Keep authored content in `content/`, style tokens in `styles/` and fonts in `assets/fonts/`. Regenerate
   implementation-specific output instead of editing generated files by hand.
-- Keep the shared database schema under `database/`. Both app implementations are intended to use the same contract; the
-  Rust app and hosted progress sync are not implemented yet.
+- Keep the shared database schema and built SQLite artifacts under `data/internal/` (raw upstream datasets only in
+  `data/external/`). Both app implementations are intended to use the same contract; the Rust app and hosted progress
+  sync are not implemented yet.
 - Keep Next.js code, package and tests under `code/next`, the Rust workspace under `code/rust`, and Nix toolkits under
   `code/nix`.
 - Put non-private application and toolchain defaults in `configuration/main.toml`. Keep secrets, private hosts and

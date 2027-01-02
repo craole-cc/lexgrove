@@ -11,6 +11,14 @@ config.local.toml
 .DS_Store
 target/
 
-# Local Open English WordNet corpus (built by next.oewn)
-/database/oewn.sqlite
-/database/oewn.sqlite-*
+# Built SQLite artifacts and raw upstream datasets (SQLite-first data layout).
+# data/internal holds schema/migrations/seeds/queries plus built .db/.sqlite
+# artifacts (for example the Open English WordNet corpus built by next.oewn);
+# data/external holds only raw, unmodified upstream downloads.
+/data/internal/*.sqlite
+/data/internal/*.sqlite-*
+/data/internal/*.db
+/data/internal/*.db-*
+/data/external/*
+!/data/external/.gitkeep
+!/data/external/README.md

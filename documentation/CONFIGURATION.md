@@ -104,8 +104,8 @@ use any of these extensions; precedence is by entry stem first, then extension.
   is invisible to flake evaluation and therefore to package builds and the dev shell alike. Parsing reuses
   `parseTOML`/`parseJSON` from `code/nix/lib/trivial.nix`; deep merge follows `lib.recursiveUpdate` semantics.
 - **Rust** anchors repo-root detection on the `configuration/` entry file in the configuration crate's `build.rs` (with
-  `flake.nix` and `database/schema.sql` as secondary markers). At build time it embeds the merged committed layers. The
-  embedded identity (slug, env prefix) also lets a future installed binary find the `$XDG_CONFIG_HOME/<slug>/` entry
+  `flake.nix` and `data/internal/schema.sql` as secondary markers). At build time it embeds the merged committed layers.
+  The embedded identity (slug, env prefix) also lets a future installed binary find the `$XDG_CONFIG_HOME/<slug>/` entry
   file at runtime without a repository around it.
 - **Next.js** `next.config.ts` locates the master by walking up, parses and merges the repo layers at build time, and
   injects derived values exactly as today (`APP_ENV_PREFIX` and friends). The shared JS resolver

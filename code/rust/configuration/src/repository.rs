@@ -31,7 +31,7 @@ pub fn find_root(start: &Path) -> Option<&Path> {
       .iter()
       .any(|name| dir.join("configuration").join(name).is_file())
       && dir.join("flake.nix").is_file()
-      && dir.join("database/schema.sql").is_file()
+      && dir.join("data/internal/schema.sql").is_file()
   })
 }
 
@@ -56,14 +56,14 @@ mod tests {
         .as_nanos()
     ));
     let nested = root.join("arbitrary/depth/crate");
-    fs::create_dir_all(root.join("database")).unwrap();
+    fs::create_dir_all(root.join("data/internal")).unwrap();
     fs::create_dir_all(root.join("configuration")).unwrap();
     fs::create_dir_all(nested.join("configuration")).unwrap();
     fs::write(root.join("configuration/mod.toml"), "").unwrap();
     fs::write(root.join("flake.nix"), "").unwrap();
     fs::write(nested.join("configuration/mod.toml"), "decoy").unwrap();
     assert_eq!(find_root(&nested), None);
-    fs::write(root.join("database/schema.sql"), "").unwrap();
+    fs::write(root.join("data/internal/schema.sql"), "").unwrap();
     assert_eq!(find_root(&nested), Some(root.as_path()));
     fs::remove_file(root.join("configuration/mod.toml")).unwrap();
     fs::write(root.join("configuration/_.toml"), "").unwrap();

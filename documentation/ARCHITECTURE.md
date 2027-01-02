@@ -10,7 +10,8 @@ same authored content and database contract, while owning their own code and gen
 assets/fonts/                   Fonts
 configuration/main.toml         Master config: identity + sources (modular config in configuration/)
 content/                        Authored content sources
-database/schema.sql             Shared PostgreSQL schema
+data/external/                    Raw upstream datasets (gitignored)
+data/internal/                    Schema, seeds, queries + built SQLite artifacts
 documentation/                  Project guides and implementation documentation
 code/next/                      Next.js app, tests and JavaScript package
   app/                          App Router pages and API routes
@@ -45,10 +46,13 @@ The Next.js learner store persists state in browser `localStorage`; its review l
 scheduler. The service worker caches the app shell and handles offline navigation. These mechanisms do not require
 Supabase.
 
-`database/schema.sql` defines the intended PostgreSQL contract. The Next.js Supabase adapter supports hosted
-authentication and server-side access where configured. The Next.js seed runner applies its generated seed through
-`DATABASE_URL`. The presence of a schema and authentication does not establish background synchronisation of learner
-progress: a cross-device sync contract, conflict handling and a Rust database adapter remain future work.
+SQLite is the canonical local store today: the dictionary corpus is a built SQLite artifact
+(`data/internal/oewn.sqlite`, built from raw dumps cached unmodified in `data/external/`), and `data/internal/` (schema,
+migrations, seeds, queries, built databases) is the contract the follow-up app schema and runtime store will build on.
+`data/internal/schema.sql` retains the PostgreSQL/Supabase DDL as a deferred hosted option; the Next.js Supabase adapter
+supports hosted authentication and server-side access where configured, and the seed runner applies its generated seed
+through `DATABASE_URL`. The presence of a schema and authentication does not establish background synchronisation of
+learner progress: a cross-device sync contract, conflict handling and a Rust database adapter remain future work.
 
 Both implementations are intended to use the same logical database and schema for a given environment. Development,
 staging and production should use separate databases. There is no Supabase CLI migration project in this repository yet;

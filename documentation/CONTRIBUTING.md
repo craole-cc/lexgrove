@@ -22,8 +22,9 @@ Read [Architecture](ARCHITECTURE.md) before changing a boundary shared by the im
 edits in `content/`, `styles/` or `assets/fonts/`; regenerate the Next.js outputs with `next.content` or `next.styles`.
 The content command also regenerates the Next.js database seed. Do not edit generated artefacts by hand.
 
-`database/schema.sql` is the shared schema. A Supabase CLI project and migration history have not been set up; do not
-assume `supabase db push` applies this file. The seed command `next.database` connects to the database named by
+`data/internal/schema.sql` is the retained Postgres/Supabase schema, deferred in favour of SQLite as the canonical local
+store (see [Database Setup](next/database.md)). A Supabase CLI project and migration history have not been set up; do
+not assume `supabase db push` applies this file. The seed command `next.database` connects to the database named by
 `DATABASE_URL` and writes data. Use it only when you intend to change that database.
 
 ## Check Changes

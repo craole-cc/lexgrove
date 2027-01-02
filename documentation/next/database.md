@@ -1,30 +1,34 @@
 # Next.js Database Setup
 
-The canonical Postgres schema is `database/schema.sql`. The Next.js catalogue seed is generated at
-`code/next/generated/database/generated-seed.sql` from `content/` (freshness-checked by
+SQLite is the canonical local store today. The retained Postgres/Supabase schema is `data/internal/schema.sql` (deferred
+hosted option; the SQLite app schema and runtime store follow separately — not in this change). `data/internal/` also
+holds `migrations/`, `seeds/` and `queries/` (contract placeholders) plus built SQLite artifacts such as the Open
+English WordNet corpus; `data/external/` holds only raw, unmodified upstream datasets (gitignored). The Next.js
+catalogue seed is generated at `code/next/generated/database/generated-seed.sql` from `content/` (freshness-checked by
 `pnpm --dir code/next content:check`), and `apply-seed.mjs` applies it. There is no seeding logic in TypeScript.
 
 ## Files
 
-- **`database/schema.sql`** — tables, indexes, triggers, RLS policies, and the `achievements` seed rows. Table names
-  mirror the local-first store shape (`profiles`, `user_word_state`, `review_logs`, …) so hosted mode is a data
-  migration, not a rewrite. The content tables keep their historical names (`decks`, `deck_words`) — they are the
-  external contract the seed writes to.
+- **`data/internal/schema.sql`** (deferred Supabase/Postgres option) — tables, indexes, triggers, RLS policies, and the
+  `achievements` seed rows. Table names mirror the local-first store shape (`profiles`, `user_word_state`,
+  `review_logs`, …) so hosted mode is a data migration, not a rewrite. The content tables keep their historical names
+  (`decks`, `deck_words`) — they are the external contract the seed writes to.
 - **`code/next/generated/database/generated-seed.sql`** (generated — do not edit) — words, examples, translations,
   collections, and membership as idempotent SQL: upserts by slug, per-word example replace, translation upsert,
   per-collection membership replace, all in one transaction.
 - **`code/next/generated/database/apply-seed.mjs`** — the whole "logic": open one Postgres connection (`DATABASE_URL`)
   and execute `generated-seed.sql`.
-- **`code/next/generated/database/import-oewn.mjs`** — downloads the official Open English WordNet JSON release
-  (en-word.net) and builds `database/oewn.sqlite`, the local dictionary corpus described below.
+- **`code/next/generated/database/import-oewn.mjs`** — caches the official Open English WordNet JSON release
+  (en-word.net) unmodified in `data/external/` and builds `data/internal/oewn.sqlite`, the local dictionary corpus
+  described below.
 
 ## Open English WordNet corpus
 
 Words outside the curated collection are defined from a local copy of the Open English WordNet 2025 (CC BY 4.0), built
-into `database/oewn.sqlite` (gitignored) by `next.oewn`:
+into `data/internal/oewn.sqlite` (gitignored) by `next.oewn` from the raw dump cached in `data/external/`:
 
 ```bash
-next.oewn   # downloads english-wordnet-2025-json.zip from en-word.net and rebuilds the corpus
+next.oewn   # caches english-wordnet-2025-json.zip in data/external/ and rebuilds the corpus
 ```
 
 The dictionary route (`code/next/app/api/dictionary`) reads the corpus server-side with `node:sqlite` (`LEX_OEWN_PATH`
@@ -35,11 +39,11 @@ is absent or has no exact lemma. Re-running `next.oewn` replaces the corpus atom
 edition, source URL and import time.
 
 To avoid rebuilding the corpus for every clone, keep one shared copy in a sibling `temp/` directory
-(`../temp/oewn.sqlite` from the repository root) and either symlink it to `database/oewn.sqlite` or point
+(`../temp/oewn.sqlite` from the repository root) and either symlink it to `data/internal/oewn.sqlite` or point
 `LEX_OEWN_PATH` at it. Refresh the shared copy with
 `node code/next/generated/database/import-oewn.mjs --out=../temp/oewn.sqlite`; without `--out` the importer writes
-`database/oewn.sqlite` (from `paths.db` in `configuration/paths/db.toml`). Throwaway clones belong in the same `temp/`
-directory and should be removed when finished (see [Agent Guidance](../AGENTS.md)).
+`data/internal/oewn.sqlite` (from `paths.data.internal` in `configuration/paths/data/internal.toml`). Throwaway clones
+belong in the same `temp/` directory and should be removed when finished (see [Agent Guidance](../AGENTS.md)).
 
 ## Supabase CLI
 
@@ -49,18 +53,18 @@ The optional `toolchain.supabase.environment` table is for non-private environme
 and private connection details in `.env`.
 
 The repository does not yet contain a Supabase CLI project or migration history. The schema remains in
-`database/schema.sql` until a migration workflow is set up.
+`data/internal/schema.sql` until a migration workflow is set up; SQLite (canonical today) needs no hosted project.
 
 ## Applying the schema
 
 Any one of:
 
 ```bash
-# Supabase SQL editor: paste database/schema.sql and run it.
+# Supabase SQL editor: paste data/internal/schema.sql and run it.
 # Supabase CLI: copy schema.sql into supabase/migrations/<timestamp>_init.sql, then:
 supabase db push
 # Plain Postgres:
-psql "$DATABASE_URL" -f database/schema.sql
+psql "$DATABASE_URL" -f data/internal/schema.sql
 ```
 
 ## Assumptions

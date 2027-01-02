@@ -53,3 +53,7 @@ earlier release history has not been reconstructed.
   `type.toml` font roles; new `spacing.toml` abstract spacing scale plus radii) and web-specific `web/shadows.toml`,
   with `tui/`/`gui/` reserved as placeholder platform adapters. The styles generator reads both layers and now accepts
   `oklch()` colors; generated CSS gained `--spacing-*` variables, all existing variables unchanged.
+- Moved `database/` to the SQLite-first `data/` layout: schema (retained Postgres/Supabase DDL, deferred) plus
+  migrations/seeds/queries placeholders and built SQLite artifacts (OEWN corpus) under `data/internal/`; raw unmodified
+  upstream dumps only under gitignored `data/external/` (the OEWN importer caches its download there). `paths.db` became
+  `paths.data`; docs frame SQLite as canonical with Supabase deferred. No new app schema or runtime store yet.
