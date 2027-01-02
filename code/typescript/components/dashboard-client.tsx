@@ -277,13 +277,13 @@ export function DashboardClient() {
 						]}
 					/>
 					<ul className="mt-1 grid grid-cols-2 gap-1 text-sm">
-						<li>{COPY.dashboard.legend_new}<strong>{mastery.new}</strong>
+						<li>{COPY.dashboard.legend_new}{" "}<strong>{mastery.new}</strong>
 						</li>
-						<li>{COPY.dashboard.legend_learning}<strong>{mastery.learning}</strong>
+						<li>{COPY.dashboard.legend_learning}{" "}<strong>{mastery.learning}</strong>
 						</li>
-						<li>{COPY.dashboard.legend_review}<strong>{mastery.review}</strong>
+						<li>{COPY.dashboard.legend_review}{" "}<strong>{mastery.review}</strong>
 						</li>
-						<li>{COPY.dashboard.legend_mastered}<strong>{mastery.mastered}</strong>
+						<li>{COPY.dashboard.legend_mastered}{" "}<strong>{mastery.mastered}</strong>
 						</li>
 					</ul>
 				</section>

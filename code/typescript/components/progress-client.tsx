@@ -164,13 +164,13 @@ export function ProgressClient() {
 						]}
 					/>
 					<ul className="grid grid-cols-2 gap-1 text-sm">
-						<li>{COPY.progress.legend_new}<strong>{mastery.new}</strong>
+						<li>{COPY.progress.legend_new}{" "}<strong>{mastery.new}</strong>
 						</li>
-						<li>{COPY.progress.legend_learning}<strong>{mastery.learning}</strong>
+						<li>{COPY.progress.legend_learning}{" "}<strong>{mastery.learning}</strong>
 						</li>
-						<li>{COPY.progress.legend_review}<strong>{mastery.review}</strong>
+						<li>{COPY.progress.legend_review}{" "}<strong>{mastery.review}</strong>
 						</li>
-						<li>{COPY.progress.legend_mastered}<strong>{mastery.mastered}</strong>
+						<li>{COPY.progress.legend_mastered}{" "}<strong>{mastery.mastered}</strong>
 						</li>
 					</ul>
 				</section>
