@@ -21,7 +21,7 @@
   # directory walks stay path-typed. Discarding the string context is what
   # allows appending it to `/` (path literals never carry this problem).
   mkConfigPath = name: ext: let
-    rel = "/.config/${name}.${ext}";
+    rel = "/configuration/${name}.${ext}";
   in
     if builtins.isPath root
     then root + rel

@@ -1,4 +1,4 @@
-# assets/styles/color/primitives.toml
+# styles/color/primitives.toml
 #
 # Raw palette values for the Lexgrove themes. Semantic roles in
 # semantic.toml reference these names; components never use primitives

@@ -6,7 +6,7 @@ import { parse as parseYaml } from "yaml";
 /**
  * Layered project configuration resolution (see documentation/CONFIGURATION.md).
  *
- * The master file is the `.config` folder's entry file, found by walking up
+ * The master file is the `configuration` folder's entry file, found by walking up
  * from `startDir` (entry names by precedence: `main`/`_`/`mod`/`index`/`default` ×
  * `toml`/`jsonc`/`json`/`yaml`). It seeds the merged result and lists
  * `config.sources` highest-priority first, PATH-like. File entries merge at
@@ -36,13 +36,13 @@ export function findMaster(startDir) {
 	let dir = path.resolve(startDir);
 	for (;;) {
 	  for (const name of ENTRY_NAMES) {
-	    const candidate = path.join(dir, ".config", name);
+	    const candidate = path.join(dir, "configuration", name);
 	    if (existsSync(candidate)) return candidate;
 	  }
 	  const parent = path.dirname(dir);
 	  if (parent === dir) {
 	    throw new Error(
-	      `no .config entry file (${ENTRY_NAMES.join(", ")}) found at or above ${startDir}`,
+	      `no configuration entry file (${ENTRY_NAMES.join(", ")}) found at or above ${startDir}`,
 	    );
 	  }
 	  dir = parent;

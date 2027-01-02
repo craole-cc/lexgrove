@@ -143,7 +143,7 @@
         (print.h1 "${application.name} Dev Environment")
       ]
       ++ concatMap (section width) (sort (left: right: left.domain < right.domain) sections)
-      ++ ["\"\"" (print.faint "" "Refer to .config/${builtins.baseNameOf configFile} for details.")]
+      ++ ["\"\"" (print.faint "" "Refer to configuration/${builtins.baseNameOf configFile} for details.")]
     );
 
   shell.env =

@@ -9,9 +9,9 @@ nix develop
 next.dep
 ```
 
-Alternatively, enable direnv for `.envrc`. Run `next.dev` to start the app on the host and port in `.config/main.toml`.
-Demo mode does not require credentials. Copy `.env.example` to `.env` only if you need the documented private or
-deployment-specific values. Keep credentials out of tracked files and logs.
+Alternatively, enable direnv for `.envrc`. Run `next.dev` to start the app on the host and port in
+`configuration/main.toml`. Demo mode does not require credentials. Copy `.env.example` to `.env` only if you need the
+documented private or deployment-specific values. Keep credentials out of tracked files and logs.
 
 Use `.menu` to see the shell commands. Outside the shell, prefix commands with `nix develop --command`, for example
 `nix develop --command next.test`.
@@ -19,8 +19,8 @@ Use `.menu` to see the shell commands. Outside the shell, prefix commands with `
 ## Make Changes
 
 Read [Architecture](ARCHITECTURE.md) before changing a boundary shared by the implementations. Make content and style
-edits in `assets/`; regenerate the Next.js outputs with `next.content` or `next.styles`. The content command also
-regenerates the Next.js database seed. Do not edit generated artefacts by hand.
+edits in `content/`, `styles/` or `assets/fonts/`; regenerate the Next.js outputs with `next.content` or `next.styles`.
+The content command also regenerates the Next.js database seed. Do not edit generated artefacts by hand.
 
 `database/schema.sql` is the shared schema. A Supabase CLI project and migration history have not been set up; do not
 assume `supabase db push` applies this file. The seed command `next.database` connects to the database named by
@@ -45,9 +45,9 @@ nix.fmt                  # format project files
 nix.lint                 # Nix flake checks
 ```
 
-`nix.fmt` writes changes. Playwright starts a development server using the port in `.config/main.toml` and writes output
-under `src/next/log/playwright`. Run `nix build .#next` to check the Nix package when packaging or dependencies change.
-A successful build is not evidence of deployment or a live service.
+`nix.fmt` writes changes. Playwright starts a development server using the port in `configuration/main.toml` and writes
+output under `src/next/log/playwright`. Run `nix build .#next` to check the Nix package when packaging or dependencies
+change. A successful build is not evidence of deployment or a live service.
 
 ## Staging And Deployment
 

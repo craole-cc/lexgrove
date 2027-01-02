@@ -27,7 +27,9 @@ const ENTRY_NAMES: [&str; 20] = [
 
 pub fn find_root(start: &Path) -> Option<&Path> {
   start.ancestors().find(|dir| {
-    ENTRY_NAMES.iter().any(|name| dir.join(".config").join(name).is_file())
+    ENTRY_NAMES
+      .iter()
+      .any(|name| dir.join("configuration").join(name).is_file())
       && dir.join("flake.nix").is_file()
       && dir.join("database/schema.sql").is_file()
   })
@@ -55,22 +57,22 @@ mod tests {
     ));
     let nested = root.join("arbitrary/depth/crate");
     fs::create_dir_all(root.join("database")).unwrap();
-    fs::create_dir_all(root.join(".config")).unwrap();
-    fs::create_dir_all(nested.join(".config")).unwrap();
-    fs::write(root.join(".config/mod.toml"), "").unwrap();
+    fs::create_dir_all(root.join("configuration")).unwrap();
+    fs::create_dir_all(nested.join("configuration")).unwrap();
+    fs::write(root.join("configuration/mod.toml"), "").unwrap();
     fs::write(root.join("flake.nix"), "").unwrap();
-    fs::write(nested.join(".config/mod.toml"), "decoy").unwrap();
+    fs::write(nested.join("configuration/mod.toml"), "decoy").unwrap();
     assert_eq!(find_root(&nested), None);
     fs::write(root.join("database/schema.sql"), "").unwrap();
     assert_eq!(find_root(&nested), Some(root.as_path()));
-    fs::remove_file(root.join(".config/mod.toml")).unwrap();
-    fs::write(root.join(".config/_.toml"), "").unwrap();
+    fs::remove_file(root.join("configuration/mod.toml")).unwrap();
+    fs::write(root.join("configuration/_.toml"), "").unwrap();
     assert_eq!(find_root(&nested), Some(root.as_path()));
-    fs::remove_file(root.join(".config/_.toml")).unwrap();
-    fs::write(root.join(".config/main.toml"), "").unwrap();
+    fs::remove_file(root.join("configuration/_.toml")).unwrap();
+    fs::write(root.join("configuration/main.toml"), "").unwrap();
     assert_eq!(find_root(&nested), Some(root.as_path()));
-    fs::remove_file(root.join(".config/main.toml")).unwrap();
-    fs::write(root.join(".config/main.yaml"), "").unwrap();
+    fs::remove_file(root.join("configuration/main.toml")).unwrap();
+    fs::write(root.join("configuration/main.yaml"), "").unwrap();
     assert_eq!(find_root(&nested), Some(root.as_path()));
     fs::remove_dir_all(root).unwrap();
   }
