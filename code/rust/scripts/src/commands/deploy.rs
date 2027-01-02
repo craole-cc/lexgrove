@@ -23,22 +23,22 @@ const GATES: [(&str, &[&str], &str); 5] = [
   ),
   (
     "pnpm",
-    &["--dir", "code/typescript/next", "typecheck"],
+    &["--dir", "code/typescript", "typecheck"],
     "fix type errors before deploying",
   ),
   (
     "pnpm",
-    &["--dir", "code/typescript/next", "lint"],
+    &["--dir", "code/typescript", "lint"],
     "fix lint errors before deploying",
   ),
   (
     "pnpm",
-    &["--dir", "code/typescript/next", "test"],
+    &["--dir", "code/typescript", "test"],
     "fix failing tests before deploying",
   ),
   (
     "pnpm",
-    &["--dir", "code/typescript/next", "build"],
+    &["--dir", "code/typescript", "build"],
     "fix the production build before deploying",
   ),
 ];

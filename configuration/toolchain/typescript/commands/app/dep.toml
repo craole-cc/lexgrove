@@ -1,0 +1,3 @@
+cmd = "pnpm --dir {paths.code.typescript} install"
+help = "install JavaScript dependencies"
+root = true

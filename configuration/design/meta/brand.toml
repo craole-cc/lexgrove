@@ -1,0 +1,20 @@
+# Identity and voice. Name, slug and env_prefix stay in configuration/main.toml.
+# Colours and fonts live in ../tokens. Paths are relative to this file.
+tagline = "Grow your vocabulary"  # placeholder
+
+[description]
+  short = "A web app for growing your vocabulary."
+  long = ""
+
+[voice]
+  tone = ["encouraging", "clear", "unpretentious"]  # placeholder
+  avoid = []
+
+[logo]
+  # Add these assets, or change the paths to match yours.
+  full = { light = "../assets/logo/full-light.svg", dark = "../assets/logo/full-dark.svg" }
+  mark = { path = "../assets/logo/mark.svg", size = { min = 16 }, clearance = "sm" }
+
+[imagery]
+  icons = { style = "" }
+  social = { source = "" }

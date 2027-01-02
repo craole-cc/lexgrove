@@ -80,8 +80,8 @@ Any configuration folder may carry an entry file, selected by stem and extension
 folder's entry and the rest are not entries. The entry file:
 
 - merges at the folder's own key path (never at a stem key), holding the folder's own scalars — this replaces the former
-  sibling pattern where `configuration/toolchain/typescript/next.toml` merged at `toolchain.typescript.next`; the file
-  now lives at `configuration/toolchain/typescript/next/mod.toml`;
+  sibling pattern where `configuration/toolchain/typescript.toml` merged at `toolchain.typescript`; the file now lives
+  at `configuration/toolchain/typescript/mod.toml`;
 - is applied first (lowest) within its folder's expansion, so the files beneath it layer above it;
 - may declare a top-level `sources` list (highest priority first, entries relative to the folder, `PATH`-like) to govern
   that folder: listed files merge at the folder's key path in list order, listed folders expand recursively at their
@@ -108,8 +108,8 @@ use any of these extensions; precedence is by entry stem first, then extension.
   file at runtime without a repository around it.
 - **Next.js** `next.config.ts` locates the master by walking up, parses and merges the repo layers at build time, and
   injects derived values exactly as today (`APP_ENV_PREFIX` and friends). The shared JS resolver
-  (`code/typescript/next/scripts/resolve-config.mjs`, also used by Playwright, the dev script and the OEWN importer)
-  handles JSONC without new dependencies. Runtime routes keep using real environment variables.
+  (`code/typescript/scripts/resolve-config.mjs`, also used by Playwright, the dev script and the OEWN importer) handles
+  JSONC without new dependencies. Runtime routes keep using real environment variables.
 
 The visible divergence is deliberate: locals and XDG layers affect Rust/Next development and runtime, while Nix and
 package builds see committed layers only.
@@ -124,7 +124,7 @@ package builds see committed layers only.
   resolver unit tests cover precedence, stem fallback for losing entry names, and per-folder `sources` inclusion and
   order.
 - All three resolvers (Nix `code/nix/config/resolve.nix`, Rust `configuration/build.rs`, JS
-  `code/typescript/next/scripts/resolve-config.mjs`) implement the same expansion, key-path wrapping and deep merge.
+  `code/typescript/scripts/resolve-config.mjs`) implement the same expansion, key-path wrapping and deep merge.
   Equivalence with the old single file is covered by the Rust generated-values test (merged snapshot) and the JS
   resolver unit tests; the Nix dev shell menu and banner exercise the merged toolchain config. Master-file discovery for
   Nix lives in `code/nix/config/discover.nix`, over the shared stem/extension lists in `code/nix/config/entry.nix`.

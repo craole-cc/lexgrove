@@ -8,7 +8,7 @@
     "notes/**",
     "LICENSE",
     "test-results/**",
-    "code/typescript/next/log/**",
+    "code/typescript/log/**",
 
     "pnpm-lock.yaml",
     "*.lock",

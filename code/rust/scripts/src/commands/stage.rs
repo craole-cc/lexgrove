@@ -2,9 +2,9 @@
 //! serve the selected app target.
 //!
 //! App target resolution, highest precedence first:
-//!   1. `--typescript-next` / `--rust` / `--app NAME`
+//!   1. `--typescript` / `--rust` / `--app NAME`
 //!   2. `$<env_prefix>_APP` (`application.env_prefix` in the master config, read via the `configuration` crate)
-//!   3. built-in default: `typescript.next`
+//!   3. built-in default: `typescript`
 
 use crate::commands::__internal::prelude::*;
 
@@ -12,7 +12,7 @@ use crate::commands::__internal::prelude::*;
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum AppTarget {
   /// The TypeScript/Next.js app (`pnpm dev`).
-  TypescriptNext,
+  Typescript,
   /// The Rust app target (reserved for the Next-vs-Rust comparison).
   Rust,
 }
@@ -22,7 +22,7 @@ impl FromStr for AppTarget {
 
   fn from_str(value: &str) -> Result<Self> {
     match value.trim() {
-      "typescript.next" | "next" => Ok(Self::TypescriptNext),
+      "typescript" | "typescript.next" | "next" => Ok(Self::Typescript),
       "rust" => Ok(Self::Rust),
       other => Err(Error::UnknownApp(other.to_owned())),
     }
@@ -35,18 +35,18 @@ impl FromStr for AppTarget {
 pub struct AppSelection {
   /// Serve the Next.js app target.
   #[arg(
-    long = "typescript-next",
-    visible_alias = "next",
+    long = "typescript",
+    visible_aliases = ["typescript-next", "next"],
     help = "Serve the TypeScript/Next.js app target"
   )]
-  typescript_next: bool,
+  typescript: bool,
 
   /// Serve the Rust app target (reserved).
   #[arg(long, help = "Serve the Rust app target (reserved)")]
   rust: bool,
 
-  /// App target by name: next|rust.
-  #[arg(long, value_name = "NAME", help = "App target by name: next|rust")]
+  /// App target by name: typescript|rust.
+  #[arg(long, value_name = "NAME", help = "App target by name: typescript|rust")]
   app: Option<AppTarget>,
 }
 
@@ -57,8 +57,8 @@ impl AppSelection {
       None => {
         if self.rust {
           Some(AppTarget::Rust)
-        } else if self.typescript_next {
-          Some(AppTarget::TypescriptNext)
+        } else if self.typescript {
+          Some(AppTarget::Typescript)
         } else {
           None
         }
@@ -69,12 +69,12 @@ impl AppSelection {
 
 impl clap::ValueEnum for AppTarget {
   fn value_variants<'a>() -> &'a [Self] {
-    &[Self::TypescriptNext, Self::Rust]
+    &[Self::Typescript, Self::Rust]
   }
 
   fn to_possible_value(&self) -> Option<clap::builder::PossibleValue> {
     match self {
-      Self::TypescriptNext => Some(clap::builder::PossibleValue::new("typescript.next")),
+      Self::Typescript => Some(clap::builder::PossibleValue::new("typescript")),
       Self::Rust => Some(clap::builder::PossibleValue::new("rust")),
     }
   }
@@ -101,7 +101,7 @@ pub struct StageArgs {
   )]
   pub no_serve: bool,
 
-  /// App target selection (`--typescript-next` / `--rust` / `--app NAME`).
+  /// App target selection (`--typescript` / `--rust` / `--app NAME`).
   #[command(flatten)]
   pub app_selection: AppSelection,
 
@@ -110,14 +110,14 @@ pub struct StageArgs {
   pub server_args: Vec<String>,
 }
 
-/// Resolve the app target: explicit flag, else env value, else `typescript.next`.
+/// Resolve the app target: explicit flag, else env value, else `typescript`.
 fn resolve_app(explicit: Option<AppTarget>, env_value: Option<String>) -> Result<AppTarget> {
   if let Some(app) = explicit {
     return Ok(app);
   }
   match env_value {
     Some(value) if !value.trim().is_empty() => value.parse(),
-    _ => Ok(AppTarget::TypescriptNext),
+    _ => Ok(AppTarget::Typescript),
   }
 }
 
@@ -125,25 +125,25 @@ const WORKFLOW: &str = r"
 Workflow:
   rust.stage                                  # sync staging + serve (you are here)
   git switch -c agent/<topic> staging         # branch from staging
-  ... commit, verify with typescript.next.lint/typescript.next.test/typescript.next.test.e2e, preview branches with typescript.next.dev ...
+  ... commit, verify with typescript.lint/typescript.test/typescript.test.e2e, preview branches with typescript.dev ...
   PR agent/<topic> -> staging                 # auto-merge when complete
   rust.stage --no-serve                       # back on staging, synced, no server
   rust.deploy                                 # fast-forward main to staging
 
-Local preview: rust.stage serves staging; typescript.next.dev previews the current (feature) branch.
+Local preview: rust.stage serves staging; typescript.dev previews the current (feature) branch.
 ";
 
 fn serve_app(app: AppTarget, server_args: &[String]) -> Result<()> {
   match app {
-    AppTarget::TypescriptNext => {
-      println!("\nServing app target \"typescript.next\" (pnpm dev)...");
+    AppTarget::Typescript => {
+      println!("\nServing app target \"typescript\" (pnpm dev)...");
       let mut command = Command::new("pnpm");
-      command.args(["--dir", "code/typescript/next", "dev"]).args(server_args);
+      command.args(["--dir", "code/typescript", "dev"]).args(server_args);
       match command.status() {
         Ok(status) => match status.code() {
           Some(0) | None => Ok(()),
           Some(code) => Err(Error::ServeFailed {
-            app: "typescript.next",
+            app: "typescript",
             code,
           }),
         },
@@ -227,8 +227,7 @@ mod tests {
 
   #[test]
   fn explicit_flag_wins_over_env() {
-    let resolved =
-      resolve_app(Some(AppTarget::Rust), Some("typescript.next".to_owned())).expect("explicit app resolves");
+    let resolved = resolve_app(Some(AppTarget::Rust), Some("typescript".to_owned())).expect("explicit app resolves");
     assert_eq!(resolved, AppTarget::Rust);
   }
 
@@ -239,18 +238,18 @@ mod tests {
   }
 
   #[test]
-  fn default_is_next() {
+  fn default_is_typescript() {
     assert_eq!(
       resolve_app(None, None).expect("default resolves"),
-      AppTarget::TypescriptNext
+      AppTarget::Typescript
     );
     assert_eq!(
       resolve_app(None, Some(String::new())).expect("empty env resolves"),
-      AppTarget::TypescriptNext
+      AppTarget::Typescript
     );
     assert_eq!(
       resolve_app(None, Some("  ".to_owned())).expect("blank env resolves"),
-      AppTarget::TypescriptNext
+      AppTarget::Typescript
     );
   }
 

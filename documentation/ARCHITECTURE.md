@@ -13,7 +13,7 @@ content/                        Authored content sources
 data/external/                    Raw upstream datasets (gitignored)
 data/internal/                    Schema, seeds, queries + built SQLite artifacts
 documentation/                  Project guides and implementation documentation
-code/typescript/next/           Next.js app, tests and JavaScript package
+code/typescript/                Next.js app, tests and JavaScript package
   app/                          App Router pages and API routes
   components/                   User interface components
   lib/                          Client state, scheduling and application logic
@@ -21,24 +21,26 @@ code/typescript/next/           Next.js app, tests and JavaScript package
   tests/                        Vitest and Playwright tests
 code/rust/                      Cargo workspace and development scripts
 code/nix/                       Nix configuration, toolkits and development shell
-styles/                         Design tokens + platform adapters (web/)
+configuration/design/           Design tokens, themes + hooks
 ```
 
-`flake.nix` is the Nix entry point. The JavaScript package, lockfile and `node_modules` live under
-`code/typescript/next`. The Rust workspace manifest, lockfile and build output live under `code/rust`.
+`flake.nix` is the Nix entry point. The JavaScript package, lockfile and `node_modules` live under `code/typescript`.
+The Rust workspace manifest, lockfile and build output live under `code/rust`.
 
 ## Content And Styles
 
-`content/` and `styles/` are the authored sources. The Next.js content generator validates the content and emits
-TypeScript modules and a PostgreSQL seed. Language-agnostic style tokens live in `styles/tokens/` (`colors.toml`,
-`type.toml`, `spacing.toml`); only web-specific mappings (CSS box-shadows) live in `styles/web/`, with `styles/tui/` and
-`styles/gui/` reserved for later platform adapters. The style generator -- the web adapter today -- emits CSS and
-TypeScript theme data from both layers. The outputs and generators live in `code/typescript/next/generated`; edit the
-authored sources and regenerate rather than editing generated files. Freshness checks compare the outputs with the
-generators.
+`content/` and `configuration/design/` are the authored sources. The Next.js content generator validates the content and
+emits TypeScript modules and a PostgreSQL seed. The design system is truly platform-agnostic: flat named color tokens,
+unitless scale steps (spacing, radius, border, z), motion values, structured shadows and font stacks in `tokens/`;
+semantic `light`/`dark` themes and selectable accents in `themes/` referencing those tokens; and per-output adapter
+settings in `hooks/` (today the CSS hook's rem-per-step). The styles generator is the web/CSS adapter: it resolves the
+themes to the CSS variables components consume and emits CSS plus TypeScript theme data. The Ratatui, Tailwind and
+TypeScript hooks declare future adapters for the same tokens. The outputs and generators live in
+`code/typescript/generated`; edit the authored sources and regenerate rather than editing generated files. Freshness
+checks compare the outputs with the generators.
 
 The shared assets are available to the Next.js package through its `#assets/*` (fonts) and `#content/*` import mappings.
-A future Rust app may produce its own content, styles and database artefacts from the same sources. Cross-implementation
+A future Rust app may produce its own content, design and database artefacts from the same sources. Cross-implementation
 seed equivalence and deployment ownership have not yet been implemented.
 
 ## State And Database

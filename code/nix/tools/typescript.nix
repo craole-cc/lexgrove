@@ -7,7 +7,6 @@
   paths,
 }: let
   lang = "typescript";
-  framework = "next";
   inherit (lib.attrsets) optionalAttrs;
   inherit (lib.derivations) pkgsFrom;
   inherit (lib.lists) any head length take;
@@ -18,9 +17,9 @@
   inherit (lib.trivial) importJSON mkDerivation runtimeShell;
   inherit (config) application;
 
-  home = paths.code.${lang}.${framework} or {};
+  home = paths.code.${lang} or {};
   src = home.root;
-  toolchain = config.toolchain.${lang}.${framework};
+  toolchain = config.toolchain.${lang};
   inherit (toolchain) version;
 
   validateVersion = name: required: package: let
@@ -78,7 +77,7 @@
     inherit src;
     filter = path: _type: let
       relative = removePrefix (toString src) (toString path);
-      excluded = ["node_modules" "code/typescript/next/node_modules" ".next" "code/typescript/next/.next" ".git" "test-results" "playwright-report" "coverage" ".direnv" "result" ".np-bin" ".nix-portable" "target" "code/rust/target" "code/rust/target-previous"];
+      excluded = ["node_modules" "code/typescript/node_modules" ".next" "code/typescript/.next" ".git" "test-results" "playwright-report" "coverage" ".direnv" "result" ".np-bin" ".nix-portable" "target" "code/rust/target" "code/rust/target-previous"];
     in
       !(any (name: relative == "/${name}" || hasPrefix "/${name}/" relative) excluded);
   };
@@ -131,7 +130,7 @@ in
       default = package;
     in {
       inherit default;
-      ${framework} = default;
+      ${lang} = default;
     };
     apps = let
       default = {
@@ -141,6 +140,6 @@ in
       };
     in {
       inherit default;
-      ${framework} = default;
+      ${lang} = default;
     };
   }
