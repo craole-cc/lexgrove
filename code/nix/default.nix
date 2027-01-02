@@ -20,7 +20,7 @@
     {
       devShells = toolchain.nix.devShells or {};
       formatter = toolchain.treefmt.formatter or pkgs.alejandra;
-      lib = removeAttrs args ["self" "__"];
+      lib = removeAttrs args ["self"];
     }
     // genAttrs ["apps" "checks" "packages"] collectTool;
 
