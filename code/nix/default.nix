@@ -1,5 +1,5 @@
 {
-  self ? null,
+  self ? inputs.self or null,
   system ? builtins.currentSystem,
   inputs ? {},
   pkgs ? import (inputs.nix or <nixpkgs>) {inherit system;},

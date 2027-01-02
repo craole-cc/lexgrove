@@ -11,7 +11,7 @@
   ...
 }: let
   mod = "treefmt";
-  inherit (inputs.${mod}.lib) evalModule;
+  inherit (inputs.fmt.lib) evalModule;
   inherit (lix.attrsets) attrNames genAttrs mapAttrs optionalAttrs recursiveUpdate;
   inherit (lix.derivations) getCmd pkgsFrom;
   inherit (lix.lists) optionals;

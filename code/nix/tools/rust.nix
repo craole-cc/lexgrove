@@ -15,7 +15,7 @@
     config = config.toolchain.${mod};
     cargo = importTOML paths.code.${mod}.cargo;
     crate = rust.cargo.workspace.package or (throw "Cargo.toml must have a [workspace.package] section");
-    pkgs = pkgs.extend inputs.rust.overlays.default;
+    pkgs = pkgs.extend inputs.rs.overlays.default;
     package = rust.pkgs.rust-bin.fromRustupToolchain {
       inherit (rust.config.default) channel components targets;
     };

@@ -8,7 +8,7 @@
       repo = "nixpkgs";
       ref = "nixos-unstable";
     };
-    rust = {
+    rust-overlay = {
       type = "github";
       owner = "oxalica";
       repo = "rust-overlay";
@@ -27,13 +27,16 @@
     };
   };
 
-  outputs = {self, ...} @ inputs:
+  outputs = inputs:
     inputs.utils.lib.eachDefaultSystem (system:
       (import ./code/nix {
-        inherit self system;
-        inputs = {
-          inherit (inputs) treefmt rust;
-          nix = inputs.nixpkgs;
-        };
+        inherit system;
+        inputs =
+          inputs
+          // (with inputs; {
+            nix = nixpkgs;
+            fmt = treefmt;
+            rs = rust-overlay;
+          });
       }).outputs);
 }
