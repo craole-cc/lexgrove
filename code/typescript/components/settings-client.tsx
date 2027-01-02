@@ -375,7 +375,7 @@ export function SettingsClient() {
 								}
 								className="w-full accent-[var(--primary)]"
 							/>
-							<div className="flex justify-between text-xs text-muted-foreground">
+							<div className="settings-meta-row">
 								<span>{COPY.settings.slower}</span>
 								<span>{COPY.settings.faster}</span>
 							</div>
@@ -396,13 +396,13 @@ export function SettingsClient() {
 								}
 								className="w-full accent-[var(--primary)]"
 							/>
-							<div className="flex justify-between text-xs text-muted-foreground">
+							<div className="settings-meta-row">
 								<span>{COPY.settings.lower}</span>
 								<span>{COPY.settings.higher}</span>
 							</div>
 						</div>
 					</div>
-					<div className="mt-3 flex flex-wrap items-center gap-3">
+					<div className="wrap-row-center">
 						<SpeakButton
 							text={COPY.settings.voice_test_sentence}
 							label={COPY.settings.test_voice}

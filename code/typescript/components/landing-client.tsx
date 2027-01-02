@@ -192,7 +192,7 @@ export function LandingClient() {
 					>
 						{COPY.home.how_heading}
 					</h2>
-					<p className="mx-auto mt-3 max-w-2xl text-center text-muted-foreground">
+					<p className="page-hero-sub">
 						{COPY.home.how_lede}
 					</p>
 				</Reveal>
@@ -245,7 +245,7 @@ export function LandingClient() {
 			{/* Credibility (feature-based, no invented testimonials) */}
 			<section
 				aria-labelledby="method-heading"
-				className="border-y border-border bg-card/70"
+				className="landing-band"
 			>
 				<div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-14 sm:px-6 lg:grid-cols-2">
 					<Reveal>
@@ -362,7 +362,7 @@ export function LandingClient() {
 			{/* Pricing */}
 			<section
 				aria-labelledby="pricing-heading"
-				className="border-y border-border bg-card/70"
+				className="landing-band"
 			>
 				<div className="landing-section">
 					<Reveal>
@@ -385,7 +385,7 @@ export function LandingClient() {
 							onClick={() => setYearly(false)}
 							aria-pressed={!yearly}
 							className={cn(
-								"min-h-11 rounded-full px-4 text-sm font-semibold",
+								"landing-pill-btn",
 								!yearly ? "bg-primary text-primary-foreground" : "bg-muted",
 							)}
 						>
@@ -396,7 +396,7 @@ export function LandingClient() {
 							onClick={() => setYearly(true)}
 							aria-pressed={yearly}
 							className={cn(
-								"min-h-11 rounded-full px-4 text-sm font-semibold",
+								"landing-pill-btn",
 								yearly ? "bg-primary text-primary-foreground" : "bg-muted",
 							)}
 						>
@@ -416,7 +416,7 @@ export function LandingClient() {
 									{COPY.home.forever}
 								</span>
 							</p>
-							<ul className="mt-4 space-y-2 text-sm">
+							<ul className="landing-stack-sm">
 								{COPY.home.free_features.map((t) => (
 									<li key={t} className="flex gap-2">
 										<Check className="size-4 text-accent" aria-hidden />
@@ -450,7 +450,7 @@ export function LandingClient() {
 									/month{yearly ? COPY.home.billed_yearly : ""}
 								</span>
 							</p>
-							<ul className="mt-4 space-y-2 text-sm">
+							<ul className="landing-stack-sm">
 								{COPY.home.pro_features.map((t) => (
 									<li key={t} className="flex gap-2">
 										<Check className="size-4 text-accent" aria-hidden />

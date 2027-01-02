@@ -359,7 +359,7 @@ function SpeedRound({
 					<strong>{Math.max(best, score)}</strong>
 					{score >= best && score > 0 ? COPY.practice.new_best_suffix : ""}
 				</p>
-				<div className="mt-5 flex justify-center gap-3">
+				<div className="practice-actions-center">
 					<Button size="lg" onClick={start}>
 						<RotateCcw aria-hidden />
 						{COPY.practice.play_again}
@@ -373,13 +373,13 @@ function SpeedRound({
 	}
 	if (!q)
 		return (
-			<div className="py-10 text-center text-muted-foreground">
+			<div className="practice-empty">
 				{COPY.practice.preparing_questions}
 			</div>
 		);
 	return (
 		<div className="practice-shell">
-			<div className="flex items-center justify-between gap-3">
+			<div className="row-between-gap3">
 				<Button
 					variant="ghost"
 					onClick={() => {
@@ -443,7 +443,7 @@ function SpeedRound({
 							<p className="eyebrow-label">
 								{COPY.practice.meaning_prompt}
 							</p>
-							<div className="mt-2 flex items-center gap-2">
+							<div className="practice-inline-row">
 								<p className="title-display-4xl">
 									{q.word.headword}
 								</p>
@@ -451,7 +451,7 @@ function SpeedRound({
 							</div>
 						</>
 					)}
-					<div className="mt-5 grid gap-2.5 sm:grid-cols-2">
+					<div className="practice-choice-grid">
 						{q.options.map((opt) => (
 							<button
 								key={opt}
@@ -470,7 +470,7 @@ function SpeedRound({
 							</button>
 						))}
 					</div>
-					<p aria-live="polite" className="mt-3 min-h-6 text-sm font-semibold">
+					<p aria-live="polite" className="practice-option-label">
 						{last === true
 							? COPY.practice.correct_keep
 							: last === false
@@ -571,7 +571,7 @@ function Builder({
 				<p className="mt-2 text-muted-foreground">
 					{COPY.practice.builder_complete_body}
 				</p>
-				<div className="mt-5 flex justify-center gap-3">
+				<div className="practice-actions-center">
 					<Button
 						size="lg"
 						onClick={() => {
@@ -595,7 +595,7 @@ function Builder({
 	}
 	if (!word || !sentence)
 		return (
-			<div className="py-10 text-center text-muted-foreground">
+			<div className="practice-empty">
 				{COPY.practice.preparing_phrases}
 			</div>
 		);
@@ -616,7 +616,7 @@ function Builder({
 				<p className="eyebrow-label">
 					{COPY.practice.drag_instruction}
 				</p>
-				<p className="mt-4 font-display text-2xl leading-snug">
+				<p className="title-display-2xl-snug mt-4">
 					{before}
 					<button
 						type="button"
@@ -815,7 +815,7 @@ function DailyChallenge({
 			date: existing.date,
 		});
 		return (
-			<div className="mx-auto max-w-xl py-8">
+			<div className="practice-state-sm">
 				<Button variant="ghost" onClick={onExit}>
 					{COPY.practice.builder_hub_back}
 				</Button>
@@ -824,10 +824,10 @@ function DailyChallenge({
 					score={existing.score}
 					total={existing.total}
 				/>
-				<p className="mt-3 text-center text-sm text-muted-foreground">
+				<p className="practice-center-note">
 					{COPY.practice.existing_done_note}
 				</p>
-				<div className="mt-4 flex flex-wrap justify-center gap-3">
+				<div className="practice-wrap-center">
 					<Button onClick={() => copyResult(text)}>
 						<Copy aria-hidden />
 						{COPY.practice.copy_result}
@@ -880,13 +880,13 @@ function DailyChallenge({
 			date: todayKey,
 		});
 		return (
-			<div className="mx-auto max-w-xl py-8">
+			<div className="practice-state-sm">
 				<ResultCard
 					date={todayKey}
 					score={savedScore}
 					total={questions.length}
 				/>
-				<div className="mt-4 flex flex-wrap justify-center gap-3">
+				<div className="practice-wrap-center">
 					<Button onClick={() => copyResult(text)}>
 						<Copy aria-hidden />
 						{COPY.practice.copy_result}
@@ -900,7 +900,7 @@ function DailyChallenge({
 						{COPY.practice.practice_hub}
 					</Button>
 				</div>
-				<p className="mt-3 text-center text-sm text-muted-foreground">
+				<p className="practice-center-note">
 					{COPY.practice.saved_tomorrow}
 				</p>
 			</div>
@@ -1018,7 +1018,7 @@ function DailyChallenge({
 							<p className="eyebrow-label">
 								{COPY.practice.meaning_prompt}
 							</p>
-							<div className="mt-2 flex items-center gap-2">
+							<div className="practice-inline-row">
 								<p className="title-display-4xl">
 									{q.word.headword}
 								</p>
@@ -1026,7 +1026,7 @@ function DailyChallenge({
 							</div>
 						</>
 					)}
-					<div className="mt-5 grid gap-2.5 sm:grid-cols-2">
+					<div className="practice-choice-grid">
 						{(q.kind === "fill" ? fillOptions : q.options).map((opt) => {
 							const correctValue = q.kind === "fill" ? q.particle : q.answer;
 							return (
@@ -1050,7 +1050,7 @@ function DailyChallenge({
 							);
 						})}
 					</div>
-					<p aria-live="polite" className="mt-3 min-h-6 text-sm font-semibold">
+					<p aria-live="polite" className="practice-option-label">
 						{picked
 							? picked === (q.kind === "fill" ? q.particle : q.answer)
 								? "✓ Correct!"

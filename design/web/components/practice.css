@@ -29,4 +29,58 @@
 		place-items: center;
 		border-radius: var(--radius-xl);
 	}
+
+	.practice-actions-center {
+		margin-top: 1.25rem;
+		display: flex;
+		justify-content: center;
+		gap: 0.75rem;
+	}
+	.practice-empty {
+		padding-block: 2.5rem;
+		text-align: center;
+		color: var(--muted-foreground);
+	}
+	.practice-inline-row {
+		margin-top: 0.5rem;
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+	}
+	.practice-choice-grid {
+		margin-top: 1.25rem;
+		display: grid;
+		gap: 0.625rem;
+	}
+	@media (min-width: 640px) {
+		.practice-choice-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	.practice-option-label {
+		margin-top: 0.75rem;
+		min-height: 1.5rem;
+		font-size: 0.875rem;
+		line-height: 1.25rem;
+		font-weight: 600;
+	}
+	.practice-state-sm {
+		margin-inline: auto;
+		max-width: var(--container-xl);
+		padding-block: 2rem;
+	}
+	.practice-center-note {
+		margin-top: 0.75rem;
+		text-align: center;
+		font-size: 0.875rem;
+		line-height: 1.25rem;
+		color: var(--muted-foreground);
+	}
+	.practice-wrap-center {
+		margin-top: 1rem;
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.75rem;
+	}
 }

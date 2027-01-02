@@ -70,7 +70,7 @@ function WordCard({
 }: WordCardProps) {
 	return (
 		<article className="flex h-full flex-col rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-soft)] transition hover:-translate-y-0.5 hover:border-primary/50">
-			<div className="flex items-start justify-between gap-2">
+			<div className="row-start-between">
 				<div>
 					<Link
 						href={`/library/${w.id}`}

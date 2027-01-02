@@ -38,4 +38,12 @@
 		flex-shrink: 0;
 		color: var(--primary);
 	}
+
+	.page-hero-sub {
+		margin-inline: auto;
+		margin-top: 0.75rem;
+		max-width: var(--container-2xl);
+		text-align: center;
+		color: var(--muted-foreground);
+	}
 }

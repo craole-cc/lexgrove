@@ -579,7 +579,7 @@ export function StudyClient() {
 								key={s.l}
 								className="rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-soft)]"
 							>
-								<p className="font-display text-3xl font-bold">{s.v}</p>
+								<p className="title-display-3xl-bold">{s.v}</p>
 								<p className="text-xs text-muted-foreground">{s.l}</p>
 							</div>
 						))}
@@ -618,7 +618,7 @@ export function StudyClient() {
 			collections.find((d) => d.goal === profile.goal) ?? collections[1];
 		return (
 			<div className="mx-auto max-w-3xl py-6">
-				<div className="flex items-center justify-between gap-3">
+				<div className="row-between-gap3">
 					<h1 className="title-display-hero">
 						{COPY.study.session_heading}
 					</h1>
@@ -721,7 +721,7 @@ export function StudyClient() {
 							>
 								<span>
 									<strong>{recommended.name}</strong>{" "}
-									<span className="block text-xs text-muted-foreground">
+									<span className="study-muted-block">
 										Recommended for {profile.level} · {profile.goal}
 									</span>
 								</span>
@@ -744,7 +744,7 @@ export function StudyClient() {
 						>
 							<span>
 								<strong>{COPY.study.sprint_title}</strong>{" "}
-								<span className="block text-xs text-muted-foreground">
+								<span className="study-muted-block">
 									{COPY.study.sprint_text}
 								</span>
 							</span>
@@ -971,7 +971,7 @@ export function StudyClient() {
 
 					{current.type === "match" ? (
 						<div className="rounded-[1.75rem] border border-border bg-card p-6 shadow-[var(--shadow-soft)]">
-							<div className="flex items-start justify-between gap-2">
+							<div className="row-start-between">
 								<div>
 									<p className="eyebrow-label">
 										{COPY.study.meaning_prompt}
@@ -1150,7 +1150,7 @@ export function StudyClient() {
 						{feedback.title}
 					</p>
 					<div className="mt-2 text-sm leading-relaxed">{feedback.body}</div>
-					<div className="mt-3 flex flex-wrap items-center gap-3">
+					<div className="wrap-row-center">
 						<SpeakButton text={word.headword} />
 						<span className="text-muted-sm">
 							Rating {feedback.rating}/4 saved to your schedule.
@@ -1240,7 +1240,7 @@ function FillCard({
 			<p className="eyebrow-label">
 				{COPY.study.fill_heading}
 			</p>
-			<p className="mt-4 font-display text-2xl leading-snug">
+			<p className="title-display-2xl-snug mt-4">
 				{before}
 				<span
 					className="mx-1 inline-block min-w-20 border-b-4 border-primary px-2 text-center text-primary"

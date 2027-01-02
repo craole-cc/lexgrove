@@ -134,7 +134,7 @@ export function ProgressClient() {
 						key={s.l}
 						className="rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-soft)]"
 					>
-						<p className="font-display text-3xl font-bold">{s.v}</p>
+						<p className="title-display-3xl-bold">{s.v}</p>
 						<p className="text-muted-sm">{s.l}</p>
 					</div>
 				))}

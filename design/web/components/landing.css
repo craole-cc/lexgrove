@@ -23,4 +23,25 @@
 		font-size: 0.75rem;
 		line-height: 1rem;
 	}
+
+	.landing-band {
+		border-block: 1px solid var(--border);
+		background: color-mix(in srgb, var(--card) 70%, transparent);
+	}
+	.landing-stack-sm {
+		margin-top: 1rem;
+		font-size: 0.875rem;
+		line-height: 1.25rem;
+	}
+	.landing-stack-sm > :not([hidden]) ~ :not([hidden]) {
+		margin-top: 0.5rem;
+	}
+	.landing-pill-btn {
+		min-height: 2.75rem;
+		border-radius: 999px;
+		padding-inline: 1rem;
+		font-size: 0.875rem;
+		line-height: 1.25rem;
+		font-weight: 600;
+	}
 }

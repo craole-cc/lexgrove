@@ -34,7 +34,7 @@ export default function PricingPage() {
 			<h1 className="text-center title-display-4xl">
 				{COPY.pricing.heading}
 			</h1>
-			<p className="mx-auto mt-3 max-w-2xl text-center text-muted-foreground">
+			<p className="page-hero-sub">
 				{COPY.pricing.lede}
 			</p>
 			{!FEATURES.billing ? (
