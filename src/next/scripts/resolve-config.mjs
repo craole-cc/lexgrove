@@ -5,7 +5,7 @@ import { parse as parseToml } from "smol-toml";
 /**
  * Layered project configuration resolution (see documentation/CONFIGURATION.md).
  *
- * The master file `.config/main.toml` (found by walking up from `startDir`)
+ * The master file `.config/mod.toml` (found by walking up from `startDir`)
  * seeds the merged result and lists `config.sources` highest-priority first,
  * PATH-like. File entries merge at the root; folder entries expand
  * recursively to every TOML/JSONC file beneath them, where a file's key path
@@ -20,11 +20,11 @@ const SUPPORTED_EXTENSIONS = new Set([".toml", ".jsonc", ".json"]);
 export function findMaster(startDir) {
 	let dir = path.resolve(startDir);
 	for (;;) {
-		const candidate = path.join(dir, ".config", "main.toml");
+		const candidate = path.join(dir, ".config", "mod.toml");
 		if (existsSync(candidate)) return candidate;
 		const parent = path.dirname(dir);
 		if (parent === dir) {
-			throw new Error(`no .config/main.toml found at or above ${startDir}`);
+			throw new Error(`no .config/mod.toml found at or above ${startDir}`);
 		}
 		dir = parent;
 	}

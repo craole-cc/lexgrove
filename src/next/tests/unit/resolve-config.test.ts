@@ -14,7 +14,7 @@ function write(relative: string, body: string) {
 }
 
 write(
-	".config/main.toml",
+	".config/mod.toml",
 	'[application]\nname = "Fixture"\nslug = "fixture"\n\n[config]\nsources = ["../config.local.toml", "../config.toml", ".", "{xdg_config}/{slug}"]\n',
 );
 write("config.toml", '[app]\nname = "base"\n\n[shared]\nvalue = "root-file"\n');
@@ -48,11 +48,11 @@ describe("loadProjectConfig", () => {
 
 	it("traces the effective layer stack, master first, templates skipped", () => {
 		const { layers } = loadProjectConfig(startDir);
-		expect(layers[0]).toBe(path.join(configDir, "main.toml"));
+		expect(layers[0]).toBe(path.join(configDir, "mod.toml"));
 		expect(layers).toContain(path.join(root, "config.local.toml"));
 		expect(layers).toContain(path.join(configDir, "app", "extra.toml"));
 		expect(
-			layers.filter((layer) => layer === path.join(configDir, "main.toml")),
+			layers.filter((layer) => layer === path.join(configDir, "mod.toml")),
 		).toHaveLength(1);
 		expect(layers.some((layer) => layer.includes("{"))).toBe(false);
 	});

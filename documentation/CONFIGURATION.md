@@ -19,9 +19,9 @@ the build-time loaders.
 
 ## Master File (Bootstrap Anchor)
 
-Every toolchain first locates the master file by walking up from its working directory to
-`<ancestor>/.config/main.toml`. That fixed path, the schema keys below, and the template variables are the only
-hardcoding in the whole design — everything else is data.
+Every toolchain first locates the master file by walking up from its working directory to `<ancestor>/.config/mod.toml`.
+That fixed path, the schema keys below, and the template variables are the only hardcoding in the whole design —
+everything else is data.
 
 ```toml
 [application]
@@ -81,9 +81,9 @@ default list until Rust and Next.js parse it too, keeping the three toolchains i
 - **Nix** reads the master from the flake tree, so only committed layers participate: a gitignored `config.local.toml`
   is invisible to flake evaluation and therefore to package builds and the dev shell alike. Parsing reuses
   `parseTOML`/`parseJSON` from `src/nix/lib/trivial.nix`; deep merge follows `lib.recursiveUpdate` semantics.
-- **Rust** anchors repo-root detection on `.config/main.toml` in `configuration/build.rs` (with `flake.nix` and
+- **Rust** anchors repo-root detection on `.config/mod.toml` in `configuration/build.rs` (with `flake.nix` and
   `database/schema.sql` as secondary markers). At build time it embeds the merged committed layers. The embedded
-  identity (slug, env prefix) also lets a future installed binary find `$XDG_CONFIG_HOME/<slug>/main.toml` at runtime
+  identity (slug, env prefix) also lets a future installed binary find `$XDG_CONFIG_HOME/<slug>/mod.toml` at runtime
   without a repository around it.
 - **Next.js** `next.config.ts` locates the master by walking up, parses and merges the repo layers at build time, and
   injects derived values exactly as today (`APP_ENV_PREFIX` and friends). The shared JS resolver
@@ -95,8 +95,8 @@ package builds see committed layers only.
 
 ## Implementation Status
 
-- `.config/main.toml` holds the `[application]` identity and the default `sources` list; the former root `config.toml`
-  is split into keys-as-folders files under `.config/` and deleted.
+- `.config/mod.toml` holds the `[application]` identity and the default `sources` list; the former root `config.toml` is
+  split into keys-as-folders files under `.config/` and deleted.
 - All three resolvers (Nix `src/nix/config/resolve.nix`, Rust `configuration/build.rs`, JS
   `src/next/scripts/resolve-config.mjs`) implement the same expansion, key-path wrapping and deep merge. Equivalence
   with the old single file is covered by the Rust generated-values test (merged snapshot) and the JS resolver unit

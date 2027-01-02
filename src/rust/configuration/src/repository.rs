@@ -4,7 +4,7 @@ use std::path::Path;
 
 pub fn find_root(start: &Path) -> Option<&Path> {
   start.ancestors().find(|dir| {
-    dir.join(".config/main.toml").is_file()
+    dir.join(".config/mod.toml").is_file()
       && dir.join("flake.nix").is_file()
       && dir.join("database/schema.sql").is_file()
   })
@@ -34,9 +34,9 @@ mod tests {
     fs::create_dir_all(root.join("database")).unwrap();
     fs::create_dir_all(root.join(".config")).unwrap();
     fs::create_dir_all(nested.join(".config")).unwrap();
-    fs::write(root.join(".config/main.toml"), "").unwrap();
+    fs::write(root.join(".config/mod.toml"), "").unwrap();
     fs::write(root.join("flake.nix"), "").unwrap();
-    fs::write(nested.join(".config/main.toml"), "decoy").unwrap();
+    fs::write(nested.join(".config/mod.toml"), "decoy").unwrap();
     assert_eq!(find_root(&nested), None);
     fs::write(root.join("database/schema.sql"), "").unwrap();
     assert_eq!(find_root(&nested), Some(root.as_path()));

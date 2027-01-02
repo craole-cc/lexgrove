@@ -8,7 +8,7 @@ earlier release history has not been reconstructed.
 ### Added
 
 - Added a Supabase CLI toolchain and commands to inspect its version, local status and migrations.
-- Documented the planned layered configuration resolution design (`.config/main.toml` master file, PATH-like sources
+- Documented the planned layered configuration resolution design (`.config/mod.toml` master file, PATH-like sources
   list) in [Configuration](CONFIGURATION.md) — implemented across the Nix, Rust and Next.js loaders.
 - Added contributor and agent guidance for the current repository layout.
 - Added a local Open English WordNet 2025 corpus (`database/oewn.sqlite`, built by `next.oewn`) as the primary
@@ -22,7 +22,7 @@ earlier release history has not been reconstructed.
 - Centralised non-private application and toolchain defaults in `.config/`, including the AI tutor provider, model and
   request limit.
 - Renamed the configuration file from `.app.toml` to `config.toml`, refactored Nix configuration loading under
-  `src/nix/config`, and modularised all configuration into `.config/` (keys as folders) behind the `.config/main.toml`
+  `src/nix/config`, and modularised all configuration into `.config/` (keys as folders) behind the `.config/mod.toml`
   master sources list; shell messages now derive the filename from `config.paths.config.app`.
 - Documented sharing one Open English WordNet corpus between clones via a sibling `temp/` directory, with throwaway
   clones kept there and cleaned up regularly.
