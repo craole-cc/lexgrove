@@ -70,8 +70,17 @@ const nextConfig: NextConfig = {
 		// mirroring the Rust configuration crate's ENV_PREFIX: server code
 		// looks up app-prefixed variables as `${APP_ENV_PREFIX}_<NAME>`.
 		APP_ENV_PREFIX: application.env_prefix,
+		// On Vercel, fall back to the deployment's own URL so canonical/
+		// OG/sitemap URLs are correct without a dashboard env var;
+		// an explicit NEXT_PUBLIC_APP_URL always wins.
 		NEXT_PUBLIC_APP_URL:
 			process.env.NEXT_PUBLIC_APP_URL ??
+			(process.env.VERCEL_PROJECT_PRODUCTION_URL
+				? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+				: undefined) ??
+			(process.env.VERCEL_URL
+				? `https://${process.env.VERCEL_URL}`
+				: undefined) ??
 			`${development.host}:${development.port}`,
 		NEXT_PUBLIC_ENABLE_AI:
 			process.env.NEXT_PUBLIC_ENABLE_AI ?? String(aiTutor.enable),
