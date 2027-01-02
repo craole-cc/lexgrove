@@ -7,13 +7,18 @@ tagline = "Grow your vocabulary"  # placeholder
   long = ""
 
 [voice]
-  tone = ["encouraging", "clear", "unpretentious"]  # placeholder
+  tone = ["encouraging", "clear", "unpretentious"]
   avoid = []
 
 [logo]
-  # Add these assets, or change the paths to match yours.
-  full = { light = "../assets/logo/full-light.svg", dark = "../assets/logo/full-dark.svg" }
-  mark = { path = "../assets/logo/mark.svg", size = { min = 16 }, clearance = "sm" }
+  [logo.full]
+    light = ["assets", "logo", "full-light.svg"]
+    dark = ["assets", "logo", "full-dark.svg"]
+
+  [logo.mark]
+    path = ["assets", "logo", "mark.svg"]
+    size = { min = 16 }
+    clearance = "sm"
 
 [imagery]
   icons = { style = "" }

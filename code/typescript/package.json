@@ -3,7 +3,6 @@
 	"version": "1.0.0",
 	"private": true,
 	"imports": {
-		"#assets/*": "./assets/*",
 		"#content/*": "./content/*"
 	},
 	"description": "Lexgrove — grow your words: vocabulary learning with spaced repetition.",

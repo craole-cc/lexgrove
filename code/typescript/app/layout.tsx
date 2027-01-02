@@ -16,7 +16,7 @@ import { THEME_BACKGROUNDS } from "@/typescript/generated/styles/generated-color
 const fraunces = localFont({
 	src: [
 		{
-			path: "../../../assets/fonts/fraunces-latin.woff2",
+			path: "../../../design/assets/fonts/fraunces-latin.woff2",
 			weight: "100 900",
 			style: "normal",
 		},
@@ -27,7 +27,7 @@ const fraunces = localFont({
 const inter = localFont({
 	src: [
 		{
-			path: "../../../assets/fonts/inter-latin.woff2",
+			path: "../../../design/assets/fonts/inter-latin.woff2",
 			weight: "100 900",
 			style: "normal",
 		},

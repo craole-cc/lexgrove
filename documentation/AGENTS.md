@@ -13,7 +13,7 @@ distinguish build, activation and live-service evidence.
 
 ## Boundaries
 
-- Keep authored content in `content/`, style tokens in `styles/` and fonts in `assets/fonts/`. Regenerate
+- Keep authored content in `content/`, design tokens in `design/` and brand fonts in `design/assets/fonts/`. Regenerate
   implementation-specific output instead of editing generated files by hand.
 - Keep the shared database schema and built SQLite artifacts under `data/internal/` (raw upstream datasets only in
   `data/external/`). Both app implementations are intended to use the same contract; the Rust app and hosted progress
