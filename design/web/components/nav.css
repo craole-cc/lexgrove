@@ -1,0 +1,120 @@
+/* Nav (code/typescript/components/nav.tsx) — repeated visual styling as
+   semantic classes in the components layer, so Tailwind utilities in
+   the component can still override them. Colours, radii and shadows
+   come from the design-token CSS variables (generated styles); the
+   only literals are Tailwind's shadow-sm values and motion timings,
+   kept identical to the utilities they replace. Link lists, text and
+   behaviour stay in nav.tsx. */
+@layer components {
+	.nav-item {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		min-height: 2.75rem;
+		padding: 0.625rem 0.75rem;
+		border-radius: var(--radius-xl);
+		font-size: var(--text-sm, 0.875rem);
+		line-height: var(--text-sm--line-height, 1.25rem);
+		font-weight: 500;
+		transition:
+			background-color 0.15s cubic-bezier(0.4, 0, 0.2, 1),
+			color 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+	}
+	.nav-item:hover {
+		background: var(--muted);
+	}
+	.nav-item[aria-current="page"] {
+		background: var(--primary);
+		color: var(--primary-foreground);
+	}
+
+	.nav-logo {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		font-family: var(--font-display);
+		font-size: 1.25rem;
+		line-height: 1.75rem;
+		font-weight: 700;
+		letter-spacing: -0.025em;
+	}
+	.nav-logo-mark {
+		display: grid;
+		place-items: center;
+		width: 2.25rem;
+		height: 2.25rem;
+		border-radius: var(--radius-xl);
+		background: var(--primary);
+		color: var(--primary-foreground);
+		box-shadow:
+			0 1px 3px 0 rgb(0 0 0 / 0.1),
+			0 1px 2px -1px rgb(0 0 0 / 0.1);
+	}
+	.nav-logo-accent {
+		color: var(--primary);
+	}
+
+	.nav-header {
+		position: sticky;
+		top: 0;
+		z-index: 40;
+		transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+	}
+	.nav-header--scrolled {
+		background: color-mix(in srgb, var(--background) 80%, transparent);
+		box-shadow:
+			0 1px 3px 0 rgb(0 0 0 / 0.1),
+			0 1px 2px -1px rgb(0 0 0 / 0.1);
+		backdrop-filter: blur(12px);
+	}
+	.nav-link:hover {
+		color: var(--primary);
+	}
+	.nav-streak {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.25rem;
+		border-radius: 999px;
+		background: var(--muted);
+		padding: 0.25rem 0.625rem;
+		font-size: 0.75rem;
+		line-height: 1rem;
+		font-weight: 700;
+	}
+	.nav-menu-item {
+		display: block;
+		border-radius: var(--radius-lg, 0.5rem);
+		padding: 0.75rem;
+		font-weight: 500;
+	}
+	.nav-menu-item:hover {
+		background: var(--muted);
+	}
+
+	.nav-app-header {
+		position: sticky;
+		top: 0;
+		z-index: 30;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		border-bottom: 1px solid var(--border);
+		background: color-mix(in srgb, var(--background) 85%, transparent);
+		padding: 0.75rem 1rem;
+		backdrop-filter: blur(8px);
+	}
+	.nav-mobile-item {
+		display: flex;
+		min-height: 3.5rem;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 0.125rem;
+		font-size: 11px;
+		font-weight: 500;
+		color: var(--muted-foreground);
+	}
+	.nav-mobile-item[aria-current="page"] {
+		color: var(--primary);
+	}
+}

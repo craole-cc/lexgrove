@@ -31,14 +31,14 @@ export function Logo() {
 	return (
 		<Link
 			href="/"
-			className="flex items-center gap-2 font-display text-xl font-bold tracking-tight"
+			className="nav-logo"
 			aria-label={COPY.nav.logo_aria}
 		>
-			<span className="grid size-9 place-items-center rounded-xl bg-primary text-primary-foreground shadow-sm">
+			<span className="nav-logo-mark">
 				<Sprout className="size-5" aria-hidden />
 			</span>
 			<span>
-				{COPY.nav.logo_before}<span className="text-primary">{COPY.nav.logo_em}</span>
+				{COPY.nav.logo_before}<span className="nav-logo-accent">{COPY.nav.logo_em}</span>
 			</span>
 		</Link>
 	);
@@ -102,12 +102,7 @@ export function PublicNav() {
 	}, []);
 	return (
 		<header
-			className={cn(
-				"sticky top-0 z-40 transition-all",
-				scrolled
-					? "bg-[var(--background)]/80 shadow-sm backdrop-blur-md"
-					: "bg-transparent",
-			)}
+			className={cn("nav-header", scrolled && "nav-header--scrolled")}
 		>
 			<div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
 				<Logo />
@@ -115,22 +110,22 @@ export function PublicNav() {
 					aria-label={COPY.nav.nav_main_aria}
 					className="hidden items-center gap-6 text-sm font-medium md:flex"
 				>
-					<Link className="hover:text-primary" href="/library">{COPY.nav.link_library}</Link>
-					<Link className="hover:text-primary" href="/dictionary">{COPY.nav.link_dictionary}</Link>
+					<Link className="nav-link" href="/library">{COPY.nav.link_library}</Link>
+					<Link className="nav-link" href="/dictionary">{COPY.nav.link_dictionary}</Link>
 					<Link
-						className="hover:text-primary"
+						className="nav-link"
 						href="/practice"
 						prefetch={false}
 					>{COPY.nav.link_practice}</Link>
-					<Link className="hover:text-primary" href="/pricing">{COPY.nav.link_pricing}</Link>
-					<Link className="hover:text-primary" href="/contact">{COPY.nav.link_contact}</Link>
+					<Link className="nav-link" href="/pricing">{COPY.nav.link_pricing}</Link>
+					<Link className="nav-link" href="/contact">{COPY.nav.link_contact}</Link>
 				</nav>
 				<div className="hidden items-center gap-2 md:flex">
 					<ThemeToggle className="rounded-full" />
 					{profile ? (
 						<>
 							{streak > 0 ? (
-								<span className="inline-flex items-center gap-1 rounded-full bg-muted px-2.5 py-1 text-xs font-bold">
+								<span className="nav-streak">
 									<Flame className="size-3.5 text-primary" aria-hidden />
 									{streak}
 								</span>
@@ -183,7 +178,7 @@ export function PublicNav() {
 							href={href}
 							prefetch={false}
 							onClick={() => setOpen(false)}
-							className="block rounded-lg px-3 py-3 font-medium hover:bg-muted"
+							className="nav-menu-item"
 						>
 							{label}
 						</Link>
@@ -251,11 +246,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 							key={l.href}
 							href={l.href}
 							aria-current={isActive(l.href) ? "page" : undefined}
-							className={cn(
-								"flex min-h-11 items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition hover:bg-muted",
-								isActive(l.href) &&
-									"bg-primary text-primary-foreground hover:bg-primary",
-							)}
+							className="nav-item"
 						>
 							<l.icon className="size-5" aria-hidden />
 							{l.label}
@@ -265,10 +256,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 						<Link
 							href="/admin"
 							aria-current={isActive("/admin") ? "page" : undefined}
-							className={cn(
-								"flex min-h-11 items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium hover:bg-muted",
-								isActive("/admin") && "bg-primary text-primary-foreground",
-							)}
+							className="nav-item"
 						>
 							<Shield className="size-5" aria-hidden />{COPY.nav.link_admin}</Link>
 					) : null}
@@ -311,10 +299,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 			</aside>
 
 			<div className="min-w-0">
-				<header className="sticky top-0 z-30 flex items-center justify-between border-b border-border bg-[var(--background)]/85 px-4 py-3 backdrop-blur lg:hidden">
+				<header className="nav-app-header lg:hidden">
 					<Logo />
 					<div className="flex items-center gap-2">
-						<span className="inline-flex items-center gap-1 rounded-full bg-muted px-2.5 py-1 text-xs font-bold">
+						<span className="nav-streak">
 							<Flame className="size-3.5 text-primary" aria-hidden />
 							{streak}
 						</span>
@@ -333,10 +321,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 							key={l.href}
 							href={l.href}
 							aria-current={isActive(l.href) ? "page" : undefined}
-							className={cn(
-								"flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px] font-medium text-muted-foreground",
-								isActive(l.href) && "text-primary",
-							)}
+							className="nav-mobile-item"
 						>
 							<l.icon className="size-5" aria-hidden />
 							{l.label}
