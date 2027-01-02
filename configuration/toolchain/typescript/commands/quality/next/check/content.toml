@@ -1,0 +1,3 @@
+cmd = "pnpm --dir {paths.code.typescript.next} content:check"
+help = "check generated content is current"
+root = true

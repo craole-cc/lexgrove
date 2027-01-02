@@ -5,11 +5,11 @@
 # fails on unknown names, and both themes must define exactly the required
 # role set), and user-selectable accents (an accent replaces the theme's
 # --primary and --ring on the web). Values are hex, rgb()/rgba() or
-# oklch(), validated by code/next/generated/styles/generate.mjs. Platform
+# oklch(), validated by code/typescript/next/generated/styles/generate.mjs. Platform
 # adapters map these roles to their own idioms (styles/web today;
 # styles/tui and styles/gui later). Runtime accent application consolidates
-# into code/next/lib/styles/theme.ts in a later phase; until then, the
-# ACCENTS list in code/next/components/settings-client.tsx mirrors the
+# into code/typescript/next/lib/styles/theme.ts in a later phase; until then, the
+# ACCENTS list in code/typescript/next/components/settings-client.tsx mirrors the
 # [[accent]] entries below for the settings picker UI -- keep the two in
 # sync when adding an accent, and keep accents' primary values in sync
 # with any matching primitives.

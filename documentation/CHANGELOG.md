@@ -57,3 +57,7 @@ earlier release history has not been reconstructed.
   migrations/seeds/queries placeholders and built SQLite artifacts (OEWN corpus) under `data/internal/`; raw unmodified
   upstream dumps only under gitignored `data/external/` (the OEWN importer caches its download there). `paths.db` became
   `paths.data`; docs frame SQLite as canonical with Supabase deferred. No new app schema or runtime store yet.
+- Renamed `code/next/` to `code/typescript/next/` and the toolchain from `next` to `typescript` (commands are now
+  `typescript.next.*`, app target `typescript.next`; settings moved to `toolchain.typescript.next`, commands to
+  `toolchain.typescript.commands.*.next.*`), and added the `code/dart/` placeholder (`flutter/` for the future Flutter
+  app). Layout-only: app code, generated outputs and behaviour are unchanged apart from paths.
