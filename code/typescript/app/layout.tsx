@@ -10,6 +10,7 @@ import { SwRegister } from "@/typescript/components/sw-register";
 import { shortRevision } from "@/typescript/lib/build-info";
 import { StoreProvider } from "@/typescript/lib/store";
 import { THEME_BACKGROUNDS } from "@/typescript/generated/styles/generated-colors";
+import { COPY } from "@/typescript/lib/content/copy";
 
 // Self-hosted variable fonts (latin subsets, OFL-licensed) so production builds
 // never need network access to Google Fonts — required for hermetic Nix builds.
@@ -40,32 +41,25 @@ const siteUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
 
 export const metadata: Metadata = {
 	metadataBase: new URL(siteUrl),
-	title: { default: "Lexgrove — Grow your words.", template: "%s · Lexgrove" },
+	title: { default: COPY.layout.title_default, template: COPY.layout.title_template },
 	description:
-		"Grow your vocabulary with spaced repetition, short study sessions, games and an AI coach. English content today, more languages growing soon — built for A1–C1 learners.",
-	keywords: [
-		"English vocabulary",
-		"phrasal verbs",
-		"spaced repetition",
-		"FSRS",
-		"IELTS",
-		"learn English",
-	],
-	authors: [{ name: "Lexgrove" }],
+		COPY.layout.description,
+	keywords: [...COPY.layout.keywords],
+		authors: [{ name: COPY.layout.brand_name }],
 	openGraph: {
-		title: "Lexgrove — Grow your words.",
+		title: COPY.layout.title_default,
 		description:
-			"Short sessions. Spaced repetition. Vocabulary that sticks — English first, more languages growing soon.",
+			COPY.layout.og_description,
 		url: siteUrl,
-		siteName: "Lexgrove",
+		siteName: COPY.layout.brand_name,
 		type: "website",
 		locale: "en_US",
 	},
 	twitter: {
 		card: "summary_large_image",
-		title: "Lexgrove",
+		title: COPY.layout.brand_name,
 		description:
-			"Grow your vocabulary with spaced repetition, short sessions and games.",
+			COPY.layout.twitter_description,
 	},
 	robots: { index: true, follow: true },
 	manifest: "/manifest.webmanifest",
@@ -129,9 +123,7 @@ export default function RootLayout({
 				<a
 					href="#main"
 					className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-200 focus:rounded-xl focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
-				>
-					Skip to main content
-				</a>
+				>{COPY.layout.skip_link}</a>
 				<StoreProvider>
 					<Chrome buildRevision={buildRevision}>
 						<div id="main">{children}</div>
