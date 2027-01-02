@@ -11,12 +11,14 @@ tagline = "Grow your vocabulary"  # placeholder
   avoid = []
 
 [logo]
-  [logo.full]
-    light = ["assets", "logo", "full-light.svg"]
-    dark = ["assets", "logo", "full-dark.svg"]
+  [logo.full.light]
+    path = ["assets", "images", "logo-full-light.svg"]
+
+  [logo.full.dark]
+    path = ["assets", "images", "logo-full-dark.svg"]
 
   [logo.mark]
-    path = ["assets", "logo", "mark.svg"]
+    path = ["assets", "images", "logo-mark.svg"]
     size = { min = 16 }
     clearance = "sm"
 
