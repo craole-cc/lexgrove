@@ -1,0 +1,8 @@
+activity_aria_template = "Study activity over the last {days} days. Busiest day {peakDay} with {peakMinutes} minutes. {totalCards} cards reviewed in total."
+minutes_label = "Study minutes"
+cards_label = "Cards (scaled)"
+chart_caption = "Daily study minutes and cards"
+col_day = "Day"
+col_minutes = "Minutes"
+col_cards = "Cards"
+mastery_aria_template = "Mastery distribution: {items}"

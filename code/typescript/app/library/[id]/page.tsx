@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { WordDetailClient } from "@/typescript/components/word-detail-client";
 import { wordById } from "@/typescript/generated/content";
+import { COPY, fill } from "@/typescript/lib/content/copy";
 
 export async function generateMetadata({
 	params,
@@ -9,16 +10,17 @@ export async function generateMetadata({
 }): Promise<Metadata> {
 	const { id } = await params;
 	const w = wordById(id);
-	if (!w) return { title: "Word not found" };
+	if (!w) return { title: COPY.not_found_title.meta_title };
 	return {
-		title: `${w.headword} — meaning, examples & audio`,
-		description:
-			`${w.headword} (${w.cefr}): ${w.definition}. ${w.examples[0] ?? ""}`.slice(
-				0,
-				160,
-			),
+		title: fill(COPY.word_page.title_template, { headword: w.headword }),
+		description: fill(COPY.word_page.description_template, {
+				headword: w.headword,
+				cefr: w.cefr,
+				definition: w.definition,
+				example0: w.examples[0] ?? "",
+			}).slice(0, 160),
 		openGraph: {
-			title: `${w.headword} · Lexgrove`,
+			title: fill(COPY.word_page.og_title_template, { headword: w.headword }),
 			description: w.definition,
 			type: "website",
 		},

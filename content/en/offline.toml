@@ -1,0 +1,6 @@
+meta_title = "Offline"
+meta_description = "You are offline. Lexgrove works offline once a collection is cached."
+heading = "You’re offline — and that’s fine."
+body = "Lexgrove caches your study collection and progress on this device. Anything you review now is saved locally and syncs when you reconnect (in hosted mode)."
+cta_primary = "Continue studying"
+cta_secondary = "Browse library"

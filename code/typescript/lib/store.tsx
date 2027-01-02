@@ -11,6 +11,7 @@ import {
 	useState,
 } from "react";
 import { toast } from "sonner";
+import { COPY, fill } from "@/typescript/lib/content/copy";
 import { ALL_WORDS, COLLECTIONS } from "@/typescript/generated/content";
 import {
 	GROVE_ACCENT,
@@ -265,8 +266,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 				.join(", ");
 			setTimeout(
 				() =>
-					toast.success(`Achievement unlocked: ${titles}`, {
-						description: "See Progress to view your badges.",
+					toast.success(fill(COPY.store.unlocked_template, { titles }), {
+						description: COPY.store.badges_note,
 					}),
 				50,
 			);

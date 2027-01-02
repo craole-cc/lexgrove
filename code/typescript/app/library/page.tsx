@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { LibraryClient } from "@/typescript/components/library-client";
+import { COPY } from "@/typescript/lib/content/copy";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-	title: "Vocabulary Library — Phrasal Verbs, Words & Idioms",
+	title: COPY.library.meta_title,
 	description:
-		"Browse 580+ English phrases by CEFR level, part of speech and topic. Audio, examples, translations in 8 languages, and one-tap study collections.",
+		COPY.library.meta_description,
 };
 
 export default async function LibraryPage({

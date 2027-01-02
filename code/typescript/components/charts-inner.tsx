@@ -1,5 +1,7 @@
 "use client";
 
+import { COPY, fill } from "@/typescript/lib/content/copy";
+
 /**
  * Lightweight SVG/div charts (no chart library) — keeps the bundle and the
  * production-build memory footprint small, per documentation/ARCHITECTURE.md.
@@ -23,7 +25,7 @@ export function ActivityChart({
 			<div
 				className="flex h-48 items-end gap-[3px]"
 				role="img"
-				aria-label={`Study activity over the last ${data.length} days. Busiest day ${peak.day} with ${peak.minutes} minutes. ${data.reduce((s, d) => s + d.cards, 0)} cards reviewed in total.`}
+				aria-label={fill(COPY.charts.activity_aria_template, { days: data.length, peakDay: peak.day, peakMinutes: peak.minutes, totalCards: data.reduce((s, d) => s + d.cards, 0) })}
 			>
 				{data.map((d) => (
 					<div
@@ -66,24 +68,20 @@ export function ActivityChart({
 					<span
 						aria-hidden
 						className="mr-1 inline-block size-2.5 rounded-sm bg-primary"
-					/>
-					Study minutes
-				</span>
+					/>{COPY.charts.minutes_label}</span>
 				<span>
 					<span
 						aria-hidden
 						className="mr-1 inline-block size-2.5 rounded-sm bg-accent/60"
-					/>
-					Cards (scaled)
-				</span>
+					/>{COPY.charts.cards_label}</span>
 			</p>
 			<table className="sr-only">
-				<caption>Daily study minutes and cards</caption>
+				<caption>{COPY.charts.chart_caption}</caption>
 				<thead>
 					<tr>
-						<th scope="col">Day</th>
-						<th scope="col">Minutes</th>
-						<th scope="col">Cards</th>
+						<th scope="col">{COPY.charts.col_day}</th>
+						<th scope="col">{COPY.charts.col_minutes}</th>
+						<th scope="col">{COPY.charts.col_cards}</th>
 					</tr>
 				</thead>
 				<tbody>
@@ -120,7 +118,7 @@ export function MasteryChart({
 		<div
 			className="flex items-center justify-center"
 			role="img"
-			aria-label={`Mastery distribution: ${data.map((d) => `${d.name} ${d.value}`).join(", ")}`}
+			aria-label={fill(COPY.charts.mastery_aria_template, { items: data.map((d) => `${d.name} ${d.value}`).join(", ") })}
 		>
 			<svg viewBox="0 0 140 140" className="h-44 w-44 -rotate-90" aria-hidden>
 				<circle

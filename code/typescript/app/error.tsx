@@ -1,6 +1,7 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { Button } from "@/typescript/components/ui/button";
+import { COPY, fill } from "@/typescript/lib/content/copy";
 
 export default function ErrorPage({
 	error,
@@ -12,28 +13,23 @@ export default function ErrorPage({
 	const router = useRouter();
 	return (
 		<main className="mx-auto max-w-xl px-4 py-20 text-center" role="alert">
-			<h1 className="font-display text-3xl font-semibold">
-				Something went wrong
-			</h1>
+			<h1 className="font-display text-3xl font-semibold">{COPY.error_page.heading}</h1>
 			<p className="mt-3 text-muted-foreground">
-				Sorry about that. Your saved progress is safe on this device. Try again,
-				or head home and come back in a moment.
+				{COPY.error_page.body}
 			</p>
 			{error.digest ? (
 				<p className="mt-2 text-xs text-muted-foreground">
-					Reference: {error.digest}
+					{fill(COPY.error_page.reference, { digest: error.digest })}
 				</p>
 			) : null}
 			<div className="mt-6 flex justify-center gap-3">
-				<Button onClick={reset}>Try again</Button>
+				<Button onClick={reset}>{COPY.error_page.try_again}</Button>
 				<Button
 					variant="outline"
 					onClick={() => {
 						router.push("/");
 					}}
-				>
-					Go home
-				</Button>
+				>{COPY.error_page.go_home}</Button>
 			</div>
 		</main>
 	);

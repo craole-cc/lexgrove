@@ -25,19 +25,20 @@ import { useEffect, useState } from "react";
 import { Button, buttonVariants } from "@/typescript/components/ui/button";
 import { useStore } from "@/typescript/lib/store";
 import { cn } from "@/typescript/lib/utils";
+import { COPY } from "@/typescript/lib/content/copy";
 
 export function Logo() {
 	return (
 		<Link
 			href="/"
 			className="flex items-center gap-2 font-display text-xl font-bold tracking-tight"
-			aria-label="Lexgrove home"
+			aria-label={COPY.nav.logo_aria}
 		>
 			<span className="grid size-9 place-items-center rounded-xl bg-primary text-primary-foreground shadow-sm">
 				<Sprout className="size-5" aria-hidden />
 			</span>
 			<span>
-				Lex<span className="text-primary">grove</span>
+				{COPY.nav.logo_before}<span className="text-primary">{COPY.nav.logo_em}</span>
 			</span>
 		</Link>
 	);
@@ -71,7 +72,7 @@ export function ThemeToggle({
 	}, []);
 	const isDark =
 		settings.theme === "dark" || (settings.theme === "system" && systemDark);
-	const label = isDark ? "Switch to light theme" : "Switch to dark theme";
+	const label = isDark ? COPY.nav.theme_to_light : COPY.nav.theme_to_dark;
 	return (
 		<Button
 			type="button"
@@ -84,7 +85,7 @@ export function ThemeToggle({
 			title={label}
 		>
 			{isDark ? <Sun aria-hidden /> : <Moon aria-hidden />}
-			{showLabel ? <span>{isDark ? "Light theme" : "Dark theme"}</span> : null}
+			{showLabel ? <span>{isDark ? COPY.nav.theme_label_light : COPY.nav.theme_label_dark}</span> : null}
 		</Button>
 	);
 }
@@ -111,28 +112,18 @@ export function PublicNav() {
 			<div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
 				<Logo />
 				<nav
-					aria-label="Main"
+					aria-label={COPY.nav.nav_main_aria}
 					className="hidden items-center gap-6 text-sm font-medium md:flex"
 				>
-					<Link className="hover:text-primary" href="/library">
-						Library
-					</Link>
-					<Link className="hover:text-primary" href="/dictionary">
-						Dictionary
-					</Link>
+					<Link className="hover:text-primary" href="/library">{COPY.nav.link_library}</Link>
+					<Link className="hover:text-primary" href="/dictionary">{COPY.nav.link_dictionary}</Link>
 					<Link
 						className="hover:text-primary"
 						href="/practice"
 						prefetch={false}
-					>
-						Practice
-					</Link>
-					<Link className="hover:text-primary" href="/pricing">
-						Pricing
-					</Link>
-					<Link className="hover:text-primary" href="/contact">
-						Contact
-					</Link>
+					>{COPY.nav.link_practice}</Link>
+					<Link className="hover:text-primary" href="/pricing">{COPY.nav.link_pricing}</Link>
+					<Link className="hover:text-primary" href="/contact">{COPY.nav.link_contact}</Link>
 				</nav>
 				<div className="hidden items-center gap-2 md:flex">
 					<ThemeToggle className="rounded-full" />
@@ -148,21 +139,15 @@ export function PublicNav() {
 								href="/dashboard"
 								prefetch={false}
 								className={buttonVariants({ size: "sm" })}
-							>
-								Dashboard
-							</Link>
+							>{COPY.nav.link_dashboard}</Link>
 						</>
 					) : (
 						<>
 							<Link
 								href="/login"
 								className={buttonVariants({ variant: "ghost", size: "sm" })}
-							>
-								Sign in
-							</Link>
-							<Link href="/signup" className={buttonVariants({ size: "sm" })}>
-								Start free
-							</Link>
+							>{COPY.nav.link_signin}</Link>
+							<Link href="/signup" className={buttonVariants({ size: "sm" })}>{COPY.nav.link_start_free}</Link>
 						</>
 					)}
 				</div>
@@ -173,7 +158,7 @@ export function PublicNav() {
 						size="icon"
 						onClick={() => setOpen((v) => !v)}
 						aria-expanded={open}
-						aria-label={open ? "Close menu" : "Open menu"}
+						aria-label={open ? COPY.nav.menu_close : COPY.nav.menu_open}
 					>
 						{open ? <X /> : <Menu />}
 					</Button>
@@ -181,17 +166,17 @@ export function PublicNav() {
 			</div>
 			{open ? (
 				<nav
-					aria-label="Mobile"
+					aria-label={COPY.nav.nav_mobile_aria}
 					className="border-t border-border bg-card px-4 py-3 md:hidden"
 				>
 					{[
-						["Library", "/library"],
-						["Dictionary", "/dictionary"],
-						["Practice", "/practice"],
-						["Pricing", "/pricing"],
-						["Contact", "/contact"],
-						["Sign in", "/login"],
-						["Dashboard", "/dashboard"],
+						[COPY.nav.link_library, "/library"],
+						[COPY.nav.link_dictionary, "/dictionary"],
+						[COPY.nav.link_practice, "/practice"],
+						[COPY.nav.link_pricing, "/pricing"],
+						[COPY.nav.link_contact, "/contact"],
+						[COPY.nav.link_signin, "/login"],
+						[COPY.nav.link_dashboard, "/dashboard"],
 					].map(([label, href]) => (
 						<Link
 							key={href + label}
@@ -210,14 +195,14 @@ export function PublicNav() {
 }
 
 const APP_LINKS = [
-	{ href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-	{ href: "/study", label: "Study", icon: Play },
-	{ href: "/library", label: "Library", icon: BookOpen },
-	{ href: "/practice", label: "Practice", icon: Zap },
-	{ href: "/progress", label: "Progress", icon: CalendarDays },
-	{ href: "/ai", label: "AI Coach", icon: Bot },
-	{ href: "/settings", label: "Settings", icon: SettingsIcon },
-	{ href: "/dictionary", label: "Dictionary", icon: BookOpenText },
+	{ href: "/dashboard", label: COPY.nav.app_dashboard, icon: LayoutDashboard },
+	{ href: "/study", label: COPY.nav.app_study, icon: Play },
+	{ href: "/library", label: COPY.nav.app_library, icon: BookOpen },
+	{ href: "/practice", label: COPY.nav.app_practice, icon: Zap },
+	{ href: "/progress", label: COPY.nav.app_progress, icon: CalendarDays },
+	{ href: "/ai", label: COPY.nav.app_ai, icon: Bot },
+	{ href: "/settings", label: COPY.nav.app_settings, icon: SettingsIcon },
+	{ href: "/dictionary", label: COPY.nav.app_dictionary, icon: BookOpenText },
 ];
 
 export function AuthGuard({ children }: { children: React.ReactNode }) {
@@ -233,9 +218,7 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
 			<div className="mx-auto max-w-3xl px-4 py-16" aria-busy="true">
 				<div className="h-8 w-56 animate-pulse rounded-lg bg-muted" />
 				<div className="mt-4 h-40 animate-pulse rounded-2xl bg-muted" />
-				<p className="mt-3 text-sm text-muted-foreground">
-					Loading your Lexgrove…
-				</p>
+				<p className="mt-3 text-sm text-muted-foreground">{COPY.nav.loading}</p>
 			</div>
 		);
 	}
@@ -259,10 +242,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 						aria-hidden
 					/>
 					<span>
-						<strong>{streak}</strong> day streak
+						<strong>{streak}</strong> {COPY.nav.streak_suffix}
 					</span>
 				</div>
-				<nav aria-label="App" className="mt-4 space-y-1">
+				<nav aria-label={COPY.nav.nav_app_aria} className="mt-4 space-y-1">
 					{APP_LINKS.map((l) => (
 						<Link
 							key={l.href}
@@ -287,9 +270,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 								isActive("/admin") && "bg-primary text-primary-foreground",
 							)}
 						>
-							<Shield className="size-5" aria-hidden />
-							Admin
-						</Link>
+							<Shield className="size-5" aria-hidden />{COPY.nav.link_admin}</Link>
 					) : null}
 				</nav>
 				<div className="mt-auto space-y-2">
@@ -302,7 +283,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 						}
 						className="flex w-full items-center gap-2 rounded-xl border border-border px-3 py-2.5 text-sm text-muted-foreground hover:bg-muted"
 					>
-						<Search className="size-4" aria-hidden /> Search words…
+						<Search className="size-4" aria-hidden /> {COPY.nav.search_words}
 						<kbd className="ml-auto rounded bg-muted px-1.5 text-xs">⌘K</kbd>
 					</button>
 					<div className="rounded-xl bg-muted px-3 py-3 text-sm">
@@ -324,7 +305,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 							router.push("/");
 						}}
 					>
-						<LogOut aria-hidden /> Sign out
+						<LogOut aria-hidden /> {COPY.nav.sign_out}
 					</Button>
 				</div>
 			</aside>
@@ -344,7 +325,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 					{children}
 				</main>
 				<nav
-					aria-label="App mobile"
+					aria-label={COPY.nav.nav_app_mobile_aria}
 					className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-border bg-card/95 backdrop-blur lg:hidden"
 				>
 					{APP_LINKS.slice(0, 5).map((l) => (
@@ -378,19 +359,14 @@ export function OnboardingPrompt() {
 		>
 			<GraduationCap className="size-6 text-primary" aria-hidden />
 			<p className="flex-1 text-sm">
-				<strong>Finish setting up Lexgrove</strong> — tell us your goal and
-				level so your collection fits you.
+				<strong>{COPY.nav.prompt_bold}</strong> {COPY.nav.prompt_after}
 			</p>
-			<Button size="sm" onClick={() => router.push("/onboarding")}>
-				Set up my plan
-			</Button>
+			<Button size="sm" onClick={() => router.push("/onboarding")}>{COPY.nav.prompt_setup}</Button>
 			<Button
 				variant="ghost"
 				size="sm"
 				onClick={() => router.push("/placement")}
-			>
-				Take placement test
-			</Button>
+			>{COPY.nav.prompt_placement}</Button>
 		</div>
 	);
 }

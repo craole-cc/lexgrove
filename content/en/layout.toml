@@ -1,0 +1,8 @@
+brand_name = "Lexgrove"
+title_default = "Lexgrove — Grow your words."
+title_template = "%s · Lexgrove"
+description = "Grow your vocabulary with spaced repetition, short study sessions, games and an AI coach. English content today, more languages growing soon — built for A1–C1 learners."
+keywords = ["English vocabulary", "phrasal verbs", "spaced repetition", "FSRS", "IELTS", "learn English"]
+og_description = "Short sessions. Spaced repetition. Vocabulary that sticks — English first, more languages growing soon."
+twitter_description = "Grow your vocabulary with spaced repetition, short sessions and games."
+skip_link = "Skip to main content"

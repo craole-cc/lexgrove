@@ -14,6 +14,7 @@ import { PageHeader } from "@/typescript/components/shared";
 import { Button } from "@/typescript/components/ui/button";
 import { Badge } from "@/typescript/components/ui/card";
 import { Progress } from "@/typescript/components/ui/controls";
+import { COPY, fill } from "@/typescript/lib/content/copy";
 import { ACHIEVEMENTS, achievementById } from "@/typescript/lib/achievements";
 import {
 	activitySeries,
@@ -99,22 +100,22 @@ export function ProgressClient() {
 		a.download = "lexgrove-progress.csv";
 		a.click();
 		URL.revokeObjectURL(url);
-		toast.success("Your progress CSV has downloaded.");
+		toast.success(COPY.progress.downloaded);
 	}
 
 	return (
 		<div>
 			<PageHeader
-				title="Your progress"
-				subtitle="Everything you have learned, mastered and streaked — with the receipts."
+				title={COPY.progress.page_title}
+				subtitle={COPY.progress.page_subtitle}
 			>
 				<Button variant="outline" onClick={exportCsv}>
-					<Download aria-hidden /> Export CSV
+					<Download aria-hidden /> {COPY.progress.export_csv}
 				</Button>
 			</PageHeader>
 
 			<section
-				aria-label="Headline statistics"
+				aria-label={COPY.progress.headline_aria}
 				className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
 			>
 				{[
@@ -144,9 +145,7 @@ export function ProgressClient() {
 					aria-labelledby="p-chart"
 					className="rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-soft)] lg:col-span-3"
 				>
-					<h2 id="p-chart" className="font-display text-lg font-semibold">
-						Study time — last 30 days
-					</h2>
+					<h2 id="p-chart" className="font-display text-lg font-semibold">{COPY.progress.chart_title}</h2>
 					<ActivityChart data={series} />
 				</section>
 				<section
@@ -165,17 +164,13 @@ export function ProgressClient() {
 						]}
 					/>
 					<ul className="grid grid-cols-2 gap-1 text-sm">
-						<li>
-							New: <strong>{mastery.new}</strong>
+						<li>{COPY.progress.legend_new}<strong>{mastery.new}</strong>
 						</li>
-						<li>
-							Learning: <strong>{mastery.learning}</strong>
+						<li>{COPY.progress.legend_learning}<strong>{mastery.learning}</strong>
 						</li>
-						<li>
-							Review: <strong>{mastery.review}</strong>
+						<li>{COPY.progress.legend_review}<strong>{mastery.review}</strong>
 						</li>
-						<li>
-							Mastered: <strong>{mastery.mastered}</strong>
+						<li>{COPY.progress.legend_mastered}<strong>{mastery.mastered}</strong>
 						</li>
 					</ul>
 				</section>
@@ -188,9 +183,7 @@ export function ProgressClient() {
 				<h2
 					id="collections-heading"
 					className="font-display text-lg font-semibold"
-				>
-					Mastery by collection
-				</h2>
+				>{COPY.progress.mastery_by_collection}</h2>
 				<div className="mt-3 space-y-3">
 					{perCollection.map(({ collection, counts, pct, total }) => (
 						<div
@@ -205,7 +198,7 @@ export function ProgressClient() {
 							</Link>
 							<Progress
 								value={pct}
-								aria-label={`${collection.name} ${pct}% mastered or reviewing`}
+								aria-label={fill(COPY.progress.mastered_aria_template, { name: collection.name, pct })}
 							/>
 							<span className="text-sm text-muted-foreground">
 								{counts.mastered} mastered · {counts.review} review ·{" "}
@@ -268,7 +261,7 @@ export function ProgressClient() {
 												Unlocked {new Date(when).toLocaleDateString()}
 											</Badge>
 										) : (
-											<Badge className="mt-1">Locked</Badge>
+											<Badge className="mt-1">{COPY.progress.locked}</Badge>
 										)}
 									</div>
 								</div>
@@ -282,9 +275,7 @@ export function ProgressClient() {
 						<Link
 							className="font-semibold text-primary underline"
 							href="/study"
-						>
-							Start a session
-						</Link>
+						>{COPY.progress.start_session}</Link>
 					</p>
 				) : null}
 				<p className="sr-only">
@@ -303,13 +294,10 @@ export function ProgressClient() {
 					id="recent-heading"
 					className="flex items-center gap-2 font-display text-lg font-semibold"
 				>
-					<DlIcon className="size-4 text-muted-foreground" aria-hidden /> Recent
-					reviews
-				</h2>
+					<DlIcon className="size-4 text-muted-foreground" aria-hidden />{COPY.progress.recent_reviews}</h2>
 				{state.reviews.length === 0 ? (
 					<p className="mt-2 text-sm text-muted-foreground">
-						Nothing here yet — your last 10 reviews will appear after your first
-						session.
+						{COPY.progress.empty_reviews}
 					</p>
 				) : (
 					<ul className="mt-3 divide-y divide-border">

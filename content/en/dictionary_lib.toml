@@ -1,0 +1,3 @@
+more_with_template = "More with “{word}”"
+with_template = "With “{particle}”"
+same_topic_template = "Same topic · {topic}"

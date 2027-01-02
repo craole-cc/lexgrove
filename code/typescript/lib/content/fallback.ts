@@ -1,5 +1,6 @@
 import type { WordEntry } from "../../generated/content/types";
 import { editDistance, normalizeAnswer } from "./answers";
+import { COPY, fill } from "@/typescript/lib/content/copy";
 
 const UNCOUNTABLE = new Set([
 	"advice",
@@ -37,42 +38,51 @@ export function fallbackExplain(word: WordEntry, level: string): string {
 	const tip =
 		word.type === "phrasal"
 			? word.separable
-				? `Because it is separable, you can put a pronoun in the middle: “${word.headword.split(" ")[0]} it ${word.headword.split(" ").slice(1).join(" ")}”.`
-				: `Because it is inseparable, keep the words together and put the object after the whole phrase.`
+				? fill(COPY.ai_fallback.separable_template, { first: word.headword.split(" ")[0] ?? "", rest: word.headword.split(" ").slice(1).join(" ") })
+				: COPY.ai_fallback.inseparable_tip
 			: word.type === "idiom"
-				? `Learn it as a whole chunk — the meaning is figurative, not literal.`
-				: `Say it in a sentence of your own today; personal sentences are remembered best.`;
-	return `“${word.headword}” (${word.pos}, ${word.cefr}) means: ${word.definition}. At ${level}, remember it like this: “${word.examples[0] ?? ""}” ${tip} Natural English tip: ${word.usageNote}`;
+				? COPY.ai_fallback.idiom_tip
+				: COPY.ai_fallback.sentence_tip;
+	return fill(COPY.ai_fallback.explain_template, {
+		headword: word.headword,
+		pos: word.pos,
+		cefr: word.cefr,
+		definition: word.definition,
+		level,
+		example: word.examples[0] ?? "",
+		tip,
+		usageNote: word.usageNote,
+	});
 }
 
 export function fallbackSentence(word: WordEntry, level: string): string {
 	if (word.type === "idiom")
-		return word.examples[0] ?? `We talked about it ${word.headword} yesterday.`;
+		return word.examples[0] ?? fill(COPY.ai_fallback.idiom_fallback_template, { headword: word.headword });
 	if (word.type === "phrasal") {
 		const parts = word.headword.split(" ");
 		if (word.transitive === "intransitive" && !word.separable) {
 			return level === "A1" || level === "A2"
-				? `I will ${word.headword} later today.`
-				: `After lunch, we decided to ${word.headword} before the rain returned.`;
+				? fill(COPY.ai_fallback.sentence_intransitive_early, { headword: word.headword })
+				: fill(COPY.ai_fallback.sentence_intransitive_late, { headword: word.headword });
 		}
 		if (word.separable && parts.length >= 2) {
 			const rebuilt = `${parts[0]} it ${parts.slice(1).join(" ")}`;
 			return level === "A1" || level === "A2"
-				? `You can ${rebuilt} later if you are busy.`
-				: `Given the deadline, she chose to ${rebuilt} rather than rush and make a mistake.`;
+				? fill(COPY.ai_fallback.sentence_separable_early, { rebuilt })
+				: fill(COPY.ai_fallback.sentence_separable_late, { rebuilt });
 		}
 		return level === "A1" || level === "A2"
-			? `You can ${word.headword} it later if you are busy.`
-			: `Given the deadline, she decided to ${word.headword} it rather than rush and make a mistake.`;
+			? fill(COPY.ai_fallback.sentence_phrasal_early, { headword: word.headword })
+			: fill(COPY.ai_fallback.sentence_phrasal_late, { headword: word.headword });
 	}
 	if (word.pos === "verb" || word.pos === "modal verb")
-		return `I want to ${word.headword} more often this week.`;
+		return fill(COPY.ai_fallback.sentence_verb_template, { headword: word.headword });
 	if (word.pos === "adjective")
-		return `This example is very ${word.headword} for me.`;
+		return fill(COPY.ai_fallback.sentence_adjective_template, { headword: word.headword });
 	if (word.pos === "adverb")
-		return `She spoke ${word.headword} during the lesson.`;
+		return fill(COPY.ai_fallback.sentence_adverb_template, { headword: word.headword });
 	const art = articleFor(word.headword);
-	return `I need ${art ? art + " " : ""}${word.headword} in my daily routine.`;
+	return fill(COPY.ai_fallback.sentence_noun_template, { article: art ? `${art} ` : "", headword: word.headword });
 }
 
 export function fallbackExtraExample(word: WordEntry): string {
@@ -88,24 +98,24 @@ export function fallbackCorrect(
 	if (!corrected)
 		return {
 			corrected,
-			feedback: "Write a short sentence using the phrase, then check it here.",
+			feedback: COPY.ai_fallback.empty_sentence_feedback,
 		};
 	if (/^\s/.test(sentence))
-		notes.push("Nice start — I trimmed extra spaces at the beginning.");
+		notes.push(COPY.ai_fallback.trimmed_spaces);
 	if (/\s{2,}/.test(sentence))
 		notes.push(
-			"I tidied double spaces (English normally uses one space between words).",
+			COPY.ai_fallback.double_spaces,
 		);
 
 	const replacements: [RegExp, string, string][] = [
-		[/\bi am\b/g, "I am", "In English, “I” is always capitalised."],
-		[/\bdont\b/g, "don't", "Use an apostrophe: don’t."],
-		[/\bcant\b/g, "can't", "Use an apostrophe: can’t."],
-		[/\bwont\b/g, "won't", "Use an apostrophe: won’t."],
-		[/\bdidnt\b/g, "didn't", "Use an apostrophe: didn’t."],
-		[/\balot\b/g, "a lot", "“A lot” is two words."],
-		[/\ba ([aeiouAEIOU])/g, "an $1", "Use “an” before a vowel sound."],
-		[/\bAn ([aeiouAEIOU])/g, "an $1", "Use “an” before a vowel sound."],
+		[/\bi am\b/g, "I am", COPY.ai_fallback.apostrophe_i],
+		[/\bdont\b/g, "don't", COPY.ai_fallback.apostrophe_dont],
+		[/\bcant\b/g, "can't", COPY.ai_fallback.apostrophe_cant],
+		[/\bwont\b/g, "won't", COPY.ai_fallback.apostrophe_wont],
+		[/\bdidnt\b/g, "didn't", COPY.ai_fallback.apostrophe_didnt],
+		[/\balot\b/g, "a lot", COPY.ai_fallback.a_lot_note],
+		[/\ba ([aeiouAEIOU])/g, "an $1", COPY.ai_fallback.an_note],
+		[/\bAn ([aeiouAEIOU])/g, "an $1", COPY.ai_fallback.an_note],
 	];
 	for (const [re, rep, msg] of replacements) {
 		if (re.test(corrected)) {
@@ -136,7 +146,7 @@ export function fallbackCorrect(
 			}
 		}
 		if (bestD === 1)
-			suggestions.add(`“${tok}” — did you mean “${best}”? Check the spelling.`);
+			suggestions.add(fill(COPY.ai_fallback.spelling_template, { tok, best }));
 	}
 	notes.push(...suggestions);
 
@@ -145,23 +155,23 @@ export function fallbackCorrect(
 		!normalizeAnswer(corrected).includes(normalizeAnswer(targetPhrase))
 	) {
 		notes.push(
-			`Try to include the target phrase “${targetPhrase}” — that is what we are practising today.`,
+			fill(COPY.ai_fallback.target_phrase_template, { phrase: targetPhrase }),
 		);
 	}
 	if (corrected && corrected[0] !== corrected[0].toUpperCase()) {
 		corrected = corrected[0].toUpperCase() + corrected.slice(1);
-		notes.push("Start sentences with a capital letter.");
+		notes.push(COPY.ai_fallback.capital_note);
 	}
 	if (corrected && !/[.!?]$/.test(corrected)) {
 		corrected += ".";
-		notes.push("Add a full stop at the end of your sentence.");
+		notes.push(COPY.ai_fallback.fullstop_note);
 	}
 	if (notes.length === 0) {
 		notes.push(
-			"That sentence looks correct — great work! To make it richer, try adding when or where it happens (for example: yesterday, at work, with friends).",
+			COPY.ai_fallback.correct_note,
 		);
 	} else {
-		notes.unshift("Good effort — here is a polished version:");
+		notes.unshift(COPY.ai_fallback.polished_prefix);
 	}
 	return { corrected, feedback: notes.join(" ") };
 }

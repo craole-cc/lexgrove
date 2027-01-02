@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { AuthForm } from "@/typescript/components/auth-form";
+import { COPY } from "@/typescript/lib/content/copy";
 import { Skeleton } from "@/typescript/components/ui/controls";
 export const metadata: Metadata = {
-	title: "Sign in",
-	description: "Sign in to Lexgrove with a magic link or Google.",
+	title: COPY.login.meta_title,
+	description: COPY.login.meta_description,
 };
 export default function LoginPage() {
 	return (

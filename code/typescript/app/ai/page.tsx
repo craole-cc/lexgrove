@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { AiClient } from "@/typescript/components/ai-client";
+import { COPY } from "@/typescript/lib/content/copy";
 export const metadata: Metadata = {
-	title: "AI Coach",
+	title: COPY.ai.meta_title,
 	description:
-		"Explain this word, get a sentence for your level, or receive friendly correction — with a graceful built-in fallback.",
+		COPY.ai.meta_description,
 };
 export default function AiPage() {
 	return <AiClient />;

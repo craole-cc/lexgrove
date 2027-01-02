@@ -12,6 +12,7 @@ import {
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import { CefrBadge, PageHeader } from "@/typescript/components/shared";
+import { COPY, fill } from "@/typescript/lib/content/copy";
 import { Button } from "@/typescript/components/ui/button";
 import { Badge } from "@/typescript/components/ui/card";
 import {
@@ -107,7 +108,7 @@ export function AdminClient() {
 	const [csvRows, setCsvRows] = useState<CsvRow[]>([]);
 	const [collectionName, setCollectionName] = useState("");
 	const [collectionDesc, setCollectionDesc] = useState("");
-	const [collectionCategory, setCollectionCategory] = useState("Phrasal verbs");
+	const [collectionCategory, setCollectionCategory] = useState<string>(COPY.admin.cat_phrasal);
 	const [collectionSearch, setCollectionSearch] = useState("");
 	const [collectionWordIds, setCollectionWordIds] = useState<string[]>([]);
 
@@ -154,12 +155,10 @@ export function AdminClient() {
 		return (
 			<div className="mx-auto max-w-xl py-10 text-center">
 				<ShieldAlert className="mx-auto size-12 text-warning" aria-hidden />
-				<h1 className="mt-3 font-display text-3xl font-semibold">
-					Admins only
-				</h1>
+				<h1 className="mt-3 font-display text-3xl font-semibold">{COPY.admin.admins_only}</h1>
 				<p className="mt-2 text-muted-foreground">
 					The admin area is protected by role (Supabase{" "}
-					<code>profiles.role</code> + Row Level Security in hosted mode). Your
+					<code>{COPY.admin.role_note}</code> + Row Level Security in hosted mode). Your
 					account ({profile.email}) is a learner account.
 				</p>
 				<Button
@@ -168,11 +167,9 @@ export function AdminClient() {
 						signInDemo("Demo Admin", "admin@lexgrove.demo", "admin");
 						document.cookie =
 							"lg-role=admin; path=/; max-age=2592000; samesite=lax";
-						toast.success("Signed in as demo admin for this device.");
+						toast.success(COPY.admin.demo_signed);
 					}}
-				>
-					Continue as demo admin
-				</Button>
+				>{COPY.admin.demo_continue}</Button>
 			</div>
 		);
 	}
@@ -189,7 +186,7 @@ export function AdminClient() {
 					]),
 				),
 			);
-			toast.error("Please fix the highlighted fields.");
+			toast.error(COPY.admin.fix_fields);
 			return;
 		}
 		setFieldErrors({});
@@ -223,7 +220,7 @@ export function AdminClient() {
 			collocations: existing?.collocations ?? [d.headword],
 			usageNote:
 				existing?.usageNote ??
-				"Added by an admin — practise it in your own sentence today.",
+				COPY.admin.default_usage_note,
 			synonyms: existing?.synonyms ?? [],
 			origin: existing?.origin,
 			published: d.published,
@@ -233,8 +230,8 @@ export function AdminClient() {
 		else addCustomWord(word);
 		toast.success(
 			editingId
-				? `“${word.headword}” updated${word.published ? "" : " (unpublished — hidden from learners)"}.`
-				: `“${word.headword}” created.`,
+				? fill(COPY.admin.updated_template, { headword: word.headword, state: word.published ? "" : COPY.admin.unpublished_suffix })
+				: fill(COPY.admin.created_template, { headword: word.headword }),
 		);
 		setEditingId(null);
 		setForm({ ...emptyForm });
@@ -268,7 +265,7 @@ export function AdminClient() {
 		setCsvRows(parsed);
 		if (!parsed.length)
 			toast.error(
-				"No data rows found. Include a header row: headword, definition, cefr, topic, example",
+				COPY.admin.csv_empty,
 			);
 	}
 
@@ -276,7 +273,7 @@ export function AdminClient() {
 		const valid = csvRows.filter((r) => r.errors.length === 0);
 		if (!valid.length) {
 			toast.error(
-				"No valid rows to import. Fix the highlighted rows and preview again.",
+				COPY.admin.csv_no_valid,
 			);
 			return;
 		}
@@ -304,9 +301,9 @@ export function AdminClient() {
 					: "B1",
 				topic: r.topic || "general",
 				isPhrasal: headword.includes(" "),
-				examples: [r.example || `I learned the word ${headword} today.`],
+				examples: [r.example || fill(COPY.admin.csv_example_template, { headword })],
 				collocations: [headword],
-				usageNote: "Imported via CSV — practise it in your own sentence today.",
+				usageNote: COPY.admin.csv_usage_note,
 				synonyms: [],
 				published: true,
 				translations: {},
@@ -314,7 +311,9 @@ export function AdminClient() {
 			added++;
 		}
 		toast.success(
-			`Imported ${added} word${added === 1 ? "" : "s"}. ${csvRows.length - added} row(s) skipped due to errors.`,
+			added === 1
+				? fill(COPY.admin.imported_one_template, { skipped: csvRows.length - added })
+				: fill(COPY.admin.imported_many_template, { added, skipped: csvRows.length - added }),
 		);
 		setCsvRows([]);
 		setCsvText("");
@@ -323,23 +322,23 @@ export function AdminClient() {
 	function saveCollection(e: React.FormEvent) {
 		e.preventDefault();
 		if (collectionName.trim().length < 2) {
-			toast.error("Give your collection a name.");
+			toast.error(COPY.admin.name_required);
 			return;
 		}
 		if (!collectionWordIds.length) {
-			toast.error("Add at least one word to the collection.");
+			toast.error(COPY.admin.words_required);
 			return;
 		}
 		addCustomCollection({
 			id: `custom-${slugify(collectionName)}-${Date.now().toString().slice(-4)}`,
 			name: collectionName.trim(),
-			description: collectionDesc.trim() || "Custom admin collection.",
+			description: collectionDesc.trim() || COPY.admin.default_desc,
 			category: collectionCategory,
 			wordIds: collectionWordIds,
 			icon: "BookOpen",
 		});
 		toast.success(
-			`Collection “${collectionName.trim()}” created with ${collectionWordIds.length} words.`,
+			fill(COPY.admin.collection_created_template, { name: collectionName.trim(), count: collectionWordIds.length }),
 		);
 		setCollectionName("");
 		setCollectionDesc("");
@@ -357,12 +356,12 @@ export function AdminClient() {
 	return (
 		<div>
 			<PageHeader
-				title="Admin"
-				subtitle="Content and analytics. In hosted mode every change writes to Postgres behind Row Level Security; in demo mode changes apply on this device instantly."
+				title={COPY.admin.meta_title}
+				subtitle={COPY.admin.page_subtitle}
 			/>
 
 			<section
-				aria-label="Analytics"
+				aria-label={COPY.admin.analytics_aria}
 				className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
 			>
 				{[
@@ -370,7 +369,7 @@ export function AdminClient() {
 						icon: BookOpen,
 						v: adminWords.length,
 						l: "words in library",
-						s: `${state.customWords.length} added or edited here`,
+						s: fill(COPY.admin.added_here_template, { count: state.customWords.length }),
 					},
 					{
 						icon: Users,
@@ -418,9 +417,7 @@ export function AdminClient() {
 					<h2
 						id="missed-heading"
 						className="font-display text-lg font-semibold"
-					>
-						Most-missed phrases (this device)
-					</h2>
+					>{COPY.admin.most_missed}</h2>
 					<ul className="mt-2 flex flex-wrap gap-2">
 						{mostMissed.map(({ word, n }) =>
 							word ? (
@@ -443,12 +440,12 @@ export function AdminClient() {
 						id="wordform-heading"
 						className="font-display text-xl font-semibold"
 					>
-						{editingId ? "Edit word" : "Create word"}
+						{editingId ? "Edit word" : COPY.admin.create_word}
 					</h2>
 					<form onSubmit={saveWord} noValidate className="mt-4 space-y-3">
 						<div className="grid gap-3 sm:grid-cols-2">
 							<div>
-								<Label htmlFor="aw-head">Headword *</Label>
+								<Label htmlFor="aw-head">{COPY.admin.field_headword}</Label>
 								<Input
 									id="aw-head"
 									value={form.headword}
@@ -464,7 +461,7 @@ export function AdminClient() {
 								) : null}
 							</div>
 							<div>
-								<Label htmlFor="aw-type">Type</Label>
+								<Label htmlFor="aw-type">{COPY.admin.field_type}</Label>
 								<Select
 									id="aw-type"
 									value={form.type}
@@ -479,13 +476,13 @@ export function AdminClient() {
 										})
 									}
 								>
-									<option value="phrasal">Phrasal verb</option>
-									<option value="vocab">Vocabulary</option>
-									<option value="idiom">Idiom</option>
+									<option value="phrasal">{COPY.admin.type_phrasal}</option>
+									<option value="vocab">{COPY.admin.type_vocab}</option>
+									<option value="idiom">{COPY.admin.type_idiom}</option>
 								</Select>
 							</div>
 							<div>
-								<Label htmlFor="aw-pos">Part of speech</Label>
+								<Label htmlFor="aw-pos">{COPY.admin.field_pos}</Label>
 								<Input
 									id="aw-pos"
 									value={form.pos}
@@ -493,16 +490,16 @@ export function AdminClient() {
 								/>
 							</div>
 							<div>
-								<Label htmlFor="aw-ipa">IPA (optional)</Label>
+								<Label htmlFor="aw-ipa">{COPY.admin.field_ipa}</Label>
 								<Input
 									id="aw-ipa"
 									value={form.ipa}
 									onChange={(e) => setForm({ ...form, ipa: e.target.value })}
-									placeholder="/ˈwɔːtər/"
+									placeholder={COPY.admin.ipa_placeholder}
 								/>
 							</div>
 							<div>
-								<Label htmlFor="aw-cefr">CEFR level</Label>
+								<Label htmlFor="aw-cefr">{COPY.admin.field_cefr}</Label>
 								<Select
 									id="aw-cefr"
 									value={form.cefr}
@@ -516,7 +513,7 @@ export function AdminClient() {
 								</Select>
 							</div>
 							<div>
-								<Label htmlFor="aw-topic">Topic</Label>
+								<Label htmlFor="aw-topic">{COPY.admin.field_topic}</Label>
 								<Input
 									id="aw-topic"
 									value={form.topic}
@@ -525,7 +522,7 @@ export function AdminClient() {
 							</div>
 						</div>
 						<div>
-							<Label htmlFor="aw-def">Definition *</Label>
+							<Label htmlFor="aw-def">{COPY.admin.field_definition}</Label>
 							<Textarea
 								id="aw-def"
 								value={form.definition}
@@ -542,7 +539,7 @@ export function AdminClient() {
 							) : null}
 						</div>
 						<div>
-							<Label htmlFor="aw-ex">Example sentence *</Label>
+							<Label htmlFor="aw-ex">{COPY.admin.field_example}</Label>
 							<Textarea
 								id="aw-ex"
 								value={form.example}
@@ -565,12 +562,12 @@ export function AdminClient() {
 								}
 								className="size-4 accent-[var(--primary)]"
 							/>{" "}
-							Published (visible to learners)
+							{COPY.admin.published_label}
 						</label>
 						<div className="flex gap-2">
 							<Button type="submit">
 								<Plus aria-hidden />
-								{editingId ? "Save changes" : "Create word"}
+								{editingId ? COPY.admin.save_changes : COPY.admin.create_word}
 							</Button>
 							{editingId ? (
 								<Button
@@ -580,9 +577,7 @@ export function AdminClient() {
 										setEditingId(null);
 										setForm({ ...emptyForm });
 									}}
-								>
-									Cancel edit
-								</Button>
+								>{COPY.admin.cancel_edit}</Button>
 							) : null}
 						</div>
 					</form>
@@ -596,19 +591,16 @@ export function AdminClient() {
 						id="csv-heading"
 						className="flex items-center gap-2 font-display text-xl font-semibold"
 					>
-						<Upload className="size-5 text-primary" aria-hidden /> CSV import
-					</h2>
+						<Upload className="size-5 text-primary" aria-hidden />{COPY.admin.csv_heading}</h2>
 					<p className="mt-2 text-sm text-muted-foreground">
 						Columns:{" "}
-						<code>
-							headword, definition, cefr, topic, example, pos, type, ipa
-						</code>{" "}
+						<code>{COPY.admin.csv_hint}</code>{" "}
 						(only headword and definition are required). You will preview and
 						validate before anything is committed.
 					</p>
 					<div className="mt-3 space-y-2">
 						<div>
-							<Label htmlFor="csv-file">Upload a .csv file</Label>
+							<Label htmlFor="csv-file">{COPY.admin.upload_csv}</Label>
 							<Input
 								id="csv-file"
 								type="file"
@@ -620,20 +612,16 @@ export function AdminClient() {
 							/>
 						</div>
 						<div>
-							<Label htmlFor="csv-text">…or paste CSV</Label>
+							<Label htmlFor="csv-text">{COPY.admin.paste_csv}</Label>
 							<Textarea
 								id="csv-text"
 								value={csvText}
 								onChange={(e) => setCsvText(e.target.value)}
 								rows={4}
-								placeholder={
-									'headword,definition,cefr,topic,example\n"look into","to investigate",B2,work,"We will look into the complaint.",phrasal verb,phrasal,'
-								}
+								placeholder={COPY.admin.csv_placeholder}
 							/>
 						</div>
-						<Button variant="secondary" onClick={() => previewCsv(csvText)}>
-							Preview & validate
-						</Button>
+						<Button variant="secondary" onClick={() => previewCsv(csvText)}>{COPY.admin.preview_validate}</Button>
 					</div>
 					{csvRows.length ? (
 						<div className="mt-4">
@@ -649,9 +637,9 @@ export function AdminClient() {
 								<table className="w-full text-left text-xs">
 									<thead className="bg-muted">
 										<tr>
-											<th className="px-2 py-1.5">Line</th>
-											<th className="px-2 py-1.5">Headword</th>
-											<th className="px-2 py-1.5">Status</th>
+											<th className="px-2 py-1.5">{COPY.admin.col_line}</th>
+											<th className="px-2 py-1.5">{COPY.admin.col_headword}</th>
+											<th className="px-2 py-1.5">{COPY.admin.col_status}</th>
 										</tr>
 									</thead>
 									<tbody>
@@ -676,9 +664,7 @@ export function AdminClient() {
 									</tbody>
 								</table>
 							</div>
-							<Button className="mt-3" onClick={commitCsv}>
-								Commit valid rows
-							</Button>
+							<Button className="mt-3" onClick={commitCsv}>{COPY.admin.commit_rows}</Button>
 						</div>
 					) : null}
 				</section>
@@ -691,46 +677,38 @@ export function AdminClient() {
 				<h2
 					id="collection-heading"
 					className="font-display text-xl font-semibold"
-				>
-					Create a collection
-				</h2>
+				>{COPY.admin.create_collection_heading}</h2>
 				<form
 					onSubmit={saveCollection}
 					className="mt-4 grid gap-4 lg:grid-cols-2"
 				>
 					<div className="space-y-3">
 						<div>
-							<Label htmlFor="collection-name">Collection name</Label>
+							<Label htmlFor="collection-name">{COPY.admin.collection_name_label}</Label>
 							<Input
 								id="collection-name"
 								value={collectionName}
 								onChange={(e) => setCollectionName(e.target.value)}
-								placeholder="My exam collection"
+								placeholder={COPY.admin.collection_name_placeholder}
 							/>
 						</div>
 						<div>
-							<Label htmlFor="collection-desc">Description</Label>
+							<Label htmlFor="collection-desc">{COPY.admin.description_label}</Label>
 							<Input
 								id="collection-desc"
 								value={collectionDesc}
 								onChange={(e) => setCollectionDesc(e.target.value)}
-								placeholder="Who is it for?"
+								placeholder={COPY.admin.description_placeholder}
 							/>
 						</div>
 						<div>
-							<Label htmlFor="collection-cat">Category</Label>
+							<Label htmlFor="collection-cat">{COPY.admin.category_label}</Label>
 							<Select
 								id="collection-cat"
 								value={collectionCategory}
 								onChange={(e) => setCollectionCategory(e.target.value)}
 							>
-								{[
-									"Phrasal verbs",
-									"Business English",
-									"Travel",
-									"Academic words",
-									"Idioms",
-									"Everyday collocations",
+								{[COPY.admin.cat_phrasal, COPY.admin.cat_business, COPY.admin.cat_travel, COPY.admin.cat_academic, COPY.admin.cat_idioms, COPY.admin.cat_collocations,
 								].map((c) => (
 									<option key={c}>{c}</option>
 								))}
@@ -739,13 +717,13 @@ export function AdminClient() {
 					</div>
 					<div>
 						<Label htmlFor="collection-search">
-							Add words ({collectionWordIds.length} selected)
+							{fill(COPY.admin.add_words_label_template, { count: collectionWordIds.length })}
 						</Label>
 						<Input
 							id="collection-search"
 							value={collectionSearch}
 							onChange={(e) => setCollectionSearch(e.target.value)}
-							placeholder="Search to add a word…"
+							placeholder={COPY.admin.search_add_placeholder}
 						/>
 						{collectionHits.length ? (
 							<ul className="mt-2 space-y-1.5">
@@ -761,7 +739,7 @@ export function AdminClient() {
 											</span>
 										</span>
 										{collectionWordIds.includes(w.id) ? (
-											<Badge>Added</Badge>
+											<Badge>{COPY.admin.added_badge}</Badge>
 										) : (
 											<Button
 												size="sm"
@@ -770,9 +748,7 @@ export function AdminClient() {
 												onClick={() =>
 													setCollectionWordIds((prev) => [...prev, w.id])
 												}
-											>
-												Add
-											</Button>
+											>{COPY.admin.add_button}</Button>
 										)}
 									</li>
 								))}
@@ -792,7 +768,7 @@ export function AdminClient() {
 												)
 											}
 											className="rounded-full bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground"
-											aria-label={`Remove ${w.headword} from collection`}
+											aria-label={fill(COPY.admin.remove_aria_template, { headword: w.headword })}
 										>
 											{w.headword} ×
 										</button>
@@ -801,11 +777,8 @@ export function AdminClient() {
 							</div>
 						) : null}
 						<Button className="mt-4" type="submit">
-							<Plus aria-hidden /> Create collection
-						</Button>
-						<p className="mt-2 text-xs text-muted-foreground">
-							Custom collections appear in the library immediately.
-						</p>
+							<Plus aria-hidden />{COPY.admin.create_collection_button}</Button>
+						<p className="mt-2 text-xs text-muted-foreground">{COPY.admin.create_collection_note}</p>
 					</div>
 				</form>
 			</section>
@@ -819,29 +792,25 @@ export function AdminClient() {
 						Words ({adminWords.length})
 					</h2>
 					<div className="w-full max-w-xs">
-						<Label htmlFor="admin-search" className="sr-only">
-							Search words
-						</Label>
+						<Label htmlFor="admin-search" className="sr-only">{COPY.admin.search_words_heading}</Label>
 						<Input
 							id="admin-search"
 							value={search}
 							onChange={(e) => setSearch(e.target.value)}
-							placeholder="Search words…"
+							placeholder={COPY.admin.search_words_placeholder}
 						/>
 					</div>
 				</div>
 				<div className="mt-3 overflow-x-auto rounded-xl border border-border">
 					<table className="w-full min-w-[640px] text-left text-sm">
-						<caption className="sr-only">
-							Manage words and publication status
-						</caption>
+						<caption className="sr-only">{COPY.admin.manage_words_sub}</caption>
 						<thead className="bg-muted/70">
 							<tr>
-								<th className="px-3 py-2">Word</th>
-								<th className="px-3 py-2">Type</th>
-								<th className="px-3 py-2">Level</th>
-								<th className="px-3 py-2">Published</th>
-								<th className="px-3 py-2">Actions</th>
+								<th className="px-3 py-2">{COPY.admin.col_word}</th>
+								<th className="px-3 py-2">{COPY.admin.field_type}</th>
+								<th className="px-3 py-2">{COPY.admin.col_level}</th>
+								<th className="px-3 py-2">{COPY.admin.col_published}</th>
+								<th className="px-3 py-2">{COPY.admin.col_actions}</th>
 							</tr>
 						</thead>
 						<tbody>
@@ -859,11 +828,9 @@ export function AdminClient() {
 									</td>
 									<td className="px-3 py-2">
 										{w.published ? (
-											<Badge className="bg-success/15 text-success border-success/30">
-												Live
-											</Badge>
+											<Badge className="bg-success/15 text-success border-success/30">{COPY.admin.live}</Badge>
 										) : (
-											<Badge>Draft</Badge>
+											<Badge>{COPY.admin.draft}</Badge>
 										)}
 									</td>
 									<td className="px-3 py-2">
@@ -873,13 +840,12 @@ export function AdminClient() {
 												variant="outline"
 												onClick={() => editWord(w)}
 											>
-												<Pencil aria-hidden /> Edit
-											</Button>
+												<Pencil aria-hidden />{COPY.admin.edit}</Button>
 											<Button
 												size="sm"
 												variant="ghost"
 												onClick={() => setDeleteTarget(w)}
-												aria-label={`Delete ${w.headword}`}
+												aria-label={fill(COPY.admin.delete_aria_template, { headword: w.headword })}
 											>
 												<Trash2 aria-hidden />
 											</Button>
@@ -908,26 +874,22 @@ export function AdminClient() {
 						Delete “{deleteTarget?.headword}”?
 					</DialogTitle>
 					<DialogDescription className="mt-2 text-sm text-muted-foreground">
-						This removes the word from the library for learners. Existing review
-						history stays in learners’ logs, but the word will never be
-						scheduled again.
+						{COPY.admin.delete_body}
 					</DialogDescription>
 					<div className="mt-5 flex justify-end gap-2">
 						<DialogClose asChild>
-							<Button variant="outline">Cancel</Button>
+							<Button variant="outline">{COPY.admin.cancel}</Button>
 						</DialogClose>
 						<Button
 							variant="destructive"
 							onClick={() => {
 								if (deleteTarget) {
 									deleteWord(deleteTarget.id);
-									toast.success(`“${deleteTarget.headword}” deleted.`);
+									toast.success(fill(COPY.admin.deleted_template, { headword: deleteTarget.headword }));
 								}
 								setDeleteTarget(null);
 							}}
-						>
-							Delete word
-						</Button>
+						>{COPY.admin.delete_word_button}</Button>
 					</div>
 				</DialogContent>
 			</Dialog>

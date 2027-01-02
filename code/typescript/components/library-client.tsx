@@ -29,15 +29,16 @@ import type { LanguageCode } from "@/typescript/generated/content/types";
 import { useAllWords, useStore } from "@/typescript/lib/store";
 import type { WordEntry } from "@/typescript/generated/content/types";
 import { cn } from "@/typescript/lib/utils";
+import { COPY, fill } from "@/typescript/lib/content/copy";
 
 const CATEGORIES = [
-	"All",
-	"Phrasal verbs",
-	"Business English",
-	"Travel",
-	"Academic words",
-	"Idioms",
-	"Everyday collocations",
+	COPY.library.cat_all,
+	COPY.library.cat_phrasal,
+	COPY.library.cat_business,
+	COPY.library.cat_travel,
+	COPY.library.cat_academic,
+	COPY.library.cat_idioms,
+	COPY.library.cat_collocations,
 ] as const;
 
 function collectionIcon() {
@@ -118,8 +119,8 @@ function WordCard({
 						onToggleCollection(w.id);
 						toast.success(
 							inCollection
-								? "Removed from My Collection"
-								: "Added to My Collection",
+								? COPY.library.removed_toast
+								: COPY.library.added_toast,
 						);
 					}}
 					aria-pressed={inCollection}
@@ -138,7 +139,7 @@ function WordCard({
 					onClick={() => {
 						if (!requireAuth(`/library/${w.id}`)) return;
 						onMarkKnown(w.id);
-						toast.success(`“${w.headword}” marked as known.`);
+						toast.success(fill(COPY.library.known_template, { headword: w.headword }));
 					}}
 				>
 					<Check aria-hidden />
@@ -150,9 +151,7 @@ function WordCard({
 						buttonVariants({ variant: "link", size: "sm" }),
 						"ml-auto",
 					)}
-				>
-					Details →
-				</Link>
+				>{COPY.library.details_arrow}</Link>
 			</div>
 		</article>
 	);
@@ -199,10 +198,10 @@ export function LibraryClient({
 				)
 			)
 				return false;
-			if (category === "Phrasal verbs" && w.type !== "phrasal") return false;
-			if (category === "Idioms" && w.type !== "idiom") return false;
+			if (category === COPY.library.cat_phrasal && w.type !== "phrasal") return false;
+			if (category === COPY.library.cat_idioms && w.type !== "idiom") return false;
 			if (
-				category === "Business English" &&
+				category === COPY.library.cat_business &&
 				![
 					"business",
 					"work",
@@ -214,12 +213,12 @@ export function LibraryClient({
 			)
 				return false;
 			if (
-				category === "Travel" &&
+				category === COPY.library.cat_travel &&
 				!["travel", "transport", "places"].includes(w.topic)
 			)
 				return false;
 			if (
-				category === "Academic words" &&
+				category === COPY.library.cat_academic &&
 				!(
 					w.cefr === "C1" ||
 					["academic", "linking", "thinking"].includes(w.topic)
@@ -227,7 +226,7 @@ export function LibraryClient({
 			)
 				return false;
 			if (
-				category === "Everyday collocations" &&
+				category === COPY.library.cat_collocations &&
 				![
 					"daily life",
 					"home",
@@ -276,8 +275,8 @@ export function LibraryClient({
 	return (
 		<main className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
 			<PageHeader
-				title="Vocabulary library"
-				subtitle="Phrasal verbs, core words and idioms from A1 to C1 — with audio, examples and translations. Search instantly, filter by level, then add words to your personal collection."
+				title={COPY.library.page_title}
+				subtitle={COPY.library.page_subtitle}
 			>
 				{profile ? (
 					<Link
@@ -288,9 +287,7 @@ export function LibraryClient({
 						{state.myCollection.length})
 					</Link>
 				) : (
-					<Link href="/login?next=%2Fdashboard" className={buttonVariants()}>
-						Sign in to save words
-					</Link>
+					<Link href="/login?next=%2Fdashboard" className={buttonVariants()}>{COPY.library.signin_save}</Link>
 				)}
 			</PageHeader>
 
@@ -299,9 +296,7 @@ export function LibraryClient({
 				<h2
 					id="collections-heading"
 					className="font-display text-xl font-semibold"
-				>
-					Collections
-				</h2>
+				>{COPY.library.collections_heading}</h2>
 				<div className="no-scrollbar mt-3 flex gap-3 overflow-x-auto pb-2">
 					{[
 						...COLLECTIONS,
@@ -346,15 +341,12 @@ export function LibraryClient({
 							href={`/study?collection=${activeCollection.id}`}
 							className={buttonVariants({ size: "sm" })}
 						>
-							<Play aria-hidden /> Study this collection
-						</Link>
+							<Play aria-hidden />{COPY.library.study_collection}</Link>
 						<Button
 							size="sm"
 							variant="ghost"
 							onClick={() => setCollectionId("")}
-						>
-							Show all words
-						</Button>
+						>{COPY.library.show_all_words}</Button>
 					</div>
 				) : null}
 			</section>
@@ -370,10 +362,10 @@ export function LibraryClient({
 						<Input
 							value={query}
 							onChange={(e) => setQuery(e.target.value)}
-							placeholder="Search words or meanings… e.g. postpone, put off"
+							placeholder={COPY.library.search_placeholder}
 							className="pl-9"
 							type="search"
-							aria-label="Search words"
+							aria-label={COPY.library.search_aria}
 						/>
 					</div>
 					<div className="flex gap-2">
@@ -382,18 +374,17 @@ export function LibraryClient({
 							onClick={() => setShowFilters((v) => !v)}
 							aria-expanded={showFilters}
 						>
-							<SlidersHorizontal aria-hidden /> Filters
-						</Button>
+							<SlidersHorizontal aria-hidden />{COPY.library.filters_button}</Button>
 						<fieldset
 							className="flex rounded-xl border border-border p-1"
-							aria-label="View mode"
+							aria-label={COPY.library.view_mode_aria}
 						>
 							<Button
 								size="icon"
 								variant={view === "grid" ? "default" : "ghost"}
 								className="size-9"
 								onClick={() => setView("grid")}
-								aria-label="Grid view"
+								aria-label={COPY.library.grid_aria}
 								aria-pressed={view === "grid"}
 							>
 								<LayoutGrid />
@@ -403,7 +394,7 @@ export function LibraryClient({
 								variant={view === "list" ? "default" : "ghost"}
 								className="size-9"
 								onClick={() => setView("list")}
-								aria-label="List view"
+								aria-label={COPY.library.list_aria}
 								aria-pressed={view === "list"}
 							>
 								<List />
@@ -413,7 +404,7 @@ export function LibraryClient({
 				</div>
 				<nav
 					className="no-scrollbar mt-3 flex gap-2 overflow-x-auto"
-					aria-label="Categories"
+					aria-label={COPY.library.categories_aria}
 				>
 					{CATEGORIES.map((c) => (
 						<button
@@ -438,13 +429,13 @@ export function LibraryClient({
 				{showFilters ? (
 					<div className="mt-4 grid gap-3 border-t border-border pt-4 sm:grid-cols-3">
 						<div>
-							<Label htmlFor="f-cefr">CEFR level</Label>
+							<Label htmlFor="f-cefr">{COPY.library.cefr_label}</Label>
 							<Select
 								id="f-cefr"
 								value={cefr}
 								onChange={(e) => setCefr(e.target.value)}
 							>
-								<option value="all">All levels</option>
+								<option value="all">{COPY.library.all_levels}</option>
 								{["A1", "A2", "B1", "B2", "C1"].map((l) => (
 									<option key={l} value={l}>
 										{l}
@@ -453,13 +444,13 @@ export function LibraryClient({
 							</Select>
 						</div>
 						<div>
-							<Label htmlFor="f-pos">Part of speech</Label>
+							<Label htmlFor="f-pos">{COPY.library.pos_label}</Label>
 							<Select
 								id="f-pos"
 								value={pos}
 								onChange={(e) => setPos(e.target.value)}
 							>
-								<option value="all">All parts of speech</option>
+								<option value="all">{COPY.library.all_pos}</option>
 								{poses.map((p) => (
 									<option key={p} value={p}>
 										{p}
@@ -468,13 +459,13 @@ export function LibraryClient({
 							</Select>
 						</div>
 						<div>
-							<Label htmlFor="f-topic">Topic</Label>
+							<Label htmlFor="f-topic">{COPY.library.topic_label}</Label>
 							<Select
 								id="f-topic"
 								value={topic}
 								onChange={(e) => setTopic(e.target.value)}
 							>
-								<option value="all">All topics</option>
+								<option value="all">{COPY.library.all_topics}</option>
 								{topics.map((t) => (
 									<option key={t} value={t}>
 										{t}
@@ -505,9 +496,9 @@ export function LibraryClient({
 			{filtered.length === 0 ? (
 				<div className="mt-4">
 					<EmptyState
-						title="No words match those filters"
-						description="Try a shorter search, or clear the filters to see the full library again. Your perfect word is in here somewhere."
-						actionLabel="Clear all filters"
+						title={COPY.library.empty_title}
+						description={COPY.library.empty_body}
+						actionLabel={COPY.library.empty_action}
 						actionHref="/library"
 					/>
 				</div>
@@ -545,7 +536,7 @@ export function LibraryClient({
 								<p className="truncate text-sm text-muted-foreground">
 									<Highlighted text={w.definition} query={query} />
 									{w.translations[nativeLang as LanguageCode]
-										? ` · ${langLabel}: ${w.translations[nativeLang as LanguageCode]}`
+										? fill(COPY.library.translation_template, { lang: langLabel, text: w.translations[nativeLang as LanguageCode] ?? "" })
 										: ""}
 								</p>
 							</div>
@@ -555,20 +546,15 @@ export function LibraryClient({
 							<Link
 								href={`/library/${w.id}`}
 								className={buttonVariants({ variant: "ghost", size: "sm" })}
-							>
-								Details
-							</Link>
+							>{COPY.library.details}</Link>
 						</li>
 					))}
 				</ul>
 			)}
 			<p className="mt-6 text-center text-xs text-muted-foreground">
-				Translations shown in {langLabel}. Change your language in{" "}
-				<Link className="underline" href="/settings" prefetch={false}>
-					Settings
-				</Link>{" "}
-				— we cover Spanish, Portuguese, French, German, Arabic, Chinese,
-				Japanese and Russian for core vocabulary.
+				{fill(COPY.library.trans_before_template, { lang: langLabel })}{" "}
+				<Link className="underline" href="/settings" prefetch={false}>{COPY.library.settings_link}</Link>{" "}
+				{COPY.library.trans_after}
 			</p>
 		</main>
 	);

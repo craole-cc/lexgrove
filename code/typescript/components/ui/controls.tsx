@@ -5,6 +5,7 @@ import * as ProgressPrimitive from "@radix-ui/react-progress";
 import { ChevronDown, X } from "lucide-react";
 import * as React from "react";
 import { cn } from "@/typescript/lib/utils";
+import { COPY } from "@/typescript/lib/content/copy";
 
 export const Input = React.forwardRef<
 	HTMLInputElement,
@@ -174,7 +175,7 @@ export function DialogContent({
 			>
 				{children}
 				<DialogPrimitive.Close
-					aria-label="Close dialog"
+					aria-label={COPY.controls.close_dialog}
 					className="absolute right-4 top-4 rounded-full p-1 hover:bg-muted"
 				>
 					<X className="size-5" />

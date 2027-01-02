@@ -12,6 +12,7 @@
  *   code/typescript/generated/content/types.ts       (types derived from the schemas;
  *                                         LanguageCode from the registry)
  *   code/typescript/generated/content/collections.ts (COLLECTIONS, membership assembled)
+ *   code/typescript/generated/content/copy.ts          (COPY from content/<locale>/*.toml)
  *   code/typescript/generated/database/generated-seed.sql                             (catalogue data for Postgres;
  *                                                  applied by code/typescript/generated/database/apply-seed.mjs)
  *   code/typescript/generated/content/index.ts       (loader: merges per-language maps
@@ -36,6 +37,7 @@ import {
 } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import { parse } from "smol-toml";
 
 const here = path.dirname(fileURLToPath(import.meta.url)); // code/typescript/generated/content
 const contentDir = path.join(here, "..", "..", "..", "..", "content");
@@ -570,6 +572,104 @@ function buildSeedSql() {
 const seedSql = buildSeedSql();
 const seedPath = path.join(here, "..", "database", "generated-seed.sql");
 
+
+// ---- Copy: content/<locale>/*.toml (site wording) ---------------------------
+
+const COPY_KEY = /^[A-Za-z][A-Za-z0-9_]*$/;
+
+function validateCopyValue(at, value) {
+	if (typeof value === "boolean") return;
+	if (typeof value === "string") {
+		if (value.trim() === "") fail(at, "copy string must not be empty");
+		return;
+	}
+	if (Array.isArray(value)) {
+		value.forEach((item, i) => validateCopyValue(`${at}[${i}]`, item));
+		return;
+	}
+	if (value !== null && typeof value === "object") {
+		for (const [k, v] of Object.entries(value)) {
+			if (!COPY_KEY.test(k)) fail(at, `copy key "${k}" is not a valid identifier`);
+			validateCopyValue(`${at}.${k}`, v);
+		}
+		return;
+	}
+	fail(at, `copy value must be a string, string array or table, got ${JSON.stringify(value)}`);
+}
+
+function copyKeyPaths(value, prefix, out) {
+	if (Array.isArray(value)) {
+		value.forEach((item, i) => copyKeyPaths(item, `${prefix}[${i}]`, out));
+	} else if (value !== null && typeof value === "object") {
+		for (const k of Object.keys(value)) {
+			copyKeyPaths(value[k], prefix ? `${prefix}.${k}` : k, out);
+		}
+	} else {
+		out.add(prefix);
+	}
+	return out;
+}
+
+const copyLocales = existsSync(contentDir)
+	? readdirSync(contentDir, { withFileTypes: true })
+			.filter((e) => e.isDirectory() && /^[a-z]{2}$/.test(e.name))
+			.map((e) => e.name)
+			.sort()
+	: [];
+const copyByLocale = {};
+for (const locale of copyLocales) {
+	const dir = path.join(contentDir, locale);
+	const copy = {};
+	const files = readdirSync(dir).filter((f) => f.endsWith(".toml")).sort();
+	for (const file of files) {
+		const stem = file.slice(0, -".toml".length);
+		const rel = `${locale}/${file}`;
+		if (!COPY_KEY.test(stem)) {
+			fail(rel, `copy file stem "${stem}" is not a valid identifier`);
+			continue;
+		}
+		if (stem in copy) {
+			fail(rel, `duplicate copy section "${stem}"`);
+			continue;
+		}
+		let doc;
+		try {
+			doc = parse(readFileSync(path.join(dir, file), "utf8"));
+		} catch (e) {
+			fail(rel, `cannot read/parse (${e.message})`);
+			continue;
+		}
+		validateCopyValue(rel, doc);
+		copy[stem] = doc;
+	}
+	copyByLocale[locale] = copy;
+}
+const copyDefaultLocale = copyLocales.includes("en") ? "en" : copyLocales[0];
+if (copyDefaultLocale) {
+	const wanted = copyKeyPaths(copyByLocale[copyDefaultLocale], "", new Set());
+	for (const locale of copyLocales) {
+		if (locale === copyDefaultLocale) continue;
+		const got = copyKeyPaths(copyByLocale[locale], "", new Set());
+		for (const k of wanted) {
+			if (!got.has(k)) fail(`content/${locale}`, `missing copy key "${k}" (present in ${copyDefaultLocale})`);
+		}
+		for (const k of got) {
+			if (!wanted.has(k)) fail(`content/${locale}`, `extra copy key "${k}" (not in ${copyDefaultLocale})`);
+		}
+	}
+}
+const copyTs = [
+	HEADER,
+	"",
+	...copyLocales.map(
+		(locale) =>
+			`export const COPY_${locale.toUpperCase()} = ${JSON.stringify(copyByLocale[locale], null, "\t")} as const;\n`,
+	),
+	...(copyLocales.length
+		? [`export const COPY = COPY_${copyDefaultLocale.toUpperCase()};`, "", "export type Copy = typeof COPY;", ""]
+		: []),
+].join("\n");
+
 // ---- Emit: generated/types.ts ----------------------------------------------
 
 function tsType(name, s, aliases) {
@@ -813,6 +913,7 @@ const outputs = [
 	["types.ts", typesTs],
 	["collections.ts", collectionsTs],
 	["index.ts", indexTs],
+	["copy.ts", copyTs],
 ];
 
 if (checkOnly) {
@@ -847,5 +948,5 @@ for (const [name, text] of outputs)
 	writeFileSync(path.join(outDir, name), text);
 writeFileSync(seedPath, seedSql);
 console.log(
-	`content: wrote generated/{types,collections,index}.ts (${entries.length} entries, ${collections.length} collections, ${codes.length} languages) + code/typescript/generated/database/generated-seed.sql`,
+	`content: wrote generated/{types,collections,index,copy}.ts (${entries.length} entries, ${collections.length} collections, ${codes.length} languages) + code/typescript/generated/database/generated-seed.sql`,
 );

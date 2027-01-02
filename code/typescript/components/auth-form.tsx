@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { Button } from "@/typescript/components/ui/button";
 import { Input, Label } from "@/typescript/components/ui/controls";
 import { useStore } from "@/typescript/lib/store";
+import { COPY, fill } from "@/typescript/lib/content/copy";
 import {
 	getSupabaseBrowser,
 	isSupabaseConfigured,
@@ -65,8 +66,10 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
 		}
 		toast.success(
 			role === "admin"
-				? "Welcome back, admin."
-				: `Welcome${mode === "signup" ? "" : " back"}, ${displayName || mail.split("@")[0]}!`,
+				? COPY.auth.welcome_admin
+				: fill(mode === "signup" ? COPY.auth.welcome_new : COPY.auth.welcome_back, {
+						name: displayName || mail.split("@")[0],
+				  }),
 		);
 		// Hard navigation: a pre-sign-in prefetch of the target may have cached the
 		// middleware redirect to /login; a fresh document load cannot reuse it.
@@ -78,7 +81,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
 	async function magicLink(e: React.FormEvent) {
 		e.preventDefault();
 		if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-			toast.error("Please enter a valid email address.");
+			toast.error(COPY.auth.invalid_email);
 			return;
 		}
 		setBusy(true);
@@ -93,7 +96,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
 					},
 				});
 				if (error) throw error;
-				toast.success("Check your inbox for a magic sign-in link.");
+				toast.success(COPY.auth.magic_sent);
 			} else {
 				await finishDemo(name, email);
 			}
@@ -101,7 +104,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
 			toast.error(
 				err instanceof Error
 					? err.message
-					: "Could not sign in. Please try again.",
+					: COPY.auth.sign_in_failed,
 			);
 		} finally {
 			setBusy(false);
@@ -126,7 +129,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
 			await finishDemo(name || "Google Learner", email || "learner@gmail.com");
 		} catch (err) {
 			toast.error(
-				err instanceof Error ? err.message : "Google sign-in failed.",
+				err instanceof Error ? err.message : COPY.auth.google_failed,
 			);
 		} finally {
 			setBusy(false);
@@ -136,67 +139,62 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
 	return (
 		<div className="mx-auto w-full max-w-md rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)] sm:p-8">
 			<h1 className="font-display text-3xl font-semibold">
-				{mode === "signup" ? "Create your account" : "Welcome back"}
+				{mode === "signup" ? COPY.auth.title_signup : COPY.auth.title_login}
 			</h1>
 			<p className="mt-2 text-sm text-muted-foreground">
 				{mode === "signup"
-					? "Free forever. No card required."
-					: "Sign in with a magic link or Google — no password to remember."}
+					? COPY.auth.sub_signup
+					: COPY.auth.sub_login}
 			</p>
 			{!supabaseReady ? (
 				<p
 					role="status"
 					className="mt-4 rounded-xl border border-warning/40 bg-warning/10 px-3 py-2.5 text-xs leading-relaxed"
 				>
-					<strong>Demo mode:</strong> no Supabase project is configured, so
-					accounts are stored safely in this browser only. Add the free Supabase
-					keys from <code>.env.example</code> to enable real magic links and
-					Google sign-in for everyone.
+					<strong>{COPY.auth.demo_bold}</strong> {COPY.auth.demo_before} <code>{COPY.auth.demo_code}</code> {COPY.auth.demo_after}
 				</p>
 			) : null}
 			<form onSubmit={magicLink} className="mt-5 space-y-4" noValidate>
 				{mode === "signup" ? (
 					<div>
-						<Label htmlFor="auth-name">Your name</Label>
+						<Label htmlFor="auth-name">{COPY.auth.name_label}</Label>
 						<Input
 							id="auth-name"
 							value={name}
 							onChange={(e) => setName(e.target.value)}
 							autoComplete="name"
-							placeholder="Alex Rivera"
+							placeholder={COPY.auth.name_placeholder}
 						/>
 					</div>
 				) : null}
 				<div>
-					<Label htmlFor="auth-email">Email address</Label>
+					<Label htmlFor="auth-email">{COPY.auth.email_label}</Label>
 					<Input
 						id="auth-email"
 						type="email"
 						value={email}
 						onChange={(e) => setEmail(e.target.value)}
 						autoComplete="email"
-						placeholder="you@example.com"
+						placeholder={COPY.auth.email_placeholder}
 						required
 					/>
 				</div>
 				<Button type="submit" className="w-full" disabled={busy}>
 					<Mail aria-hidden />
 					{busy
-						? "Working…"
+						? COPY.auth.working
 						: supabaseReady
-							? "Email me a magic link"
+							? COPY.auth.magic_cta
 							: mode === "signup"
-								? "Create account & continue"
-								: "Sign in & continue"}
+								? COPY.auth.signup_cta
+								: COPY.auth.signin_cta}
 				</Button>
 			</form>
 			<div
 				className="my-4 flex items-center gap-3 text-xs text-muted-foreground"
 				aria-hidden
 			>
-				<span className="h-px flex-1 bg-border" />
-				or
-				<span className="h-px flex-1 bg-border" />
+				<span className="h-px flex-1 bg-border" />{COPY.auth.or_divider}<span className="h-px flex-1 bg-border" />
 			</div>
 			<Button
 				type="button"
@@ -222,9 +220,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
 						fill="#EA4335"
 						d="M12 4.7c1.8 0 3 .8 3.7 1.4l2.7-2.6A11.9 11.9 0 0 0 12 0a12 12 0 0 0-10.7 6.5l4.1 3.1C6.3 6.8 8.9 4.7 12 4.7z"
 					/>
-				</svg>
-				Continue with Google
-			</Button>
+				</svg>{COPY.auth.google_cta}</Button>
 			<Button
 				type="button"
 				variant="ghost"
@@ -232,41 +228,33 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
 				onClick={() => finishDemo("Demo Admin", "admin@lexgrove.demo", "admin")}
 				disabled={busy}
 			>
-				<ShieldCheck aria-hidden /> Continue as demo admin (explore Admin)
+				<ShieldCheck aria-hidden /> {COPY.auth.demo_admin_cta}
 			</Button>
 			<p className="mt-4 text-center text-sm text-muted-foreground">
 				{mode === "signup" ? (
 					<>
-						Already have an account?{" "}
+						{COPY.auth.have_account}{" "}
 						<Link
 							className="font-semibold text-primary hover:underline"
 							href="/login"
-						>
-							Sign in
-						</Link>
+						>{COPY.auth.signin_link}</Link>
 					</>
 				) : (
 					<>
-						New to Lexgrove?{" "}
+						{COPY.auth.new_here}{" "}
 						<Link
 							className="font-semibold text-primary hover:underline"
 							href="/signup"
-						>
-							Create a free account
-						</Link>
+						>{COPY.auth.signup_link}</Link>
 					</>
 				)}
 			</p>
 			<p className="mt-3 text-center text-xs text-muted-foreground">
-				By continuing you agree to our{" "}
-				<Link className="underline" href="/terms">
-					Terms
-				</Link>{" "}
-				and{" "}
-				<Link className="underline" href="/privacy">
-					Privacy Policy
-				</Link>
-				.
+				{COPY.auth.terms_before}{" "}
+				<Link className="underline" href="/terms">{COPY.auth.terms_link}</Link>{" "}
+				{COPY.auth.terms_and}{" "}
+				<Link className="underline" href="/privacy">{COPY.auth.privacy_link}</Link>
+				{COPY.auth.terms_after}
 			</p>
 		</div>
 	);

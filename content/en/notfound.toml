@@ -1,0 +1,7 @@
+heading = "That page wandered off."
+body = "The page you wanted does not exist — but the word you need probably does. Search the library:"
+search_label = "Search words"
+search_placeholder = "Search words, e.g. put off…"
+search_button = "Search"
+back_home = "Back home"
+go_to_dashboard = "Go to dashboard"

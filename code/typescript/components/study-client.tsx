@@ -19,6 +19,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
+import { COPY, fill } from "@/typescript/lib/content/copy";
 import {
 	CefrBadge,
 	EmptyState,
@@ -282,7 +283,7 @@ export function StudyClient() {
 
 	function startSession(poolWords: WordEntry[]) {
 		if (!poolWords.length) {
-			toast.error("No words available for this session yet.");
+			toast.error(COPY.study.no_words);
 			return;
 		}
 		setQueue(buildCards(poolWords));
@@ -396,21 +397,21 @@ export function StudyClient() {
 		const rating = ratingFor(correct);
 		const title = correct
 			? rating === 4
-				? "Excellent — fast and right!"
-				: "Correct!"
-			: `Not quite — you chose “${chosenLabel}”.`;
+				? COPY.study.rating_fast
+				: COPY.study.rating_correct
+			: fill(COPY.study.wrong_choice_template, { choice: chosenLabel });
 		const extra = correct
 			? undefined
 			: current?.type === "fill"
-				? `The correct particle completes “${currentWord.headword}”. Say the whole phrase aloud once: ${currentWord.headword}.`
-				: `The correct meaning is shown below.`;
+				? fill(COPY.study.particle_hint_template, { headword: currentWord.headword })
+				: COPY.study.meaning_shown;
 		applyRating(rating, correct, title, feedbackBody(currentWord, extra));
 	}
 
 	function checkListen() {
 		if (!currentWord || feedback) return;
 		if (!listenText.trim()) {
-			toast.error("Type what you hear first, then press Check.");
+			toast.error(COPY.study.listen_first);
 			return;
 		}
 		setAttempts((a) => a + 1);
@@ -418,10 +419,10 @@ export function StudyClient() {
 		const close = !ok && isClose(currentWord.headword, listenText);
 		const rating = ratingFor(ok);
 		const title = ok
-			? "Exactly right!"
+			? COPY.study.listen_exact
 			: close
-				? "Very close — check the spelling."
-				: "Not quite — listen again in the answer below.";
+				? COPY.study.listen_close
+				: COPY.study.listen_wrong;
 		applyRating(
 			rating,
 			ok,
@@ -430,7 +431,7 @@ export function StudyClient() {
 				currentWord,
 				ok
 					? undefined
-					: `You typed “${listenText.trim()}”. Listen for each word, then repeat: ${currentWord.headword}.`,
+					: fill(COPY.study.listen_feedback_template, { typed: listenText.trim(), headword: currentWord.headword }),
 			),
 		);
 	}
@@ -440,7 +441,7 @@ export function StudyClient() {
 		setAttempts((a) => a + 1);
 		const built = builderUsed.map((i) => sentenceWords[i]).join(" ");
 		if (!built.trim()) {
-			toast.error("Tap words below to build the sentence first.");
+			toast.error(COPY.study.builder_first);
 			return;
 		}
 		const ok = answersMatch(sentence, built);
@@ -448,8 +449,8 @@ export function StudyClient() {
 		applyRating(
 			rating,
 			ok,
-			ok ? "Perfect sentence!" : "That order does not work yet.",
-			feedbackBody(currentWord, ok ? undefined : `Correct order: ${sentence}`),
+			ok ? COPY.study.builder_perfect : COPY.study.builder_wrong,
+			feedbackBody(currentWord, ok ? undefined : fill(COPY.study.correct_order_template, { sentence })),
 		);
 	}
 
@@ -499,12 +500,12 @@ export function StudyClient() {
 						r,
 						r >= 3,
 						r === 1
-							? "You will see this again in 10 minutes."
+							? COPY.study.again_note
 							: r === 2
-								? "Logged as Hard."
+								? COPY.study.hard_note
 								: r === 4
-									? "Excellent — longer interval."
-									: "Logged as Good.",
+									? COPY.study.easy_note
+									: COPY.study.good_note,
 						feedbackBody(currentWord),
 					);
 				}
@@ -547,15 +548,15 @@ export function StudyClient() {
 					</span>
 					<h1 className="mt-4 font-display text-4xl font-semibold">
 						{strong
-							? "Outstanding session!"
+							? COPY.study.complete_outstanding
 							: accuracy >= 60
-								? "Session complete — well done"
-								: "Session complete"}
+								? COPY.study.complete_well_done
+								: COPY.study.complete_plain}
 					</h1>
 					<p className="mt-2 text-muted-foreground">
 						{accuracy >= 80
-							? "Your memory is getting stronger every day. Keep this rhythm going."
-							: "Every review — even the tricky ones — made the schedule smarter. Mistakes today become fluency tomorrow."}
+							? COPY.study.complete_strong
+							: COPY.study.complete_weak}
 					</p>
 					<div className="mt-8 grid grid-cols-3 gap-4">
 						{[
@@ -576,25 +577,21 @@ export function StudyClient() {
 						))}
 					</div>
 					<p className="mt-4 inline-flex items-center gap-1.5 text-sm text-muted-foreground">
-						<Flame className="size-4 text-primary" aria-hidden /> Streak updated
-						— your next reviews are scheduled by FSRS.
+						<Flame className="size-4 text-primary" aria-hidden /> {COPY.study.streak_note}
 					</p>
 					<div className="mt-6 flex flex-wrap justify-center gap-3">
 						<Button size="lg" onClick={() => startSession(previewWords)}>
-							<RotateCcw aria-hidden /> Study again
-						</Button>
+							<RotateCcw aria-hidden />{COPY.study.study_again}</Button>
 						<Link
 							href="/dashboard"
 							className={buttonVariants({ variant: "outline", size: "lg" })}
 						>
-							<Home aria-hidden /> Dashboard
-						</Link>
+							<Home aria-hidden />{COPY.study.dash_link}</Link>
 						<Link
 							href="/practice"
 							className={buttonVariants({ variant: "secondary", size: "lg" })}
 						>
-							<Play aria-hidden /> Play a game
-						</Link>
+							<Play aria-hidden />{COPY.study.play_game}</Link>
 					</div>
 				</div>
 			</div>
@@ -607,9 +604,7 @@ export function StudyClient() {
 		return (
 			<div className="mx-auto max-w-3xl py-6">
 				<div className="flex items-center justify-between gap-3">
-					<h1 className="font-display text-3xl font-semibold sm:text-4xl">
-						Study session
-					</h1>
+					<h1 className="font-display text-3xl font-semibold sm:text-4xl">{COPY.study.session_heading}</h1>
 					<span
 						className={cn(
 							"inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold",
@@ -623,20 +618,15 @@ export function StudyClient() {
 						) : (
 							<WifiOff className="size-3.5" aria-hidden />
 						)}
-						{online ? "Online" : "Offline — collection cached"}
+						{online ? COPY.study.online : COPY.study.offline_cached}
 					</span>
 				</div>
 				<p className="mt-2 text-muted-foreground">
-					Mix of flip cards, particles, listening and sentence building.
-					Keyboard: <kbd className="rounded bg-muted px-1.5">Space</kbd> to
-					flip, <kbd className="rounded bg-muted px-1.5">1–4</kbd> to rate,{" "}
-					<kbd className="rounded bg-muted px-1.5">Enter</kbd> for next.
+					{COPY.study.intro_before}{" "}<kbd className="rounded bg-muted px-1.5">{COPY.study.kbd_space}</kbd> {COPY.study.flip_suffix}{" "}<kbd className="rounded bg-muted px-1.5">{COPY.study.kbd_rate}</kbd> {COPY.study.rate_suffix}{" "}<kbd className="rounded bg-muted px-1.5">{COPY.study.kbd_enter}</kbd> {COPY.study.next_suffix}
 				</p>
 				<div className="mt-6 grid gap-4 sm:grid-cols-2">
 					<div className="rounded-2xl border border-primary/40 bg-primary/5 p-6">
-						<p className="text-sm font-semibold text-primary">
-							Today’s session
-						</p>
+						<p className="text-sm font-semibold text-primary">{COPY.study.today_session}</p>
 						<p className="mt-2 font-display text-4xl font-bold">
 							{previewWords.length} cards
 						</p>
@@ -653,8 +643,7 @@ export function StudyClient() {
 							onClick={() => startSession(previewWords)}
 							disabled={!previewWords.length}
 						>
-							<Play aria-hidden /> Start today’s session
-						</Button>
+							<Play aria-hidden />{COPY.study.start_today}</Button>
 					</div>
 					<div className="space-y-3">
 						{state.myCollection.length ? (
@@ -668,9 +657,9 @@ export function StudyClient() {
 								className="flex min-h-11 w-full items-center justify-between rounded-2xl border border-border bg-card px-4 py-3 text-left shadow-[var(--shadow-soft)] hover:border-primary"
 							>
 								<span>
-									<strong>My Collection</strong>{" "}
+									<strong>{COPY.study.my_collection}</strong>{" "}
 									<span className="text-sm text-muted-foreground">
-										· {state.myCollection.length} saved words
+										{fill(COPY.study.saved_words_template, { count: state.myCollection.length })}
 									</span>
 								</span>
 								<ArrowRight className="size-4" aria-hidden />
@@ -681,10 +670,8 @@ export function StudyClient() {
 								className="flex min-h-11 items-center justify-between rounded-2xl border border-dashed border-border bg-card px-4 py-3 hover:border-primary"
 							>
 								<span>
-									<strong>My Collection is empty</strong>{" "}
-									<span className="text-sm text-muted-foreground">
-										· add words in the library
-									</span>
+									<strong>{COPY.study.my_collection_empty}</strong>{" "}
+									<span className="text-sm text-muted-foreground">{COPY.study.my_collection_hint}</span>
 								</span>
 								<BookOpen className="size-4" aria-hidden />
 							</Link>
@@ -725,10 +712,8 @@ export function StudyClient() {
 							className="flex min-h-11 w-full items-center justify-between rounded-2xl border border-border bg-card px-4 py-3 text-left shadow-[var(--shadow-soft)] hover:border-primary"
 						>
 							<span>
-								<strong>Phrasal verb sprint</strong>{" "}
-								<span className="block text-xs text-muted-foreground">
-									Only phrasal verbs near your level
-								</span>
+								<strong>{COPY.study.sprint_title}</strong>{" "}
+								<span className="block text-xs text-muted-foreground">{COPY.study.sprint_text}</span>
 							</span>
 							<ArrowRight className="size-4 shrink-0" aria-hidden />
 						</button>
@@ -737,17 +722,15 @@ export function StudyClient() {
 				{previewWords.length === 0 ? (
 					<div className="mt-6">
 						<EmptyState
-							title="Nothing due right now"
-							description="You are all caught up — brilliant. Add new words from the library or start the phrasal sprint above to keep building."
-							actionLabel="Browse the library"
+							title={COPY.study.nothing_due_title}
+							description={COPY.study.nothing_due_body}
+							actionLabel={COPY.study.nothing_due_action}
 							actionHref="/library"
 						/>
 					</div>
 				) : null}
 				<p className="mt-5 flex items-center gap-2 text-xs text-muted-foreground">
-					<Keyboard className="size-4" aria-hidden /> Large tap targets and full
-					keyboard support. Sessions work offline once started — progress is
-					saved on this device.
+					<Keyboard className="size-4" aria-hidden /> {COPY.study.offline_note}
 				</p>
 			</div>
 		);
@@ -773,10 +756,9 @@ export function StudyClient() {
 					onClick={() => router.push("/dashboard")}
 					className="inline-flex min-h-11 items-center gap-1.5 font-medium text-muted-foreground hover:text-primary"
 				>
-					<span aria-hidden>←</span> End & save
-				</button>
+					<span aria-hidden>←</span>{COPY.study.end_save}</button>
 				<span className="font-medium" aria-live="polite">
-					Card {Math.min(index + 1, queue.length)} of {queue.length}
+					{fill(COPY.study.card_counter_template, { current: Math.min(index + 1, queue.length), total: queue.length })}
 				</span>
 				<Badge>
 					{ROUND_TYPES.find((t) => t.id === current.type)?.label}
@@ -789,7 +771,7 @@ export function StudyClient() {
 				aria-valuenow={Math.round((index / Math.max(1, queue.length)) * 100)}
 				aria-valuemin={0}
 				aria-valuemax={100}
-				aria-label="Session progress"
+				aria-label={COPY.study.session_progress_aria}
 			>
 				<motion.div
 					className="h-full bg-primary"
@@ -819,8 +801,8 @@ export function StudyClient() {
 									tabIndex={0}
 									aria-label={
 										flipped
-											? `${word.headword} answer shown`
-											: "Press space or tap to flip card"
+											? fill(COPY.study.answer_shown_template, { headword: word.headword })
+											: COPY.study.flip_aria
 									}
 									onKeyDown={(e) => {
 										if ((e.key === " " || e.key === "Enter") && !flipped) {
@@ -843,9 +825,7 @@ export function StudyClient() {
 										)}
 										<div className="mt-4 flex items-center gap-2">
 											<SpeakButton text={word.headword} />{" "}
-											<span className="text-sm text-muted-foreground">
-												Space / tap to reveal
-											</span>
+											<span className="text-sm text-muted-foreground">{COPY.study.reveal_hint}</span>
 										</div>
 									</div>
 									<div className="flip-face flip-back absolute inset-0 flex flex-col items-center justify-center rounded-[1.75rem] border border-border bg-primary p-6 text-center text-primary-foreground shadow-[var(--shadow-soft)]">
@@ -879,20 +859,18 @@ export function StudyClient() {
 									className="mt-4 w-full"
 									onClick={() => setFlipped(true)}
 								>
-									Reveal answer{" "}
-									<span aria-hidden className="opacity-70">
-										(Space)
-									</span>
+									{COPY.study.reveal_answer}{" "}
+									<span aria-hidden className="opacity-70">{COPY.study.space_paren}</span>
 								</Button>
 							) : null}
 							{flipped && !feedback ? (
 								<fieldset
 									className="mt-4"
-									aria-label="How well did you know this?"
+									aria-label={COPY.study.rating_aria}
 								>
 									<p className="mb-2 text-center text-sm font-medium">
-										How well did you know it?{" "}
-										<span className="text-muted-foreground">(keys 1–4)</span>
+										{COPY.study.rating_heading}{" "}
+										<span className="text-muted-foreground">{COPY.study.rating_keys}</span>
 									</p>
 									<div className="grid grid-cols-4 gap-2">
 										{ratingButtons.map(({ label, r, days }, i) => (
@@ -904,12 +882,12 @@ export function StudyClient() {
 														r,
 														r >= 3,
 														r === 1
-															? "You will see this again in 10 minutes."
+															? COPY.study.again_note
 															: r === 2
-																? "Logged as Hard — shorter interval."
+																? COPY.study.hard_short_note
 																: r === 4
-																	? "Excellent — much longer interval."
-																	: "Logged as Good.",
+																	? COPY.study.easy_far_note
+																	: COPY.study.good_note,
 														feedbackBody(word),
 													)
 												}
@@ -952,9 +930,7 @@ export function StudyClient() {
 						<div className="rounded-[1.75rem] border border-border bg-card p-6 shadow-[var(--shadow-soft)]">
 							<div className="flex items-start justify-between gap-2">
 								<div>
-									<p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-										What does this mean?
-									</p>
+									<p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{COPY.study.meaning_prompt}</p>
 									<p className="mt-2 font-display text-4xl font-semibold">
 										{word.headword}
 									</p>
@@ -987,19 +963,16 @@ export function StudyClient() {
 
 					{current.type === "listen" ? (
 						<div className="rounded-[1.75rem] border border-border bg-card p-6 text-center shadow-[var(--shadow-soft)]">
-							<p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-								Listen & type — what do you hear?
-							</p>
+							<p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{COPY.study.listen_heading}</p>
 							<div className="mt-4 flex justify-center">
 								<SpeakButton
 									text={word.headword}
-									label="Play audio. Listen and type the phrase."
+									label="{COPY.study.listen_instruction}"
 									className="size-16 rounded-full [&_svg]:size-7"
 								/>
 							</div>
 							<p className="mt-2 text-xs text-muted-foreground">
-								Tap to hear it. Repeat as many times as you need — honest effort
-								is the point.
+								{COPY.study.listen_hint}
 							</p>
 							<form
 								onSubmit={(e) => {
@@ -1008,42 +981,34 @@ export function StudyClient() {
 								}}
 								className="mt-5 flex gap-2"
 							>
-								<label htmlFor="listen-input" className="sr-only">
-									Type the phrase you heard
-								</label>
+								<label htmlFor="listen-input" className="sr-only">{COPY.study.listen_label}</label>
 								<Input
 									ref={inputRef}
 									id="listen-input"
 									value={listenText}
 									onChange={(e) => setListenText(e.target.value)}
-									placeholder="Type the phrase…"
+									placeholder={COPY.study.listen_placeholder}
 									autoComplete="off"
 									disabled={Boolean(feedback)}
 									className="text-center text-lg"
 								/>
-								<Button type="submit" disabled={Boolean(feedback)}>
-									Check
-								</Button>
+								<Button type="submit" disabled={Boolean(feedback)}>{COPY.study.check}</Button>
 							</form>
 						</div>
 					) : null}
 
 					{current.type === "builder" ? (
 						<div className="rounded-[1.75rem] border border-border bg-card p-6 shadow-[var(--shadow-soft)]">
-							<p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-								Build the sentence
-							</p>
+							<p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{COPY.study.builder_heading}</p>
 							<p className="mt-1 text-sm text-muted-foreground">
 								Tap words in order, then check. ({word.headword})
 							</p>
 							<fieldset
 								className="mt-4 min-h-14 rounded-xl border-2 border-dashed border-border bg-background px-3 py-3"
-								aria-label="Your sentence so far"
+								aria-label={COPY.study.sentence_so_far_aria}
 							>
 								{builderUsed.length === 0 ? (
-									<span className="text-sm text-muted-foreground">
-										Your sentence will appear here…
-									</span>
+									<span className="text-sm text-muted-foreground">{COPY.study.sentence_placeholder}</span>
 								) : (
 									builderUsed.map((wi) => (
 										<button
@@ -1064,7 +1029,7 @@ export function StudyClient() {
 							</fieldset>
 							<fieldset
 								className="mt-3 flex flex-wrap gap-2"
-								aria-label="Word bank"
+								aria-label={COPY.study.word_bank_aria}
 							>
 								{sentenceWords
 									.map((w, wi) => ({
@@ -1092,16 +1057,12 @@ export function StudyClient() {
 									className="flex-1"
 									onClick={() => checkBuilder(stretchSentence)}
 									disabled={Boolean(feedback) || !builderUsed.length}
-								>
-									Check sentence
-								</Button>
+								>{COPY.study.check_sentence}</Button>
 								<Button
 									variant="outline"
 									onClick={() => setBuilderUsed([])}
 									disabled={Boolean(feedback)}
-								>
-									Clear
-								</Button>
+								>{COPY.study.clear}</Button>
 							</div>
 						</div>
 					) : null}
@@ -1135,17 +1096,16 @@ export function StudyClient() {
 						<span className="text-sm text-muted-foreground">
 							Rating {feedback.rating}/4 saved to your schedule.
 						</span>
-						<Button className="ml-auto" size="lg" onClick={advance}>
-							Next <ArrowRight aria-hidden />
+						<Button className="ml-auto" size="lg" onClick={advance}>{COPY.study.next}<ArrowRight aria-hidden />
 						</Button>
 					</div>
 				</motion.div>
 			) : null}
 			<p className="mt-4 text-center text-xs text-muted-foreground">
 				{online
-					? "Saved on this device"
-					: "Offline — saved on this device, will sync when you reconnect"}{" "}
-				· {records.length} reviewed this session
+					? COPY.study.saved_device
+					: COPY.study.offline_saved}{" "}
+				{fill(COPY.study.reviewed_template, { count: records.length })}
 			</p>
 		</div>
 	);
@@ -1218,15 +1178,13 @@ function FillCard({
 	const [before, after] = sentence.split("___");
 	return (
 		<div className="rounded-[1.75rem] border border-border bg-card p-6 shadow-[var(--shadow-soft)]">
-			<p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-				Complete the phrasal verb
-			</p>
+			<p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{COPY.study.fill_heading}</p>
 			<p className="mt-4 font-display text-2xl leading-snug">
 				{before}
 				<span
 					className="mx-1 inline-block min-w-20 border-b-4 border-primary px-2 text-center text-primary"
 					role="img"
-					aria-label="blank"
+					aria-label={COPY.study.blank_aria}
 				>
 					___
 				</span>
@@ -1253,8 +1211,7 @@ function FillCard({
 				))}
 			</div>
 			<div className="mt-3 flex items-center gap-2 text-sm text-muted-foreground">
-				<Volume2 className="size-4" aria-hidden /> Hear the full phrase after
-				answering — or use the audio on the answer screen.
+				<Volume2 className="size-4" aria-hidden /> {COPY.study.fill_hint}
 			</div>
 		</div>
 	);
