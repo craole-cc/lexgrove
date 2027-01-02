@@ -210,7 +210,7 @@ function OnboardingInner() {
 
 				{step === 1 ? (
 					<div>
-						<p className="text-sm text-muted-foreground">
+						<p className="text-muted-sm">
 							{COPY.onboarding.language_note}
 						</p>
 						<div
@@ -243,7 +243,7 @@ function OnboardingInner() {
 									<span className="block font-medium">
 										{COPY.onboarding.english_only}
 									</span>
-									<span className="text-sm text-muted-foreground">
+									<span className="text-muted-sm">
 										{COPY.onboarding.english_only_text}
 									</span>
 								</span>
@@ -275,7 +275,7 @@ function OnboardingInner() {
 								</span>
 							</OptionCard>
 						))}
-						<p className="text-sm text-muted-foreground">
+						<p className="text-muted-sm">
 							Not sure?{" "}
 							<button
 								type="button"

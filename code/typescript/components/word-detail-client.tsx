@@ -179,7 +179,7 @@ export function WordDetailClient({ id }: { id: string }) {
 					{word.translations[lang as LanguageCode] ? (
 						<p className="mt-2 text-lg">
 							<strong>{word.translations[lang as LanguageCode]}</strong>{" "}
-							<span className="text-sm text-muted-foreground">
+							<span className="text-muted-sm">
 								({langMeta?.label})
 							</span>
 						</p>

@@ -189,7 +189,7 @@ export function DashboardClient() {
 							day{streak === 1 ? "" : "s"}
 						</span>
 					</p>
-					<p className="text-sm text-muted-foreground">
+					<p className="text-muted-sm">
 						{streak >= 7
 							? "A week of consistency — outstanding!"
 							: streak > 0
@@ -379,7 +379,7 @@ export function DashboardClient() {
 					{rec ? (
 						<>
 							<p className="mt-2 font-semibold">{rec.name}</p>
-							<p className="text-sm text-muted-foreground">{rec.description}</p>
+							<p className="text-muted-sm">{rec.description}</p>
 							<p className="text-muted-xs mt-2">
 								{fill(COPY.dashboard.rec_progress_template, {
 									mastered: recMastered,
@@ -409,7 +409,7 @@ export function DashboardClient() {
 						<p className="text-sm font-semibold">
 							{COPY.dashboard.daily_challenge}
 						</p>
-						<p className="text-sm text-muted-foreground">
+						<p className="text-muted-sm">
 							{COPY.dashboard.daily_challenge_note}
 						</p>
 						<Link

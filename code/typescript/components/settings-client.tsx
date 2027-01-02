@@ -407,7 +407,7 @@ export function SettingsClient() {
 							text={COPY.settings.voice_test_sentence}
 							label={COPY.settings.test_voice}
 						/>
-						<p className="text-sm text-muted-foreground">
+						<p className="text-muted-sm">
 							{COPY.settings.voice_note}
 						</p>
 					</div>

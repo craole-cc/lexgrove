@@ -79,9 +79,9 @@ function WordCard({
 						<Highlighted text={w.headword} query={query} />
 					</Link>
 					{w.ipa ? (
-						<p className="text-sm text-muted-foreground">{w.ipa}</p>
+						<p className="text-muted-sm">{w.ipa}</p>
 					) : (
-						<p className="text-sm text-muted-foreground">{w.pos}</p>
+						<p className="text-muted-sm">{w.pos}</p>
 					)}
 				</div>
 				<div className="flex shrink-0 items-center gap-1.5">

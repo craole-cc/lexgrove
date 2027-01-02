@@ -294,4 +294,48 @@
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
 	}
+
+	.block-bold {
+		display: block;
+		font-weight: 700;
+	}
+	.img-fluid {
+		height: auto;
+		width: 100%;
+	}
+}
+
+/* App-wide effects (moved verbatim from app/globals.css, unlayered). */
+.grain::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	opacity: 0.5;
+	mix-blend-mode: overlay;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.18'/%3E%3C/svg%3E");
+}
+.flip-scene {
+	perspective: 1200px;
+}
+.flip-inner {
+	transform-style: preserve-3d;
+}
+.flip-face {
+	backface-visibility: hidden;
+	-webkit-backface-visibility: hidden;
+}
+.flip-back {
+	transform: rotateY(180deg);
+}
+.mark-hit {
+	background: color-mix(in srgb, var(--primary) 28%, transparent);
+	border-radius: 0.25rem;
+	padding: 0 0.1em;
+}
+.no-scrollbar::-webkit-scrollbar {
+	display: none;
+}
+.no-scrollbar {
+	scrollbar-width: none;
 }

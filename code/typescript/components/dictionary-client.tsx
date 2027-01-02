@@ -593,7 +593,7 @@ function SceneArt({ type }: { type: SceneType }) {
 				viewBox="0 0 520 300"
 				role="img"
 				aria-label={COPY.dictionary.scene_sapling_aria}
-				className="h-auto w-full"
+				className="img-fluid"
 			>
 				<rect width="520" height="300" fill="#FBF6E4" />
 				<circle cx="442" cy="56" r="30" fill="#F7DF95" />
@@ -638,7 +638,7 @@ function SceneArt({ type }: { type: SceneType }) {
 				viewBox="0 0 520 300"
 				role="img"
 				aria-label={COPY.dictionary.scene_door_aria}
-				className="h-auto w-full"
+				className="img-fluid"
 			>
 				<rect width="520" height="300" fill="#FBF6E4" />
 				<circle cx="70" cy="58" r="26" fill="#F7DF95" />
@@ -673,7 +673,7 @@ function SceneArt({ type }: { type: SceneType }) {
 				viewBox="0 0 520 300"
 				role="img"
 				aria-label={COPY.dictionary.scene_care_aria}
-				className="h-auto w-full"
+				className="img-fluid"
 			>
 				<rect width="520" height="300" fill="#FBF6E4" />
 				<circle cx="452" cy="56" r="28" fill="#F7DF95" />
@@ -727,7 +727,7 @@ function SceneArt({ type }: { type: SceneType }) {
 			viewBox="0 0 520 300"
 			role="img"
 			aria-label={COPY.dictionary.scene_sprout_aria}
-			className="h-auto w-full"
+			className="img-fluid"
 		>
 			<rect width="520" height="300" fill="#FBF6E4" />
 			<circle cx="442" cy="56" r="30" fill="#F7DF95" />
@@ -857,9 +857,9 @@ function PlantPanel({
 					{feedback}
 				</p>
 				{wrongCount > 0 && !revealed ? (
-					<div className="mt-1 flex flex-wrap items-center gap-3">
+					<div className="dict-actions-row mt-1">
 						{model.hint ? (
-							<span className="text-sm text-muted-foreground">
+							<span className="text-muted-sm">
 								{model.hint}
 							</span>
 						) : null}
@@ -949,7 +949,7 @@ function PlantPanel({
 								</div>
 							</div>
 						) : null}
-						<div className="mt-5 flex flex-wrap items-center gap-3">
+						<div className="dict-actions-row mt-5">
 							<button
 								type="button"
 								onClick={() => setShowTranslation((v) => !v)}
@@ -964,19 +964,19 @@ function PlantPanel({
 								translationText ? (
 									<span className="text-base">
 										<b>{translationText}</b>{" "}
-										<span className="text-sm text-muted-foreground">
+										<span className="text-muted-sm">
 											({langMeta?.label ?? lang})
 										</span>
 									</span>
 								) : (
-									<span className="text-sm text-muted-foreground">
+									<span className="text-muted-sm">
 										No {langMeta?.label.toLowerCase() ?? lang} translation for
 										this word yet — the scene and example still carry the
 										meaning.
 									</span>
 								)
 							) : (
-								<span className="text-sm text-muted-foreground">
+								<span className="text-muted-sm">
 									{COPY.dictionary.crutch_note}
 								</span>
 							)}
@@ -1208,7 +1208,7 @@ function GrowPanel({
 					) : null}
 				</div>
 				<div className="dict-card" aria-live="polite">
-					<span className="text-[11px] font-extrabold uppercase tracking-[0.13em] text-[var(--warning)]">
+					<span className="dict-warning-eyebrow">
 						{inspector?.kindLabel ?? "Branches"}
 					</span>
 					<h3 className="mt-1 font-display text-2xl font-semibold tracking-tight">
@@ -1274,7 +1274,7 @@ function GrowPanel({
 						))}
 					</div>
 					<div
-						className="mt-4 flex flex-wrap items-center gap-3"
+						className="dict-actions-row mt-4"
 						aria-live="polite"
 					>
 						<p className="text-[15px] leading-relaxed">
@@ -1401,10 +1401,10 @@ function ReapPanel({
 							className="dict-video-card bg-[#c4e2d2] text-[#25322f]"
 						>
 							<span>
-								<span className="block font-bold">
+								<span className="block-bold">
 									Hear “{model.headword}” in real clips
 								</span>
-								<span className="block text-sm opacity-75">
+								<span className="dict-card-sub">
 									{COPY.dictionary.youglish_heading}
 								</span>
 							</span>
@@ -1413,13 +1413,13 @@ function ReapPanel({
 						{model.local ? (
 							<Link
 								href={`/library/${model.local.id}`}
-								className="dict-video-card bg-[#f7df95] text-[#25322f]"
+								className="dict-video-card dict-video-link"
 							>
 								<span>
-									<span className="block font-bold">
+									<span className="block-bold">
 										{COPY.dictionary.open_full_entry}
 									</span>
-									<span className="block text-sm opacity-75">
+									<span className="dict-card-sub">
 										{COPY.dictionary.open_full_entry_sub}
 									</span>
 								</span>
@@ -1430,13 +1430,13 @@ function ReapPanel({
 								href={twordEntryUrl(model.headword)}
 								target="_blank"
 								rel="noreferrer noopener"
-								className="dict-video-card bg-[#f7df95] text-[#25322f]"
+								className="dict-video-card dict-video-link"
 							>
 								<span>
-									<span className="block font-bold">
+									<span className="block-bold">
 										{COPY.dictionary.open_tword}
 									</span>
-									<span className="block text-sm opacity-75">
+									<span className="dict-card-sub">
 										{COPY.dictionary.open_tword_sub}
 									</span>
 								</span>
@@ -2329,7 +2329,7 @@ export function DictionaryClient({
 						onClick={() => lookup("look after")}
 						className="dict-card text-left transition hover:-translate-y-0.5 hover:border-[var(--primary)]"
 					>
-						<span className="text-[11px] font-extrabold uppercase tracking-[0.13em] text-[var(--warning)]">
+						<span className="dict-warning-eyebrow">
 							{COPY.dictionary.by_particle}
 						</span>
 						<h3 className="title-display-xl mt-1">
@@ -2338,7 +2338,7 @@ export function DictionaryClient({
 						<p className="text-muted-sm-relaxed mt-1">
 							{COPY.dictionary.by_particle_body}
 						</p>
-						<span className="mt-3 block text-sm font-bold text-[var(--primary)]">
+						<span className="dict-link-block">
 							{COPY.dictionary.by_particle_cta}
 						</span>
 					</button>
@@ -2347,7 +2347,7 @@ export function DictionaryClient({
 						onClick={() => lookup("resilient")}
 						className="dict-card text-left transition hover:-translate-y-0.5 hover:border-[var(--primary)]"
 					>
-						<span className="text-[11px] font-extrabold uppercase tracking-[0.13em] text-[var(--warning)]">
+						<span className="dict-warning-eyebrow">
 							{COPY.dictionary.by_feeling}
 						</span>
 						<h3 className="title-display-xl mt-1">
@@ -2356,7 +2356,7 @@ export function DictionaryClient({
 						<p className="text-muted-sm-relaxed mt-1">
 							{COPY.dictionary.by_feeling_body}
 						</p>
-						<span className="mt-3 block text-sm font-bold text-[var(--primary)]">
+						<span className="dict-link-block">
 							{COPY.dictionary.by_feeling_cta}
 						</span>
 					</button>
@@ -2365,7 +2365,7 @@ export function DictionaryClient({
 						onClick={() => lookup("serendipity")}
 						className="dict-card text-left transition hover:-translate-y-0.5 hover:border-[var(--primary)]"
 					>
-						<span className="text-[11px] font-extrabold uppercase tracking-[0.13em] text-[var(--warning)]">
+						<span className="dict-warning-eyebrow">
 							{COPY.dictionary.by_scene}
 						</span>
 						<h3 className="title-display-xl mt-1">
@@ -2374,7 +2374,7 @@ export function DictionaryClient({
 						<p className="text-muted-sm-relaxed mt-1">
 							{COPY.dictionary.by_scene_body}
 						</p>
-						<span className="mt-3 block text-sm font-bold text-[var(--primary)]">
+						<span className="dict-link-block">
 							{COPY.dictionary.by_scene_cta}
 						</span>
 					</button>
@@ -2391,7 +2391,7 @@ export function DictionaryClient({
 						<h3 className="title-display-xl">
 							{COPY.dictionary.why_context_title}
 						</h3>
-						<p className="mt-1 text-sm leading-relaxed opacity-80">
+						<p className="dict-entry-note">
 							{COPY.dictionary.why_context_body}
 						</p>
 					</div>
@@ -2399,7 +2399,7 @@ export function DictionaryClient({
 						<h3 className="title-display-xl">
 							{COPY.dictionary.why_connections_title}
 						</h3>
-						<p className="mt-1 text-sm leading-relaxed opacity-80">
+						<p className="dict-entry-note">
 							{COPY.dictionary.why_connections_body}
 						</p>
 					</div>
@@ -2407,7 +2407,7 @@ export function DictionaryClient({
 						<h3 className="title-display-xl">
 							{COPY.dictionary.why_sentence_title}
 						</h3>
-						<p className="mt-1 text-sm leading-relaxed opacity-80">
+						<p className="dict-entry-note">
 							{COPY.dictionary.why_sentence_body}
 						</p>
 					</div>

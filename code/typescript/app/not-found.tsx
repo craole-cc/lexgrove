@@ -68,7 +68,7 @@ export default function NotFound() {
 								<strong>
 									<Highlighted text={w.headword} query={q} />
 								</strong>{" "}
-								<span className="text-sm text-muted-foreground">
+								<span className="text-muted-sm">
 									— <Highlighted text={w.definition} query={q} />
 								</span>
 							</Link>

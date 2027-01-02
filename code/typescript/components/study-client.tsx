@@ -685,7 +685,7 @@ export function StudyClient() {
 							>
 								<span>
 									<strong>{COPY.study.my_collection}</strong>{" "}
-									<span className="text-sm text-muted-foreground">
+									<span className="text-muted-sm">
 										{fill(COPY.study.saved_words_template, {
 											count: state.myCollection.length,
 										})}
@@ -700,7 +700,7 @@ export function StudyClient() {
 							>
 								<span>
 									<strong>{COPY.study.my_collection_empty}</strong>{" "}
-									<span className="text-sm text-muted-foreground">
+									<span className="text-muted-sm">
 										{COPY.study.my_collection_hint}
 									</span>
 								</span>
@@ -865,7 +865,7 @@ export function StudyClient() {
 										)}
 										<div className="mt-4 inline-row">
 											<SpeakButton text={word.headword} />{" "}
-											<span className="text-sm text-muted-foreground">
+											<span className="text-muted-sm">
 												{COPY.study.reveal_hint}
 											</span>
 										</div>
@@ -979,7 +979,7 @@ export function StudyClient() {
 									<p className="mt-2 title-display-4xl">
 										{word.headword}
 									</p>
-									<p className="text-sm text-muted-foreground">
+									<p className="text-muted-sm">
 										{word.pos} · {word.cefr}
 									</p>
 								</div>
@@ -1061,7 +1061,7 @@ export function StudyClient() {
 								aria-label={COPY.study.sentence_so_far_aria}
 							>
 								{builderUsed.length === 0 ? (
-									<span className="text-sm text-muted-foreground">
+									<span className="text-muted-sm">
 										{COPY.study.sentence_placeholder}
 									</span>
 								) : (
@@ -1152,7 +1152,7 @@ export function StudyClient() {
 					<div className="mt-2 text-sm leading-relaxed">{feedback.body}</div>
 					<div className="mt-3 flex flex-wrap items-center gap-3">
 						<SpeakButton text={word.headword} />
-						<span className="text-sm text-muted-foreground">
+						<span className="text-muted-sm">
 							Rating {feedback.rating}/4 saved to your schedule.
 						</span>
 						<Button className="ml-auto" size="lg" onClick={advance}>

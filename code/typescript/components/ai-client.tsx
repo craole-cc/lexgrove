@@ -209,7 +209,7 @@ export function AiClient() {
 							</li>
 						))}
 						{hits.length === 0 ? (
-							<li className="text-sm text-muted-foreground">
+							<li className="text-muted-sm">
 								{COPY.ai.no_matches}
 							</li>
 						) : null}

@@ -135,7 +135,7 @@ export function ProgressClient() {
 						className="rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-soft)]"
 					>
 						<p className="font-display text-3xl font-bold">{s.v}</p>
-						<p className="text-sm text-muted-foreground">{s.l}</p>
+						<p className="text-muted-sm">{s.l}</p>
 					</div>
 				))}
 			</section>
@@ -213,7 +213,7 @@ export function ProgressClient() {
 									pct,
 								})}
 							/>
-							<span className="text-sm text-muted-foreground">
+							<span className="text-muted-sm">
 								{counts.mastered} mastered · {counts.review} review ·{" "}
 								{counts.learning} learning · {total} words ({pct}%)
 							</span>
@@ -266,7 +266,7 @@ export function ProgressClient() {
 									</span>
 									<div>
 										<h3 className="font-semibold">{a.title}</h3>
-										<p className="text-sm text-muted-foreground">
+										<p className="text-muted-sm">
 											{a.description}
 										</p>
 										{isUnlocked ? (
