@@ -27,8 +27,9 @@
   args =
     libraries
     // {
-      inherit config inputs libraries outputs pkgs root self system toolchain;
+      inherit (config.__meta.passthru) lix;
       inherit (config) configFile paths;
+      inherit config inputs libraries outputs pkgs root self system toolchain;
       revision = self.shortRev or (self.dirtyShortRev or (self.rev or "unknown"));
     };
 in
