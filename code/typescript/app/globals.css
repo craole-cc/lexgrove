@@ -3,6 +3,7 @@
  * accent variables are overridden at runtime from Settings. */
 @import "tailwindcss" source(none);
 @import "../generated/styles/generated.css";
+@import "../../../design/web/index.css";
 @source "../**/*.{ts,tsx}";
 
 html {
