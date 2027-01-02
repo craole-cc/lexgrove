@@ -3,7 +3,8 @@
  * code/next/generated/styles/generate.mjs — styles generator (build-time tooling only;
  * never imported by runtime code, never bundled).
  *
- * Reads the hand-authored sources in styles/*.toml, validates them
+ * Reads the language-agnostic tokens in styles/tokens/*.toml plus the
+ * web-specific mappings in styles/web/*.toml, validates them
  * structurally (color formats, required roles per theme, primitive
  * references, duplicates), and emits code/next/generated/styles/generated.css,
  * generated-accents.ts and generated-colors.ts.
@@ -34,6 +35,8 @@ const isStr = (v) => typeof v === "string" && v.trim() !== "";
 const HEX = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/;
 const RGB =
 	/^rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(?:,\s*(?:0|1|0?\.\d+)\s*)?\)$/;
+const OKLCH =
+	/^oklch\(\s*\d+(?:\.\d+)?%?\s+\d+(?:\.\d+)?\s+\d+(?:\.\d+)?\s*(?:\/\s*(?:0|1|0?\.\d+))?\s*\)$/;
 const LENGTH = /^\d+(?:\.\d+)?(?:rem|px|em)$/;
 const SLUG = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
 
@@ -96,45 +99,44 @@ function expectKeys(where, obj, expected) {
 
 // ---- Load sources -------------------------------------------------------
 
-const primDoc = loadToml("color/primitives.toml");
-const semDoc = loadToml("color/semantic.toml");
-const accDoc = loadToml("color/accents.toml");
-const typoDoc = loadToml("typography.toml");
-const effDoc = loadToml("effects.toml");
+const colorsDoc = loadToml("tokens/colors.toml");
+const typoDoc = loadToml("tokens/type.toml");
+const spacingDoc = loadToml("tokens/spacing.toml");
+const shadowDoc = loadToml("web/shadows.toml");
 
-// ---- color/primitives.toml ----------------------------------------------
+// ---- tokens/colors.toml: primitives --------------------------------------
 
 let primitives = null;
-if (primDoc) {
+if (colorsDoc) {
 	if (
-		expectKeys("primitives.toml", primDoc, ["primitives"]) &&
-		isObj(primDoc.primitives)
+		expectKeys("colors.toml", colorsDoc, ["primitives", "light", "dark", "accent"]) &&
+		isObj(colorsDoc.primitives)
 	) {
-		primitives = primDoc.primitives;
+		primitives = colorsDoc.primitives;
 		for (const [name, value] of Object.entries(primitives)) {
-			if (!isStr(value) || !(HEX.test(value) || RGB.test(value))) {
+			if (!isStr(value) || !(HEX.test(value) || RGB.test(value) || OKLCH.test(value))) {
 				fail(
-					"primitives.toml",
+					"colors.toml [primitives]",
 					`"${name}" is not a valid color: ${JSON.stringify(value)}`,
 				);
 			}
 		}
 		if (Object.keys(primitives).length === 0) {
-			fail("primitives.toml", "no primitives defined");
+			fail("colors.toml [primitives]", "no primitives defined");
 			primitives = null;
 		}
 	}
 }
 
-// ---- color/semantic.toml -------------------------------------------------
+// ---- tokens/colors.toml: semantic roles ----------------------------------
 
 let semantic = null;
-if (semDoc && primitives) {
-	if (expectKeys("semantic.toml", semDoc, ["light", "dark"])) {
+if (colorsDoc && primitives) {
+	if (isObj(colorsDoc.light) && isObj(colorsDoc.dark)) {
 		semantic = {};
 		for (const themeName of ["light", "dark"]) {
-			const theme = semDoc[themeName];
-			const where = `semantic.toml [${themeName}]`;
+			const theme = colorsDoc[themeName];
+			const where = `colors.toml [${themeName}]`;
 			if (!expectKeys(where, theme, [...COLOR_ROLES, "color-scheme"])) continue;
 			for (const role of COLOR_ROLES) {
 				const ref = theme[role];
@@ -158,22 +160,19 @@ if (semDoc && primitives) {
 	}
 }
 
-// ---- color/accents.toml --------------------------------------------------
+// ---- tokens/colors.toml: accents -----------------------------------------
 
 let accents = null;
-if (accDoc) {
-	if (
-		expectKeys("accents.toml", accDoc, ["accent"]) &&
-		Array.isArray(accDoc.accent)
-	) {
-		accents = accDoc.accent;
+if (colorsDoc) {
+	if (Array.isArray(colorsDoc.accent)) {
+		accents = colorsDoc.accent;
 		if (accents.length === 0) {
-			fail("accents.toml", "no accents defined");
+			fail("colors.toml", "no accents defined");
 			accents = null;
 		} else {
 			const seen = new Set();
 			accents.forEach((a, i) => {
-				const where = `accents.toml accent[${i}]`;
+				const where = `colors.toml accent[${i}]`;
 				if (!expectKeys(where, a, ["name", "label", "primary"])) return;
 				if (!isStr(a.name) || !SLUG.test(a.name)) {
 					fail(
@@ -186,10 +185,10 @@ if (accDoc) {
 					seen.add(a.name);
 				}
 				if (!isStr(a.label)) fail(where, "label must be a non-empty string");
-				if (!isStr(a.primary) || !HEX.test(a.primary)) {
+				if (!isStr(a.primary) || !(HEX.test(a.primary) || RGB.test(a.primary) || OKLCH.test(a.primary))) {
 					fail(
 						where,
-						`primary must be a hex color, got ${JSON.stringify(a.primary)}`,
+						`primary must be a color (hex, rgb()/rgba() or oklch()), got ${JSON.stringify(a.primary)}`,
 					);
 				}
 			});
@@ -197,51 +196,73 @@ if (accDoc) {
 	}
 }
 
-// ---- typography.toml -----------------------------------------------------
+// ---- tokens/type.toml ----------------------------------------------------
 
 let typography = null;
-if (typoDoc && expectKeys("typography.toml", typoDoc, ["fonts", "radii"])) {
+if (typoDoc && expectKeys("type.toml", typoDoc, ["fonts"])) {
 	typography = typoDoc;
-	if (
-		expectKeys("typography.toml [fonts]", typoDoc.fonts, ["sans", "display"])
-	) {
+	if (expectKeys("type.toml [fonts]", typoDoc.fonts, ["sans", "display"])) {
 		for (const k of ["sans", "display"]) {
 			if (!isStr(typoDoc.fonts[k]))
-				fail("typography.toml [fonts]", `"${k}" must be a non-empty string`);
+				fail("type.toml [fonts]", `"${k}" must be a non-empty string`);
 		}
 	}
-	if (expectKeys("typography.toml [radii]", typoDoc.radii, ["base", "xl"])) {
-		for (const k of ["base", "xl"]) {
-			if (!isStr(typoDoc.radii[k]) || !LENGTH.test(typoDoc.radii[k])) {
+}
+
+// ---- tokens/spacing.toml ---------------------------------------------------
+
+let spacing = null;
+if (spacingDoc && expectKeys("spacing.toml", spacingDoc, ["spacing", "radii"])) {
+	spacing = spacingDoc;
+	if (
+		expectKeys("spacing.toml [spacing]", spacingDoc.spacing, [
+			"xs",
+			"sm",
+			"md",
+			"lg",
+		])
+	) {
+		for (const k of ["xs", "sm", "md", "lg"]) {
+			if (!isStr(spacingDoc.spacing[k]) || !LENGTH.test(spacingDoc.spacing[k])) {
 				fail(
-					"typography.toml [radii]",
-					`"${k}" must be a CSS length like "0.9rem", got ${JSON.stringify(typoDoc.radii[k])}`,
+					"spacing.toml [spacing]",
+					`"${k}" must be a CSS length like "0.5rem", got ${JSON.stringify(spacingDoc.spacing[k])}`,
+				);
+			}
+		}
+	}
+	if (expectKeys("spacing.toml [radii]", spacingDoc.radii, ["base", "xl"])) {
+		for (const k of ["base", "xl"]) {
+			if (!isStr(spacingDoc.radii[k]) || !LENGTH.test(spacingDoc.radii[k])) {
+				fail(
+					"spacing.toml [radii]",
+					`"${k}" must be a CSS length like "0.9rem", got ${JSON.stringify(spacingDoc.radii[k])}`,
 				);
 			}
 		}
 	}
 }
 
-// ---- effects.toml --------------------------------------------------------
+// ---- web/shadows.toml ----------------------------------------------------
 
-let effects = null;
+let shadows = null;
 if (
-	effDoc &&
-	expectKeys("effects.toml", effDoc, ["shadows"]) &&
-	isObj(effDoc.shadows)
+	shadowDoc &&
+	expectKeys("web/shadows.toml", shadowDoc, ["shadows"]) &&
+	isObj(shadowDoc.shadows)
 ) {
-	effects = effDoc;
-	if (expectKeys("effects.toml [shadows]", effDoc.shadows, ["soft"])) {
+	shadows = shadowDoc;
+	if (expectKeys("web/shadows.toml [shadows]", shadowDoc.shadows, ["soft"])) {
 		if (
-			expectKeys("effects.toml [shadows.soft]", effDoc.shadows.soft, [
+			expectKeys("web/shadows.toml [shadows.soft]", shadowDoc.shadows.soft, [
 				"light",
 				"dark",
 			])
 		) {
 			for (const k of ["light", "dark"]) {
-				if (!isStr(effDoc.shadows.soft[k])) {
+				if (!isStr(shadowDoc.shadows.soft[k])) {
 					fail(
-						"effects.toml [shadows.soft]",
+						"web/shadows.toml [shadows.soft]",
 						`"${k}" must be a non-empty string`,
 					);
 				}
@@ -263,8 +284,8 @@ function varBlock(selector, themeKey) {
 	const lines = COLOR_ROLES.map((r) => `  --${r}: ${primitives[theme[r]]};`);
 	// --radius is defined once on :root (identical in both themes) --
 	// .dark inherits it, exactly as in the historical hand-written blocks.
-	if (themeKey === "light") lines.push(`  --radius: ${typography.radii.base};`);
-	lines.push(`  --shadow-soft: ${effects.shadows.soft[themeKey]};`);
+	if (themeKey === "light") lines.push(`  --radius: ${spacing.radii.base};`);
+	lines.push(`  --shadow-soft: ${shadows.shadows.soft[themeKey]};`);
 	lines.push(`  color-scheme: ${theme["color-scheme"]};`);
 	return `${selector} {\n${lines.join("\n")}\n}`;
 }
@@ -273,7 +294,11 @@ const themeFontBlock = [
 	"@theme {",
 	`  --font-sans: ${typography.fonts.sans};`,
 	`  --font-display: ${typography.fonts.display};`,
-	`  --radius-xl: ${typography.radii.xl};`,
+	`  --radius-xl: ${spacing.radii.xl};`,
+	`  --spacing-xs: ${spacing.spacing.xs};`,
+	`  --spacing-sm: ${spacing.spacing.sm};`,
+	`  --spacing-md: ${spacing.spacing.md};`,
+	`  --spacing-lg: ${spacing.spacing.lg};`,
 	"}",
 ].join("\n");
 
@@ -290,7 +315,7 @@ const accentBlocks = accents.map(
 );
 
 const HEADER =
-	"/* @generated by code/next/generated/styles/generate.mjs from styles/*.toml -- do not edit by hand. */";
+	"/* @generated by code/next/generated/styles/generate.mjs from styles/tokens/*.toml + styles/web/*.toml -- do not edit by hand. */";
 
 const css = [
 	HEADER,

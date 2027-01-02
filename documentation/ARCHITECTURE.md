@@ -20,7 +20,7 @@ code/next/                      Next.js app, tests and JavaScript package
   tests/                        Vitest and Playwright tests
 code/rust/                      Cargo workspace and development scripts
 code/nix/                       Nix configuration, toolkits and development shell
-styles/                         Authored style tokens
+styles/                         Design tokens + platform adapters (web/)
 ```
 
 `flake.nix` is the Nix entry point. The JavaScript package, lockfile and `node_modules` live under `code/next`. The Rust
@@ -29,9 +29,11 @@ workspace manifest, lockfile and build output live under `code/rust`.
 ## Content And Styles
 
 `content/` and `styles/` are the authored sources. The Next.js content generator validates the content and emits
-TypeScript modules and a PostgreSQL seed. The style generator emits CSS and TypeScript theme data. The outputs and
-generators live in `code/next/generated`; edit the authored sources and regenerate rather than editing generated files.
-Freshness checks compare the outputs with the generators.
+TypeScript modules and a PostgreSQL seed. Language-agnostic style tokens live in `styles/tokens/` (`colors.toml`,
+`type.toml`, `spacing.toml`); only web-specific mappings (CSS box-shadows) live in `styles/web/`, with `styles/tui/` and
+`styles/gui/` reserved for later platform adapters. The style generator -- the web adapter today -- emits CSS and
+TypeScript theme data from both layers. The outputs and generators live in `code/next/generated`; edit the authored
+sources and regenerate rather than editing generated files. Freshness checks compare the outputs with the generators.
 
 The shared assets are available to the Next.js package through its `#assets/*` (fonts) and `#content/*` import mappings.
 A future Rust app may produce its own content, styles and database artefacts from the same sources. Cross-implementation

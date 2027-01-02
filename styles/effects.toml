@@ -1,6 +1,0 @@
-# styles/effects.toml
-#
-# Non-color visual values shared by components (--shadow-soft).
-
-[shadows]
-  soft = { light = "0 8px 30px rgb(30 51 37 / 0.10)", dark = "0 8px 30px rgb(0 0 0 / 0.35)" }
