@@ -2,9 +2,11 @@
 
 use std::path::Path;
 
+const ENTRY_NAMES: [&str; 4] = ["_.toml", "mod.toml", "index.toml", "default.toml"];
+
 pub fn find_root(start: &Path) -> Option<&Path> {
   start.ancestors().find(|dir| {
-    dir.join(".config/mod.toml").is_file()
+    ENTRY_NAMES.iter().any(|name| dir.join(".config").join(name).is_file())
       && dir.join("flake.nix").is_file()
       && dir.join("database/schema.sql").is_file()
   })
@@ -39,6 +41,9 @@ mod tests {
     fs::write(nested.join(".config/mod.toml"), "decoy").unwrap();
     assert_eq!(find_root(&nested), None);
     fs::write(root.join("database/schema.sql"), "").unwrap();
+    assert_eq!(find_root(&nested), Some(root.as_path()));
+    fs::remove_file(root.join(".config/mod.toml")).unwrap();
+    fs::write(root.join(".config/_.toml"), "").unwrap();
     assert_eq!(find_root(&nested), Some(root.as_path()));
     fs::remove_dir_all(root).unwrap();
   }

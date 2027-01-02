@@ -1,5 +1,5 @@
 //! Shared application defaults generated from the repository's layered configuration
-//! (`.config/mod.toml` and its sources).
+//! (a `.config/` entry file (`_.toml`, `mod.toml`, `index.toml`, or `default.toml`) and its sources).
 //!
 //! Defaults are embedded at build time; environment variables are read at runtime.
 

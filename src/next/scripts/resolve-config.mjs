@@ -5,28 +5,42 @@ import { parse as parseToml } from "smol-toml";
 /**
  * Layered project configuration resolution (see documentation/CONFIGURATION.md).
  *
- * The master file `.config/mod.toml` (found by walking up from `startDir`)
- * seeds the merged result and lists `config.sources` highest-priority first,
- * PATH-like. File entries merge at the root; folder entries expand
- * recursively to every TOML/JSONC file beneath them, where a file's key path
- * is its directory path below the folder plus its file stem (for example
- * `toolchain/next/commands.toml` merges at `toolchain.next.commands`).
- * Templated entries (containing "{") are runtime-only and skipped here.
- * Deep merge: tables merge recursively, scalars and arrays replace.
+ * The master file is the `.config` folder's entry file, found by walking up
+ * from `startDir` (entry names by precedence: `_.toml`, `mod.toml`,
+ * `index.toml`, `default.toml`). It seeds the merged result and lists
+ * `config.sources` highest-priority first, PATH-like. File entries merge at
+ * the root; folder entries expand recursively. Within any folder, the entry
+ * file merges at the folder's key path and every other TOML/JSONC file
+ * merges at its path-as-keys position (directory path plus file stem, for
+ * example `toolchain/next/commands.toml` merges at
+ * `toolchain.next.commands`); an entry may instead declare its own
+ * `sources` list (highest first, relative to the folder) to govern which
+ * files merge at the folder's key path and in what order. Templated entries
+ * (containing "{") are runtime-only and skipped here. Deep merge: tables
+ * merge recursively, scalars and arrays replace.
  */
 
 const SUPPORTED_EXTENSIONS = new Set([".toml", ".jsonc", ".json"]);
 
+// Per-directory entry-point filenames, highest precedence first. The
+// first one present in a folder is that folder's entry: it merges at
+// the folder's key path. Other entry-named files are ordinary stem layers.
+const ENTRY_NAMES = ["_.toml", "mod.toml", "index.toml", "default.toml"];
+
 export function findMaster(startDir) {
 	let dir = path.resolve(startDir);
 	for (;;) {
-		const candidate = path.join(dir, ".config", "mod.toml");
-		if (existsSync(candidate)) return candidate;
-		const parent = path.dirname(dir);
-		if (parent === dir) {
-			throw new Error(`no .config/mod.toml found at or above ${startDir}`);
-		}
-		dir = parent;
+	  for (const name of ENTRY_NAMES) {
+	    const candidate = path.join(dir, ".config", name);
+	    if (existsSync(candidate)) return candidate;
+	  }
+	  const parent = path.dirname(dir);
+	  if (parent === dir) {
+	    throw new Error(
+	      `no .config entry file (${ENTRY_NAMES.join(", ")}) found at or above ${startDir}`,
+	    );
+	  }
+	  dir = parent;
 	}
 }
 
@@ -101,19 +115,6 @@ function parseLayerFile(file) {
 	throw new Error(`unsupported configuration format: ${file}`);
 }
 
-function collectFiles(dir, out) {
-	const entries = readdirSync(dir, { withFileTypes: true }).sort((a, b) =>
-		a.name < b.name ? -1 : a.name > b.name ? 1 : 0,
-	);
-	for (const entry of entries) {
-		const full = path.join(dir, entry.name);
-		if (statSync(full).isDirectory()) {
-			collectFiles(full, out);
-		} else if (SUPPORTED_EXTENSIONS.has(path.extname(full).toLowerCase())) {
-			out.push(full);
-		}
-	}
-}
 
 function isPlainObject(value) {
 	return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -129,22 +130,98 @@ function deepMerge(base, overlay) {
 	return overlay;
 }
 
-function wrapLayer(folder, file) {
-	const relative = path.relative(folder, file);
-	const parts = relative.split(path.sep);
-	const stem = parts.pop().replace(/\.[^.]*$/, "");
-	let value = parseLayerFile(file);
-	for (const part of [stem, ...parts.reverse()]) {
-		value = { [part]: value };
+function normalizeRelative(item) {
+	const parts = [];
+	for (const segment of item.split("/")) {
+	  if (segment === "" || segment === ".") continue;
+	  if (segment === "..") {
+	    if (parts.length === 0) return null;
+	    parts.pop();
+	  } else {
+	    parts.push(segment);
+	  }
 	}
-	return value;
+	return parts;
+}
+
+function wrapParts(parts, value) {
+	let wrapped = value;
+	for (const part of [...parts].reverse()) wrapped = { [part]: wrapped };
+	return wrapped;
+}
+
+function stemOf(file) {
+	return path.basename(file).replace(/\.[^.]*$/, "");
+}
+
+// Expand one folder into ordered layers (lowest first). The folder's entry
+// file (first by ENTRY_NAMES precedence) merges at the folder's key path;
+// when it declares `sources`, that list (highest first, entries relative to
+// the folder) governs which files merge at the folder's key path and in
+// what order, instead of the alphabetical-all expansion.
+function expandFolder(dir, prefix, masterPath) {
+	const names = readdirSync(dir).sort();
+	const entryName = ENTRY_NAMES.find(
+	  (name) =>
+	    names.includes(name) && statSync(path.join(dir, name)).isFile(),
+	);
+	const entryPath = entryName ? path.join(dir, entryName) : null;
+	const out = [];
+	let ownSources = null;
+	if (entryPath && entryPath !== masterPath) {
+	  const content = parseLayerFile(entryPath);
+	  let data = content;
+	  if (isPlainObject(content) && Array.isArray(content.sources)) {
+	    ownSources = content.sources.filter((entry) => typeof entry === "string");
+	    data = { ...content };
+	    delete data.sources;
+	  }
+	  out.push({ file: entryPath, value: wrapParts(prefix, data) });
+	}
+	if (ownSources) {
+	  for (const item of [...ownSources].reverse()) {
+	    if (item.includes("{")) continue;
+	    const relParts = normalizeRelative(item);
+	    if (!relParts || relParts.length === 0) continue;
+	    const target = path.join(dir, ...relParts);
+	    if (!existsSync(target)) continue;
+	    if (statSync(target).isDirectory()) {
+	      out.push(...expandFolder(target, [...prefix, ...relParts], masterPath));
+	    } else if (
+	      SUPPORTED_EXTENSIONS.has(path.extname(target).toLowerCase()) &&
+	      target !== entryPath &&
+	      target !== masterPath
+	    ) {
+	      out.push({
+	        file: target,
+	        value: wrapParts(prefix, parseLayerFile(target)),
+	      });
+	    }
+	  }
+	  return out;
+	}
+	for (const name of names) {
+	  const full = path.join(dir, name);
+	  if (statSync(full).isDirectory()) {
+	    out.push(...expandFolder(full, [...prefix, name], masterPath));
+	  } else if (
+	    SUPPORTED_EXTENSIONS.has(path.extname(full).toLowerCase()) &&
+	    full !== entryPath &&
+	    full !== masterPath
+	  ) {
+	    out.push({
+	      file: full,
+	      value: wrapParts([...prefix, stemOf(full)], parseLayerFile(full)),
+	    });
+	  }
+	}
+	return out;
 }
 
 /**
  * @param {string} startDir directory to walk up from when locating the master file
  * @returns {{ config: any, masterPath: string, layers: string[] }}
- */
-export function loadProjectConfig(startDir) {
+ */export function loadProjectConfig(startDir) {
 	const masterPath = findMaster(startDir);
 	const masterDir = path.dirname(masterPath);
 	const master = parseLayerFile(masterPath);
@@ -158,12 +235,9 @@ export function loadProjectConfig(startDir) {
 		const target = path.resolve(masterDir, entry);
 		if (!existsSync(target)) continue;
 		if (statSync(target).isDirectory()) {
-			const files = [];
-			collectFiles(target, files);
-			for (const file of files) {
-				if (file === masterPath) continue;
-				layers.push(file);
-				config = deepMerge(config, wrapLayer(target, file));
+			for (const layer of expandFolder(target, [], masterPath)) {
+				layers.push(layer.file);
+				config = deepMerge(config, layer.value);
 			}
 		} else {
 			layers.push(target);
