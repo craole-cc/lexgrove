@@ -9,7 +9,7 @@ same authored content and database contract, while owning their own code and gen
 ```text
 assets/                         Authored content, style tokens and fonts
 database/schema.sql             Shared PostgreSQL schema
-config.toml                   Application and toolchain configuration
+.config/main.toml           Master config: identity + sources (modular config in .config/)
 documentation/                  Project guides and implementation documentation
 src/next/                       Next.js app, tests and JavaScript package
   app/                          App Router pages and API routes
@@ -53,32 +53,34 @@ installing the CLI does not apply the schema or establish migration history. See
 
 ## Configuration And Secrets
 
-`config.toml` owns non-private defaults, including development host and port, feature settings, the AI provider and
-toolchain versions. Next.js reads it in `next.config.ts`; public settings are included in the app at build time.
-Environment values can override supported settings. `.env.example` documents private or deployment-specific values;
-`.env` and `.env.local` must not be committed. The Groq API key and Supabase service-role key are server-only.
+The layered configuration in `.config/` owns non-private defaults, including development host and port, feature
+settings, the AI provider and toolchain versions. Next.js reads it in `next.config.ts`; public settings are included in
+the app at build time. Environment values can override supported settings. `.env.example` documents private or
+deployment-specific values; `.env` and `.env.local` must not be committed. The Groq API key and Supabase service-role
+key are server-only.
 
 The AI route uses the configured Groq provider when its key is available and otherwise returns built-in practice
 responses. Its request limits are held in process memory, so they are not shared across server instances or restarts.
 
-Layered resolution (master file, ordered sources, precedence) is designed in [Configuration](CONFIGURATION.md).
+Layered resolution (master file, ordered sources, precedence) is specified in [Configuration](CONFIGURATION.md).
 
 ## Toolchains And Workflow
 
-Nix provides the development shell and packages through `src/nix`. The shell commands are defined in `config.toml`;
-`.menu` lists the enabled commands. Configuration is parsed and grounded under `src/nix/config`; toolkit modules under
-`src/nix/tools` build the shell, packages and checks from it. Supabase CLI configuration is separate from private
-project credentials.
+Nix provides the development shell and packages through `src/nix`. The shell commands are defined in
+`.config/toolchain/`; `.menu` lists the enabled commands. Configuration is parsed and grounded under `src/nix/config`;
+toolkit modules under `src/nix/tools` build the shell, packages and checks from it. Supabase CLI configuration is
+separate from private project credentials.
 
 The Rust `scripts` crate provides `rust.stage` and `rust.deploy`. These commands perform Git and network operations;
 consult their help and implementation before running them. The Rust app itself is not configured. See
 [Contributing](CONTRIBUTING.md) for setup and checks, and [Agent Guidance](AGENTS.md) for repository-specific working
 conventions.
 
-The Rust `configuration` crate embeds application and development defaults from the root `config.toml` at build time.
-Its environment helpers read values at runtime and use the configured application prefix (`application.env_prefix`);
-`rust.stage` reads the derived `<prefix>_APP` selector. The Next.js app mirrors this: `next.config.ts` injects the
-prefix from `config.toml` at build time and server code derives its app-prefixed variable names from it. The `macros`
-and `macros-proc` crates provide shared tracing and module export macros, adapted from Source of Truth. The procedural
-macros require the configured nightly Rust toolchain. The configuration crate uses the export macros for its environment
-accessors, and the scripts crate uses the shared tracing macros for child-process diagnostics.
+The Rust `configuration` crate embeds application and development defaults from the layered repository configuration at
+build time. Its environment helpers read values at runtime and use the configured application prefix
+(`application.env_prefix`); `rust.stage` reads the derived `<prefix>_APP` selector. The Next.js app mirrors this:
+`next.config.ts` injects the prefix from the master config at build time and server code derives its app-prefixed
+variable names from it. The `macros` and `macros-proc` crates provide shared tracing and module export macros, adapted
+from Source of Truth. The procedural macros require the configured nightly Rust toolchain. The configuration crate uses
+the export macros for its environment accessors, and the scripts crate uses the shared tracing macros for child-process
+diagnostics.

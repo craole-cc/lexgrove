@@ -5,7 +5,7 @@
   pkgs ? import (inputs.nix or <nixpkgs>) {inherit system;},
   lib ? pkgs.lib or (import <nixpkgs/lib>),
   root ? self.outPath or ../../.,
-  configFile ? root + "/config.toml",
+  configFile ? root + "/.config/main.toml",
   ...
 }: let
   lix = import ./lib {inherit config system inputs pkgs lib;};

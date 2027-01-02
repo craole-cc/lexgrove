@@ -1,0 +1,3 @@
+cmd = "supabase --version"
+help = "show the Supabase CLI version"
+root = true

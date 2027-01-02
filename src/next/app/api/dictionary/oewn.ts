@@ -113,7 +113,7 @@ export function rowsToEntry(rows: OewnRow[]): LiveEntry | null {
 /**
  * Env override, else the conventional repo-root location (dev and
  * standalone layouts). The variable name is derived from
- * `application.env_prefix` in `config.toml`: `next.config.ts` injects
+ * `application.env_prefix` in the master config: `next.config.ts` injects
  * `APP_ENV_PREFIX` at build time, mirroring the Rust configuration
  * crate's `ENV_PREFIX`.
  */

@@ -1,0 +1,20 @@
+[application]
+  name = "Lexgrove"
+  slug = "lexgrove"
+  short = "Lex"
+  env_prefix = "LEX"
+  description = "grow your vocabulary learning web app"
+
+[config]
+  # Highest priority first (PATH-like). Each entry is a file or a folder.
+  sources = [
+    "../config.local.toml",
+    "../config.toml",
+    "../.config.toml",
+    "../config.jsonc",
+    "../.config.jsonc",
+    ".",
+    "{xdg_config}/{slug}",
+    "{xdg_config_dirs}/{slug}",
+    "/etc/{slug}",
+  ]

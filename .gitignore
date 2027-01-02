@@ -1,6 +1,7 @@
 # Local credentials and environment state
 .env
 .env*.local
+config.local.toml
 .direnv/
 
 # Nix outputs and editor/tool caches

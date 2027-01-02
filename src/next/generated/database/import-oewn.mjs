@@ -230,8 +230,8 @@ export async function buildDatabase({ files, outPath, meta }) {
 
 async function defaultOutPath() {
 	try {
-		const { parse } = await import("smol-toml");
-		const config = parse(readFileSync(path.join(repoRoot, "config.toml"), "utf8"));
+		const { loadProjectConfig } = await import("../../scripts/resolve-config.mjs");
+		const config = loadProjectConfig(repoRoot).config;
 		const db = config?.paths?.db;
 		if (db?.root && db?.oewn) return path.join(repoRoot, db.root, db.oewn);
 	} catch {

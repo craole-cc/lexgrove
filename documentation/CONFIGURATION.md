@@ -2,9 +2,9 @@
 
 Design for layered configuration resolution: a small master file defines the application identity and an ordered list of
 config sources; every toolchain (Nix, Rust, Next.js) resolves the same list the same way and deep-merges what it finds.
-This document records the design; implementation follows per toolchain. Until then, behaviour is unchanged: a single
-committed `config.toml` at the repository root, read by fixed path (Nix from the flake root, Rust's `build.rs` by
-repo-root detection, `next.config.ts` relative to `src/next`).
+The modular split and all three resolvers have landed: the former root `config.toml` now lives as keys-as-folders files
+under `.config/`, merged by the master sources list. Templated (XDG/system) sources are runtime-only and are skipped by
+the build-time loaders.
 
 ## Principles
 
@@ -59,8 +59,11 @@ arrays replace wholesale.
 - **File entries** (for example `../config.toml`) contribute that one file, if it exists. Missing entries are skipped,
   not errors.
 - **Folder entries** (for example `.` or `{xdg_config}/{slug}`) contribute every supported config file beneath them,
-  recursively, sorted by path and applied in that order within the folder. A file listed _above_ a folder therefore
-  overrides every file the folder expands to, per key; moving entries in the master list is the only ordering rule.
+  recursively (depth-first, siblings sorted by name, applied in that order). A folder file's key path is its directory
+  path below the folder plus its file stem — `.config/toolchain/next/commands.toml` merges at `toolchain.next.commands`,
+  `.config/toolchain/next/commands/app/dev.toml` at `toolchain.next.commands.app.dev`. A file listed _above_ a folder
+  therefore overrides every file the folder expands to, per key; moving entries in the master list is the only ordering
+  rule.
 - **Relative entries** resolve against the master file's directory (`.` is the `.config` folder, `..` is the repository
   root). The repository root itself is never a folder entry — its many unrelated tool files (`.typos.toml` and friends)
   must not be ingested; root config files are named individually instead.
@@ -78,25 +81,28 @@ default list until Rust and Next.js parse it too, keeping the three toolchains i
 - **Nix** reads the master from the flake tree, so only committed layers participate: a gitignored `config.local.toml`
   is invisible to flake evaluation and therefore to package builds and the dev shell alike. Parsing reuses
   `parseTOML`/`parseJSON` from `src/nix/lib/trivial.nix`; deep merge follows `lib.recursiveUpdate` semantics.
-- **Rust** anchors repo-root detection on `.config/main.toml` in `configuration/build.rs` (today it requires
-  `config.toml` + `flake.nix` + `database/schema.sql` together). At build time it embeds the merged committed layers, as
-  it embeds `config.toml` today. The embedded identity (slug, env prefix) also lets a future installed binary find
-  `$XDG_CONFIG_HOME/<slug>/main.toml` at runtime without a repository around it.
+- **Rust** anchors repo-root detection on `.config/main.toml` in `configuration/build.rs` (with `flake.nix` and
+  `database/schema.sql` as secondary markers). At build time it embeds the merged committed layers. The embedded
+  identity (slug, env prefix) also lets a future installed binary find `$XDG_CONFIG_HOME/<slug>/main.toml` at runtime
+  without a repository around it.
 - **Next.js** `next.config.ts` locates the master by walking up, parses and merges the repo layers at build time, and
-  injects derived values exactly as today (`APP_ENV_PREFIX` and friends). JSONC parsing is the only new dependency.
-  Runtime routes keep using real environment variables.
+  injects derived values exactly as today (`APP_ENV_PREFIX` and friends). The shared JS resolver
+  (`src/next/scripts/resolve-config.mjs`, also used by Playwright, the dev script and the OEWN importer) handles JSONC
+  without new dependencies. Runtime routes keep using real environment variables.
 
 The visible divergence is deliberate: locals and XDG layers affect Rust/Next development and runtime, while Nix and
 package builds see committed layers only.
 
-## Migration Path
+## Implementation Status
 
-1. Add `.config/main.toml` holding today's `[application]` identity plus a `sources` list whose only effective entry is
-   the existing `../config.toml`. Behaviour is identical.
-2. Teach each toolchain's loader to resolve the list (file entries first, folder expansion when wanted), verified
-   against shared fixture trees and layer traces.
-3. Optionally split the project config into modular files inside `.config/`; the root `config.toml` entry can then be
-   dropped from the list.
+- `.config/main.toml` holds the `[application]` identity and the default `sources` list; the former root `config.toml`
+  is split into keys-as-folders files under `.config/` and deleted.
+- All three resolvers (Nix `src/nix/config/resolve.nix`, Rust `configuration/build.rs`, JS
+  `src/next/scripts/resolve-config.mjs`) implement the same expansion, key-path wrapping and deep merge. Equivalence
+  with the old single file is covered by the Rust generated-values test (merged snapshot) and the JS resolver unit
+  tests; the Nix dev shell menu and banner exercise the merged toolchain config.
+- Runtime-only layers (templated XDG/system sources) and installed-binary discovery remain future work (see Open
+  Questions).
 
 ## Open Questions
 

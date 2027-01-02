@@ -1,0 +1,4 @@
+cmd = "cargo run --manifest-path {paths.code.rust.cargo} -p scripts -- stage"
+help = "sync staging and serve the selected app"
+root = true
+aliases = [".stage"]

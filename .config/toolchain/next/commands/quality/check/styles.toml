@@ -1,0 +1,3 @@
+cmd = "pnpm --dir {paths.code.next} styles:check"
+help = "check generated styles are current"
+root = true

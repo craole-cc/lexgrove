@@ -1,0 +1,4 @@
+cmd = "cargo run --manifest-path {paths.code.rust.cargo} -p scripts -- deploy"
+help = "gate staging and fast-forward main"
+root = true
+aliases = [".deploy"]

@@ -1,0 +1,3 @@
+cmd = "pnpm --dir {paths.code.next} build"
+help = "build the Next.js app"
+root = true

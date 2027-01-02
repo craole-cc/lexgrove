@@ -3,7 +3,7 @@
 //!
 //! App target resolution, highest precedence first:
 //!   1. `--next` / `--rust` / `--app NAME`
-//!   2. `$<env_prefix>_APP` (`application.env_prefix` in `config.toml`, read via the `configuration` crate)
+//!   2. `$<env_prefix>_APP` (`application.env_prefix` in the master config, read via the `configuration` crate)
 //!   3. built-in default: `next`
 
 use crate::commands::__internal::prelude::*;

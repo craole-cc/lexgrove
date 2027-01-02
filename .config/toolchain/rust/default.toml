@@ -1,0 +1,3 @@
+channel = "nightly-2026-12-31"
+components = ["rust-src", "rust-analyzer", "clippy", "rustfmt"]
+targets = ["wasm32-unknown-unknown"]

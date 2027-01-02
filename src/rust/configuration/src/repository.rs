@@ -4,7 +4,9 @@ use std::path::Path;
 
 pub fn find_root(start: &Path) -> Option<&Path> {
   start.ancestors().find(|dir| {
-    dir.join("config.toml").is_file() && dir.join("flake.nix").is_file() && dir.join("database/schema.sql").is_file()
+    dir.join(".config/main.toml").is_file()
+      && dir.join("flake.nix").is_file()
+      && dir.join("database/schema.sql").is_file()
   })
 }
 
@@ -30,10 +32,11 @@ mod tests {
     ));
     let nested = root.join("arbitrary/depth/crate");
     fs::create_dir_all(root.join("database")).unwrap();
-    fs::create_dir_all(&nested).unwrap();
-    fs::write(root.join("config.toml"), "").unwrap();
+    fs::create_dir_all(root.join(".config")).unwrap();
+    fs::create_dir_all(nested.join(".config")).unwrap();
+    fs::write(root.join(".config/main.toml"), "").unwrap();
     fs::write(root.join("flake.nix"), "").unwrap();
-    fs::write(nested.join("config.toml"), "decoy").unwrap();
+    fs::write(nested.join(".config/main.toml"), "decoy").unwrap();
     assert_eq!(find_root(&nested), None);
     fs::write(root.join("database/schema.sql"), "").unwrap();
     assert_eq!(find_root(&nested), Some(root.as_path()));

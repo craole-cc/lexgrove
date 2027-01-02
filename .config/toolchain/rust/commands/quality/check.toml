@@ -1,0 +1,3 @@
+cmd = "cargo check --manifest-path {paths.code.rust.cargo} --workspace"
+help = "check the Rust workspace"
+root = true
