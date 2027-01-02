@@ -39,3 +39,5 @@ earlier release history has not been reconstructed.
   work.
 - Shell help now refers to the actual `.config/` entry file in use (for example `.config/main.toml`) instead of a stored
   path value; the `paths.config.app` setting was removed.
+- The Nix configuration resolver now inherits its helpers from the `lib` namespaces instead of calling `builtins`
+  directly.

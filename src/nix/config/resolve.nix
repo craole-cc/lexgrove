@@ -1,7 +1,9 @@
 {lib, ...}: let
-  inherit (lib.attrsets) recursiveUpdate removeAttrs;
-  inherit (lib.filesystem) extensionOf;
-  inherit (lib.strings) hasPrefix removeSuffix splitString;
+  inherit (lib.attrsets) attrNames hasAttr recursiveUpdate removeAttrs;
+  inherit (lib.filesystem) baseNameOf dirOf extensionOf readDir;
+  inherit (lib.lists) concatLists elemAt filter foldl' genList head isList length map tail;
+  inherit (lib.strings) hasPrefix isString match removeSuffix splitString;
+  inherit (lib.trivial) pathExists;
   inherit (lib.trivial.importers) formats;
 
   # Per-directory entry-point filenames, highest precedence first. The first
@@ -15,23 +17,23 @@
   in
     parser path;
 
-  supported = path: builtins.hasAttr (extensionOf path) formats;
+  supported = path: hasAttr (extensionOf path) formats;
 
   isDirectory = p: let
-    parent = builtins.dirOf (toString p);
-    name = builtins.baseNameOf (toString p);
-    entries = builtins.readDir parent;
+    parent = dirOf (toString p);
+    name = baseNameOf (toString p);
+    entries = readDir parent;
   in
     entries ? ${name} && entries.${name} == "directory";
 
   wrapParts = parts: value:
     if parts == []
     then value
-    else {${builtins.head parts} = wrapParts (builtins.tail parts) value;};
+    else {${head parts} = wrapParts (tail parts) value;};
 
-  stemOf = file: removeSuffix ".${extensionOf file}" (builtins.baseNameOf (toString file));
+  stemOf = file: removeSuffix ".${extensionOf file}" (baseNameOf (toString file));
 
-  popLast = list: builtins.genList (i: builtins.elemAt list i) (builtins.length list - 1);
+  popLast = list: genList (i: elemAt list i) (length list - 1);
 
   # Lexically normalise a relative entry path; null if it escapes its folder.
   normalizeRelative = item: let
@@ -44,7 +46,7 @@
         then null
         else popLast acc
       else acc ++ [seg];
-    result = builtins.foldl' (acc: seg:
+    result = foldl' (acc: seg:
       if acc == null
       then null
       else step acc seg) [] (splitString "/" item);
@@ -56,13 +58,13 @@
   # folder's key path; if it declares `sources`, that list (highest first,
   # relative entries inside the folder) governs inclusion and order.
   expandDir = masterFile: dir: prefix: let
-    entries = builtins.readDir dir;
-    names = builtins.attrNames entries;
-    presentEntries = builtins.filter (name: entries ? ${name} && entries.${name} == "regular") entryNames;
+    entries = readDir dir;
+    names = attrNames entries;
+    presentEntries = filter (name: entries ? ${name} && entries.${name} == "regular") entryNames;
     entryName =
       if presentEntries == []
       then null
-      else builtins.head presentEntries;
+      else head presentEntries;
     entryPath =
       if entryName == null
       then null
@@ -73,8 +75,8 @@
       then null
       else parseFile entryPath;
     ownSources =
-      if entryContent != null && entryContent ? sources && builtins.isList entryContent.sources
-      then builtins.filter builtins.isString entryContent.sources
+      if entryContent != null && entryContent ? sources && isList entryContent.sources
+      then filter isString entryContent.sources
       else null;
     entryData =
       if ownSources != null
@@ -86,17 +88,17 @@
       else [(wrapParts prefix entryData)];
     expandListed = item: let
       relParts = normalizeRelative item;
-      target = builtins.foldl' (acc: seg: acc + "/${seg}") dir (
+      target = foldl' (acc: seg: acc + "/${seg}") dir (
         if relParts == null
         then []
         else relParts
       );
     in
-      if builtins.match ".*[{].*" item != null
+      if match ".*[{].*" item != null
       then []
       else if relParts == null || relParts == []
       then []
-      else if !(builtins.pathExists target)
+      else if !(pathExists target)
       then []
       else if isDirectory target
       then expandDir masterFile target (prefix ++ relParts)
@@ -119,8 +121,8 @@
     entryLayers
     ++ (
       if ownSources != null
-      then builtins.concatLists (map expandListed (builtins.foldl' (acc: x: [x] ++ acc) [] ownSources))
-      else builtins.concatLists (map expandChild names)
+      then concatLists (map expandListed (foldl' (acc: x: [x] ++ acc) [] ownSources))
+      else concatLists (map expandChild names)
     );
 
   # Entries are highest-priority first (PATH-like); templated entries
@@ -131,9 +133,9 @@
       then masterDir
       else masterDir + "/${entry}";
   in
-    if builtins.match ".*[{].*" entry != null
+    if match ".*[{].*" entry != null
     then []
-    else if !(builtins.pathExists p)
+    else if !(pathExists p)
     then []
     else if isDirectory p
     then expandDir masterFile p []
@@ -145,7 +147,7 @@ in
     masterDir = dirOf configFile;
     master = parseFile configFile;
     sources = master.config.sources or [];
-    reversed = builtins.foldl' (acc: x: [x] ++ acc) [] sources;
-    layers = builtins.concatLists (map (expandEntry masterDir configFile) reversed);
+    reversed = foldl' (acc: x: [x] ++ acc) [] sources;
+    layers = concatLists (map (expandEntry masterDir configFile) reversed);
   in
-    builtins.foldl' (acc: layer: recursiveUpdate acc layer) master layers
+    foldl' (acc: layer: recursiveUpdate acc layer) master layers
