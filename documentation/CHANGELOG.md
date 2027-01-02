@@ -8,6 +8,8 @@ earlier release history has not been reconstructed.
 ### Added
 
 - Added a Supabase CLI toolchain and commands to inspect its version, local status and migrations.
+- Documented the planned layered configuration resolution design (`.config/main.toml` master file, PATH-like sources
+  list) in [Configuration](CONFIGURATION.md); not yet implemented.
 - Added contributor and agent guidance for the current repository layout.
 - Added a local Open English WordNet 2025 corpus (`database/oewn.sqlite`, built by `next.oewn`) as the primary
   dictionary source for words outside the curated collection; the that_word live lookup remains a fallback.
