@@ -95,21 +95,21 @@ Entry-named files that lose the precedence race are ordinary files: they merge a
 `configuration/toolchain/rust/mod.toml` exists).
 
 Supported formats in folder expansion and file entries: TOML, JSONC, JSON and YAML, parsed by all three toolchains (Nix
-via `src/nix/lib/trivial.nix`, which converts JSONC via `json5` and YAML via `yq`). Entry files and the master file may
+via `code/nix/lib/trivial.nix`, which converts JSONC via `json5` and YAML via `yq`). Entry files and the master file may
 use any of these extensions; precedence is by entry stem first, then extension.
 
 ## Per-Toolchain Notes
 
 - **Nix** reads the master from the flake tree, so only committed layers participate: a gitignored `config.local.toml`
   is invisible to flake evaluation and therefore to package builds and the dev shell alike. Parsing reuses
-  `parseTOML`/`parseJSON` from `src/nix/lib/trivial.nix`; deep merge follows `lib.recursiveUpdate` semantics.
+  `parseTOML`/`parseJSON` from `code/nix/lib/trivial.nix`; deep merge follows `lib.recursiveUpdate` semantics.
 - **Rust** anchors repo-root detection on the `configuration/` entry file in the configuration crate's `build.rs` (with
   `flake.nix` and `database/schema.sql` as secondary markers). At build time it embeds the merged committed layers. The
   embedded identity (slug, env prefix) also lets a future installed binary find the `$XDG_CONFIG_HOME/<slug>/` entry
   file at runtime without a repository around it.
 - **Next.js** `next.config.ts` locates the master by walking up, parses and merges the repo layers at build time, and
   injects derived values exactly as today (`APP_ENV_PREFIX` and friends). The shared JS resolver
-  (`src/next/scripts/resolve-config.mjs`, also used by Playwright, the dev script and the OEWN importer) handles JSONC
+  (`code/next/scripts/resolve-config.mjs`, also used by Playwright, the dev script and the OEWN importer) handles JSONC
   without new dependencies. Runtime routes keep using real environment variables.
 
 The visible divergence is deliberate: locals and XDG layers affect Rust/Next development and runtime, while Nix and
@@ -124,11 +124,11 @@ package builds see committed layers only.
   declare its own `sources`; the former sibling `<key>.toml` files now live inside their folders as `mod.toml`. The JS
   resolver unit tests cover precedence, stem fallback for losing entry names, and per-folder `sources` inclusion and
   order.
-- All three resolvers (Nix `src/nix/config/resolve.nix`, Rust `configuration/build.rs`, JS
-  `src/next/scripts/resolve-config.mjs`) implement the same expansion, key-path wrapping and deep merge. Equivalence
+- All three resolvers (Nix `code/nix/config/resolve.nix`, Rust `configuration/build.rs`, JS
+  `code/next/scripts/resolve-config.mjs`) implement the same expansion, key-path wrapping and deep merge. Equivalence
   with the old single file is covered by the Rust generated-values test (merged snapshot) and the JS resolver unit
   tests; the Nix dev shell menu and banner exercise the merged toolchain config. Master-file discovery for Nix lives in
-  `src/nix/config/discover.nix`, over the shared stem/extension lists in `src/nix/config/entry.nix`.
+  `code/nix/config/discover.nix`, over the shared stem/extension lists in `code/nix/config/entry.nix`.
 - Runtime-only layers (templated XDG/system sources) and installed-binary discovery remain future work (see Open
   Questions).
 

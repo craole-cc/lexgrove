@@ -46,7 +46,7 @@ nix.lint                 # Nix flake checks
 ```
 
 `nix.fmt` writes changes. Playwright starts a development server using the port in `configuration/main.toml` and writes
-output under `src/next/log/playwright`. Run `nix build .#next` to check the Nix package when packaging or dependencies
+output under `code/next/log/playwright`. Run `nix build .#next` to check the Nix package when packaging or dependencies
 change. A successful build is not evidence of deployment or a live service.
 
 ## Staging And Deployment

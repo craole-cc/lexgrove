@@ -2,7 +2,7 @@
 #
 # Raw palette values for the Lexgrove themes. Semantic roles in
 # semantic.toml reference these names; components never use primitives
-# directly. Every value is validated by src/styles/generate.mjs
+# directly. Every value is validated by code/next/generated/styles/generate.mjs
 # (hex, or rgb()/rgba()).
 
 [primitives]
