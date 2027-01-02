@@ -9,7 +9,7 @@
       };
     };
 
-  discovery = import ./discover.nix args;
+  discovery = (import ./discover.nix args) passthru;
   entries = import ./entry.nix args;
   expand = import ./expand.nix (args // {inherit (derived.paths) stems;});
   resolvePaths = import ./paths.nix (args // {inherit (defined) paths;});
@@ -18,10 +18,7 @@
   defined = resolve discovery.configFile;
   derived =
     {
-      paths = let
-        resolved = resolvePaths defined.paths;
-      in
-        resolved // {inherit (resolved.__meta) stems;};
+      paths = resolvePaths // {inherit (resolvePaths.__meta) stems;};
     }
     // genAttrs ["application" "toolchain"] (name: expand defined.${name});
 
@@ -29,6 +26,7 @@
 in
   resolved
   // {
+    inherit (discovery) configFile;
     __meta = {
       inherit defined;
       derived = resolved;

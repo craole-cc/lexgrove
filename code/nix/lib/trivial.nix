@@ -52,7 +52,7 @@
 in {
   inherit (pkgs) runCommand runtimeShell writeShellScriptBin writeTextFile;
   inherit (pkgs.stdenv) mkDerivation;
-  inherit importJSON importYAML parseJSON parseTOML;
+  inherit importYAML parseJSON parseTOML;
 
   parsers = {inherit parseJSON parseTOML;};
   importers = {inherit formats importJSON importJSON' importTOML importYAML;};

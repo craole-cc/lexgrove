@@ -2,7 +2,7 @@
   inherit (lix.attrsets) attrNames hasAttr recursiveUpdate;
   inherit (lix.filesystem) extensionOf readDir;
   inherit (lix.lists) concatLists elemAt filter foldl' genList head isList length tail;
-  inherit (lix.strings) isString match removeSuffix splitString;
+  inherit (lix.strings) isString match removeSuffix splitString unsafeDiscardStringContext;
   inherit (lix.trivial) pathExists;
   inherit (lix.trivial.importers) formats;
   inherit (lix.config.entries) filenames;
@@ -17,7 +17,7 @@
 
   isDirectory = p: let
     parent = dirOf p;
-    name = baseNameOf p;
+    name = unsafeDiscardStringContext (baseNameOf p);
     entries = readDir parent;
   in
     entries ? ${name} && entries.${name} == "directory";
@@ -27,7 +27,7 @@
     then value
     else {${head parts} = wrapParts (tail parts) value;};
 
-  stemOf = file: removeSuffix ".${extensionOf file}" (baseNameOf file);
+  stemOf = file: removeSuffix ".${extensionOf file}" (unsafeDiscardStringContext (baseNameOf file));
 
   popLast = list: genList (i: elemAt list i) (length list - 1);
 

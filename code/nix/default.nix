@@ -16,7 +16,7 @@
   #   (optionalAttrs (callingArgs ? configFile) {inherit (callingArgs) configFile;});
   # inherit (discovery) configFile;
 
-  config = import ./config (passthru // args);
+  config = import ./config (passthru // {inherit lix root;});
   inherit (import ./tools args) toolchain;
 
   collectTool = name: collectAttrs name toolchain;
@@ -33,7 +33,7 @@
     libraries
     // {
       inherit config inputs libraries outputs pkgs root self system toolchain;
-      inherit (config) paths;
+      inherit (config) configFile paths;
       revision = self.shortRev or (self.dirtyShortRev or (self.rev or "unknown"));
     };
 in
