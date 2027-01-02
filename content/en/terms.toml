@@ -1,2 +1,35 @@
 meta_title = "Terms of Service"
 meta_description = "The terms for using Lexgrove."
+updated_line = "Last updated: 29 December 2026"
+
+[[sections]]
+heading = "1. The service"
+body = "Lexgrove provides vocabulary learning tools: curated word lists, spaced-repetition study, practice games, progress statistics and an optional AI coach. Content is educational material, not a guarantee of exam scores or employment outcomes."
+
+[[sections]]
+heading = "2. Your account"
+body = "You are responsible for keeping access to your account secure and for the accuracy of information you provide. Tell us via the contact page if you believe someone else is using your account."
+
+[[sections]]
+heading = "3. Acceptable use"
+body = "Do not misuse the service: no automated scraping of the library, no attempts to bypass rate limits or access other users’ data, no submitting unlawful or harmful content through AI or contact features, and no interfering with the service."
+
+[[sections]]
+heading = "4. Learning content & AI output"
+body = "Definitions and examples are written for learners and checked for accuracy, but language is contextual — always consider register and audience. AI-generated explanations and corrections are draft guidance from a model; review them before relying on them formally."
+
+[[sections]]
+heading = "5. Subscriptions"
+body = "Free features remain free. If paid plans are enabled, prices, renewal and cancellation terms will be shown before purchase, and you may cancel from Settings. Until billing is enabled, no charge will ever be requested."
+
+[[sections]]
+heading = "6. Availability & changes"
+body = "We may change, pause or remove features, and we aim to keep your exported progress available. Study data is also stored locally in your browser in demo mode, so export regularly if it matters to you."
+
+[[sections]]
+heading = "7. Liability"
+body = "To the maximum extent permitted by law, Lexgrove is provided “as is” without warranties, and we are not liable for indirect losses arising from use of the service."
+
+[[sections]]
+heading = "8. Contact"
+body = "Questions about these terms: use the contact page and choose “Other”."

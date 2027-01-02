@@ -1,2 +1,68 @@
 meta_title = "Pricing"
 meta_description = "Lexgrove Free is free forever, including a daily AI Coach allowance. Pro adds unlimited AI practice, advanced statistics, exports and offline downloads."
+cell_included = "Included"
+heading = "Pricing that respects learners"
+lede = "The complete learning system is free. Pro exists for learners who want unlimited AI practice and deeper data — and billing only switches on behind a feature flag until payments are ready."
+note_bold = "Payments are not enabled yet."
+note_text = "Every account is on the full Free plan, and Pro features below will be offered here first — no card is ever requested on this page."
+free_name = "Free"
+free_price = "$0"
+per_month = "/ month"
+free_tagline = "Everything you need to learn seriously, forever."
+free_cta = "Create free account"
+pro_name = "Pro"
+pro_price = "$6.99"
+per_month_yearly = "/ month, or $4.17 billed yearly"
+pro_tagline = "For exam candidates and professionals who want unlimited AI Coach practice and full data."
+pro_cta_trial = "Start 7-day free trial"
+pro_cta_join = "Join the free plan first"
+caption = "Comparison of Free and Pro plan features"
+col_feature = "Feature"
+foot_before = "Cancel in two taps from Settings. Students preparing for IELTS/TOEFL get Pro free during exam season — mention it via the"
+foot_link = "contact page"
+foot_after = "."
+
+[[rows]]
+label = "Vocabulary library (580+ phrases)"
+free = true
+pro = true
+
+[[rows]]
+label = "Spaced-repetition study — all 5 card types"
+free = true
+pro = true
+
+[[rows]]
+label = "Daily challenge & speed round"
+free = true
+pro = true
+
+[[rows]]
+label = "Progress statistics & streaks"
+free = true
+pro = true
+
+[[rows]]
+label = "AI Coach (explain, examples, correction)"
+free = "Limited"
+pro = "Unlimited"
+
+[[rows]]
+label = "Advanced statistics & per-collection mastery"
+free = "Basic"
+pro = true
+
+[[rows]]
+label = "CSV export of your progress"
+free = false
+pro = true
+
+[[rows]]
+label = "Offline downloads for every collection"
+free = false
+pro = true
+
+[[rows]]
+label = "Priority support"
+free = false
+pro = true

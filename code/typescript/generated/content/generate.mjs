@@ -578,6 +578,7 @@ const seedPath = path.join(here, "..", "database", "generated-seed.sql");
 const COPY_KEY = /^[A-Za-z][A-Za-z0-9_]*$/;
 
 function validateCopyValue(at, value) {
+	if (typeof value === "boolean") return;
 	if (typeof value === "string") {
 		if (value.trim() === "") fail(at, "copy string must not be empty");
 		return;

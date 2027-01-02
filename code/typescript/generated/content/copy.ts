@@ -9,6 +9,43 @@ export const COPY_EN = {
 		"meta_title": "AI Coach",
 		"meta_description": "Explain this word, get a sentence for your level, or receive friendly correction — with a graceful built-in fallback."
 	},
+	"auth": {
+		"welcome_admin": "Welcome back, admin.",
+		"welcome_new": "Welcome, {name}!",
+		"welcome_back": "Welcome back, {name}!",
+		"invalid_email": "Please enter a valid email address.",
+		"magic_sent": "Check your inbox for a magic sign-in link.",
+		"sign_in_failed": "Could not sign in. Please try again.",
+		"google_failed": "Google sign-in failed.",
+		"title_signup": "Create your account",
+		"title_login": "Welcome back",
+		"sub_signup": "Free forever. No card required.",
+		"sub_login": "Sign in with a magic link or Google — no password to remember.",
+		"demo_bold": "Demo mode:",
+		"demo_before": "no Supabase project is configured, so accounts are stored safely in this browser only. Add the free Supabase keys from",
+		"demo_code": ".env.example",
+		"demo_after": "to enable real magic links and Google sign-in for everyone.",
+		"name_label": "Your name",
+		"name_placeholder": "Alex Rivera",
+		"email_label": "Email address",
+		"email_placeholder": "you@example.com",
+		"working": "Working…",
+		"magic_cta": "Email me a magic link",
+		"signup_cta": "Create account & continue",
+		"signin_cta": "Sign in & continue",
+		"or_divider": "or",
+		"google_cta": "Continue with Google",
+		"demo_admin_cta": "Continue as demo admin (explore Admin)",
+		"have_account": "Already have an account?",
+		"signin_link": "Sign in",
+		"new_here": "New to Lexgrove?",
+		"signup_link": "Create a free account",
+		"terms_before": "By continuing you agree to our",
+		"terms_link": "Terms",
+		"terms_and": "and",
+		"privacy_link": "Privacy Policy",
+		"terms_after": "."
+	},
 	"contact": {
 		"error_send": "Could not send your message. Please try again.",
 		"success": "Message sent — we usually reply within two working days.",
@@ -36,6 +73,9 @@ export const COPY_EN = {
 		"note_before": "This form is rate-limited and validated on the server. See our",
 		"note_link": "privacy policy",
 		"note_after": "for how messages are handled."
+	},
+	"controls": {
+		"close_dialog": "Close dialog"
 	},
 	"dashboard": {
 		"meta_title": "Dashboard",
@@ -259,6 +299,46 @@ export const COPY_EN = {
 		"meta_title": "Sign in",
 		"meta_description": "Sign in to Lexgrove with a magic link or Google."
 	},
+	"nav": {
+		"logo_aria": "Lexgrove home",
+		"logo_before": "Lex",
+		"logo_em": "grove",
+		"theme_to_light": "Switch to light theme",
+		"theme_to_dark": "Switch to dark theme",
+		"theme_label_light": "Light theme",
+		"theme_label_dark": "Dark theme",
+		"nav_main_aria": "Main",
+		"nav_mobile_aria": "Mobile",
+		"nav_app_aria": "App",
+		"nav_app_mobile_aria": "App mobile",
+		"link_library": "Library",
+		"link_dictionary": "Dictionary",
+		"link_practice": "Practice",
+		"link_pricing": "Pricing",
+		"link_contact": "Contact",
+		"link_dashboard": "Dashboard",
+		"link_signin": "Sign in",
+		"link_start_free": "Start free",
+		"link_admin": "Admin",
+		"menu_open": "Open menu",
+		"menu_close": "Close menu",
+		"loading": "Loading your Lexgrove…",
+		"streak_suffix": "day streak",
+		"search_words": "Search words…",
+		"sign_out": "Sign out",
+		"app_dashboard": "Dashboard",
+		"app_study": "Study",
+		"app_library": "Library",
+		"app_practice": "Practice",
+		"app_progress": "Progress",
+		"app_ai": "AI Coach",
+		"app_settings": "Settings",
+		"app_dictionary": "Dictionary",
+		"prompt_bold": "Finish setting up Lexgrove",
+		"prompt_after": "— tell us your goal and level so your collection fits you.",
+		"prompt_setup": "Set up my plan",
+		"prompt_placement": "Take placement test"
+	},
 	"not_found_title": {
 		"meta_title": "Word not found"
 	},
@@ -296,11 +376,103 @@ export const COPY_EN = {
 	},
 	"pricing": {
 		"meta_title": "Pricing",
-		"meta_description": "Lexgrove Free is free forever, including a daily AI Coach allowance. Pro adds unlimited AI practice, advanced statistics, exports and offline downloads."
+		"meta_description": "Lexgrove Free is free forever, including a daily AI Coach allowance. Pro adds unlimited AI practice, advanced statistics, exports and offline downloads.",
+		"cell_included": "Included",
+		"heading": "Pricing that respects learners",
+		"lede": "The complete learning system is free. Pro exists for learners who want unlimited AI practice and deeper data — and billing only switches on behind a feature flag until payments are ready.",
+		"note_bold": "Payments are not enabled yet.",
+		"note_text": "Every account is on the full Free plan, and Pro features below will be offered here first — no card is ever requested on this page.",
+		"free_name": "Free",
+		"free_price": "$0",
+		"per_month": "/ month",
+		"free_tagline": "Everything you need to learn seriously, forever.",
+		"free_cta": "Create free account",
+		"pro_name": "Pro",
+		"pro_price": "$6.99",
+		"per_month_yearly": "/ month, or $4.17 billed yearly",
+		"pro_tagline": "For exam candidates and professionals who want unlimited AI Coach practice and full data.",
+		"pro_cta_trial": "Start 7-day free trial",
+		"pro_cta_join": "Join the free plan first",
+		"caption": "Comparison of Free and Pro plan features",
+		"col_feature": "Feature",
+		"foot_before": "Cancel in two taps from Settings. Students preparing for IELTS/TOEFL get Pro free during exam season — mention it via the",
+		"foot_link": "contact page",
+		"foot_after": ".",
+		"rows": [
+			{
+				"label": "Vocabulary library (580+ phrases)",
+				"free": true,
+				"pro": true
+			},
+			{
+				"label": "Spaced-repetition study — all 5 card types",
+				"free": true,
+				"pro": true
+			},
+			{
+				"label": "Daily challenge & speed round",
+				"free": true,
+				"pro": true
+			},
+			{
+				"label": "Progress statistics & streaks",
+				"free": true,
+				"pro": true
+			},
+			{
+				"label": "AI Coach (explain, examples, correction)",
+				"free": "Limited",
+				"pro": "Unlimited"
+			},
+			{
+				"label": "Advanced statistics & per-collection mastery",
+				"free": "Basic",
+				"pro": true
+			},
+			{
+				"label": "CSV export of your progress",
+				"free": false,
+				"pro": true
+			},
+			{
+				"label": "Offline downloads for every collection",
+				"free": false,
+				"pro": true
+			},
+			{
+				"label": "Priority support",
+				"free": false,
+				"pro": true
+			}
+		]
 	},
 	"privacy": {
 		"meta_title": "Privacy Policy",
-		"meta_description": "How Lexgrove handles your account, learning progress and messages."
+		"meta_description": "How Lexgrove handles your account, learning progress and messages.",
+		"updated_line": "Last updated: 29 December 2026",
+		"intro_bold": "Who we are.",
+		"intro_text": "Lexgrove is a vocabulary-learning web app. This policy explains what data we process, why, and the choices you have. It applies to lexgrove deployments of this codebase.",
+		"collect_heading": "What we collect",
+		"account_bold": "Account data:",
+		"account_text": "your email address and, when you sign in with Google, the name and profile identifier returned by Google via Supabase Auth. We never store your password.",
+		"learning_bold": "Learning data:",
+		"learning_before": "your goal, level, native language, daily target, word states, review history, streaks, achievements and settings. In",
+		"learning_em": "demo mode",
+		"learning_after": "(when no Supabase project is configured) this data stays only in your browser’s local storage on this device. In hosted mode it is stored in PostgreSQL with Row Level Security so only you can read your rows.",
+		"messages_bold": "Messages:",
+		"messages_text": "name, email and message text from the contact form.",
+		"ai_bold": "AI practice:",
+		"ai_text": "text you submit to the AI Coach (a word, a level or a sentence you wrote) is sent to the configured AI provider only to generate your answer. API keys are held server-side and never sent to your browser.",
+		"nodont_heading": "What we do not do",
+		"nodont_text": "We don’t sell personal data. We do not use advertising trackers. Analytics in the admin area are aggregated counts (active users, reviews per day, most-missed phrases) without exposing individual learners’ sentences.",
+		"choices_heading": "Your choices",
+		"choices_text": "From Settings you can export your progress as CSV, reset your learning progress, or delete your account data entirely. Deleting account data removes your profile and learning records from the service. You may also email us via the contact page to request access or correction.",
+		"security_heading": "Security",
+		"security_text": "Traffic is encrypted with HTTPS. Database access is restricted by Row Level Security policies. Server actions validate all input, AI and contact endpoints are rate-limited, and a Content Security Policy header is set on every response.",
+		"children_heading": "Children",
+		"children_text": "Lexgrove is designed for adult and exam learners. It is not directed at children under 13.",
+		"changes_heading": "Changes",
+		"changes_text": "If this policy changes materially, we will update the date above and describe the change here before it takes effect."
 	},
 	"progress": {
 		"meta_title": "Progress & Statistics",
@@ -309,6 +481,31 @@ export const COPY_EN = {
 	"settings": {
 		"meta_title": "Settings",
 		"meta_description": "Daily goal, reminders, theme, accent colour, voice, language, export and account deletion."
+	},
+	"shared": {
+		"speech_unsupported": "Speech is not supported in this browser.",
+		"listen_to": "Listen to {text}",
+		"footer_brand": "Lexgrove",
+		"footer_tagline": "Grow your words. Short sessions, spaced repetition, vocabulary that sticks — English first, more languages growing soon.",
+		"nav_product_aria": "Product",
+		"nav_company_aria": "Company",
+		"nav_account_aria": "Account",
+		"heading_product": "Product",
+		"link_library": "Vocabulary library",
+		"link_dictionary": "Dictionary",
+		"link_practice": "Practice games",
+		"link_pricing": "Pricing",
+		"heading_company": "Company",
+		"link_contact": "Contact us",
+		"link_privacy": "Privacy policy",
+		"link_terms": "Terms of service",
+		"heading_account": "Account",
+		"link_signin": "Sign in",
+		"link_dashboard": "Dashboard",
+		"link_offline": "Offline study",
+		"copyright_template": "© {year} Lexgrove. Learn a little, every day.",
+		"version_template": "v{version}",
+		"build_template": " · build {rev}"
 	},
 	"signup": {
 		"meta_title": "Create free account",
@@ -320,7 +517,42 @@ export const COPY_EN = {
 	},
 	"terms": {
 		"meta_title": "Terms of Service",
-		"meta_description": "The terms for using Lexgrove."
+		"meta_description": "The terms for using Lexgrove.",
+		"updated_line": "Last updated: 29 December 2026",
+		"sections": [
+			{
+				"heading": "1. The service",
+				"body": "Lexgrove provides vocabulary learning tools: curated word lists, spaced-repetition study, practice games, progress statistics and an optional AI coach. Content is educational material, not a guarantee of exam scores or employment outcomes."
+			},
+			{
+				"heading": "2. Your account",
+				"body": "You are responsible for keeping access to your account secure and for the accuracy of information you provide. Tell us via the contact page if you believe someone else is using your account."
+			},
+			{
+				"heading": "3. Acceptable use",
+				"body": "Do not misuse the service: no automated scraping of the library, no attempts to bypass rate limits or access other users’ data, no submitting unlawful or harmful content through AI or contact features, and no interfering with the service."
+			},
+			{
+				"heading": "4. Learning content & AI output",
+				"body": "Definitions and examples are written for learners and checked for accuracy, but language is contextual — always consider register and audience. AI-generated explanations and corrections are draft guidance from a model; review them before relying on them formally."
+			},
+			{
+				"heading": "5. Subscriptions",
+				"body": "Free features remain free. If paid plans are enabled, prices, renewal and cancellation terms will be shown before purchase, and you may cancel from Settings. Until billing is enabled, no charge will ever be requested."
+			},
+			{
+				"heading": "6. Availability & changes",
+				"body": "We may change, pause or remove features, and we aim to keep your exported progress available. Study data is also stored locally in your browser in demo mode, so export regularly if it matters to you."
+			},
+			{
+				"heading": "7. Liability",
+				"body": "To the maximum extent permitted by law, Lexgrove is provided “as is” without warranties, and we are not liable for indirect losses arising from use of the service."
+			},
+			{
+				"heading": "8. Contact",
+				"body": "Questions about these terms: use the contact page and choose “Other”."
+			}
+		]
 	},
 	"word_page": {
 		"title_template": "{headword} — meaning, examples & audio",
