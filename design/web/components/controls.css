@@ -190,4 +190,15 @@
 	.dialog-close:hover {
 		background: var(--muted);
 	}
+
+	.control-icon-leading {
+		pointer-events: none;
+		position: absolute;
+		left: 0.75rem;
+		top: 50%;
+		width: 1rem;
+		height: 1rem;
+		transform: translateY(-50%);
+		color: var(--muted-foreground);
+	}
 }

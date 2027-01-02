@@ -1,0 +1,11 @@
+/* Settings (components/settings-client.tsx) — repeated toggle rows. */
+@layer components {
+	.settings-toggle-row {
+		display: flex;
+		min-height: 2.75rem;
+		align-items: center;
+		gap: 0.625rem;
+		font-size: 0.875rem;
+		line-height: 1.25rem;
+	}
+}

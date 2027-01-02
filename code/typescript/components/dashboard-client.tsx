@@ -150,7 +150,7 @@ export function DashboardClient() {
 						</strong>
 						.
 					</p>
-					<div className="mt-4 flex flex-wrap gap-3">
+					<div className="wrap-row mt-4">
 						<Link href="/study" className={buttonVariants({ size: "lg" })}>
 							{COPY.dashboard.start_studying}
 							<ArrowRight aria-hidden />
@@ -163,7 +163,7 @@ export function DashboardClient() {
 							{COPY.dashboard.quick_game}
 						</Link>
 					</div>
-					<p className="mt-3 text-xs text-muted-foreground">
+					<p className="text-muted-xs mt-3">
 						{COPY.dashboard.quick_game_note}
 					</p>
 				</div>
@@ -182,7 +182,7 @@ export function DashboardClient() {
 					>
 						<Flame className="size-14 text-primary" aria-hidden />
 					</motion.div>
-					<p className="mt-1 font-display text-4xl font-bold">
+					<p className="title-display-4xl-bold mt-1">
 						{streak}
 						<span className="text-lg font-normal text-muted-foreground">
 							{" "}
@@ -255,7 +255,7 @@ export function DashboardClient() {
 				))}
 			</section>
 
-			<div className="mt-6 grid gap-4 lg:grid-cols-5">
+			<div className="grid-main-5 mt-6">
 				<section
 					aria-labelledby="chart-heading"
 					className="rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-soft)] lg:col-span-3"
@@ -271,7 +271,7 @@ export function DashboardClient() {
 						<p className="rounded-xl bg-muted px-3 py-2 text-sm">
 							No study yet — your first session will start this chart.{" "}
 							<Link
-								className="font-semibold text-primary underline"
+								className="text-link-underline"
 								href="/study"
 							>
 								{COPY.dashboard.start_now}
@@ -319,7 +319,7 @@ export function DashboardClient() {
 				</section>
 			</div>
 
-			<div className="mt-4 grid gap-4 lg:grid-cols-5">
+			<div className="grid-main-5 mt-4">
 				<section
 					aria-labelledby="heat-heading"
 					className="rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-soft)] lg:col-span-3"

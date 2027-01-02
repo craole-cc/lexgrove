@@ -411,7 +411,7 @@ export function SettingsClient() {
 							{COPY.settings.voice_note}
 						</p>
 					</div>
-					<label className="mt-4 flex min-h-11 items-center gap-2.5 text-sm">
+					<label className="settings-toggle-row mt-4">
 						<input
 							type="checkbox"
 							checked={s.useSystemVoice}
@@ -448,7 +448,7 @@ export function SettingsClient() {
 								className="w-40"
 							/>
 						</div>
-						<label className="flex min-h-11 items-center gap-2.5 text-sm">
+						<label className="settings-toggle-row">
 							<input
 								type="checkbox"
 								checked={s.reminderEnabled}
@@ -488,7 +488,7 @@ export function SettingsClient() {
 					<h2 id="data-heading" className="title-display-xl">
 						{COPY.settings.data_heading}
 					</h2>
-					<div className="mt-4 flex flex-wrap gap-3">
+					<div className="wrap-row mt-4">
 						<Button variant="secondary" onClick={exportCsv}>
 							<Download aria-hidden />
 							{COPY.settings.export_button}
@@ -521,7 +521,7 @@ export function SettingsClient() {
 						achievements. Your profile, level and settings stay. This cannot be
 						undone — consider exporting a CSV first.
 					</DialogDescription>
-					<div className="mt-5 flex justify-end gap-2">
+					<div className="actions-end">
 						<DialogClose asChild>
 							<Button variant="outline">{COPY.settings.cancel}</Button>
 						</DialogClose>
@@ -549,7 +549,7 @@ export function SettingsClient() {
 						{profile.email} from this service and signs you out. Export a CSV
 						first if you want a copy.
 					</DialogDescription>
-					<div className="mt-5 flex justify-end gap-2">
+					<div className="actions-end">
 						<DialogClose asChild>
 							<Button variant="outline">{COPY.settings.keep_data}</Button>
 						</DialogClose>

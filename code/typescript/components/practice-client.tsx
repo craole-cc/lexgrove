@@ -166,10 +166,10 @@ export function PracticeClient() {
 			/>
 			<div className="grid gap-4 md:grid-cols-3">
 				<article className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)]">
-					<span className="grid size-12 place-items-center rounded-xl bg-primary text-primary-foreground">
+					<span className="practice-icon-tile bg-primary text-primary-foreground">
 						<Timer className="size-6" aria-hidden />
 					</span>
-					<h2 className="mt-3 font-display text-xl font-semibold">
+					<h2 className="title-display-xl mt-3">
 						{COPY.practice.speed_title}
 					</h2>
 					<p className="text-muted-sm mt-1">
@@ -183,10 +183,10 @@ export function PracticeClient() {
 					</Button>
 				</article>
 				<article className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)]">
-					<span className="grid size-12 place-items-center rounded-xl bg-accent text-accent-foreground">
+					<span className="practice-icon-tile bg-accent text-accent-foreground">
 						<GripVertical className="size-6" aria-hidden />
 					</span>
-					<h2 className="mt-3 font-display text-xl font-semibold">
+					<h2 className="title-display-xl mt-3">
 						{COPY.practice.builder_title}
 					</h2>
 					<p className="text-muted-sm mt-1">
@@ -202,10 +202,10 @@ export function PracticeClient() {
 					</Button>
 				</article>
 				<article className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)]">
-					<span className="grid size-12 place-items-center rounded-xl bg-warning text-white">
+					<span className="practice-icon-tile bg-warning text-white">
 						<CalendarCheck className="size-6" aria-hidden />
 					</span>
-					<h2 className="mt-3 font-display text-xl font-semibold">
+					<h2 className="title-display-xl mt-3">
 						{COPY.practice.daily_title}
 					</h2>
 					<p className="text-muted-sm mt-1">
@@ -232,7 +232,7 @@ export function PracticeClient() {
 					</Button>
 				</article>
 			</div>
-			<p className="mt-5 rounded-xl bg-muted px-4 py-3 text-sm text-muted-foreground">
+			<p className="note-panel">
 				{COPY.practice.hub_tip}
 			</p>
 		</div>
@@ -321,8 +321,8 @@ function SpeedRound({
 
 	if (phase === "ready") {
 		return (
-			<div className="mx-auto max-w-xl py-8 text-center">
-				<span className="mx-auto grid size-16 place-items-center rounded-full bg-primary text-primary-foreground">
+			<div className="practice-state">
+				<span className="practice-result-icon">
 					<Timer className="size-8" aria-hidden />
 				</span>
 				<h1 className="title-display-3xl mt-4">
@@ -347,8 +347,8 @@ function SpeedRound({
 	if (phase === "done") {
 		const acc = answered ? Math.round((score / answered) * 100) : 0;
 		return (
-			<div className="mx-auto max-w-xl py-8 text-center" aria-live="polite">
-				<span className="mx-auto grid size-16 place-items-center rounded-full bg-primary text-primary-foreground">
+			<div className="practice-state" aria-live="polite">
+				<span className="practice-result-icon">
 					<Trophy className="size-8" aria-hidden />
 				</span>
 				<h1 className="title-display-3xl mt-4">
@@ -378,7 +378,7 @@ function SpeedRound({
 			</div>
 		);
 	return (
-		<div className="mx-auto max-w-2xl py-6">
+		<div className="practice-shell">
 			<div className="flex items-center justify-between gap-3">
 				<Button
 					variant="ghost"
@@ -405,7 +405,7 @@ function SpeedRound({
 				<Badge>Score {score}</Badge>
 			</div>
 			<div
-				className="mt-2 h-3 overflow-hidden rounded-full bg-muted"
+				className="progress-track mt-2"
 				role="progressbar"
 				aria-valuenow={Math.round(timeLeft)}
 				aria-valuemax={60}
@@ -558,7 +558,7 @@ function Builder({
 
 	if (done) {
 		return (
-			<div className="mx-auto max-w-xl py-8 text-center" aria-live="polite">
+			<div className="practice-state" aria-live="polite">
 				<span className="mx-auto grid size-16 place-items-center rounded-full bg-accent text-accent-foreground">
 					<Trophy className="size-8" aria-hidden />
 				</span>
@@ -603,7 +603,7 @@ function Builder({
 	const [before, after] = sentence.split("___");
 
 	return (
-		<div className="mx-auto max-w-2xl py-6">
+		<div className="practice-shell">
 			<div className="row-between">
 				<Button variant="ghost" onClick={onExit}>
 					{COPY.practice.builder_hub_back}
@@ -847,7 +847,7 @@ function DailyChallenge({
 
 	if (!started) {
 		return (
-			<div className="mx-auto max-w-xl py-8 text-center">
+			<div className="practice-state">
 				<span className="mx-auto grid size-16 place-items-center rounded-full bg-warning text-white">
 					<CalendarCheck className="size-8" aria-hidden />
 				</span>
@@ -909,7 +909,7 @@ function DailyChallenge({
 
 	if (finished) {
 		return (
-			<div className="mx-auto max-w-xl py-8 text-center" aria-live="polite">
+			<div className="practice-state" aria-live="polite">
 				<h1 className="title-display-3xl">
 					{fill(COPY.practice.practice_run_template, {
 						score,
@@ -971,7 +971,7 @@ function DailyChallenge({
 					seed + idx,
 				);
 	return (
-		<div className="mx-auto max-w-2xl py-6">
+		<div className="practice-shell">
 			<div className="row-between">
 				<Button variant="ghost" onClick={onExit}>
 					{COPY.practice.quit}
@@ -981,7 +981,7 @@ function DailyChallenge({
 				</Badge>
 			</div>
 			<div
-				className="mt-2 h-3 overflow-hidden rounded-full bg-muted"
+				className="progress-track mt-2"
 				role="progressbar"
 				aria-valuenow={(idx / 5) * 100}
 				aria-valuemax={100}

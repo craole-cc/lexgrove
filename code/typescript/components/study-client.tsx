@@ -383,7 +383,7 @@ export function StudyClient() {
 					<strong>{word.headword}</strong> — {word.definition}
 				</p>
 				{extra ? <p className="mt-1">{extra}</p> : null}
-				<p className="mt-1 italic text-muted-foreground">
+				<p className="muted-italic mt-1">
 					“{word.examples[0]}”
 				</p>
 				<p className="mt-1 text-muted-foreground">{word.usageNote}</p>
@@ -551,10 +551,10 @@ export function StudyClient() {
 			<div>
 				{strong ? <Confetti /> : null}
 				<div className="mx-auto max-w-2xl py-8 text-center" aria-live="polite">
-					<span className="mx-auto grid size-16 place-items-center rounded-full bg-primary text-primary-foreground">
+					<span className="practice-result-icon">
 						<Trophy className="size-8" aria-hidden />
 					</span>
-					<h1 className="mt-4 font-display text-4xl font-semibold">
+					<h1 className="mt-4 title-display-4xl">
 						{strong
 							? COPY.study.complete_outstanding
 							: accuracy >= 60
@@ -619,7 +619,7 @@ export function StudyClient() {
 		return (
 			<div className="mx-auto max-w-3xl py-6">
 				<div className="flex items-center justify-between gap-3">
-					<h1 className="font-display text-3xl font-semibold sm:text-4xl">
+					<h1 className="title-display-hero">
 						{COPY.study.session_heading}
 					</h1>
 					<span
@@ -640,19 +640,19 @@ export function StudyClient() {
 				</div>
 				<p className="mt-2 text-muted-foreground">
 					{COPY.study.intro_before}{" "}
-					<kbd className="rounded bg-muted px-1.5">{COPY.study.kbd_space}</kbd>{" "}
+					<kbd className="study-key-chip">{COPY.study.kbd_space}</kbd>{" "}
 					{COPY.study.flip_suffix}{" "}
-					<kbd className="rounded bg-muted px-1.5">{COPY.study.kbd_rate}</kbd>{" "}
+					<kbd className="study-key-chip">{COPY.study.kbd_rate}</kbd>{" "}
 					{COPY.study.rate_suffix}{" "}
-					<kbd className="rounded bg-muted px-1.5">{COPY.study.kbd_enter}</kbd>{" "}
+					<kbd className="study-key-chip">{COPY.study.kbd_enter}</kbd>{" "}
 					{COPY.study.next_suffix}
 				</p>
 				<div className="mt-6 grid gap-4 sm:grid-cols-2">
 					<div className="rounded-2xl border border-primary/40 bg-primary/5 p-6">
-						<p className="text-sm font-semibold text-primary">
+						<p className="text-link-sm">
 							{COPY.study.today_session}
 						</p>
-						<p className="mt-2 font-display text-4xl font-bold">
+						<p className="title-display-4xl-bold mt-2">
 							{previewWords.length} cards
 						</p>
 						<p className="text-muted-sm mt-1">
@@ -762,7 +762,7 @@ export function StudyClient() {
 						/>
 					</div>
 				) : null}
-				<p className="mt-5 flex items-center gap-2 text-xs text-muted-foreground">
+				<p className="mt-5 inline-row text-xs text-muted-foreground">
 					<Keyboard className="size-4" aria-hidden /> {COPY.study.offline_note}
 				</p>
 			</div>
@@ -804,7 +804,7 @@ export function StudyClient() {
 				</Badge>
 			</div>
 			<div
-				className="mt-2 h-3 overflow-hidden rounded-full bg-muted"
+				className="progress-track mt-2"
 				role="progressbar"
 				aria-valuenow={Math.round((index / Math.max(1, queue.length)) * 100)}
 				aria-valuemin={0}
@@ -853,7 +853,7 @@ export function StudyClient() {
 								>
 									<div className="flip-face absolute inset-0 flex flex-col items-center justify-center rounded-[1.75rem] border border-border bg-card p-6 text-center shadow-[var(--shadow-soft)]">
 										<CefrBadge level={word.cefr} />
-										<p className="mt-4 font-display text-4xl font-semibold sm:text-5xl">
+										<p className="mt-4 title-display-4xl sm:text-5xl">
 											{word.headword}
 										</p>
 										{word.ipa ? (
@@ -863,7 +863,7 @@ export function StudyClient() {
 										) : (
 											<p className="mt-2 text-muted-foreground">{word.pos}</p>
 										)}
-										<div className="mt-4 flex items-center gap-2">
+										<div className="mt-4 inline-row">
 											<SpeakButton text={word.headword} />{" "}
 											<span className="text-sm text-muted-foreground">
 												{COPY.study.reveal_hint}
@@ -976,7 +976,7 @@ export function StudyClient() {
 									<p className="eyebrow-label">
 										{COPY.study.meaning_prompt}
 									</p>
-									<p className="mt-2 font-display text-4xl font-semibold">
+									<p className="mt-2 title-display-4xl">
 										{word.headword}
 									</p>
 									<p className="text-sm text-muted-foreground">
@@ -993,7 +993,7 @@ export function StudyClient() {
 										disabled={Boolean(feedback)}
 										onClick={() => answerMultiple(d === word.definition, d)}
 										className={cn(
-											"min-h-12 rounded-xl border border-border bg-background px-4 py-3 text-left text-sm transition hover:border-primary hover:bg-primary/5 active:scale-[0.99] disabled:cursor-not-allowed",
+											"min-h-12 study-panel px-4 py-3 text-left text-sm transition hover:border-primary hover:bg-primary/5 active:scale-[0.99] disabled:cursor-not-allowed",
 											feedback &&
 												d === word.definition &&
 												"border-success bg-success/10 font-semibold",
@@ -1101,7 +1101,7 @@ export function StudyClient() {
 											onClick={() =>
 												setBuilderUsed((prev) => [...prev, item.index])
 											}
-											className="min-h-11 rounded-xl border border-border bg-background px-3.5 text-sm font-medium shadow-sm transition hover:border-primary active:scale-95 disabled:opacity-50"
+											className="min-h-11 study-panel px-3.5 text-sm font-medium shadow-sm transition hover:border-primary active:scale-95 disabled:opacity-50"
 										>
 											{item.word}
 										</button>
@@ -1263,7 +1263,7 @@ function FillCard({
 						disabled={disabled}
 						onClick={() => onAnswer(p === particle, p)}
 						className={cn(
-							"min-h-12 rounded-xl border border-border bg-background px-4 text-base font-semibold transition hover:border-primary hover:bg-primary/5 active:scale-[0.98] disabled:opacity-60",
+							"min-h-12 study-panel px-4 text-base font-semibold transition hover:border-primary hover:bg-primary/5 active:scale-[0.98] disabled:opacity-60",
 							disabled && p === particle && "border-success bg-success/10",
 						)}
 					>
@@ -1271,7 +1271,7 @@ function FillCard({
 					</button>
 				))}
 			</div>
-			<div className="mt-3 flex items-center gap-2 text-sm text-muted-foreground">
+			<div className="mt-3 inline-row text-sm text-muted-foreground">
 				<Volume2 className="size-4" aria-hidden /> {COPY.study.fill_hint}
 			</div>
 		</div>

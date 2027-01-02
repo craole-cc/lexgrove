@@ -1444,7 +1444,7 @@ function ReapPanel({
 							</a>
 						)}
 					</div>
-					<p className="mt-3 text-xs text-muted-foreground">
+					<p className="text-muted-xs mt-3">
 						{COPY.dictionary.youglish_note}
 					</p>
 				</div>
@@ -1722,7 +1722,7 @@ function StatusPanel({
 }) {
 	return (
 		<section className="dict-card mt-2 text-center">
-			<h2 className="font-display text-2xl font-semibold">{title}</h2>
+			<h2 className="title-display-2xl">{title}</h2>
 			{text ? (
 				<p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">
 					{text}
@@ -2065,7 +2065,7 @@ export function DictionaryClient({
 						<br />
 						{COPY.dictionary.inside_heading_after}
 					</h2>
-					<p className="text-[15px] leading-relaxed text-muted-foreground">
+					<p className="text-muted-15">
 						{COPY.dictionary.inside_body}
 					</p>
 					<div className="chip-row">
@@ -2079,7 +2079,7 @@ export function DictionaryClient({
 							{COPY.dictionary.inside_chip_branches}
 						</span>
 					</div>
-					<p className="text-[15px] leading-relaxed text-muted-foreground">
+					<p className="text-muted-15">
 						{COPY.dictionary.try_with}{" "}
 						<b className="text-foreground">{COPY.dictionary.chip_resilient}</b>
 						{COPY.dictionary.try_with_after}
@@ -2317,13 +2317,13 @@ export function DictionaryClient({
 			)}
 
 			<section className="mt-12">
-				<h2 className="font-display text-3xl font-semibold tracking-tight">
+				<h2 className="title-display-3xl-tight">
 					{COPY.dictionary.keep_wandering}
 				</h2>
 				<p className="mt-1 text-muted-foreground">
 					{COPY.dictionary.keep_wandering_body}
 				</p>
-				<div className="mt-5 grid gap-4 md:grid-cols-3">
+				<div className="three-col-grid mt-5">
 					<button
 						type="button"
 						onClick={() => lookup("look after")}
@@ -2332,7 +2332,7 @@ export function DictionaryClient({
 						<span className="text-[11px] font-extrabold uppercase tracking-[0.13em] text-[var(--warning)]">
 							{COPY.dictionary.by_particle}
 						</span>
-						<h3 className="mt-1 font-display text-xl font-semibold">
+						<h3 className="title-display-xl mt-1">
 							{COPY.dictionary.by_particle_title}
 						</h3>
 						<p className="text-muted-sm-relaxed mt-1">
@@ -2350,7 +2350,7 @@ export function DictionaryClient({
 						<span className="text-[11px] font-extrabold uppercase tracking-[0.13em] text-[var(--warning)]">
 							{COPY.dictionary.by_feeling}
 						</span>
-						<h3 className="mt-1 font-display text-xl font-semibold">
+						<h3 className="title-display-xl mt-1">
 							{COPY.dictionary.by_feeling_title}
 						</h3>
 						<p className="text-muted-sm-relaxed mt-1">
@@ -2368,7 +2368,7 @@ export function DictionaryClient({
 						<span className="text-[11px] font-extrabold uppercase tracking-[0.13em] text-[var(--warning)]">
 							{COPY.dictionary.by_scene}
 						</span>
-						<h3 className="mt-1 font-display text-xl font-semibold">
+						<h3 className="title-display-xl mt-1">
 							{COPY.dictionary.by_scene_title}
 						</h3>
 						<p className="text-muted-sm-relaxed mt-1">
@@ -2382,11 +2382,11 @@ export function DictionaryClient({
 			</section>
 
 			<section className="mt-12">
-				<h2 className="font-display text-3xl font-semibold tracking-tight">
+				<h2 className="title-display-3xl-tight">
 					{COPY.dictionary.why_heading}
 				</h2>
 				<p className="mt-1 text-muted-foreground">{COPY.dictionary.why_sub}</p>
-				<div className="mt-5 grid gap-4 md:grid-cols-3">
+				<div className="three-col-grid mt-5">
 					<div className="dict-card !bg-[var(--accent)] !text-[#25322f]">
 						<h3 className="title-display-xl">
 							{COPY.dictionary.why_context_title}

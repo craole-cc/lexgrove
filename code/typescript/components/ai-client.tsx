@@ -160,7 +160,7 @@ export function AiClient() {
 				))}
 			</div>
 
-			<div className="mt-4 grid gap-4 lg:grid-cols-5">
+			<div className="grid-main-5 mt-4">
 				<section
 					aria-labelledby="wordpick-heading"
 					className="rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-soft)] lg:col-span-2"
@@ -216,14 +216,14 @@ export function AiClient() {
 					</ul>
 					{selected ? (
 						<div className="mt-4 rounded-xl bg-muted/70 p-3.5 text-sm">
-							<p className="flex items-center gap-2">
+							<p className="inline-row">
 								<strong className="font-display text-base">
 									{selected.headword}
 								</strong>
 								<SpeakButton text={selected.headword} />
 							</p>
 							<p className="mt-1">{selected.definition}</p>
-							<p className="mt-1 italic text-muted-foreground">
+							<p className="muted-italic mt-1">
 								“{selected.examples[0]}”
 							</p>
 							<Link
@@ -327,13 +327,13 @@ export function AiClient() {
 							role="status"
 							aria-live="polite"
 						>
-							<p className="flex items-center gap-2 text-sm font-semibold text-accent">
+							<p className="accent-row-title">
 								<Bot className="size-4" aria-hidden /> AI Coach
 								{source === "fallback" ? " (practice mode)" : ""}
 							</p>
 							{tab === "correct" && corrected ? (
 								<>
-									<div className="mt-2 flex items-start gap-2">
+									<div className="inline-row-top mt-2">
 										<p className="flex-1 font-display text-xl leading-snug">
 											“{corrected}”
 										</p>
@@ -345,7 +345,7 @@ export function AiClient() {
 								</>
 							) : (
 								<>
-									<div className="mt-2 flex items-start gap-2">
+									<div className="inline-row-top mt-2">
 										<p className="flex-1 leading-relaxed">{result}</p>
 										<SpeakButton text={result} label={COPY.ai.listen_aria} />
 									</div>
@@ -385,7 +385,7 @@ export function AiClient() {
 							) : null}
 						</div>
 					) : (
-						<p className="mt-5 rounded-xl bg-muted px-4 py-3 text-sm text-muted-foreground">
+						<p className="note-panel">
 							{COPY.ai.answer_hint}
 						</p>
 					)}

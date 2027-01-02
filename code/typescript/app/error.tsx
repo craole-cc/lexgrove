@@ -12,7 +12,7 @@ export default function ErrorPage({
 }) {
 	const router = useRouter();
 	return (
-		<main className="mx-auto max-w-xl px-4 py-20 text-center" role="alert">
+		<main className="page-state" role="alert">
 			<h1 className="title-display-3xl">
 				{COPY.error_page.heading}
 			</h1>

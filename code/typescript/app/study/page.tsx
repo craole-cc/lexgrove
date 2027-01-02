@@ -13,7 +13,7 @@ export default function StudyPage() {
 	return (
 		<Suspense
 			fallback={
-				<main className="mx-auto max-w-2xl px-4 py-10" aria-busy="true">
+				<main className="page-shell" aria-busy="true">
 					<Skeleton className="h-72 w-full" />
 					<p className="text-muted-sm mt-3">
 						{COPY.study.preparing}

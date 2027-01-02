@@ -49,4 +49,10 @@
 		line-height: 1rem;
 		font-weight: 500;
 	}
+
+	.badge--success {
+		background: color-mix(in srgb, var(--success) 15%, transparent);
+		color: var(--success);
+		border-color: color-mix(in srgb, var(--success) 30%, transparent);
+	}
 }

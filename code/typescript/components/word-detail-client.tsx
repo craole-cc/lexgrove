@@ -137,7 +137,7 @@ export function WordDetailClient({ id }: { id: string }) {
 						</>
 					) : null}
 					{known ? (
-						<Badge className="bg-success/15 text-success border-success/30">
+						<Badge className="badge--success">
 							<Check className="size-3" aria-hidden /> Known
 						</Badge>
 					) : null}
@@ -223,7 +223,7 @@ export function WordDetailClient({ id }: { id: string }) {
 						className="mt-4 rounded-xl border border-accent/40 bg-accent/10 p-4"
 						role="status"
 					>
-						<p className="flex items-center gap-2 text-sm font-semibold text-accent">
+						<p className="accent-row-title">
 							<Bot className="size-4" aria-hidden />
 							{COPY.word_detail.extra_example}
 						</p>

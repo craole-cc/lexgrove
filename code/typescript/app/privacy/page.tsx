@@ -6,7 +6,7 @@ export const metadata: Metadata = {
 };
 export default function PrivacyPage() {
 	return (
-		<main className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+		<main className="page-shell-md">
 			<h1 className="title-display-4xl">
 				{COPY.privacy.meta_title}
 			</h1>

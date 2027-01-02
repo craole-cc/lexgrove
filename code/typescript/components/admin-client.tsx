@@ -157,7 +157,7 @@ export function AdminClient() {
 		return (
 			<div className="mx-auto max-w-xl py-10 text-center">
 				<ShieldAlert className="mx-auto size-12 text-warning" aria-hidden />
-				<h1 className="mt-3 font-display text-3xl font-semibold">
+				<h1 className="title-display-3xl mt-3">
 					{COPY.admin.admins_only}
 				</h1>
 				<p className="mt-2 text-muted-foreground">
@@ -374,7 +374,7 @@ export function AdminClient() {
 
 			<section
 				aria-label={COPY.admin.analytics_aria}
-				className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
+				className="stats-grid"
 			>
 				{[
 					{
@@ -446,7 +446,7 @@ export function AdminClient() {
 				</section>
 			) : null}
 
-			<div className="mt-4 grid gap-4 lg:grid-cols-2">
+			<div className="two-col-grid mt-4">
 				<section
 					id="admin-word-form"
 					aria-labelledby="wordform-heading"
@@ -569,7 +569,7 @@ export function AdminClient() {
 								</p>
 							) : null}
 						</div>
-						<label className="flex min-h-11 items-center gap-2.5 text-sm">
+						<label className="settings-toggle-row">
 							<input
 								type="checkbox"
 								checked={form.published}
@@ -705,7 +705,7 @@ export function AdminClient() {
 				</h2>
 				<form
 					onSubmit={saveCollection}
-					className="mt-4 grid gap-4 lg:grid-cols-2"
+					className="two-col-grid mt-4"
 				>
 					<div className="space-y-3">
 						<div>
@@ -796,7 +796,7 @@ export function AdminClient() {
 							</ul>
 						) : null}
 						{collectionWordIds.length ? (
-							<div className="mt-2 flex flex-wrap gap-1.5">
+							<div className="wrap-row-sm mt-2">
 								{collectionWordIds.map((id) => {
 									const w = adminWords.find((x) => x.id === id);
 									return w ? (
@@ -877,7 +877,7 @@ export function AdminClient() {
 									</td>
 									<td className="px-3 py-2">
 										{w.published ? (
-											<Badge className="bg-success/15 text-success border-success/30">
+											<Badge className="badge--success">
 												{COPY.admin.live}
 											</Badge>
 										) : (
@@ -931,7 +931,7 @@ export function AdminClient() {
 					<DialogDescription className="text-muted-sm mt-2">
 						{COPY.admin.delete_body}
 					</DialogDescription>
-					<div className="mt-5 flex justify-end gap-2">
+					<div className="actions-end">
 						<DialogClose asChild>
 							<Button variant="outline">{COPY.admin.cancel}</Button>
 						</DialogClose>

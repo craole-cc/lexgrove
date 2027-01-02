@@ -31,7 +31,7 @@ export default function NotFound() {
 			<p className="font-display text-7xl font-bold text-primary" aria-hidden>
 				404
 			</p>
-			<h1 className="mt-3 font-display text-3xl font-semibold">
+			<h1 className="title-display-3xl mt-3">
 				{COPY.notfound.heading}
 			</h1>
 			<p className="mt-2 text-muted-foreground">{COPY.notfound.body}</p>
@@ -42,7 +42,7 @@ export default function NotFound() {
 					</label>
 					<div className="relative flex-1">
 						<Search
-							className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+							className="control-icon-leading"
 							aria-hidden
 						/>
 						<Input

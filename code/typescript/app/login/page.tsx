@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 };
 export default function LoginPage() {
 	return (
-		<main className="mx-auto max-w-lg px-4 py-12">
+		<main className="page-shell-sm">
 			<Suspense fallback={<Skeleton className="h-96 w-full" />}>
 				<AuthForm mode="login" />
 			</Suspense>

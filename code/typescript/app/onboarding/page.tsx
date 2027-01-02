@@ -102,7 +102,7 @@ function OptionCard({
 			{children}
 			{selected ? (
 				<Check
-					className="ml-auto mt-1 size-5 shrink-0 text-primary"
+					className="ml-auto mt-1 icon-primary"
 					aria-hidden
 				/>
 			) : null}
@@ -164,8 +164,8 @@ function OnboardingInner() {
 	}
 
 	return (
-		<main className="mx-auto max-w-2xl px-4 py-10">
-			<p className="text-sm font-semibold text-primary">
+		<main className="page-shell">
+			<p className="text-link-sm">
 				{fill(COPY.onboarding.step_of_template, { step: step + 1 })}
 			</p>
 			<Progress
@@ -199,7 +199,7 @@ function OnboardingInner() {
 								</span>
 								<span>
 									<span className="block font-semibold">{g.title}</span>
-									<span className="block text-sm text-muted-foreground">
+									<span className="text-muted-sm block">
 										{g.text}
 									</span>
 								</span>
@@ -225,7 +225,7 @@ function OnboardingInner() {
 									onClick={() => setNativeLanguage(l.code)}
 								>
 									<Languages
-										className="mt-0.5 size-5 shrink-0 text-primary"
+										className="icon-primary-sm mt-0.5"
 										aria-hidden
 									/>
 									<span className="font-medium">{l.label}</span>
@@ -236,7 +236,7 @@ function OnboardingInner() {
 								onClick={() => setNativeLanguage("en")}
 							>
 								<Languages
-									className="mt-0.5 size-5 shrink-0 text-primary"
+									className="icon-primary-sm mt-0.5"
 									aria-hidden
 								/>
 								<span>
@@ -269,7 +269,7 @@ function OnboardingInner() {
 								</span>
 								<span>
 									<span className="block font-semibold">{l.title}</span>
-									<span className="block text-sm text-muted-foreground">
+									<span className="text-muted-sm block">
 										{l.text}
 									</span>
 								</span>
@@ -279,7 +279,7 @@ function OnboardingInner() {
 							Not sure?{" "}
 							<button
 								type="button"
-								className="font-semibold text-primary underline"
+								className="text-link-underline"
 								onClick={() => router.push("/placement")}
 							>
 								{COPY.onboarding.take_test}
@@ -309,14 +309,14 @@ function OnboardingInner() {
 											: "border-border bg-card",
 									)}
 								>
-									<Target className="mx-auto size-6 text-primary" aria-hidden />
+									<Target className="icon-primary-lg" aria-hidden />
 									<span className="mt-2 block font-display text-3xl font-bold">
 										{m}
 										<span className="text-base font-normal">
 											{COPY.onboarding.minutes_suffix}
 										</span>
 									</span>
-									<span className="mt-1 block text-xs text-muted-foreground">
+									<span className="text-muted-xs block mt-1">
 										{m === 5
 											? "≈ 12 cards — a coffee break"
 											: m === 10
@@ -326,7 +326,7 @@ function OnboardingInner() {
 								</button>
 							))}
 						</div>
-						<p className="mt-4 text-sm text-muted-foreground">
+						<p className="text-muted-sm mt-4">
 							{COPY.onboarding.daily_note}
 						</p>
 					</div>

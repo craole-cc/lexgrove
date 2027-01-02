@@ -31,7 +31,7 @@ function Cell({ v }: { v: boolean | string }) {
 export default function PricingPage() {
 	return (
 		<main className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
-			<h1 className="text-center font-display text-4xl font-semibold">
+			<h1 className="text-center title-display-4xl">
 				{COPY.pricing.heading}
 			</h1>
 			<p className="mx-auto mt-3 max-w-2xl text-center text-muted-foreground">
@@ -47,10 +47,10 @@ export default function PricingPage() {
 			) : null}
 			<div className="mt-8 grid gap-5 sm:grid-cols-2">
 				<article className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)]">
-					<h2 className="font-display text-2xl font-semibold">
+					<h2 className="title-display-2xl">
 						{COPY.pricing.free_name}
 					</h2>
-					<p className="mt-1 font-display text-4xl font-bold">
+					<p className="title-display-4xl-bold mt-1">
 						{COPY.pricing.free_price}
 						<span className="text-muted-base">
 							{" "}
@@ -68,10 +68,10 @@ export default function PricingPage() {
 					</Link>
 				</article>
 				<article className="rounded-2xl border-2 border-primary bg-card p-6 shadow-[var(--shadow-soft)]">
-					<h2 className="font-display text-2xl font-semibold">
+					<h2 className="title-display-2xl">
 						{COPY.pricing.pro_name}
 					</h2>
-					<p className="mt-1 font-display text-4xl font-bold">
+					<p className="title-display-4xl-bold mt-1">
 						{COPY.pricing.pro_price}
 						<span className="text-muted-base">
 							{" "}

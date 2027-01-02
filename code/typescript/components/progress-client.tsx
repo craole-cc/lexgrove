@@ -116,7 +116,7 @@ export function ProgressClient() {
 
 			<section
 				aria-label={COPY.progress.headline_aria}
-				className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
+				className="stats-grid"
 			>
 				{[
 					{ v: `${state.reviews.length}`, l: "total reviews" },
@@ -140,7 +140,7 @@ export function ProgressClient() {
 				))}
 			</section>
 
-			<div className="mt-4 grid gap-4 lg:grid-cols-5">
+			<div className="grid-main-5 mt-4">
 				<section
 					aria-labelledby="p-chart"
 					className="rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-soft)] lg:col-span-3"
@@ -286,7 +286,7 @@ export function ProgressClient() {
 					<p className="text-muted-sm mt-3">
 						Review your first card to unlock “First Steps”.{" "}
 						<Link
-							className="font-semibold text-primary underline"
+							className="text-link-underline"
 							href="/study"
 						>
 							{COPY.progress.start_session}

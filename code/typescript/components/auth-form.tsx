@@ -192,9 +192,9 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
 				className="my-4 flex items-center gap-3 text-xs text-muted-foreground"
 				aria-hidden
 			>
-				<span className="h-px flex-1 bg-border" />
+				<span className="divider-line" />
 				{COPY.auth.or_divider}
-				<span className="h-px flex-1 bg-border" />
+				<span className="divider-line" />
 			</div>
 			<Button
 				type="button"
@@ -237,7 +237,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
 					<>
 						{COPY.auth.have_account}{" "}
 						<Link
-							className="font-semibold text-primary hover:underline"
+							className="text-link-hover"
 							href="/login"
 						>
 							{COPY.auth.signin_link}
@@ -247,7 +247,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
 					<>
 						{COPY.auth.new_here}{" "}
 						<Link
-							className="font-semibold text-primary hover:underline"
+							className="text-link-hover"
 							href="/signup"
 						>
 							{COPY.auth.signup_link}

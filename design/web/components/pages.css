@@ -1,0 +1,41 @@
+/* App page shells (route page components) — repeated page container widths
+   and centred state panels as semantic classes in the components
+   layer. Widths/padding mirror the max-w/px/py utilities replaced. */
+@layer components {
+	.page-shell {
+		margin-inline: auto;
+		max-width: var(--container-2xl);
+		padding-inline: 1rem;
+		padding-block: 2.5rem;
+	}
+	.page-shell-sm {
+		margin-inline: auto;
+		max-width: var(--spacing-lg);
+		padding-inline: 1rem;
+		padding-block: 3rem;
+	}
+	.page-shell-md {
+		margin-inline: auto;
+		max-width: var(--container-3xl);
+		padding-inline: 1rem;
+		padding-block: 3rem;
+	}
+	@media (min-width: 640px) {
+		.page-shell-md {
+			padding-inline: 1.5rem;
+		}
+	}
+	.page-state {
+		margin-inline: auto;
+		max-width: var(--container-xl);
+		padding-inline: 1rem;
+		padding-block: 5rem;
+		text-align: center;
+	}
+	.icon-primary {
+		width: 1.25rem;
+		height: 1.25rem;
+		flex-shrink: 0;
+		color: var(--primary);
+	}
+}

@@ -49,7 +49,7 @@ export function LandingClient() {
 						animate={{ opacity: 1, y: 0 }}
 						transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
 					>
-						<p className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-xs font-semibold uppercase tracking-wide text-primary">
+						<p className="inline-flex items-center gap-2 rounded-full border border-border bg-card landing-chip-pad font-semibold uppercase tracking-wide text-primary">
 							<Sparkles className="size-3.5" aria-hidden />{" "}
 							{COPY.home.hero_badge}
 						</p>
@@ -75,31 +75,31 @@ export function LandingClient() {
 								{COPY.home.hero_cta_secondary}
 							</Link>
 						</div>
-						<p className="mt-4 text-sm text-muted-foreground">
+						<p className="text-muted-sm mt-4">
 							{COPY.home.hero_reassurance}
 						</p>
 						<dl className="mt-8 grid max-w-lg grid-cols-3 gap-4 text-center sm:text-left">
 							<div>
-								<dt className="text-xs uppercase tracking-wide text-muted-foreground">
+								<dt className="eyebrow-label-plain">
 									{COPY.home.stats.phrasal}
 								</dt>
-								<dd className="font-display text-2xl font-bold">
+								<dd className="landing-stat-value">
 									{CONTENT_COUNTS.phrasal}+
 								</dd>
 							</div>
 							<div>
-								<dt className="text-xs uppercase tracking-wide text-muted-foreground">
+								<dt className="eyebrow-label-plain">
 									{COPY.home.stats.words_idioms}
 								</dt>
-								<dd className="font-display text-2xl font-bold">
+								<dd className="landing-stat-value">
 									{CONTENT_COUNTS.vocab + CONTENT_COUNTS.idioms}+
 								</dd>
 							</div>
 							<div>
-								<dt className="text-xs uppercase tracking-wide text-muted-foreground">
+								<dt className="eyebrow-label-plain">
 									{COPY.home.stats.card_types}
 								</dt>
-								<dd className="font-display text-2xl font-bold">5</dd>
+								<dd className="landing-stat-value">5</dd>
 							</div>
 						</dl>
 					</motion.div>
@@ -133,7 +133,7 @@ export function LandingClient() {
 								}
 							>
 								<div className="flip-face absolute inset-0 flex flex-col items-center justify-center rounded-[1.75rem] border border-border bg-card p-8 text-center shadow-[var(--shadow-soft)]">
-									<span className="rounded-full bg-muted px-3 py-1 text-xs font-semibold">
+									<span className="rounded-full bg-muted landing-chip-pad font-semibold">
 										{card.type}
 									</span>
 									<p className="mt-5 font-display text-5xl font-semibold">
@@ -183,7 +183,7 @@ export function LandingClient() {
 			{/* How it works */}
 			<section
 				aria-labelledby="how-heading"
-				className="mx-auto max-w-6xl px-4 py-16 sm:px-6"
+				className="landing-section"
 			>
 				<Reveal>
 					<h2
@@ -251,7 +251,7 @@ export function LandingClient() {
 					<Reveal>
 						<h2
 							id="method-heading"
-							className="font-display text-3xl font-semibold sm:text-4xl"
+							className="title-display-hero"
 						>
 							{COPY.home.method_heading}
 						</h2>
@@ -288,8 +288,8 @@ export function LandingClient() {
 									key={s.l}
 									className="rounded-2xl border border-border bg-background p-5 text-center"
 								>
-									<s.icon className="mx-auto size-6 text-primary" aria-hidden />
-									<p className="mt-2 font-display text-2xl font-bold">{s.v}</p>
+									<s.icon className="icon-primary-lg" aria-hidden />
+									<p className="landing-stat-value mt-2">{s.v}</p>
 									<p className="text-xs text-muted-foreground">{s.l}</p>
 								</div>
 							))}
@@ -301,7 +301,7 @@ export function LandingClient() {
 			{/* Features */}
 			<section
 				aria-labelledby="features-heading"
-				className="mx-auto max-w-6xl px-4 py-16 sm:px-6"
+				className="landing-section"
 			>
 				<Reveal>
 					<h2
@@ -364,7 +364,7 @@ export function LandingClient() {
 				aria-labelledby="pricing-heading"
 				className="border-y border-border bg-card/70"
 			>
-				<div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+				<div className="landing-section">
 					<Reveal>
 						<h2
 							id="pricing-heading"
@@ -409,7 +409,7 @@ export function LandingClient() {
 							<h3 className="title-display-xl">
 								{COPY.home.free_name}
 							</h3>
-							<p className="mt-2 font-display text-4xl font-bold">
+							<p className="title-display-4xl-bold mt-2">
 								{COPY.home.free_price}
 								<span className="text-muted-base">
 									{" "}
@@ -435,13 +435,13 @@ export function LandingClient() {
 							</Link>
 						</article>
 						<article className="relative rounded-2xl border-2 border-primary bg-background p-6 shadow-[var(--shadow-soft)]">
-							<span className="absolute -top-3 right-4 rounded-full bg-primary px-3 py-1 text-xs font-bold text-primary-foreground">
+							<span className="absolute -top-3 right-4 rounded-full bg-primary landing-chip-pad font-bold text-primary-foreground">
 								{COPY.home.pro_badge}
 							</span>
 							<h3 className="title-display-xl">
 								{COPY.home.pro_name}
 							</h3>
-							<p className="mt-2 font-display text-4xl font-bold">
+							<p className="title-display-4xl-bold mt-2">
 								{yearly
 									? COPY.home.pro_price_yearly
 									: COPY.home.pro_price_monthly}

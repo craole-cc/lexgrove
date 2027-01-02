@@ -1,0 +1,26 @@
+/* Landing page (components/landing-client.tsx) — repeated section
+   container, stat values and chip padding as semantic classes. */
+@layer components {
+	.landing-section {
+		margin-inline: auto;
+		max-width: var(--container-6xl);
+		padding-inline: 1rem;
+		padding-block: 4rem;
+	}
+	@media (min-width: 640px) {
+		.landing-section {
+			padding-inline: 1.5rem;
+		}
+	}
+	.landing-stat-value {
+		font-family: var(--font-display);
+		font-size: 1.5rem;
+		line-height: 2rem;
+		font-weight: 700;
+	}
+	.landing-chip-pad {
+		padding: 0.25rem 0.75rem;
+		font-size: 0.75rem;
+		line-height: 1rem;
+	}
+}

@@ -1,0 +1,14 @@
+/* Study session (components/study-client.tsx) — repeated panels and
+   keyboard key chips as semantic classes. */
+@layer components {
+	.study-panel {
+		border-radius: var(--radius-xl);
+		border: 1px solid var(--border);
+		background: var(--background);
+	}
+	.study-key-chip {
+		border-radius: 0.25rem;
+		background: var(--muted);
+		padding-inline: 0.375rem;
+	}
+}

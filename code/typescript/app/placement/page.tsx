@@ -54,8 +54,8 @@ function PlacementInner() {
 	}
 
 	return (
-		<main className="mx-auto max-w-2xl px-4 py-10">
-			<h1 className="font-display text-3xl font-semibold sm:text-4xl">
+		<main className="page-shell">
+			<h1 className="title-display-hero">
 				{COPY.placement_page.heading}
 			</h1>
 			<p className="mt-2 text-muted-foreground">{COPY.placement_page.intro}</p>
@@ -75,7 +75,7 @@ function PlacementInner() {
 					aria-labelledby="result-heading"
 					className="mt-8 rounded-2xl border border-primary/40 bg-primary/5 p-6"
 				>
-					<p className="text-sm font-semibold text-primary">
+					<p className="text-link-sm">
 						{COPY.placement_page.result_heading}
 					</p>
 					<h2
@@ -133,7 +133,7 @@ function PlacementInner() {
 								<h2 className="font-semibold">
 									Q{i + 1}. {q.prompt}
 								</h2>
-								<span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-xs font-bold">
+								<span className="pill-count">
 									{q.level} · {q.skill}
 								</span>
 							</div>

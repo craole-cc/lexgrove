@@ -314,7 +314,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 			<div className="min-w-0">
 				<header className="nav-app-header lg:hidden">
 					<Logo />
-					<div className="flex items-center gap-2">
+					<div className="inline-row">
 						<span className="nav-streak">
 							<Flame className="size-3.5 text-primary" aria-hidden />
 							{streak}

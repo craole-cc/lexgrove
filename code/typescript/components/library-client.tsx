@@ -89,7 +89,7 @@ function WordCard({
 					<SpeakButton text={w.headword} />
 				</div>
 			</div>
-			<div className="mt-2 flex flex-wrap gap-1.5">
+			<div className="wrap-row-sm mt-2">
 				<Badge>{w.pos}</Badge>
 				<Badge>{w.topic}</Badge>
 				{w.type === "phrasal" ? (
@@ -333,7 +333,7 @@ export function LibraryClient({
 									<Badge>{d.wordIds.length} words</Badge>
 								</span>
 								<span className="mt-2 block font-semibold">{d.name}</span>
-								<span className="mt-1 block text-xs text-muted-foreground">
+								<span className="text-muted-xs block mt-1">
 									{d.category}
 									{d.cefr && d.cefr !== "all" ? ` · ${d.cefr}` : ""}
 								</span>
@@ -370,7 +370,7 @@ export function LibraryClient({
 				<div className="flex flex-col gap-3 sm:flex-row">
 					<div className="relative flex-1">
 						<Search
-							className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+							className="control-icon-leading"
 							aria-hidden
 						/>
 						<Input
@@ -493,7 +493,7 @@ export function LibraryClient({
 				) : null}
 			</div>
 
-			<p className="mt-4 text-sm text-muted-foreground" aria-live="polite">
+			<p className="text-muted-sm mt-4" aria-live="polite">
 				{filtered.length} {filtered.length === 1 ? "word" : "words"} found
 				{query ? (
 					<>

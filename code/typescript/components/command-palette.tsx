@@ -136,7 +136,7 @@ export function CommandPalette() {
 										— {w.definition}
 									</span>
 								</span>
-								<span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-xs font-bold">
+								<span className="pill-count">
 									{w.cefr}
 								</span>
 							</button>

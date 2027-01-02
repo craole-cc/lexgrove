@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 };
 export default function OfflinePage() {
 	return (
-		<main className="mx-auto max-w-xl px-4 py-20 text-center">
+		<main className="page-state">
 			<p aria-hidden className="text-6xl">
 				✈
 			</p>
