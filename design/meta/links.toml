@@ -1,0 +1,15 @@
+[site]
+  home = "lex.craole.cc"
+  docs = ""
+
+[source]
+  repository = "https://github.com/craole-cc/lexgrove"
+
+[social]
+  x = ""
+  youtube = ""
+  instagram = ""
+
+[contact]
+  support = ""
+  security = ""
