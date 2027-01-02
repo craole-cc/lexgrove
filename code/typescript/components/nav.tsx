@@ -224,7 +224,7 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
 			<div className="mx-auto max-w-3xl px-4 py-16" aria-busy="true">
 				<div className="h-8 w-56 animate-pulse rounded-lg bg-muted" />
 				<div className="mt-4 h-40 animate-pulse rounded-2xl bg-muted" />
-				<p className="mt-3 text-sm text-muted-foreground">{COPY.nav.loading}</p>
+				<p className="text-muted-sm mt-3">{COPY.nav.loading}</p>
 			</div>
 		);
 	}

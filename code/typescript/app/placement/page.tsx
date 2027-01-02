@@ -66,7 +66,7 @@ function PlacementInner() {
 					done: doneCount,
 				})}
 			/>
-			<p className="mt-2 text-sm text-muted-foreground" aria-live="polite">
+			<p className="text-muted-sm mt-2" aria-live="polite">
 				{doneCount} of 10 answered
 			</p>
 
@@ -85,7 +85,7 @@ function PlacementInner() {
 						{result.level}
 					</h2>
 					<p className="mt-3 leading-relaxed">{LEVEL_INFO[result.level]}</p>
-					<p className="mt-3 text-sm text-muted-foreground">
+					<p className="text-muted-sm mt-3">
 						Weighted score: {Math.round(result.ratio * 100)}% of available
 						points (harder questions count more). Strengths:{" "}
 						{Object.entries(result.correctBySkill)
@@ -114,7 +114,7 @@ function PlacementInner() {
 							{COPY.placement_page.retake}
 						</Button>
 					</div>
-					<p className="mt-3 text-sm text-muted-foreground">
+					<p className="text-muted-sm mt-3">
 						Your collection will now focus on {result.level} and just below —
 						the zone where learning is fastest.
 					</p>

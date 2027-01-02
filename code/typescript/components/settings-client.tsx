@@ -173,7 +173,7 @@ export function SettingsClient() {
 					aria-labelledby="learn-heading"
 					className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)]"
 				>
-					<h2 id="learn-heading" className="font-display text-xl font-semibold">
+					<h2 id="learn-heading" className="title-display-xl">
 						{COPY.settings.learning_profile}
 					</h2>
 					<div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -277,7 +277,7 @@ export function SettingsClient() {
 				>
 					<h2
 						id="theme-heading"
-						className="flex items-center gap-2 font-display text-xl font-semibold"
+						className="card-heading-xl"
 					>
 						<Palette className="size-5 text-primary" aria-hidden />
 						{COPY.settings.appearance_heading}
@@ -353,7 +353,7 @@ export function SettingsClient() {
 				>
 					<h2
 						id="audio-heading"
-						className="flex items-center gap-2 font-display text-xl font-semibold"
+						className="card-heading-xl"
 					>
 						<Volume2 className="size-5 text-primary" aria-hidden />
 						{COPY.settings.voice_heading}
@@ -430,7 +430,7 @@ export function SettingsClient() {
 				>
 					<h2
 						id="rem-heading"
-						className="flex items-center gap-2 font-display text-xl font-semibold"
+						className="card-heading-xl"
 					>
 						<Bell className="size-5 text-primary" aria-hidden />
 						{COPY.settings.reminder_heading}
@@ -476,7 +476,7 @@ export function SettingsClient() {
 							{COPY.settings.test_reminder}
 						</Button>
 					</div>
-					<p className="mt-2 text-xs text-muted-foreground">
+					<p className="text-muted-xs mt-2">
 						{COPY.settings.notif_note}
 					</p>
 				</section>
@@ -485,7 +485,7 @@ export function SettingsClient() {
 					aria-labelledby="data-heading"
 					className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)]"
 				>
-					<h2 id="data-heading" className="font-display text-xl font-semibold">
+					<h2 id="data-heading" className="title-display-xl">
 						{COPY.settings.data_heading}
 					</h2>
 					<div className="mt-4 flex flex-wrap gap-3">
@@ -505,7 +505,7 @@ export function SettingsClient() {
 							{COPY.settings.delete_button}
 						</Button>
 					</div>
-					<p className="mt-3 text-sm text-muted-foreground">
+					<p className="text-muted-sm mt-3">
 						{COPY.settings.data_note}
 					</p>
 				</section>
@@ -513,10 +513,10 @@ export function SettingsClient() {
 
 			<Dialog open={confirmReset} onOpenChange={setConfirmReset}>
 				<DialogContent>
-					<DialogTitle className="font-display text-xl font-semibold">
+					<DialogTitle className="title-display-xl">
 						{COPY.settings.reset_confirm_title}
 					</DialogTitle>
-					<DialogDescription className="mt-2 text-sm text-muted-foreground">
+					<DialogDescription className="text-muted-sm mt-2">
 						This clears {state.reviews.length} reviews, schedules, streaks and
 						achievements. Your profile, level and settings stay. This cannot be
 						undone — consider exporting a CSV first.
@@ -541,10 +541,10 @@ export function SettingsClient() {
 
 			<Dialog open={confirmDelete} onOpenChange={setConfirmDelete}>
 				<DialogContent>
-					<DialogTitle className="font-display text-xl font-semibold">
+					<DialogTitle className="title-display-xl">
 						{COPY.settings.delete_confirm_title}
 					</DialogTitle>
-					<DialogDescription className="mt-2 text-sm text-muted-foreground">
+					<DialogDescription className="text-muted-sm mt-2">
 						This permanently removes your profile and all learning data for{" "}
 						{profile.email} from this service and signs you out. Export a CSV
 						first if you want a copy.

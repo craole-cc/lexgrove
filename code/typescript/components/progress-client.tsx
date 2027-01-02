@@ -145,7 +145,7 @@ export function ProgressClient() {
 					aria-labelledby="p-chart"
 					className="rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-soft)] lg:col-span-3"
 				>
-					<h2 id="p-chart" className="font-display text-lg font-semibold">
+					<h2 id="p-chart" className="title-display-lg">
 						{COPY.progress.chart_title}
 					</h2>
 					<ActivityChart data={series} />
@@ -154,7 +154,7 @@ export function ProgressClient() {
 					aria-labelledby="p-mastery"
 					className="rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-soft)] lg:col-span-2"
 				>
-					<h2 id="p-mastery" className="font-display text-lg font-semibold">
+					<h2 id="p-mastery" className="title-display-lg">
 						Mastery ({touched} started)
 					</h2>
 					<MasteryChart
@@ -190,7 +190,7 @@ export function ProgressClient() {
 			>
 				<h2
 					id="collections-heading"
-					className="font-display text-lg font-semibold"
+					className="title-display-lg"
 				>
 					{COPY.progress.mastery_by_collection}
 				</h2>
@@ -228,7 +228,7 @@ export function ProgressClient() {
 			>
 				<h2
 					id="ach-heading"
-					className="flex items-center gap-2 font-display text-lg font-semibold"
+					className="card-heading"
 				>
 					<Award className="size-5 text-primary" aria-hidden /> Achievements (
 					{unlocked.length}/{ACHIEVEMENTS.length})
@@ -283,7 +283,7 @@ export function ProgressClient() {
 					})}
 				</div>
 				{unlocked.length === 0 ? (
-					<p className="mt-3 text-sm text-muted-foreground">
+					<p className="text-muted-sm mt-3">
 						Review your first card to unlock “First Steps”.{" "}
 						<Link
 							className="font-semibold text-primary underline"
@@ -307,13 +307,13 @@ export function ProgressClient() {
 			>
 				<h2
 					id="recent-heading"
-					className="flex items-center gap-2 font-display text-lg font-semibold"
+					className="card-heading"
 				>
 					<DlIcon className="size-4 text-muted-foreground" aria-hidden />
 					{COPY.progress.recent_reviews}
 				</h2>
 				{state.reviews.length === 0 ? (
-					<p className="mt-2 text-sm text-muted-foreground">
+					<p className="text-muted-sm mt-2">
 						{COPY.progress.empty_reviews}
 					</p>
 				) : (

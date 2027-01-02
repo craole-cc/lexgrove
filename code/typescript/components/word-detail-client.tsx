@@ -37,7 +37,7 @@ export function WordDetailClient({ id }: { id: string }) {
 	if (!word) {
 		return (
 			<main className="mx-auto max-w-3xl px-4 py-16 text-center">
-				<h1 className="font-display text-3xl font-semibold">
+				<h1 className="title-display-3xl">
 					{COPY.word_detail.not_found}
 				</h1>
 				<p className="mt-2 text-muted-foreground">
@@ -126,7 +126,7 @@ export function WordDetailClient({ id }: { id: string }) {
 					</div>
 					<CefrBadge level={word.cefr} />
 				</div>
-				<div className="mt-3 flex flex-wrap gap-2">
+				<div className="chip-row mt-3">
 					<Badge>{word.pos}</Badge>
 					<Badge>{word.topic}</Badge>
 					{word.type === "phrasal" ? (
@@ -184,7 +184,7 @@ export function WordDetailClient({ id }: { id: string }) {
 							</span>
 						</p>
 					) : (
-						<p className="mt-2 text-sm text-muted-foreground">
+						<p className="text-muted-sm mt-2">
 							We don’t have a {langMeta?.label.toLowerCase() ?? lang}{" "}
 							translation for this phrase yet — translations are added word by
 							word, starting with the most common. The Spanish, French, German
@@ -200,7 +200,7 @@ export function WordDetailClient({ id }: { id: string }) {
 			>
 				<h2
 					id="examples-heading"
-					className="font-display text-xl font-semibold"
+					className="title-display-xl"
 				>
 					{COPY.word_detail.examples_heading}
 				</h2>
@@ -250,7 +250,7 @@ export function WordDetailClient({ id }: { id: string }) {
 					aria-labelledby="coll-heading"
 					className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)]"
 				>
-					<h2 id="coll-heading" className="font-display text-lg font-semibold">
+					<h2 id="coll-heading" className="title-display-lg">
 						{COPY.word_detail.patterns_heading}
 					</h2>
 					<ul className="mt-3 space-y-1.5 text-sm">
@@ -270,12 +270,12 @@ export function WordDetailClient({ id }: { id: string }) {
 				>
 					<h2
 						id="usage-heading"
-						className="flex items-center gap-2 font-display text-lg font-semibold"
+						className="card-heading"
 					>
 						<Lightbulb className="size-5 text-warning" aria-hidden />
 						{COPY.word_detail.usage_heading}
 					</h2>
-					<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+					<p className="text-muted-sm-relaxed mt-2">
 						{word.usageNote}
 					</p>
 					{word.origin ? (
@@ -294,11 +294,11 @@ export function WordDetailClient({ id }: { id: string }) {
 				>
 					<h2
 						id="related-heading"
-						className="font-display text-lg font-semibold"
+						className="title-display-lg"
 					>
 						{COPY.word_detail.related_heading}
 					</h2>
-					<div className="mt-3 flex flex-wrap gap-2">
+					<div className="chip-row mt-3">
 						{related.map((r) =>
 							r ? (
 								<Link
@@ -322,7 +322,7 @@ export function WordDetailClient({ id }: { id: string }) {
 					className="mt-5 rounded-2xl border border-accent/40 bg-accent/10 p-6"
 					role="status"
 				>
-					<h2 className="flex items-center gap-2 font-display text-lg font-semibold">
+					<h2 className="card-heading">
 						<Bot className="size-5 text-accent" aria-hidden />{" "}
 						{COPY.word_detail.explain_cta}
 						{fill(COPY.word_detail.explain_for_template, {

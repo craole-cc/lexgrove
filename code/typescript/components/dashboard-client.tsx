@@ -196,7 +196,7 @@ export function DashboardClient() {
 								? COPY.dashboard.streak_keep
 								: COPY.dashboard.streak_start}
 					</p>
-					<p className="mt-2 text-xs text-muted-foreground">
+					<p className="text-muted-xs mt-2">
 						Studied {studyDays.length} day{studyDays.length === 1 ? "" : "s"} in
 						total
 					</p>
@@ -260,7 +260,7 @@ export function DashboardClient() {
 					aria-labelledby="chart-heading"
 					className="rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-soft)] lg:col-span-3"
 				>
-					<h2 id="chart-heading" className="font-display text-lg font-semibold">
+					<h2 id="chart-heading" className="title-display-lg">
 						{COPY.dashboard.chart_title}
 					</h2>
 					<p className="text-xs text-muted-foreground">
@@ -285,7 +285,7 @@ export function DashboardClient() {
 				>
 					<h2
 						id="mastery-heading"
-						className="font-display text-lg font-semibold"
+						className="title-display-lg"
 					>
 						{COPY.dashboard.mastery_title}
 					</h2>
@@ -324,7 +324,7 @@ export function DashboardClient() {
 					aria-labelledby="heat-heading"
 					className="rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-soft)] lg:col-span-3"
 				>
-					<h2 id="heat-heading" className="font-display text-lg font-semibold">
+					<h2 id="heat-heading" className="title-display-lg">
 						{COPY.dashboard.heatmap_title}
 					</h2>
 					<p className="text-xs text-muted-foreground">
@@ -371,7 +371,7 @@ export function DashboardClient() {
 				>
 					<h2
 						id="rec-heading"
-						className="flex items-center gap-2 font-display text-lg font-semibold"
+						className="card-heading"
 					>
 						<Sparkles className="size-5 text-primary" aria-hidden />
 						{COPY.dashboard.recommended}
@@ -380,7 +380,7 @@ export function DashboardClient() {
 						<>
 							<p className="mt-2 font-semibold">{rec.name}</p>
 							<p className="text-sm text-muted-foreground">{rec.description}</p>
-							<p className="mt-2 text-xs text-muted-foreground">
+							<p className="text-muted-xs mt-2">
 								{fill(COPY.dashboard.rec_progress_template, {
 									mastered: recMastered,
 									total: rec.wordIds.length,
@@ -430,10 +430,10 @@ export function DashboardClient() {
 					aria-labelledby="mycollection-heading"
 					className="mt-4 rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-soft)]"
 				>
-					<div className="flex items-center justify-between">
+					<div className="row-between">
 						<h2
 							id="mycollection-heading"
-							className="font-display text-lg font-semibold"
+							className="title-display-lg"
 						>
 							My Collection ({state.myCollection.length})
 						</h2>
@@ -444,7 +444,7 @@ export function DashboardClient() {
 							{COPY.dashboard.study_it}
 						</Link>
 					</div>
-					<div className="mt-3 flex flex-wrap gap-2">
+					<div className="chip-row mt-3">
 						{state.myCollection.slice(0, 12).map((id) => {
 							const w = words.find((x) => x.id === id);
 							return w ? (

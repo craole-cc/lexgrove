@@ -1,0 +1,193 @@
+/* Form/dialog controls (components/ui/controls.tsx) — semantic classes
+   in the components layer. Colours/radii from design tokens; literals
+   are Tailwind's shadow-sm/xl values, ring widths and 150ms timings,
+   identical to the utilities replaced. Radix state hooks
+   (data-[state=...]) stay as utilities at the call site. */
+@layer components {
+	.control-input {
+		display: flex;
+		height: 2.75rem;
+		width: 100%;
+		border-radius: var(--radius-xl);
+		border: 1px solid var(--border);
+		background: var(--card);
+		padding-inline: 0.875rem;
+		font-size: 0.875rem;
+		line-height: 1.25rem;
+		box-shadow:
+			0 1px 3px 0 rgb(0 0 0 / 0.1),
+			0 1px 2px -1px rgb(0 0 0 / 0.1);
+		transition:
+			color 0.15s cubic-bezier(0.4, 0, 0.2, 1),
+			background-color 0.15s cubic-bezier(0.4, 0, 0.2, 1),
+			border-color 0.15s cubic-bezier(0.4, 0, 0.2, 1),
+			opacity 0.15s cubic-bezier(0.4, 0, 0.2, 1),
+			box-shadow 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+	}
+	.control-input::placeholder {
+		color: var(--muted-foreground);
+	}
+	.control-input:focus-visible {
+		outline: none;
+		box-shadow: 0 0 0 2px var(--ring);
+	}
+	.control-input:disabled {
+		cursor: not-allowed;
+		opacity: 0.5;
+	}
+	.control-textarea {
+		display: flex;
+		min-height: 6rem;
+		width: 100%;
+		border-radius: var(--radius-xl);
+		border: 1px solid var(--border);
+		background: var(--card);
+		padding: 0.75rem 0.875rem;
+		font-size: 0.875rem;
+		line-height: 1.25rem;
+		box-shadow:
+			0 1px 3px 0 rgb(0 0 0 / 0.1),
+			0 1px 2px -1px rgb(0 0 0 / 0.1);
+		transition:
+			color 0.15s cubic-bezier(0.4, 0, 0.2, 1),
+			background-color 0.15s cubic-bezier(0.4, 0, 0.2, 1),
+			border-color 0.15s cubic-bezier(0.4, 0, 0.2, 1),
+			opacity 0.15s cubic-bezier(0.4, 0, 0.2, 1),
+			box-shadow 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+	}
+	.control-textarea::placeholder {
+		color: var(--muted-foreground);
+	}
+	.control-textarea:focus-visible {
+		outline: none;
+		box-shadow: 0 0 0 2px var(--ring);
+	}
+	.control-textarea:disabled {
+		opacity: 0.5;
+	}
+	.control-select {
+		display: flex;
+		height: 2.75rem;
+		width: 100%;
+		border-radius: var(--radius-xl);
+		border: 1px solid var(--border);
+		background: var(--card);
+		padding-inline: 0.75rem;
+		font-size: 0.875rem;
+		line-height: 1.25rem;
+		box-shadow:
+			0 1px 3px 0 rgb(0 0 0 / 0.1),
+			0 1px 2px -1px rgb(0 0 0 / 0.1);
+		transition:
+			color 0.15s cubic-bezier(0.4, 0, 0.2, 1),
+			background-color 0.15s cubic-bezier(0.4, 0, 0.2, 1),
+			border-color 0.15s cubic-bezier(0.4, 0, 0.2, 1),
+			box-shadow 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+	}
+	.control-select:focus-visible {
+		outline: none;
+		box-shadow: 0 0 0 2px var(--ring);
+	}
+	.control-label {
+		font-size: 0.875rem;
+		line-height: 1.25rem;
+		font-weight: 500;
+	}
+	.skeleton {
+		animation: skeleton-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+		border-radius: var(--radius-xl);
+		background: var(--muted);
+	}
+	@keyframes skeleton-pulse {
+		0%,
+		100% {
+			opacity: 1;
+		}
+		50% {
+			opacity: 0.5;
+		}
+	}
+	.progress-track {
+		position: relative;
+		height: 0.75rem;
+		width: 100%;
+		overflow: hidden;
+		border-radius: 999px;
+		background: var(--muted);
+	}
+	.progress-indicator {
+		height: 100%;
+		flex: 1;
+		background: var(--primary);
+		transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+	}
+	.accordion-item {
+		border-bottom: 1px solid var(--border);
+	}
+	.accordion-trigger {
+		display: flex;
+		flex: 1;
+		align-items: center;
+		justify-content: space-between;
+		padding-block: 1rem;
+		text-align: left;
+		font-weight: 500;
+		transition:
+			color 0.15s cubic-bezier(0.4, 0, 0.2, 1),
+			background-color 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+	}
+	.accordion-trigger:hover {
+		color: var(--primary);
+	}
+	.accordion-trigger > svg {
+		width: 1rem;
+		height: 1rem;
+		flex-shrink: 0;
+		transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), rotate 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+	}
+	.accordion-trigger[data-state="open"] > svg {
+		rotate: 180deg;
+	}
+	.accordion-content {
+		overflow: hidden;
+		font-size: 0.875rem;
+		line-height: 1.25rem;
+		color: var(--muted-foreground);
+	}
+	.dialog-overlay {
+		position: fixed;
+		inset: 0;
+		z-index: var(--z-modal, 50);
+		background: rgb(0 0 0 / 0.5);
+		backdrop-filter: blur(4px);
+	}
+	.dialog-content {
+		position: fixed;
+		left: 50%;
+		top: 50%;
+		z-index: var(--z-modal, 50);
+		width: calc(100vw - 2rem);
+		max-width: 32rem;
+		transform: translate(-50%, -50%);
+		border-radius: var(--radius-2xl, 1rem);
+		border: 1px solid var(--border);
+		background: var(--card);
+		padding: 1.5rem;
+		box-shadow:
+			0 20px 25px -5px rgb(0 0 0 / 0.1),
+			0 8px 10px -6px rgb(0 0 0 / 0.1);
+	}
+	.dialog-content:focus {
+		outline-style: none;
+	}
+	.dialog-close {
+		position: absolute;
+		right: 1rem;
+		top: 1rem;
+		border-radius: 999px;
+		padding: 0.25rem;
+	}
+	.dialog-close:hover {
+		background: var(--muted);
+	}
+}

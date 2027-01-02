@@ -132,7 +132,7 @@ export function AiClient() {
 			</p>
 
 			<div
-				className="mt-4 flex flex-wrap gap-2"
+				className="chip-row mt-4"
 				role="tablist"
 				aria-label={COPY.ai.modes_aria}
 			>
@@ -167,7 +167,7 @@ export function AiClient() {
 				>
 					<h2
 						id="wordpick-heading"
-						className="font-display text-lg font-semibold"
+						className="title-display-lg"
 					>
 						{COPY.ai.step1_heading}
 					</h2>
@@ -244,11 +244,11 @@ export function AiClient() {
 						<>
 							<h2
 								id="ai-action-heading"
-								className="font-display text-lg font-semibold"
+								className="title-display-lg"
 							>
 								{COPY.ai.step2_heading}
 							</h2>
-							<p className="mt-1 text-sm text-muted-foreground">
+							<p className="text-muted-sm mt-1">
 								{tab === "explain"
 									? fill(COPY.ai.explain_prompt_template, {
 											level: profile.level,
@@ -259,7 +259,7 @@ export function AiClient() {
 											headword: selected?.headword ?? "",
 										})}
 							</p>
-							<div className="mt-4 flex flex-wrap gap-2">
+							<div className="chip-row mt-4">
 								<Button
 									size="lg"
 									disabled={loading || !selected}
@@ -288,7 +288,7 @@ export function AiClient() {
 						<>
 							<h2
 								id="ai-action-heading"
-								className="font-display text-lg font-semibold"
+								className="title-display-lg"
 							>
 								2. Write a sentence with “{selected?.headword}”
 							</h2>
@@ -314,7 +314,7 @@ export function AiClient() {
 								{loading ? COPY.ai.checking : COPY.ai.check_button}
 							</Button>
 							{!sentence.trim() ? (
-								<p className="mt-2 text-xs text-muted-foreground">
+								<p className="text-muted-xs mt-2">
 									{COPY.ai.sentence_hint}
 								</p>
 							) : null}
@@ -351,7 +351,7 @@ export function AiClient() {
 									</div>
 								</>
 							)}
-							<div className="mt-3 flex flex-wrap gap-2">
+							<div className="chip-row mt-3">
 								<Button
 									size="sm"
 									variant="secondary"

@@ -172,7 +172,7 @@ export function PracticeClient() {
 					<h2 className="mt-3 font-display text-xl font-semibold">
 						{COPY.practice.speed_title}
 					</h2>
-					<p className="mt-1 text-sm text-muted-foreground">
+					<p className="text-muted-sm mt-1">
 						{COPY.practice.speed_text_before}{" "}
 						<strong className="text-foreground">{state.speedBest}</strong>
 						{COPY.practice.hub_period}
@@ -189,7 +189,7 @@ export function PracticeClient() {
 					<h2 className="mt-3 font-display text-xl font-semibold">
 						{COPY.practice.builder_title}
 					</h2>
-					<p className="mt-1 text-sm text-muted-foreground">
+					<p className="text-muted-sm mt-1">
 						{COPY.practice.builder_text}
 					</p>
 					<Button
@@ -208,7 +208,7 @@ export function PracticeClient() {
 					<h2 className="mt-3 font-display text-xl font-semibold">
 						{COPY.practice.daily_title}
 					</h2>
-					<p className="mt-1 text-sm text-muted-foreground">
+					<p className="text-muted-sm mt-1">
 						Five fixed questions for everyone today ({todayKey}).{" "}
 						{todayResult ? (
 							<>
@@ -325,7 +325,7 @@ function SpeedRound({
 				<span className="mx-auto grid size-16 place-items-center rounded-full bg-primary text-primary-foreground">
 					<Timer className="size-8" aria-hidden />
 				</span>
-				<h1 className="mt-4 font-display text-3xl font-semibold">
+				<h1 className="title-display-3xl mt-4">
 					{COPY.practice.speed_heading}
 				</h1>
 				<p className="mt-2 text-muted-foreground">
@@ -351,7 +351,7 @@ function SpeedRound({
 				<span className="mx-auto grid size-16 place-items-center rounded-full bg-primary text-primary-foreground">
 					<Trophy className="size-8" aria-hidden />
 				</span>
-				<h1 className="mt-4 font-display text-3xl font-semibold">
+				<h1 className="title-display-3xl mt-4">
 					Time! You scored {score}
 				</h1>
 				<p className="mt-2 text-muted-foreground">
@@ -427,7 +427,7 @@ function SpeedRound({
 				>
 					{q.kind === "fill" && q.sentence ? (
 						<>
-							<p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+							<p className="eyebrow-label">
 								{COPY.practice.choose_particle}
 							</p>
 							<p className="mt-3 font-display text-2xl leading-snug">
@@ -440,11 +440,11 @@ function SpeedRound({
 						</>
 					) : (
 						<>
-							<p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+							<p className="eyebrow-label">
 								{COPY.practice.meaning_prompt}
 							</p>
 							<div className="mt-2 flex items-center gap-2">
-								<p className="font-display text-4xl font-semibold">
+								<p className="title-display-4xl">
 									{q.word.headword}
 								</p>
 								<SpeakButton text={q.word.headword} />
@@ -562,7 +562,7 @@ function Builder({
 				<span className="mx-auto grid size-16 place-items-center rounded-full bg-accent text-accent-foreground">
 					<Trophy className="size-8" aria-hidden />
 				</span>
-				<h1 className="mt-4 font-display text-3xl font-semibold">
+				<h1 className="title-display-3xl mt-4">
 					{fill(COPY.practice.builder_complete_template, {
 						score,
 						total: phrases.length,
@@ -604,7 +604,7 @@ function Builder({
 
 	return (
 		<div className="mx-auto max-w-2xl py-6">
-			<div className="flex items-center justify-between">
+			<div className="row-between">
 				<Button variant="ghost" onClick={onExit}>
 					{COPY.practice.builder_hub_back}
 				</Button>
@@ -613,7 +613,7 @@ function Builder({
 				</Badge>
 			</div>
 			<div className="mt-4 rounded-[1.75rem] border border-border bg-card p-6 shadow-[var(--shadow-soft)]">
-				<p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+				<p className="eyebrow-label">
 					{COPY.practice.drag_instruction}
 				</p>
 				<p className="mt-4 font-display text-2xl leading-snug">
@@ -654,7 +654,7 @@ function Builder({
 					</button>
 					{after}
 				</p>
-				<p className="mt-2 text-sm text-muted-foreground">
+				<p className="text-muted-sm mt-2">
 					{COPY.practice.base_verb}{" "}
 					<strong className="text-foreground">{verb}</strong> ·{" "}
 					{fill(COPY.practice.meaning_hint_template, {
@@ -851,7 +851,7 @@ function DailyChallenge({
 				<span className="mx-auto grid size-16 place-items-center rounded-full bg-warning text-white">
 					<CalendarCheck className="size-8" aria-hidden />
 				</span>
-				<h1 className="mt-4 font-display text-3xl font-semibold">
+				<h1 className="title-display-3xl mt-4">
 					{fill(COPY.practice.daily_heading_template, { date: todayKey })}
 				</h1>
 				<p className="mt-2 text-muted-foreground">
@@ -910,7 +910,7 @@ function DailyChallenge({
 	if (finished) {
 		return (
 			<div className="mx-auto max-w-xl py-8 text-center" aria-live="polite">
-				<h1 className="font-display text-3xl font-semibold">
+				<h1 className="title-display-3xl">
 					{fill(COPY.practice.practice_run_template, {
 						score,
 						total: questions.length,
@@ -972,7 +972,7 @@ function DailyChallenge({
 				);
 	return (
 		<div className="mx-auto max-w-2xl py-6">
-			<div className="flex items-center justify-between">
+			<div className="row-between">
 				<Button variant="ghost" onClick={onExit}>
 					{COPY.practice.quit}
 				</Button>
@@ -1002,7 +1002,7 @@ function DailyChallenge({
 				>
 					{q.kind === "fill" && q.sentence ? (
 						<>
-							<p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+							<p className="eyebrow-label">
 								Complete the phrase: {q.word.headword.split(" ")[0]} ___
 							</p>
 							<p className="mt-3 font-display text-2xl">
@@ -1015,11 +1015,11 @@ function DailyChallenge({
 						</>
 					) : (
 						<>
-							<p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+							<p className="eyebrow-label">
 								{COPY.practice.meaning_prompt}
 							</p>
 							<div className="mt-2 flex items-center gap-2">
-								<p className="font-display text-4xl font-semibold">
+								<p className="title-display-4xl">
 									{q.word.headword}
 								</p>
 								<SpeakButton text={q.word.headword} />

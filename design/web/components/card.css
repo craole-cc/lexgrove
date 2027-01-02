@@ -1,0 +1,52 @@
+/* Card primitives (components/ui/card.tsx) — semantic classes in the
+   components layer. Surfaces/shadow come from design-token variables;
+   rounded-2xl mirrors Tailwind's 1rem radius. */
+@layer components {
+	.card {
+		border-radius: var(--radius-2xl, 1rem);
+		border: 1px solid var(--border);
+		background: var(--card);
+		color: var(--card-foreground);
+		box-shadow: var(--shadow-soft);
+	}
+	.card-header {
+		display: flex;
+		flex-direction: column;
+		padding: 1.5rem;
+	}
+	.card-header > :not([hidden]) ~ :not([hidden]) {
+		margin-top: 0.375rem;
+	}
+	.card-title {
+		font-size: 1.125rem;
+		line-height: 1.25;
+		font-weight: 600;
+	}
+	.card-description {
+		font-size: 0.875rem;
+		line-height: 1.25rem;
+		color: var(--muted-foreground);
+	}
+	.card-content {
+		padding: 1.5rem;
+		padding-top: 0;
+	}
+	.card-footer {
+		display: flex;
+		align-items: center;
+		padding: 1.5rem;
+		padding-top: 0;
+	}
+	.badge {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.25rem;
+		border-radius: 999px;
+		border: 1px solid var(--border);
+		background: var(--muted);
+		padding: 0.125rem 0.625rem;
+		font-size: 0.75rem;
+		line-height: 1rem;
+		font-weight: 500;
+	}
+}

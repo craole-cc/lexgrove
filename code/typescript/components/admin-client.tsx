@@ -430,11 +430,11 @@ export function AdminClient() {
 				>
 					<h2
 						id="missed-heading"
-						className="font-display text-lg font-semibold"
+						className="title-display-lg"
 					>
 						{COPY.admin.most_missed}
 					</h2>
-					<ul className="mt-2 flex flex-wrap gap-2">
+					<ul className="chip-row mt-2">
 						{mostMissed.map(({ word, n }) =>
 							word ? (
 								<Badge key={word.id} className="px-3 py-1.5 text-sm">
@@ -454,7 +454,7 @@ export function AdminClient() {
 				>
 					<h2
 						id="wordform-heading"
-						className="font-display text-xl font-semibold"
+						className="title-display-xl"
 					>
 						{editingId ? "Edit word" : COPY.admin.create_word}
 					</h2>
@@ -471,7 +471,7 @@ export function AdminClient() {
 									aria-invalid={Boolean(fieldErrors.headword)}
 								/>
 								{fieldErrors.headword ? (
-									<p className="mt-1 text-sm text-destructive">
+									<p className="field-error mt-1">
 										{fieldErrors.headword}
 									</p>
 								) : null}
@@ -549,7 +549,7 @@ export function AdminClient() {
 								aria-invalid={Boolean(fieldErrors.definition)}
 							/>
 							{fieldErrors.definition ? (
-								<p className="mt-1 text-sm text-destructive">
+								<p className="field-error mt-1">
 									{fieldErrors.definition}
 								</p>
 							) : null}
@@ -564,7 +564,7 @@ export function AdminClient() {
 								aria-invalid={Boolean(fieldErrors.example)}
 							/>
 							{fieldErrors.example ? (
-								<p className="mt-1 text-sm text-destructive">
+								<p className="field-error mt-1">
 									{fieldErrors.example}
 								</p>
 							) : null}
@@ -607,12 +607,12 @@ export function AdminClient() {
 				>
 					<h2
 						id="csv-heading"
-						className="flex items-center gap-2 font-display text-xl font-semibold"
+						className="card-heading-xl"
 					>
 						<Upload className="size-5 text-primary" aria-hidden />
 						{COPY.admin.csv_heading}
 					</h2>
-					<p className="mt-2 text-sm text-muted-foreground">
+					<p className="text-muted-sm mt-2">
 						Columns: <code>{COPY.admin.csv_hint}</code> (only headword and
 						definition are required). You will preview and validate before
 						anything is committed.
@@ -699,7 +699,7 @@ export function AdminClient() {
 			>
 				<h2
 					id="collection-heading"
-					className="font-display text-xl font-semibold"
+					className="title-display-xl"
 				>
 					{COPY.admin.create_collection_heading}
 				</h2>
@@ -823,7 +823,7 @@ export function AdminClient() {
 							<Plus aria-hidden />
 							{COPY.admin.create_collection_button}
 						</Button>
-						<p className="mt-2 text-xs text-muted-foreground">
+						<p className="text-muted-xs mt-2">
 							{COPY.admin.create_collection_note}
 						</p>
 					</div>
@@ -835,7 +835,7 @@ export function AdminClient() {
 				className="mt-4 rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)]"
 			>
 				<div className="flex flex-wrap items-center justify-between gap-3">
-					<h2 id="words-heading" className="font-display text-xl font-semibold">
+					<h2 id="words-heading" className="title-display-xl">
 						Words ({adminWords.length})
 					</h2>
 					<div className="w-full max-w-xs">
@@ -911,7 +911,7 @@ export function AdminClient() {
 						</tbody>
 					</table>
 				</div>
-				<p className="mt-2 text-xs text-muted-foreground">
+				<p className="text-muted-xs mt-2">
 					Showing {filtered.length} of {adminWords.length} words. Editing a
 					bundled word creates an admin override; deleting hides it for learners
 					on this device (and marks it deleted in hosted mode).
@@ -925,10 +925,10 @@ export function AdminClient() {
 				}}
 			>
 				<DialogContent>
-					<DialogTitle className="font-display text-xl font-semibold">
+					<DialogTitle className="title-display-xl">
 						Delete “{deleteTarget?.headword}”?
 					</DialogTitle>
-					<DialogDescription className="mt-2 text-sm text-muted-foreground">
+					<DialogDescription className="text-muted-sm mt-2">
 						{COPY.admin.delete_body}
 					</DialogDescription>
 					<div className="mt-5 flex justify-end gap-2">

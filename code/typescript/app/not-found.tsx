@@ -76,7 +76,7 @@ export default function NotFound() {
 					))}
 				</ul>
 			) : null}
-			<div className="mt-6 flex justify-center gap-3">
+			<div className="actions-center">
 				<Link href="/" className={buttonVariants({ variant: "outline" })}>
 					{COPY.notfound.back_home}
 				</Link>

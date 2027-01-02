@@ -110,7 +110,7 @@ function WordCard({
 			<p className="mt-2 line-clamp-2 text-sm italic text-muted-foreground">
 				“{w.examples[0]}”
 			</p>
-			<div className="mt-4 flex flex-wrap gap-2">
+			<div className="chip-row mt-4">
 				<Button
 					size="sm"
 					variant={inCollection ? "accent" : "secondary"}
@@ -303,7 +303,7 @@ export function LibraryClient({
 			<section aria-labelledby="collections-heading">
 				<h2
 					id="collections-heading"
-					className="font-display text-xl font-semibold"
+					className="title-display-xl"
 				>
 					{COPY.library.collections_heading}
 				</h2>
@@ -328,7 +328,7 @@ export function LibraryClient({
 										: "border-border bg-card",
 								)}
 							>
-								<span className="flex items-center justify-between">
+								<span className="row-between">
 									{collectionIcon()}
 									<Badge>{d.wordIds.length} words</Badge>
 								</span>

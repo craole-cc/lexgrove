@@ -655,7 +655,7 @@ export function StudyClient() {
 						<p className="mt-2 font-display text-4xl font-bold">
 							{previewWords.length} cards
 						</p>
-						<p className="mt-1 text-sm text-muted-foreground">
+						<p className="text-muted-sm mt-1">
 							≈ {Math.max(1, Math.round(previewWords.length * 0.3))} minutes ·{" "}
 							{dueNow} due now
 							{previewWords.length
@@ -973,7 +973,7 @@ export function StudyClient() {
 						<div className="rounded-[1.75rem] border border-border bg-card p-6 shadow-[var(--shadow-soft)]">
 							<div className="flex items-start justify-between gap-2">
 								<div>
-									<p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+									<p className="eyebrow-label">
 										{COPY.study.meaning_prompt}
 									</p>
 									<p className="mt-2 font-display text-4xl font-semibold">
@@ -1008,7 +1008,7 @@ export function StudyClient() {
 
 					{current.type === "listen" ? (
 						<div className="rounded-[1.75rem] border border-border bg-card p-6 text-center shadow-[var(--shadow-soft)]">
-							<p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+							<p className="eyebrow-label">
 								{COPY.study.listen_heading}
 							</p>
 							<div className="mt-4 flex justify-center">
@@ -1018,7 +1018,7 @@ export function StudyClient() {
 									className="size-16 rounded-full [&_svg]:size-7"
 								/>
 							</div>
-							<p className="mt-2 text-xs text-muted-foreground">
+							<p className="text-muted-xs mt-2">
 								{COPY.study.listen_hint}
 							</p>
 							<form
@@ -1050,10 +1050,10 @@ export function StudyClient() {
 
 					{current.type === "builder" ? (
 						<div className="rounded-[1.75rem] border border-border bg-card p-6 shadow-[var(--shadow-soft)]">
-							<p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+							<p className="eyebrow-label">
 								{COPY.study.builder_heading}
 							</p>
-							<p className="mt-1 text-sm text-muted-foreground">
+							<p className="text-muted-sm mt-1">
 								Tap words in order, then check. ({word.headword})
 							</p>
 							<fieldset
@@ -1083,7 +1083,7 @@ export function StudyClient() {
 								)}
 							</fieldset>
 							<fieldset
-								className="mt-3 flex flex-wrap gap-2"
+								className="chip-row mt-3"
 								aria-label={COPY.study.word_bank_aria}
 							>
 								{sentenceWords
@@ -1141,7 +1141,7 @@ export function StudyClient() {
 							: "border-warning/40 bg-warning/10",
 					)}
 				>
-					<p className="flex items-center gap-2 font-display text-lg font-semibold">
+					<p className="card-heading">
 						{feedback.correct ? (
 							<Check className="size-5 text-success" aria-hidden />
 						) : (
@@ -1237,7 +1237,7 @@ function FillCard({
 	const [before, after] = sentence.split("___");
 	return (
 		<div className="rounded-[1.75rem] border border-border bg-card p-6 shadow-[var(--shadow-soft)]">
-			<p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+			<p className="eyebrow-label">
 				{COPY.study.fill_heading}
 			</p>
 			<p className="mt-4 font-display text-2xl leading-snug">
@@ -1251,7 +1251,7 @@ function FillCard({
 				</span>
 				{after}
 			</p>
-			<p className="mt-1 text-sm text-muted-foreground">
+			<p className="text-muted-sm mt-1">
 				Hint: the verb is in the sentence — choose the particle that completes{" "}
 				<strong>{word.headword}</strong>.
 			</p>

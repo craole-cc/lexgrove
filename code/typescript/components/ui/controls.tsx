@@ -14,7 +14,7 @@ export const Input = React.forwardRef<
 	<input
 		ref={ref}
 		className={cn(
-			"flex h-11 w-full rounded-xl border border-border bg-card px-3.5 text-sm shadow-sm transition placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50",
+			"control-input",
 			className,
 		)}
 		{...props}
@@ -28,7 +28,7 @@ export function Textarea({
 	return (
 		<textarea
 			className={cn(
-				"flex min-h-24 w-full rounded-xl border border-border bg-card px-3.5 py-3 text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50",
+				"control-textarea",
 				className,
 			)}
 			{...props}
@@ -40,7 +40,7 @@ export function Label({
 	...props
 }: React.LabelHTMLAttributes<HTMLLabelElement>) {
 	// biome-ignore lint/a11y/noLabelWithoutControl: Reusable label component; association handled by consumers via htmlFor or nesting
-	return <label className={cn("text-sm font-medium", className)} {...props} />;
+	return <label className={cn("control-label", className)} {...props} />;
 }
 export function Select({
 	className,
@@ -49,7 +49,7 @@ export function Select({
 	return (
 		<select
 			className={cn(
-				"flex h-11 w-full rounded-xl border border-border bg-card px-3 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+				"control-select",
 				className,
 			)}
 			{...props}
@@ -64,7 +64,7 @@ export function Skeleton({
 	return (
 		<div
 			aria-hidden
-			className={cn("animate-pulse rounded-xl bg-muted", className)}
+			className={cn("skeleton", className)}
 			{...props}
 		/>
 	);
@@ -82,14 +82,14 @@ export function Progress({
 	return (
 		<ProgressPrimitive.Root
 			className={cn(
-				"relative h-3 w-full overflow-hidden rounded-full bg-muted",
+				"progress-track",
 				className,
 			)}
 			value={Math.min(100, Math.max(0, value))}
 		>
 			<ProgressPrimitive.Indicator
 				className={cn(
-					"h-full flex-1 bg-primary transition-all duration-500",
+					"progress-indicator",
 					indicatorClassName,
 				)}
 				style={{
@@ -108,7 +108,7 @@ export function AccordionItem({
 }: React.ComponentProps<typeof AccordionPrimitive.Item>) {
 	return (
 		<AccordionPrimitive.Item
-			className={cn("border-b border-border", className)}
+			className={cn("accordion-item", className)}
 			{...props}
 		/>
 	);
@@ -122,14 +122,14 @@ export function AccordionTrigger({
 		<AccordionPrimitive.Header className="flex">
 			<AccordionPrimitive.Trigger
 				className={cn(
-					"flex flex-1 items-center justify-between py-4 text-left font-medium transition hover:text-primary [&[data-state=open]>svg]:rotate-180",
+					"accordion-trigger",
 					className,
 				)}
 				{...props}
 			>
 				{children}
 				<ChevronDown
-					className="size-4 shrink-0 transition-transform duration-200"
+					
 					aria-hidden
 				/>
 			</AccordionPrimitive.Trigger>
@@ -144,7 +144,7 @@ export function AccordionContent({
 	return (
 		<AccordionPrimitive.Content
 			className={cn(
-				"overflow-hidden text-sm text-muted-foreground data-[state=closed]:animate-none data-[state=open]:animate-in",
+				"accordion-content data-[state=open]:animate-in data-[state=closed]:animate-none",
 				className,
 			)}
 			{...props}
@@ -165,10 +165,10 @@ export function DialogContent({
 }: React.ComponentProps<typeof DialogPrimitive.Content>) {
 	return (
 		<DialogPrimitive.Portal>
-			<DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm" />
+			<DialogPrimitive.Overlay className="dialog-overlay" />
 			<DialogPrimitive.Content
 				className={cn(
-					"fixed left-1/2 top-1/2 z-50 w-[calc(100vw-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-border bg-card p-6 shadow-xl focus:outline-none",
+					"dialog-content",
 					className,
 				)}
 				{...props}
@@ -176,7 +176,7 @@ export function DialogContent({
 				{children}
 				<DialogPrimitive.Close
 					aria-label={COPY.controls.close_dialog}
-					className="absolute right-4 top-4 rounded-full p-1 hover:bg-muted"
+					className="dialog-close"
 				>
 					<X className="size-5" />
 				</DialogPrimitive.Close>

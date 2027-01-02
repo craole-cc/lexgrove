@@ -88,7 +88,7 @@ export function EmptyState({
 			<div aria-hidden className="font-display text-5xl text-primary">
 				“?”
 			</div>
-			<h3 className="font-display text-xl font-semibold">{title}</h3>
+			<h3 className="title-display-xl">{title}</h3>
 			<p className="max-w-md text-sm text-muted-foreground">{description}</p>
 			{actionLabel && actionHref ? (
 				<Link href={actionHref} className={buttonVariants()}>
@@ -170,10 +170,10 @@ export function Footer({ buildRevision = "" }: { buildRevision?: string }) {
 		<footer className="border-t border-border bg-card/60">
 			<div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-4">
 				<div>
-					<p className="font-display text-xl font-semibold">
+					<p className="title-display-xl">
 						{COPY.shared.footer_brand}
 					</p>
-					<p className="mt-2 text-sm text-muted-foreground">
+					<p className="text-muted-sm mt-2">
 						{COPY.shared.footer_tagline}
 					</p>
 				</div>

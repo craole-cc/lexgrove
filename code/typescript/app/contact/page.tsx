@@ -72,10 +72,10 @@ export default function ContactPage() {
 					role="status"
 					className="rounded-2xl border border-success/40 bg-success/10 p-6 text-center"
 				>
-					<p className="font-display text-xl font-semibold">
+					<p className="title-display-xl">
 						{COPY.contact.heading_done}
 					</p>
-					<p className="mt-2 text-sm text-muted-foreground">
+					<p className="text-muted-sm mt-2">
 						{COPY.contact.body_done}
 					</p>
 					<Button
@@ -104,7 +104,7 @@ export default function ContactPage() {
 								aria-describedby={errors.name ? "e-name" : undefined}
 							/>
 							{errors.name ? (
-								<p id="e-name" className="mt-1 text-sm text-destructive">
+								<p id="e-name" className="field-error mt-1">
 									{errors.name}
 								</p>
 							) : null}
@@ -121,7 +121,7 @@ export default function ContactPage() {
 								aria-describedby={errors.email ? "e-email" : undefined}
 							/>
 							{errors.email ? (
-								<p id="e-email" className="mt-1 text-sm text-destructive">
+								<p id="e-email" className="field-error mt-1">
 									{errors.email}
 								</p>
 							) : null}
@@ -153,7 +153,7 @@ export default function ContactPage() {
 							aria-describedby={errors.message ? "e-msg" : undefined}
 						/>
 						{errors.message ? (
-							<p id="e-msg" className="mt-1 text-sm text-destructive">
+							<p id="e-msg" className="field-error mt-1">
 								{errors.message}
 							</p>
 						) : null}

@@ -139,7 +139,7 @@ export function LandingClient() {
 									<p className="mt-5 font-display text-5xl font-semibold">
 										{card.front}
 									</p>
-									<p className="mt-3 text-sm text-muted-foreground">
+									<p className="text-muted-sm mt-3">
 										{COPY.home.card_tap_hint}
 									</p>
 									<SpeakButton
@@ -148,7 +148,7 @@ export function LandingClient() {
 									/>
 								</div>
 								<div className="flip-face flip-back absolute inset-0 flex flex-col items-center justify-center rounded-[1.75rem] border border-border bg-primary p-8 text-center text-primary-foreground shadow-[var(--shadow-soft)]">
-									<p className="font-display text-3xl font-semibold">
+									<p className="title-display-3xl">
 										{card.back}
 									</p>
 									<p className="mt-4 italic">“{card.example}”</p>
@@ -188,7 +188,7 @@ export function LandingClient() {
 				<Reveal>
 					<h2
 						id="how-heading"
-						className="text-center font-display text-3xl font-semibold sm:text-4xl"
+						className="title-display-center"
 					>
 						{COPY.home.how_heading}
 					</h2>
@@ -219,7 +219,7 @@ export function LandingClient() {
 					].map((s, i) => (
 						<Reveal key={s.n} delay={i * 0.12}>
 							<article className="h-full rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)] transition hover:-translate-y-1">
-								<div className="flex items-center justify-between">
+								<div className="row-between">
 									<span className="grid size-11 place-items-center rounded-xl bg-primary text-primary-foreground">
 										<s.icon aria-hidden />
 									</span>
@@ -233,7 +233,7 @@ export function LandingClient() {
 								<h3 className="mt-4 font-display text-xl font-semibold">
 									{s.title}
 								</h3>
-								<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+								<p className="text-muted-sm-relaxed mt-2">
 									{s.text}
 								</p>
 							</article>
@@ -306,7 +306,7 @@ export function LandingClient() {
 				<Reveal>
 					<h2
 						id="features-heading"
-						className="text-center font-display text-3xl font-semibold sm:text-4xl"
+						className="title-display-center"
 					>
 						{COPY.home.features_heading}
 					</h2>
@@ -350,7 +350,7 @@ export function LandingClient() {
 									<f.icon aria-hidden />
 								</span>
 								<h3 className="mt-4 font-semibold">{f.t}</h3>
-								<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+								<p className="text-muted-sm-relaxed mt-2">
 									{f.d}
 								</p>
 							</article>
@@ -368,7 +368,7 @@ export function LandingClient() {
 					<Reveal>
 						<h2
 							id="pricing-heading"
-							className="text-center font-display text-3xl font-semibold sm:text-4xl"
+							className="title-display-center"
 						>
 							{COPY.home.pricing_heading}
 						</h2>
@@ -406,12 +406,12 @@ export function LandingClient() {
 					</fieldset>
 					<div className="mx-auto mt-8 grid max-w-3xl gap-5 md:grid-cols-2">
 						<article className="rounded-2xl border border-border bg-background p-6">
-							<h3 className="font-display text-xl font-semibold">
+							<h3 className="title-display-xl">
 								{COPY.home.free_name}
 							</h3>
 							<p className="mt-2 font-display text-4xl font-bold">
 								{COPY.home.free_price}
-								<span className="text-base font-normal text-muted-foreground">
+								<span className="text-muted-base">
 									{" "}
 									{COPY.home.forever}
 								</span>
@@ -438,14 +438,14 @@ export function LandingClient() {
 							<span className="absolute -top-3 right-4 rounded-full bg-primary px-3 py-1 text-xs font-bold text-primary-foreground">
 								{COPY.home.pro_badge}
 							</span>
-							<h3 className="font-display text-xl font-semibold">
+							<h3 className="title-display-xl">
 								{COPY.home.pro_name}
 							</h3>
 							<p className="mt-2 font-display text-4xl font-bold">
 								{yearly
 									? COPY.home.pro_price_yearly
 									: COPY.home.pro_price_monthly}
-								<span className="text-base font-normal text-muted-foreground">
+								<span className="text-muted-base">
 									{" "}
 									/month{yearly ? COPY.home.billed_yearly : ""}
 								</span>
@@ -484,7 +484,7 @@ export function LandingClient() {
 				<Reveal>
 					<h2
 						id="faq-heading"
-						className="text-center font-display text-3xl font-semibold sm:text-4xl"
+						className="title-display-center"
 					>
 						{COPY.home.faq_heading}
 					</h2>

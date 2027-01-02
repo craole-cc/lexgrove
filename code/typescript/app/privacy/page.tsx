@@ -7,10 +7,10 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
 	return (
 		<main className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
-			<h1 className="font-display text-4xl font-semibold">
+			<h1 className="title-display-4xl">
 				{COPY.privacy.meta_title}
 			</h1>
-			<p className="mt-2 text-sm text-muted-foreground">
+			<p className="text-muted-sm mt-2">
 				{COPY.privacy.updated_line}
 			</p>
 			<div className="prose-sm mt-6 space-y-5 leading-relaxed text-muted-foreground [&_h2]:font-display [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-foreground [&_strong]:text-foreground">

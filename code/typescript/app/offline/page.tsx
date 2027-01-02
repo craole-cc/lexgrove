@@ -12,11 +12,11 @@ export default function OfflinePage() {
 			<p aria-hidden className="text-6xl">
 				✈
 			</p>
-			<h1 className="mt-4 font-display text-3xl font-semibold">
+			<h1 className="title-display-3xl mt-4">
 				{COPY.offline.heading}
 			</h1>
 			<p className="mt-3 text-muted-foreground">{COPY.offline.body}</p>
-			<div className="mt-6 flex justify-center gap-3">
+			<div className="actions-center">
 				<Link href="/study" prefetch={false} className={buttonVariants()}>
 					{COPY.offline.cta_primary}
 				</Link>

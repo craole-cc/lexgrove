@@ -1,0 +1,119 @@
+/* Base helpers — repeated typography/layout patterns shared across pages
+   and components, as semantic classes in the components layer so
+   Tailwind utilities can still override them. Values mirror the
+   utilities they replace (Tailwind font-size/line-height pairs, token
+   colours); margins stay as utilities at the call site where they vary. */
+@layer components {
+	.title-display-xl {
+		font-family: var(--font-display);
+		font-size: 1.25rem;
+		line-height: 1.75rem;
+		font-weight: 600;
+	}
+	.title-display-lg {
+		font-family: var(--font-display);
+		font-size: 1.125rem;
+		line-height: 1.75rem;
+		font-weight: 600;
+	}
+	.title-display-2xl-tight {
+		font-family: var(--font-display);
+		font-size: 1.5rem;
+		line-height: 2rem;
+		font-weight: 600;
+		letter-spacing: -0.025em;
+	}
+	.title-display-3xl {
+		font-family: var(--font-display);
+		font-size: 1.875rem;
+		line-height: 2.25rem;
+		font-weight: 600;
+	}
+	.title-display-4xl {
+		font-family: var(--font-display);
+		font-size: 2.25rem;
+		line-height: 2.5rem;
+		font-weight: 600;
+	}
+	.title-display-center {
+		text-align: center;
+		font-family: var(--font-display);
+		font-size: 1.875rem;
+		line-height: 2.25rem;
+		font-weight: 600;
+	}
+	@media (min-width: 640px) {
+		.title-display-center {
+			font-size: 2.25rem;
+			line-height: 2.5rem;
+		}
+	}
+	.card-heading {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		font-family: var(--font-display);
+		font-size: 1.125rem;
+		line-height: 1.75rem;
+		font-weight: 600;
+	}
+	.card-heading-xl {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		font-family: var(--font-display);
+		font-size: 1.25rem;
+		line-height: 1.75rem;
+		font-weight: 600;
+	}
+	.text-muted-sm {
+		font-size: 0.875rem;
+		line-height: 1.25rem;
+		color: var(--muted-foreground);
+	}
+	.text-muted-sm-relaxed {
+		font-size: 0.875rem;
+		line-height: 1.625rem;
+		color: var(--muted-foreground);
+	}
+	.text-muted-base {
+		font-size: 1rem;
+		line-height: 1.5rem;
+		font-weight: 400;
+		color: var(--muted-foreground);
+	}
+	.text-muted-xs {
+		font-size: 0.75rem;
+		line-height: 1rem;
+		color: var(--muted-foreground);
+	}
+	.eyebrow-label {
+		font-size: 0.75rem;
+		line-height: 1rem;
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.025em;
+		color: var(--muted-foreground);
+	}
+	.field-error {
+		font-size: 0.875rem;
+		line-height: 1.25rem;
+		color: var(--destructive);
+	}
+	.chip-row {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+	.row-between {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+	}
+	.actions-center {
+		margin-top: 1.5rem;
+		display: flex;
+		justify-content: center;
+		gap: 0.75rem;
+	}
+}

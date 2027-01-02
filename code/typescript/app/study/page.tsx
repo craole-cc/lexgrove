@@ -15,7 +15,7 @@ export default function StudyPage() {
 			fallback={
 				<main className="mx-auto max-w-2xl px-4 py-10" aria-busy="true">
 					<Skeleton className="h-72 w-full" />
-					<p className="mt-3 text-sm text-muted-foreground">
+					<p className="text-muted-sm mt-3">
 						{COPY.study.preparing}
 					</p>
 				</main>

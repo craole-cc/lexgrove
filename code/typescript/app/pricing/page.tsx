@@ -52,12 +52,12 @@ export default function PricingPage() {
 					</h2>
 					<p className="mt-1 font-display text-4xl font-bold">
 						{COPY.pricing.free_price}
-						<span className="text-base font-normal text-muted-foreground">
+						<span className="text-muted-base">
 							{" "}
 							{COPY.pricing.per_month}
 						</span>
 					</p>
-					<p className="mt-3 text-sm text-muted-foreground">
+					<p className="text-muted-sm mt-3">
 						{COPY.pricing.free_tagline}
 					</p>
 					<Link
@@ -73,12 +73,12 @@ export default function PricingPage() {
 					</h2>
 					<p className="mt-1 font-display text-4xl font-bold">
 						{COPY.pricing.pro_price}
-						<span className="text-base font-normal text-muted-foreground">
+						<span className="text-muted-base">
 							{" "}
 							{COPY.pricing.per_month_yearly}
 						</span>
 					</p>
-					<p className="mt-3 text-sm text-muted-foreground">
+					<p className="text-muted-sm mt-3">
 						{COPY.pricing.pro_tagline}
 					</p>
 					<Link

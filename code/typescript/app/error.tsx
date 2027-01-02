@@ -13,16 +13,16 @@ export default function ErrorPage({
 	const router = useRouter();
 	return (
 		<main className="mx-auto max-w-xl px-4 py-20 text-center" role="alert">
-			<h1 className="font-display text-3xl font-semibold">
+			<h1 className="title-display-3xl">
 				{COPY.error_page.heading}
 			</h1>
 			<p className="mt-3 text-muted-foreground">{COPY.error_page.body}</p>
 			{error.digest ? (
-				<p className="mt-2 text-xs text-muted-foreground">
+				<p className="text-muted-xs mt-2">
 					{fill(COPY.error_page.reference, { digest: error.digest })}
 				</p>
 			) : null}
-			<div className="mt-6 flex justify-center gap-3">
+			<div className="actions-center">
 				<Button onClick={reset}>{COPY.error_page.try_again}</Button>
 				<Button
 					variant="outline"

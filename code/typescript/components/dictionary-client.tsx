@@ -801,10 +801,10 @@ function PlantPanel({
 	return (
 		<div className="grid gap-5 lg:grid-cols-[1.12fr_0.88fr]">
 			<div className="dict-card">
-				<h3 className="font-display text-2xl font-semibold tracking-tight">
+				<h3 className="title-display-2xl-tight">
 					{COPY.dictionary.picture_scene_heading}
 				</h3>
-				<p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+				<p className="text-muted-sm-relaxed mt-1">
 					{COPY.dictionary.picture_scene_body}
 				</p>
 				{model.sceneBlank ? (
@@ -897,7 +897,7 @@ function PlantPanel({
 							</ol>
 						) : null}
 						{model.otherWords.length > 0 ? (
-							<p className="mt-3 text-sm text-muted-foreground">
+							<p className="text-muted-sm mt-3">
 								In other words:{" "}
 								<b className="text-foreground">
 									{model.otherWords.join(" · ")}
@@ -917,7 +917,7 @@ function PlantPanel({
 						{model.noticeText ? (
 							<div className="mt-4 rounded-r-2xl border-l-4 border-[var(--accent)] bg-[var(--muted)] p-4">
 								<b>{model.noticeTitle ?? "A note on use"}</b>
-								<p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+								<p className="text-muted-sm-relaxed mt-1">
 									{model.noticeText}
 								</p>
 							</div>
@@ -925,7 +925,7 @@ function PlantPanel({
 						{model.story ? (
 							<div className="mt-4 rounded-r-2xl border-l-4 border-[var(--primary)] bg-[var(--muted)] p-4">
 								<b>{COPY.dictionary.story_heading}</b>
-								<p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+								<p className="text-muted-sm-relaxed mt-1">
 									{model.story}
 								</p>
 							</div>
@@ -935,7 +935,7 @@ function PlantPanel({
 								<p className="text-[11px] font-extrabold uppercase tracking-[0.1em] text-muted-foreground">
 									{COPY.dictionary.travels_with}
 								</p>
-								<div className="mt-2 flex flex-wrap gap-2">
+								<div className="chip-row mt-2">
 									{model.collocations.map((c) => (
 										<button
 											key={c}
@@ -1019,10 +1019,10 @@ function PlantPanel({
 						})}
 				</p>
 				<div className="dict-card mt-4">
-					<h3 className="font-display text-lg font-semibold">
+					<h3 className="title-display-lg">
 						{COPY.dictionary.why_guess_heading}
 					</h3>
-					<p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+					<p className="text-muted-sm-relaxed mt-1">
 						{COPY.dictionary.why_guess_body}
 					</p>
 				</div>
@@ -1192,7 +1192,7 @@ function GrowPanel({
 							<p className="mb-2.5 text-[11px] font-extrabold uppercase tracking-[0.13em] text-[#8a6b42] dark:text-[#d9a45f]">
 								{COPY.dictionary.roots_heading}
 							</p>
-							<div className="flex flex-wrap gap-2">
+							<div className="chip-row">
 								{model.roots.map((root) => (
 									<button
 										key={root.term}
@@ -1214,7 +1214,7 @@ function GrowPanel({
 					<h3 className="mt-1 font-display text-2xl font-semibold tracking-tight">
 						{inspector?.term ?? model.headword}
 					</h3>
-					<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+					<p className="text-muted-sm-relaxed mt-2">
 						{inspector?.note ?? model.definition}
 					</p>
 					{inspector?.example ? (
@@ -1227,7 +1227,7 @@ function GrowPanel({
 							”
 						</p>
 					) : null}
-					<div className="mt-4 flex flex-wrap gap-2">
+					<div className="chip-row mt-4">
 						<ListenPill
 							label={COPY.dictionary.hear_it_label}
 							text={inspector?.term ?? model.headword}
@@ -1249,13 +1249,13 @@ function GrowPanel({
 			</div>
 			{model.particles.length > 1 && particle ? (
 				<div className="dict-card mt-5">
-					<h3 className="font-display text-2xl font-semibold tracking-tight">
+					<h3 className="title-display-2xl-tight">
 						{COPY.dictionary.particle_heading}
 					</h3>
-					<p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+					<p className="text-muted-sm-relaxed mt-1">
 						{COPY.dictionary.particle_body}
 					</p>
-					<div className="mt-3 flex flex-wrap gap-2">
+					<div className="chip-row mt-3">
 						{model.particles.map((p, i) => (
 							<button
 								key={p.phrase}
@@ -1324,10 +1324,10 @@ function ReapPanel({
 		<div className="grid gap-5 lg:grid-cols-[1.3fr_0.7fr]">
 			<div>
 				<div className="dict-card">
-					<h3 className="font-display text-2xl font-semibold tracking-tight">
+					<h3 className="title-display-2xl-tight">
 						{COPY.dictionary.see_at_work}
 					</h3>
-					<p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+					<p className="text-muted-sm-relaxed mt-1">
 						{COPY.dictionary.examples_intro}
 					</p>
 					<div className="mt-3 inline-flex rounded-full border border-[var(--border)] bg-[var(--muted)] p-1">
@@ -1369,7 +1369,7 @@ function ReapPanel({
 							))}
 						</ul>
 					) : (
-						<p className="mt-3 text-sm text-muted-foreground">
+						<p className="text-muted-sm mt-3">
 							{COPY.dictionary.no_examples}
 						</p>
 					)}
@@ -1450,10 +1450,10 @@ function ReapPanel({
 				</div>
 
 				<div className="dict-card mt-5">
-					<h3 className="font-display text-2xl font-semibold tracking-tight">
+					<h3 className="title-display-2xl-tight">
 						{COPY.dictionary.make_it_yours}
 					</h3>
-					<p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+					<p className="text-muted-sm-relaxed mt-1">
 						{COPY.dictionary.make_it_yours_body}
 					</p>
 					{model.builderSlots ? (
@@ -1478,7 +1478,7 @@ function ReapPanel({
 					<h3 className="font-display text-xl font-semibold tracking-tight">
 						{COPY.dictionary.mission_heading}
 					</h3>
-					<p className="mt-1 text-sm text-muted-foreground">
+					<p className="text-muted-sm mt-1">
 						{COPY.dictionary.mission_sub}
 					</p>
 					<ul className="dict-mission mt-3">
@@ -1504,17 +1504,17 @@ function ReapPanel({
 							style={{ width: `${(doneCount / MISSION_STEPS.length) * 100}%` }}
 						/>
 					</div>
-					<p className="mt-2 text-sm text-muted-foreground" aria-live="polite">
+					<p className="text-muted-sm mt-2" aria-live="polite">
 						{doneCount === MISSION_STEPS.length
 							? COPY.dictionary.mission_done
 							: fill(COPY.dictionary.now_mission_template, { done: doneCount })}
 					</p>
 				</div>
 				<div className="dict-card mt-4">
-					<h3 className="font-display text-lg font-semibold">
+					<h3 className="title-display-lg">
 						{COPY.dictionary.growing_heading}
 					</h3>
-					<p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+					<p className="text-muted-sm-relaxed mt-1">
 						{COPY.dictionary.growing_before}little like watering. You’ll meet{" "}
 						<b className="text-foreground">{model.headword}</b>{" "}
 						{COPY.dictionary.growing_after}
@@ -1573,7 +1573,7 @@ function CuratedBuilder({
 				{slots.map((slot, slotIndex) => (
 					<div
 						key={`${model.key}-${slot.join("|")}`}
-						className="flex flex-wrap gap-2"
+						className="chip-row"
 					>
 						{slot.map((option, optionIndex) => (
 							<button
@@ -1594,7 +1594,7 @@ function CuratedBuilder({
 					</div>
 				))}
 			</div>
-			<div className="mt-4 flex flex-wrap gap-2">
+			<div className="chip-row mt-4">
 				<ListenPill
 					label={COPY.dictionary.say_sentence_label}
 					text={sentence}
@@ -1680,7 +1680,7 @@ function FreeBuilder({
 					<p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
 						{COPY.dictionary.helpful_pieces}
 					</p>
-					<div className="mt-2 flex flex-wrap gap-2">
+					<div className="chip-row mt-2">
 						{bank.map((term) => (
 							<button
 								key={term}
@@ -1700,7 +1700,7 @@ function FreeBuilder({
 			>
 				{feedback}
 			</p>
-			<div className="mt-2 flex flex-wrap gap-2">
+			<div className="chip-row mt-2">
 				<ListenPill
 					label={COPY.dictionary.say_sentence_label}
 					text={sentence}
@@ -2022,7 +2022,7 @@ export function DictionaryClient({
 							{COPY.dictionary.look_it_up}
 						</Button>
 					</form>
-					<div className="mt-4 flex flex-wrap gap-2">
+					<div className="chip-row mt-4">
 						<button
 							type="button"
 							className="dict-chip"
@@ -2068,7 +2068,7 @@ export function DictionaryClient({
 					<p className="text-[15px] leading-relaxed text-muted-foreground">
 						{COPY.dictionary.inside_body}
 					</p>
-					<div className="flex flex-wrap gap-2">
+					<div className="chip-row">
 						<span className="dict-mini-chip">
 							{COPY.dictionary.inside_chip_senses}
 						</span>
@@ -2131,7 +2131,7 @@ export function DictionaryClient({
 							<b className="text-foreground">{model.headword}</b> ·{" "}
 							{model.levelLabel}
 						</p>
-						<div className="flex flex-wrap gap-2">
+						<div className="chip-row">
 							<Button
 								type="button"
 								variant="outline"
@@ -2335,7 +2335,7 @@ export function DictionaryClient({
 						<h3 className="mt-1 font-display text-xl font-semibold">
 							{COPY.dictionary.by_particle_title}
 						</h3>
-						<p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+						<p className="text-muted-sm-relaxed mt-1">
 							{COPY.dictionary.by_particle_body}
 						</p>
 						<span className="mt-3 block text-sm font-bold text-[var(--primary)]">
@@ -2353,7 +2353,7 @@ export function DictionaryClient({
 						<h3 className="mt-1 font-display text-xl font-semibold">
 							{COPY.dictionary.by_feeling_title}
 						</h3>
-						<p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+						<p className="text-muted-sm-relaxed mt-1">
 							{COPY.dictionary.by_feeling_body}
 						</p>
 						<span className="mt-3 block text-sm font-bold text-[var(--primary)]">
@@ -2371,7 +2371,7 @@ export function DictionaryClient({
 						<h3 className="mt-1 font-display text-xl font-semibold">
 							{COPY.dictionary.by_scene_title}
 						</h3>
-						<p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+						<p className="text-muted-sm-relaxed mt-1">
 							{COPY.dictionary.by_scene_body}
 						</p>
 						<span className="mt-3 block text-sm font-bold text-[var(--primary)]">
@@ -2388,7 +2388,7 @@ export function DictionaryClient({
 				<p className="mt-1 text-muted-foreground">{COPY.dictionary.why_sub}</p>
 				<div className="mt-5 grid gap-4 md:grid-cols-3">
 					<div className="dict-card !bg-[var(--accent)] !text-[#25322f]">
-						<h3 className="font-display text-xl font-semibold">
+						<h3 className="title-display-xl">
 							{COPY.dictionary.why_context_title}
 						</h3>
 						<p className="mt-1 text-sm leading-relaxed opacity-80">
@@ -2396,7 +2396,7 @@ export function DictionaryClient({
 						</p>
 					</div>
 					<div className="dict-card !bg-[#c4e2d2] !text-[#25322f]">
-						<h3 className="font-display text-xl font-semibold">
+						<h3 className="title-display-xl">
 							{COPY.dictionary.why_connections_title}
 						</h3>
 						<p className="mt-1 text-sm leading-relaxed opacity-80">
@@ -2404,7 +2404,7 @@ export function DictionaryClient({
 						</p>
 					</div>
 					<div className="dict-card !bg-[#f3c7a6] !text-[#25322f]">
-						<h3 className="font-display text-xl font-semibold">
+						<h3 className="title-display-xl">
 							{COPY.dictionary.why_sentence_title}
 						</h3>
 						<p className="mt-1 text-sm leading-relaxed opacity-80">

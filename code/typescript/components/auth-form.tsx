@@ -137,10 +137,10 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
 
 	return (
 		<div className="mx-auto w-full max-w-md rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)] sm:p-8">
-			<h1 className="font-display text-3xl font-semibold">
+			<h1 className="title-display-3xl">
 				{mode === "signup" ? COPY.auth.title_signup : COPY.auth.title_login}
 			</h1>
-			<p className="mt-2 text-sm text-muted-foreground">
+			<p className="text-muted-sm mt-2">
 				{mode === "signup" ? COPY.auth.sub_signup : COPY.auth.sub_login}
 			</p>
 			{!supabaseReady ? (
