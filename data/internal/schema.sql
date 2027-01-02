@@ -1,5 +1,6 @@
--- Lexgrove schema + Row Level Security (canonical DDL; see documentation/next/database.md)
--- Apply: paste into the Supabase SQL editor, run `psql $DATABASE_URL -f database/schema.sql`,
+-- Lexgrove schema + Row Level Security (Postgres/Supabase option, deferred;
+-- SQLite is the canonical local store — see documentation/next/database.md)
+-- Apply: paste into the Supabase SQL editor, run `psql $DATABASE_URL -f data/internal/schema.sql`,
 -- or copy into supabase/migrations/ and use `supabase db push`.
 create extension if not exists "pgcrypto";
 

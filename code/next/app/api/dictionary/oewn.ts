@@ -9,14 +9,14 @@ import {
 } from "@/next/lib/dictionary";
 
 /**
- * Local Open English WordNet corpus (database/oewn.sqlite, built by
+ * Local Open English WordNet corpus (data/internal/oewn.sqlite, built by
  * `next.oewn` — see code/next/generated/database/import-oewn.mjs).
  *
  * Open English WordNet is CC BY 4.0; this attribution travels with every
  * locally-sourced response.
  */
 export const OEWN_SOURCE =
-	"Open English WordNet 2025 (CC BY 4.0) — local corpus (database/oewn.sqlite)";
+	"Open English WordNet 2025 (CC BY 4.0) — local corpus (data/internal/oewn.sqlite)";
 
 export interface OewnRow {
 	headword: string;
@@ -124,9 +124,9 @@ export function resolveOewnDbPath(
 	const override = prefix ? env[`${prefix}_OEWN_PATH`] : undefined;
 	if (override) return override;
 	const candidates = [
-		path.join(process.cwd(), "database", "oewn.sqlite"),
-		path.join(process.cwd(), "..", "database", "oewn.sqlite"),
-		path.join(process.cwd(), "..", "..", "database", "oewn.sqlite"),
+		path.join(process.cwd(), "data", "internal", "oewn.sqlite"),
+		path.join(process.cwd(), "..", "data", "internal", "oewn.sqlite"),
+		path.join(process.cwd(), "..", "..", "data", "internal", "oewn.sqlite"),
 	];
 	return candidates.find((candidate) => existsSync(candidate));
 }

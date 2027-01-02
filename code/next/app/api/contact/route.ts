@@ -41,7 +41,7 @@ export async function POST(req: NextRequest) {
 			{ status: 400 },
 		);
 	}
-	// In hosted mode this insert goes to the contact_messages table (see database/schema.sql).
+	// In hosted mode this insert goes to the contact_messages table (see data/internal/schema.sql).
 	// Kept in-memory here so the endpoint works in demo mode without credentials.
 	console.info(
 		JSON.stringify({
