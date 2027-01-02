@@ -22,6 +22,7 @@ you need and keep them private. Application defaults, including the AI provider 
 ## Project Guides
 
 - [Architecture](ARCHITECTURE.md): current boundaries, data flow and planned work.
+- [Configuration](CONFIGURATION.md): layered config resolution design (master file, sources list, precedence).
 - [Contributing](CONTRIBUTING.md): setup, generation, tests and workflows.
 - [Agent Guidance](AGENTS.md): repository-specific instructions for agents.
 - [Changelog](CHANGELOG.md): changes since the last recorded release.

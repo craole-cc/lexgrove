@@ -61,6 +61,8 @@ Environment values can override supported settings. `.env.example` documents pri
 The AI route uses the configured Groq provider when its key is available and otherwise returns built-in practice
 responses. Its request limits are held in process memory, so they are not shared across server instances or restarts.
 
+Layered resolution (master file, ordered sources, precedence) is designed in [Configuration](CONFIGURATION.md).
+
 ## Toolchains And Workflow
 
 Nix provides the development shell and packages through `src/nix`. The shell commands are defined in `config.toml`;
