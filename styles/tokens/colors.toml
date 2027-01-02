@@ -1,0 +1,132 @@
+# styles/tokens/colors.toml
+#
+# Language-agnostic color tokens: raw primitives, semantic roles per theme
+# (each role names a primitive; the generator resolves the reference and
+# fails on unknown names, and both themes must define exactly the required
+# role set), and user-selectable accents (an accent replaces the theme's
+# --primary and --ring on the web). Values are hex, rgb()/rgba() or
+# oklch(), validated by code/next/generated/styles/generate.mjs. Platform
+# adapters map these roles to their own idioms (styles/web today;
+# styles/tui and styles/gui later). Runtime accent application consolidates
+# into code/next/lib/styles/theme.ts in a later phase; until then, the
+# ACCENTS list in code/next/components/settings-client.tsx mirrors the
+# [[accent]] entries below for the settings picker UI -- keep the two in
+# sync when adding an accent, and keep accents' primary values in sync
+# with any matching primitives.
+
+[primitives]
+  # -- Light palette ("Deep Grove" daylight) --
+  paper = "#F6F1E3"                      # light background
+  ink = "#1E3325"                        # light foreground
+  cream = "#FFFDF6"                      # light card surface
+  sand = "#EFE7D2"                       # light muted surface
+  sage = "#5F7261"                       # light muted text
+  grove = "#3F7D4A"                      # light primary (also the default accent)
+  white = "#FFFFFF"                      # text on primary
+  honey = "#EFD9A7"                      # light accent surface
+  bark = "#6E4E0E"                       # text on light accent
+  ink-border = "rgba(30, 51, 37, 0.14)"
+  fern = "#2E7D52"                       # light success
+  amber = "#B45309"                      # light warning
+  brick = "#B91C1C"                      # light destructive
+
+  # -- Dark palette ("Deep Grove" night) --
+  midnight = "#0B1D13"                       # dark background
+  bone = "#F1EBD8"                           # dark foreground
+  pine = "#10261A"                           # dark card surface
+  moss = "#173324"                           # dark muted surface
+  mist = "#A9C0A6"                           # dark muted text
+  sprout = "#8CC084"                         # dark primary
+  gold = "#E5B85C"                           # dark accent (also dark warning)
+  umber = "#231803"                          # text on dark accent
+  bone-border = "rgba(241, 235, 216, 0.13)"
+  leaf = "#6FBF73"                           # dark success
+  coral = "#F87171"                          # dark destructive
+
+  # -- Chart palette (categorical data-viz colors) --
+  stone = "#a8a29e"       # chart-1
+  marigold = "#f59e0b"    # chart-2
+  teal = "#0f766e"        # chart-3 (matches the Teal accent)
+  terracotta = "#c2410c"  # chart-4 (matches the Terracotta accent)
+  forest = "#15803d"      # chart-5 (matches the Forest accent)
+
+[light]
+  background = "paper"
+  foreground = "ink"
+  card = "cream"
+  card-foreground = "ink"
+  muted = "sand"
+  muted-foreground = "sage"
+  primary = "grove"
+  primary-foreground = "white"
+  accent = "honey"
+  accent-foreground = "bark"
+  border = "ink-border"
+  ring = "grove"
+  success = "fern"
+  warning = "amber"
+  destructive = "brick"
+  chart-1 = "stone"
+  chart-2 = "marigold"
+  chart-3 = "teal"
+  chart-4 = "terracotta"
+  chart-5 = "forest"
+  color-scheme = "only light"
+
+[dark]
+  background = "midnight"
+  foreground = "bone"
+  card = "pine"
+  card-foreground = "bone"
+  muted = "moss"
+  muted-foreground = "mist"
+  primary = "sprout"
+  primary-foreground = "midnight"
+  accent = "gold"
+  accent-foreground = "umber"
+  border = "bone-border"
+  ring = "sprout"
+  success = "leaf"
+  warning = "gold"
+  destructive = "coral"
+  chart-1 = "stone"
+  chart-2 = "marigold"
+  chart-3 = "teal"
+  chart-4 = "terracotta"
+  chart-5 = "forest"
+  color-scheme = "only dark"
+
+[[accent]]
+  name = "grove-green"
+  label = "Grove Green"
+  primary = "#3F7D4A"
+
+[[accent]]
+  name = "terracotta"
+  label = "Terracotta"
+  primary = "#c2410c"
+
+[[accent]]
+  name = "forest"
+  label = "Forest"
+  primary = "#15803d"
+
+[[accent]]
+  name = "ocean"
+  label = "Ocean"
+  primary = "#0369a1"
+
+[[accent]]
+  name = "berry"
+  label = "Berry"
+  primary = "#9d174d"
+
+[[accent]]
+  name = "amber"
+  label = "Amber"
+  primary = "#b45309"
+
+[[accent]]
+  name = "teal"
+  label = "Teal"
+  primary = "#0f766e"

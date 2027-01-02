@@ -49,3 +49,7 @@ earlier release history has not been reconstructed.
   stays); loaders, generators, import mappings and documentation follow the new layout.
 - Renamed the top-level `src/` directory to `code/` (`code/next`, `code/nix`, `code/rust`, `code/python`);
   `paths.code.root` now points at `code`, and crate-internal `src/` directories are unchanged.
+- Restructured `styles/` into language-agnostic `tokens/` (`colors.toml` merging primitives, semantic roles and accents;
+  `type.toml` font roles; new `spacing.toml` abstract spacing scale plus radii) and web-specific `web/shadows.toml`,
+  with `tui/`/`gui/` reserved as placeholder platform adapters. The styles generator reads both layers and now accepts
+  `oklch()` colors; generated CSS gained `--spacing-*` variables, all existing variables unchanged.
