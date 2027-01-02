@@ -14,6 +14,7 @@ import { motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
 import { useMemo } from "react";
 import { ActivityChart, MasteryChart } from "@/typescript/components/charts";
+import { COPY, fill } from "@/typescript/lib/content/copy";
 import { OnboardingPrompt } from "@/typescript/components/nav";
 import { CefrBadge, PageHeader } from "@/typescript/components/shared";
 import { buttonVariants } from "@/typescript/components/ui/button";
@@ -116,8 +117,8 @@ export function DashboardClient() {
 				title={`${greetingForHour(hour)}, ${profile.name.split(" ")[0]}`}
 				subtitle={
 					profile.onboarded
-						? `Level ${profile.level} · Goal: ${profile.goal} · ${profile.dailyMinutes} minutes a day. Small steps, every day.`
-						: "Welcome to Lexgrove — set up your plan to personalise your collection."
+						? fill(COPY.dashboard.summary_template, { level: profile.level, goal: profile.goal, minutes: profile.dailyMinutes })
+						: COPY.dashboard.welcome_setup
 				}
 			>
 				<CefrBadge level={profile.level} />
@@ -132,8 +133,7 @@ export function DashboardClient() {
 						id="today-heading"
 						className="flex items-center gap-2 font-display text-2xl font-semibold"
 					>
-						<Play className="size-6 text-primary" aria-hidden /> Today’s session
-					</h2>
+						<Play className="size-6 text-primary" aria-hidden />{COPY.dashboard.today_session}</h2>
 					<p className="mt-2 text-muted-foreground">
 						<strong className="text-foreground">{dueWords.length}</strong> cards
 						are due now. A balanced session would be about{" "}
@@ -145,24 +145,21 @@ export function DashboardClient() {
 						.
 					</p>
 					<div className="mt-4 flex flex-wrap gap-3">
-						<Link href="/study" className={buttonVariants({ size: "lg" })}>
-							Start studying <ArrowRight aria-hidden />
+						<Link href="/study" className={buttonVariants({ size: "lg" })}>{COPY.dashboard.start_studying}<ArrowRight aria-hidden />
 						</Link>
 						<Link
 							href="/practice"
 							className={buttonVariants({ variant: "outline", size: "lg" })}
 						>
-							<Zap aria-hidden /> Quick game instead
-						</Link>
+							<Zap aria-hidden />{COPY.dashboard.quick_game}</Link>
 					</div>
 					<p className="mt-3 text-xs text-muted-foreground">
-						Any practice you do feeds the same spaced-repetition schedule —
-						nothing is wasted.
+						{COPY.dashboard.quick_game_note}
 					</p>
 				</div>
 				<section
 					className="rounded-2xl border border-border bg-card p-6 text-center shadow-[var(--shadow-soft)]"
-					aria-label={`${streak} day streak`}
+					aria-label={fill(COPY.dashboard.streak_template, { streak })}
 				>
 					<motion.div
 						animate={
@@ -186,8 +183,8 @@ export function DashboardClient() {
 						{streak >= 7
 							? "A week of consistency — outstanding!"
 							: streak > 0
-								? "Keep today alive with one short session."
-								: "Study today to start your streak."}
+								? COPY.dashboard.streak_keep
+								: COPY.dashboard.streak_start}
 					</p>
 					<p className="mt-2 text-xs text-muted-foreground">
 						Studied {studyDays.length} day{studyDays.length === 1 ? "" : "s"} in
@@ -200,15 +197,13 @@ export function DashboardClient() {
 				aria-labelledby="stats-heading"
 				className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
 			>
-				<h2 id="stats-heading" className="sr-only">
-					Your progress at a glance
-				</h2>
+				<h2 id="stats-heading" className="sr-only">{COPY.dashboard.progress_glance}</h2>
 				{[
 					{
 						icon: BookOpen,
 						v: uniqueLearned,
 						l: "words learned (reviewed)",
-						s: `${state.reviews.length} total reviews`,
+						s: fill(COPY.dashboard.reviews_total_template, { count: state.reviews.length }),
 					},
 					{
 						icon: Target,
@@ -229,7 +224,7 @@ export function DashboardClient() {
 						icon: CalendarCheck,
 						v: state.sessions.length,
 						l: "sessions completed",
-						s: `${profile.dailyMinutes} min daily goal`,
+						s: fill(COPY.dashboard.daily_goal_template, { minutes: profile.dailyMinutes }),
 					},
 				].map((c) => (
 					<div
@@ -249,12 +244,8 @@ export function DashboardClient() {
 					aria-labelledby="chart-heading"
 					className="rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-soft)] lg:col-span-3"
 				>
-					<h2 id="chart-heading" className="font-display text-lg font-semibold">
-						Daily study time — last 30 days
-					</h2>
-					<p className="text-xs text-muted-foreground">
-						Bars: study minutes (orange) and cards reviewed (teal).
-					</p>
+					<h2 id="chart-heading" className="font-display text-lg font-semibold">{COPY.dashboard.chart_title}</h2>
+					<p className="text-xs text-muted-foreground">{COPY.dashboard.chart_caption_note}</p>
 					<ActivityChart data={series} />
 					{state.reviews.length === 0 ? (
 						<p className="rounded-xl bg-muted px-3 py-2 text-sm">
@@ -262,9 +253,7 @@ export function DashboardClient() {
 							<Link
 								className="font-semibold text-primary underline"
 								href="/study"
-							>
-								Start now
-							</Link>
+							>{COPY.dashboard.start_now}</Link>
 						</p>
 					) : null}
 				</section>
@@ -275,9 +264,7 @@ export function DashboardClient() {
 					<h2
 						id="mastery-heading"
 						className="font-display text-lg font-semibold"
-					>
-						Mastery distribution
-					</h2>
+					>{COPY.dashboard.mastery_title}</h2>
 					<p className="text-xs text-muted-foreground">
 						Across the {touched} words you have started.
 					</p>
@@ -290,17 +277,13 @@ export function DashboardClient() {
 						]}
 					/>
 					<ul className="mt-1 grid grid-cols-2 gap-1 text-sm">
-						<li>
-							● New: <strong>{mastery.new}</strong>
+						<li>{COPY.dashboard.legend_new}<strong>{mastery.new}</strong>
 						</li>
-						<li>
-							● Learning: <strong>{mastery.learning}</strong>
+						<li>{COPY.dashboard.legend_learning}<strong>{mastery.learning}</strong>
 						</li>
-						<li>
-							● Review: <strong>{mastery.review}</strong>
+						<li>{COPY.dashboard.legend_review}<strong>{mastery.review}</strong>
 						</li>
-						<li>
-							● Mastered: <strong>{mastery.mastered}</strong>
+						<li>{COPY.dashboard.legend_mastered}<strong>{mastery.mastered}</strong>
 						</li>
 					</ul>
 				</section>
@@ -311,24 +294,21 @@ export function DashboardClient() {
 					aria-labelledby="heat-heading"
 					className="rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-soft)] lg:col-span-3"
 				>
-					<h2 id="heat-heading" className="font-display text-lg font-semibold">
-						Activity heatmap — last 5 weeks
-					</h2>
+					<h2 id="heat-heading" className="font-display text-lg font-semibold">{COPY.dashboard.heatmap_title}</h2>
 					<p className="text-xs text-muted-foreground">
-						Each square is a day. Darker means more reviews. Hover or focus a
-						square for details.
+						{COPY.dashboard.heatmap_note}
 					</p>
 					<div
 						className="mt-3 grid grid-cols-7 gap-1.5"
 						role="img"
-						aria-label={`Activity heatmap. ${heat.filter((d) => d.count > 0).length} active days in the last 35 days.`}
+						aria-label={fill(COPY.dashboard.heatmap_aria_template, { count: heat.filter((d) => d.count > 0).length })}
 					>
 						{heat.map((d) => (
 							<button
 								type="button"
 								key={d.day}
 								title={`${d.day}: ${d.count} reviews`}
-								aria-label={`${d.day}: ${d.count} reviews`}
+								aria-label={fill(COPY.dashboard.heatmap_day_template, { day: d.day, count: d.count })}
 								className={cn(
 									"aspect-square rounded-md transition hover:scale-110 focus:scale-110",
 									heatClass(d.count),
@@ -337,7 +317,7 @@ export function DashboardClient() {
 						))}
 					</div>
 					<div className="mt-2 flex items-center gap-1.5 text-xs text-muted-foreground">
-						<span>Less</span>
+						<span>{COPY.dashboard.less}</span>
 						{[0, 3, 10, 20, 30].map((n) => (
 							<span
 								key={n}
@@ -345,7 +325,7 @@ export function DashboardClient() {
 								className={cn("size-3 rounded", heatClass(n))}
 							/>
 						))}
-						<span>More</span>
+						<span>{COPY.dashboard.more}</span>
 					</div>
 				</section>
 				<section
@@ -356,16 +336,13 @@ export function DashboardClient() {
 						id="rec-heading"
 						className="flex items-center gap-2 font-display text-lg font-semibold"
 					>
-						<Sparkles className="size-5 text-primary" aria-hidden /> Recommended
-						next collection
-					</h2>
+						<Sparkles className="size-5 text-primary" aria-hidden />{COPY.dashboard.recommended}</h2>
 					{rec ? (
 						<>
 							<p className="mt-2 font-semibold">{rec.name}</p>
 							<p className="text-sm text-muted-foreground">{rec.description}</p>
 							<p className="mt-2 text-xs text-muted-foreground">
-								{recMastered} of {rec.wordIds.length} mastered · chosen for
-								level {profile.level} and goal “{profile.goal}”
+								{fill(COPY.dashboard.rec_progress_template, { mastered: recMastered, total: rec.wordIds.length, level: profile.level, goal: profile.goal })}
 							</p>
 							<Progress
 								value={
@@ -374,30 +351,24 @@ export function DashboardClient() {
 										: 0
 								}
 								className="mt-2"
-								aria-label="Collection progress"
+								aria-label={COPY.dashboard.collection_progress_aria}
 							/>
 							<Link
 								href={`/study?collection=${rec.id}`}
 								className={cn(buttonVariants({ size: "sm" }), "mt-3")}
-							>
-								Study this collection
-							</Link>
+							>{COPY.dashboard.study_collection}</Link>
 						</>
 					) : null}
 					<div className="mt-4 border-t border-border pt-3">
-						<p className="text-sm font-semibold">Daily challenge</p>
-						<p className="text-sm text-muted-foreground">
-							5 questions, same for everyone today.
-						</p>
+						<p className="text-sm font-semibold">{COPY.dashboard.daily_challenge}</p>
+						<p className="text-sm text-muted-foreground">{COPY.dashboard.daily_challenge_note}</p>
 						<Link
 							href="/practice"
 							className={cn(
 								buttonVariants({ variant: "secondary", size: "sm" }),
 								"mt-2",
 							)}
-						>
-							Play today’s challenge
-						</Link>
+						>{COPY.dashboard.play_challenge}</Link>
 					</div>
 				</section>
 			</div>
@@ -417,9 +388,7 @@ export function DashboardClient() {
 						<Link
 							className="text-sm font-semibold text-primary hover:underline"
 							href="/study?source=mycollection"
-						>
-							Study it →
-						</Link>
+						>{COPY.dashboard.study_it}</Link>
 					</div>
 					<div className="mt-3 flex flex-wrap gap-2">
 						{state.myCollection.slice(0, 12).map((id) => {

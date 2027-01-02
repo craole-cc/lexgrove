@@ -11,6 +11,7 @@ import {
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useAllWords } from "@/typescript/lib/store";
+import { COPY } from "@/typescript/lib/content/copy";
 
 export function CommandPalette() {
 	const [open, setOpen] = useState(false);
@@ -56,7 +57,7 @@ export function CommandPalette() {
 			type="button"
 			className="fixed inset-0 z-[100] flex items-start justify-center bg-black/50 p-4 pt-[10vh]"
 			onClick={() => setOpen(false)}
-			aria-label="Close search"
+			aria-label={COPY.command_palette.close_aria}
 		>
 			<div
 				className="w-full max-w-xl overflow-hidden rounded-2xl border border-border bg-card shadow-2xl"
@@ -72,9 +73,9 @@ export function CommandPalette() {
 							ref={inputRef}
 							value={query}
 							onChange={(e) => setQuery(e.target.value)}
-							placeholder="Search words, collections, pages… (⌘K)"
+							placeholder={COPY.command_palette.placeholder}
 							className="h-12 w-full bg-transparent text-sm outline-none"
-							aria-label="Search words and pages"
+							aria-label={COPY.command_palette.title_aria}
 						/>
 					</div>
 					<div className="max-h-80 overflow-y-auto p-2">
@@ -83,9 +84,9 @@ export function CommandPalette() {
 						</p>
 						{[
 							{ label: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
-							{ label: "Study session", href: "/study", icon: Play },
-							{ label: "Vocabulary library", href: "/library", icon: BookOpen },
-							{ label: "Practice games", href: "/practice", icon: Zap },
+							{ label: COPY.command_palette.page_study, href: "/study", icon: Play },
+							{ label: COPY.command_palette.page_library, href: "/library", icon: BookOpen },
+							{ label: COPY.command_palette.page_practice, href: "/practice", icon: Zap },
 							{ label: "AI Coach", href: "/ai", icon: Bot },
 							{ label: "Settings", href: "/settings", icon: SettingsIcon },
 						].map((item) => (
@@ -102,9 +103,7 @@ export function CommandPalette() {
 								{item.label}
 							</button>
 						))}
-						<p className="px-2 pb-1 pt-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-							Words
-						</p>
+						<p className="px-2 pb-1 pt-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{COPY.command_palette.words_heading}</p>
 						{hits.length === 0 ? (
 							<p className="px-3 py-2 text-sm text-muted-foreground">
 								No words match “{query}”.

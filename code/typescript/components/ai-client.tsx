@@ -10,6 +10,7 @@ import {
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
+import { COPY, fill } from "@/typescript/lib/content/copy";
 import {
 	CefrBadge,
 	PageHeader,
@@ -85,7 +86,7 @@ export function AiClient() {
 			if (!res.ok)
 				throw new Error(
 					data.error ??
-						"The AI Coach is unavailable right now. Please try again in a moment.",
+						COPY.ai.unavailable,
 				);
 			setResult(data.text ?? "");
 			setCorrected(data.corrected ?? "");
@@ -94,7 +95,7 @@ export function AiClient() {
 			incrementAiUsage();
 		} catch (e) {
 			toast.error(
-				e instanceof Error ? e.message : "Could not reach the AI Coach.",
+				e instanceof Error ? e.message : COPY.ai.unreachable,
 			);
 		} finally {
 			setLoading(false);
@@ -102,16 +103,16 @@ export function AiClient() {
 	}
 
 	const tabs: { id: Tab; label: string; icon: typeof Bot }[] = [
-		{ id: "explain", label: "Explain this word", icon: Lightbulb },
-		{ id: "sentence", label: "Sentence for my level", icon: Sparkles },
-		{ id: "correct", label: "Check my sentence", icon: PenLine },
+		{ id: "explain", label: COPY.ai.mode_explain, icon: Lightbulb },
+		{ id: "sentence", label: COPY.ai.mode_sentence, icon: Sparkles },
+		{ id: "correct", label: COPY.ai.mode_check, icon: PenLine },
 	];
 
 	return (
 		<div>
 			<PageHeader
 				title="AI Coach"
-				subtitle={`Friendly, level-aware help for ${profile.level} English. Explanations, new examples and correction on sentences you write yourself.`}
+				subtitle={fill(COPY.ai.intro_template, { level: profile.level })}
 			>
 				<Badge>Used today: {state.aiUsage}</Badge>
 			</PageHeader>
@@ -139,7 +140,7 @@ export function AiClient() {
 			<div
 				className="mt-4 flex flex-wrap gap-2"
 				role="tablist"
-				aria-label="AI Coach modes"
+				aria-label={COPY.ai.modes_aria}
 			>
 				{tabs.map((t) => (
 					<button
@@ -173,16 +174,14 @@ export function AiClient() {
 					<h2
 						id="wordpick-heading"
 						className="font-display text-lg font-semibold"
-					>
-						1. Choose a word or phrase
-					</h2>
+					>{COPY.ai.step1_heading}</h2>
 					<div className="mt-3">
 						<Label htmlFor="ai-search">Search the library</Label>
 						<Input
 							id="ai-search"
 							value={query}
 							onChange={(e) => setQuery(e.target.value)}
-							placeholder="e.g. put off, abandon, break the ice…"
+							placeholder={COPY.ai.search_placeholder}
 						/>
 					</div>
 					<ul className="mt-3 space-y-2">
@@ -214,9 +213,7 @@ export function AiClient() {
 							</li>
 						))}
 						{hits.length === 0 ? (
-							<li className="text-sm text-muted-foreground">
-								No matches — try a shorter search.
-							</li>
+							<li className="text-sm text-muted-foreground">{COPY.ai.no_matches}</li>
 						) : null}
 					</ul>
 					{selected ? (
@@ -234,9 +231,7 @@ export function AiClient() {
 							<Link
 								className="mt-2 inline-block font-semibold text-primary hover:underline"
 								href={`/library/${selected.id}`}
-							>
-								Open full word page →
-							</Link>
+							>{COPY.ai.open_word_page}</Link>
 						</div>
 					) : null}
 				</section>
@@ -250,13 +245,11 @@ export function AiClient() {
 							<h2
 								id="ai-action-heading"
 								className="font-display text-lg font-semibold"
-							>
-								2. Ask the coach
-							</h2>
+							>{COPY.ai.step2_heading}</h2>
 							<p className="mt-1 text-sm text-muted-foreground">
 								{tab === "explain"
-									? `A short, ${profile.level}-appropriate explanation of “${selected?.headword}”, with a memory tip.`
-									: `A brand-new sentence using “${selected?.headword}” that fits your ${profile.level} level.`}
+									? fill(COPY.ai.explain_prompt_template, { level: profile.level, headword: selected?.headword ?? "" })
+									: fill(COPY.ai.sentence_prompt_template, { level: profile.level, headword: selected?.headword ?? "" })}
 							</p>
 							<div className="mt-4 flex flex-wrap gap-2">
 								<Button
@@ -268,8 +261,8 @@ export function AiClient() {
 									{loading
 										? "Thinking…"
 										: tab === "explain"
-											? "Explain this word"
-											: "Write a sentence for me"}
+											? COPY.ai.explain_button
+											: COPY.ai.sentence_button}
 								</Button>
 								{result ? (
 									<Button
@@ -277,8 +270,7 @@ export function AiClient() {
 										disabled={loading}
 										onClick={() => ask(tab)}
 									>
-										<RefreshCw aria-hidden /> Another
-									</Button>
+										<RefreshCw aria-hidden />{COPY.ai.another}</Button>
 								) : null}
 							</div>
 						</>
@@ -291,13 +283,13 @@ export function AiClient() {
 								2. Write a sentence with “{selected?.headword}”
 							</h2>
 							<div className="mt-3">
-								<Label htmlFor="ai-sentence">Your sentence</Label>
+								<Label htmlFor="ai-sentence">{COPY.ai.sentence_label}</Label>
 								<Textarea
 									id="ai-sentence"
 									value={sentence}
 									onChange={(e) => setSentence(e.target.value)}
 									rows={3}
-									placeholder={`Try: I will ${selected?.headword} …`}
+									placeholder={fill(COPY.ai.sentence_placeholder_template, { headword: selected?.headword ?? "" })}
 								/>
 							</div>
 							<Button
@@ -307,12 +299,11 @@ export function AiClient() {
 								onClick={() => ask("correct")}
 							>
 								<Check aria-hidden />
-								{loading ? "Checking…" : "Check my sentence"}
+								{loading ? COPY.ai.checking : COPY.ai.check_button}
 							</Button>
 							{!sentence.trim() ? (
 								<p className="mt-2 text-xs text-muted-foreground">
-									Write any sentence using the phrase — mistakes are welcome,
-									that is where feedback helps most.
+									{COPY.ai.sentence_hint}
 								</p>
 							) : null}
 						</>
@@ -346,7 +337,7 @@ export function AiClient() {
 										<p className="flex-1 leading-relaxed">{result}</p>
 										<SpeakButton
 											text={result}
-											label="Listen to coach response"
+											label={COPY.ai.listen_aria}
 										/>
 									</div>
 								</>
@@ -359,20 +350,18 @@ export function AiClient() {
 										if (selected && !state.myCollection.includes(selected.id))
 											toggleMyCollection(selected.id);
 										setSavedMsg(
-											`“${selected?.headword}” added to My Collection.`,
+											fill(COPY.ai.added_template, { headword: selected?.headword ?? "" }),
 										);
 									}}
 								>
-									<Check aria-hidden /> Add word to My Collection
-								</Button>
+									<Check aria-hidden />{COPY.ai.add_cta}</Button>
 								<Button
 									size="sm"
 									variant="ghost"
 									onClick={() => ask(tab === "correct" ? "correct" : tab)}
 									disabled={loading}
 								>
-									<RefreshCw aria-hidden /> Ask again
-								</Button>
+									<RefreshCw aria-hidden />{COPY.ai.ask_again}</Button>
 							</div>
 							{savedMsg ? (
 								<p role="status" className="mt-2 text-sm text-success">
@@ -382,8 +371,7 @@ export function AiClient() {
 						</div>
 					) : (
 						<p className="mt-5 rounded-xl bg-muted px-4 py-3 text-sm text-muted-foreground">
-							Your answer will appear here. Tip: the “Check my sentence” tab is
-							where the fastest learning happens — write, submit, fix, repeat.
+							{COPY.ai.answer_hint}
 						</p>
 					)}
 				</section>

@@ -7,7 +7,34 @@ export const COPY_EN = {
 	},
 	"ai": {
 		"meta_title": "AI Coach",
-		"meta_description": "Explain this word, get a sentence for your level, or receive friendly correction — with a graceful built-in fallback."
+		"meta_description": "Explain this word, get a sentence for your level, or receive friendly correction — with a graceful built-in fallback.",
+		"unavailable": "The AI Coach is unavailable right now. Please try again in a moment.",
+		"unreachable": "Could not reach the AI Coach.",
+		"mode_explain": "Explain this word",
+		"mode_sentence": "Sentence for my level",
+		"mode_check": "Check my sentence",
+		"intro_template": "Friendly, level-aware help for {level} English. Explanations, new examples and correction on sentences you write yourself.",
+		"modes_aria": "AI Coach modes",
+		"step1_heading": "1. Choose a word or phrase",
+		"search_placeholder": "e.g. put off, abandon, break the ice…",
+		"no_matches": "No matches — try a shorter search.",
+		"open_word_page": "Open full word page →",
+		"step2_heading": "2. Ask the coach",
+		"explain_prompt_template": "A short, {level}-appropriate explanation of “{headword}”, with a memory tip.",
+		"sentence_prompt_template": "A brand-new sentence using “{headword}” that fits your {level} level.",
+		"explain_button": "Explain this word",
+		"sentence_button": "Write a sentence for me",
+		"another": "Another",
+		"sentence_label": "Your sentence",
+		"check_button": "Check my sentence",
+		"sentence_placeholder_template": "Try: I will {headword} …",
+		"sentence_hint": "Write any sentence using the phrase — mistakes are welcome, that is where feedback helps most.",
+		"listen_aria": "Listen to coach response",
+		"added_template": "“{headword}” added to My Collection.",
+		"add_cta": "Add word to My Collection",
+		"ask_again": "Ask again",
+		"answer_hint": "Your answer will appear here. Tip: the “Check my sentence” tab is where the fastest learning happens — write, submit, fix, repeat.",
+		"checking": "Checking…"
 	},
 	"auth": {
 		"welcome_admin": "Welcome back, admin.",
@@ -46,6 +73,25 @@ export const COPY_EN = {
 		"privacy_link": "Privacy Policy",
 		"terms_after": "."
 	},
+	"charts": {
+		"activity_aria_template": "Study activity over the last {days} days. Busiest day {peakDay} with {peakMinutes} minutes. {totalCards} cards reviewed in total.",
+		"minutes_label": "Study minutes",
+		"cards_label": "Cards (scaled)",
+		"chart_caption": "Daily study minutes and cards",
+		"col_day": "Day",
+		"col_minutes": "Minutes",
+		"col_cards": "Cards",
+		"mastery_aria_template": "Mastery distribution: {items}"
+	},
+	"command_palette": {
+		"close_aria": "Close search",
+		"placeholder": "Search words, collections, pages… (⌘K)",
+		"title_aria": "Search words and pages",
+		"page_study": "Study session",
+		"page_library": "Vocabulary library",
+		"page_practice": "Practice games",
+		"words_heading": "Words"
+	},
 	"contact": {
 		"error_send": "Could not send your message. Please try again.",
 		"success": "Message sent — we usually reply within two working days.",
@@ -79,7 +125,41 @@ export const COPY_EN = {
 	},
 	"dashboard": {
 		"meta_title": "Dashboard",
-		"meta_description": "Your Lexgrove dashboard: today's session, streak, mastery and study-time chart."
+		"meta_description": "Your Lexgrove dashboard: today's session, streak, mastery and study-time chart.",
+		"summary_template": "Level {level} · Goal: {goal} · {minutes} minutes a day. Small steps, every day.",
+		"welcome_setup": "Welcome to Lexgrove — set up your plan to personalise your collection.",
+		"today_session": "Today’s session",
+		"start_studying": "Start studying",
+		"quick_game": "Quick game instead",
+		"quick_game_note": "Any practice you do feeds the same spaced-repetition schedule — nothing is wasted.",
+		"streak_template": "{streak} day streak",
+		"streak_keep": "Keep today alive with one short session.",
+		"streak_start": "Study today to start your streak.",
+		"progress_glance": "Your progress at a glance",
+		"reviews_total_template": "{count} total reviews",
+		"daily_goal_template": "{minutes} min daily goal",
+		"chart_title": "Daily study time — last 30 days",
+		"chart_caption_note": "Bars: study minutes (orange) and cards reviewed (teal).",
+		"start_now": "Start now",
+		"mastery_title": "Mastery distribution",
+		"legend_new": "● New:",
+		"legend_learning": "● Learning:",
+		"legend_review": "● Review:",
+		"legend_mastered": "● Mastered:",
+		"heatmap_title": "Activity heatmap — last 5 weeks",
+		"heatmap_note": "Each square is a day. Darker means more reviews. Hover or focus a square for details.",
+		"heatmap_aria_template": "Activity heatmap. {count} active days in the last 35 days.",
+		"heatmap_day_template": "{day}: {count} reviews",
+		"less": "Less",
+		"more": "More",
+		"recommended": "Recommended next collection",
+		"collection_progress_aria": "Collection progress",
+		"study_collection": "Study this collection",
+		"daily_challenge": "Daily challenge",
+		"daily_challenge_note": "5 questions, same for everyone today.",
+		"play_challenge": "Play today’s challenge",
+		"study_it": "Study it →",
+		"rec_progress_template": "{mastered} of {total} mastered · chosen for level {level} and goal “{goal}”"
 	},
 	"dictionary": {
 		"meta_title": "Dictionary — Give a word a little time",
@@ -476,7 +556,23 @@ export const COPY_EN = {
 	},
 	"progress": {
 		"meta_title": "Progress & Statistics",
-		"meta_description": "Charts, per-collection mastery and achievements for your Lexgrove learning."
+		"meta_description": "Charts, per-collection mastery and achievements for your Lexgrove learning.",
+		"downloaded": "Your progress CSV has downloaded.",
+		"page_title": "Your progress",
+		"page_subtitle": "Everything you have learned, mastered and streaked — with the receipts.",
+		"export_csv": "Export CSV",
+		"headline_aria": "Headline statistics",
+		"chart_title": "Study time — last 30 days",
+		"legend_new": "New:",
+		"legend_learning": "Learning:",
+		"legend_review": "Review:",
+		"legend_mastered": "Mastered:",
+		"mastery_by_collection": "Mastery by collection",
+		"mastered_aria_template": "{name} {pct}% mastered or reviewing",
+		"locked": "Locked",
+		"start_session": "Start a session",
+		"recent_reviews": "Recent reviews",
+		"empty_reviews": "Nothing here yet — your last 10 reviews will appear after your first session."
 	},
 	"settings": {
 		"meta_title": "Settings",
@@ -513,7 +609,8 @@ export const COPY_EN = {
 	},
 	"study": {
 		"meta_title": "Study Session",
-		"meta_description": "Your spaced-repetition study session: flip cards, particle practice, listening and sentence building. Works offline."
+		"meta_description": "Your spaced-repetition study session: flip cards, particle practice, listening and sentence building. Works offline.",
+		"preparing": "Preparing your session…"
 	},
 	"terms": {
 		"meta_title": "Terms of Service",
@@ -553,6 +650,30 @@ export const COPY_EN = {
 				"body": "Questions about these terms: use the contact page and choose “Other”."
 			}
 		]
+	},
+	"word_detail": {
+		"not_found": "Word not found",
+		"not_found_body": "This word may have been removed by an admin, or the link is incorrect.",
+		"back_to_library": "Back to library",
+		"generate_failed": "Could not generate that right now.",
+		"known": "Known",
+		"meaning_heading": "Meaning in simple English",
+		"examples_heading": "Examples",
+		"extra_example": "Extra example for your level",
+		"another_one": "Another one",
+		"patterns_heading": "Common patterns",
+		"usage_heading": "Usage note",
+		"origin_label": "Origin:",
+		"related_heading": "Related phrasal verbs",
+		"removed_toast": "Removed from My Collection",
+		"added_toast": "Added to My Collection",
+		"add_cta": "Add to My Collection",
+		"known_toast": "Marked as known — it will come back in about a month to check.",
+		"mark_known": "Mark as known",
+		"explain_cta": "Explain this word",
+		"study_cta": "Study this word",
+		"in_collection": "In My Collection",
+		"explain_for_template": "(for {level})"
 	},
 	"word_page": {
 		"title_template": "{headword} — meaning, examples & audio",
